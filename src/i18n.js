@@ -43,6 +43,8 @@
     send: ['送出', '发送', 'Send', '送信', '보내기', 'Enviar', 'Envoyer', 'Senden', 'Enviar', 'Gửi'],
     sent: ['已送出', '已发送', 'Sent', '送信しました', '보냈습니다', 'Enviado', 'Envoyé', 'Gesendet', 'Enviado', 'Đã gửi'],
     tooFast: ['請等幾秒再送', '请等几秒再发送', 'Wait a few seconds before the next one', '数秒待ってから送信してください', '몇 초 뒤에 다시 보내세요', 'Espera unos segundos', 'Attendez quelques secondes', 'Bitte ein paar Sekunden warten', 'Espere alguns segundos', 'Hãy đợi vài giây'],
+    watch: ['看 MV', '看 MV', 'Watch along', 'MVを見る', 'MV 보기', 'Ver el vídeo', 'Voir le clip', 'Video ansehen', 'Ver o clipe', 'Xem MV'],
+    watchFailed: ['這支影片不能在手機上播放', '这支视频不能在手机上播放', 'This video cannot be shown on phones', 'この動画はスマホで再生できません', '이 영상은 휴대폰에서 볼 수 없습니다', 'Este vídeo no se puede ver en móviles', 'Cette vidéo ne peut pas être affichée ici', 'Dieses Video lässt sich hier nicht zeigen', 'Este vídeo não pode ser exibido no celular', 'Không thể xem video này trên điện thoại'],
     playNext: ['插播', '插播', 'Play next', '割り込み', '우선 예약', 'Poner después', 'En suivant', 'Als Nächstes', 'Tocar depois', 'Ưu tiên'],
     remove: ['刪除', '删除', 'Remove', '削除', '삭제', 'Quitar', 'Retirer', 'Entfernen', 'Remover', 'Xóa'],
     original: ['原唱', '原唱', 'Original', '原曲', '원곡', 'Original', 'Original', 'Original', 'Original', 'Bản gốc'],

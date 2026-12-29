@@ -325,6 +325,8 @@ const phoneApi = {
     current: playlist.current && { title: playlist.current.title },
     queue: playlist.queue.map(({ uid, id, title, by }) => ({ uid, id, title, by })),
     paused: playback.paused !== false,
+    // For phones that show the same video: what is on the screen right now.
+    video: playlist.current?.id && playback.duration && !playback.ad && !applause ? { id: playlist.current.id, time: playback.time, tempo: settings.tempo } : null,
     theme: { accent: settings.accent, background: settings.background },
   }),
   search: searchSongs,

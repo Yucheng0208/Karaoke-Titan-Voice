@@ -22,7 +22,8 @@ input { width: 100%; min-width: 0; border: 1px solid var(--line); background: va
 h2 { font-size: 17px; margin: 20px 0 6px; }
 ul { list-style: none; padding: 0; }
 li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
-li > div { flex: 1; min-width: 0; }
+li { flex-wrap: wrap; column-gap: 12px; row-gap: 8px; }
+li > div:not(.actions) { flex: 1 1 calc(100% - 100px); min-width: 0; }
 li p { overflow-wrap: anywhere; }
 li img { flex: none; width: 88px; height: 50px; object-fit: cover; border-radius: 6px; background: var(--raised); }
 #mic { width: 100%; } #mic[aria-pressed=true] { background: var(--gold); color: var(--ink); font-weight: 600; }
@@ -53,33 +54,46 @@ nav div button { display: grid; justify-items: center; align-content: center; ga
 [hidden] { display: none !important; }
 small { color: var(--dim); }
 small b { color: var(--accent-text, var(--gold)); font-weight: 600; }
-.actions { display: flex; gap: 6px; }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 100%; }
 .actions button { font-size: 14px; min-height: 44px; padding: 0 10px; }
-nav { position: fixed; left: 0; right: 0; bottom: 0; background: var(--panel); border-top: 1px solid var(--line); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); padding-inline: max(16px, env(safe-area-inset-left)); }
+nav { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; background: var(--panel); border-top: 1px solid var(--line); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); padding-inline: max(16px, env(safe-area-inset-left)); }
 nav p { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; margin-bottom: 8px; }
 nav div { display: flex; gap: 8px; }
 nav button { flex: 1 1 auto; font-size: 15px; padding: 0 6px; }
 nav > * { width: 100%; }
-#fx { position: fixed; z-index: 5; right: 12px; bottom: calc(var(--nav, 150px) + 10px); width: min(340px, calc(100vw - 24px)); max-height: calc(100vh - var(--nav, 150px) - 24px); overflow-y: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 10px 40px #000a; animation: pop .18s ease-out; }
+#fx { position: fixed; z-index: 5; right: 12px; bottom: calc(var(--nav, 150px) + 10px); width: min(340px, calc(100vw - 24px)); max-height: calc(100dvh - var(--nav, 150px) - 24px); overflow-y: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 10px 40px #000a; animation: pop .18s ease-out; }
 #fx button { display: grid; place-items: center; align-content: center; gap: 6px; min-height: 76px; padding: 6px 4px; font-size: 13px; line-height: 1.2; } #fx i { font-size: 24px; }
 @keyframes pop { from { opacity: 0; transform: translateY(24px); } }
 #message { color: var(--accent-text, var(--gold)); min-height: 24px; }
-@media (max-width: 360px) { nav button { font-size: 13px; padding: 0 3px; } nav div { gap: 5px; } }
-@media (max-width: 480px) { #queue li { flex-wrap: wrap; gap: 8px; } #queue li > div:not(.actions), #results li > div:not(.actions) { flex-basis: calc(100% - 100px); } #results li { flex-wrap: wrap; gap: 8px; } .actions { flex: 1 1 100% !important; flex-wrap: wrap; } }
-@media (min-width: 700px) {
-  #mic { width: auto; margin-top: 8px; }
-  main { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
-  main h2 { margin-top: 0; }
-  #top { display: grid; grid-template-columns: 220px 1fr; gap: 8px; }
+@media (max-width: 360px) { nav div button { font-size: 11.5px; padding: 0 2px; } nav div { gap: 5px; } }
+#watch { position: sticky; top: max(8px, env(safe-area-inset-top)); z-index: 4; margin-top: 10px; width: 100%; max-width: 640px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; background: #000; box-shadow: 0 6px 24px #000a; } #watch iframe, #watch div { width: 100%; height: 100%; border: 0; pointer-events: none; }
+@media (max-width: 310px) { nav div button { font-size: 10px; padding: 0; letter-spacing: -.02em; } nav div { gap: 3px; } .actions button { padding: 0 7px; } #fx { gap: 5px; padding: 8px; } #lockedOut time { zoom: .85; } }
+/* Tablets, open foldables and phones held sideways: the queue gets its own side. */
+@media (min-width: 700px), (orientation: landscape) and (min-width: 540px) {
+  body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: repeat(6, auto) 1fr; column-gap: 24px; align-items: start; max-width: 1180px; margin-inline: auto; }
+  main { display: contents; }
+  body > *, #results { grid-column: 1; min-width: 0; }
+  #top, nav > * { max-width: none; margin-inline: 0; }
+  section { grid-area: 1 / 2 / -1 / 3; }
+  h2 { margin-top: 0; }
+  #top { width: 100%; display: grid; grid-template-columns: minmax(100px, 2fr) 5fr; gap: 8px; }
   #top form { margin: 0; }
-  #message { margin: 8px 0; }
-  nav { display: grid; }
+  #extras { margin-top: 8px; }
+  #message { margin: 6px 0; }
 }
-@media (max-height: 480px) { /* phone held sideways: one slim bar */
-  body { padding-bottom: 80px; }
-  nav { display: flex; gap: 8px; } nav > * { flex: 1 1 0; min-width: 0; }
-  nav > :first-child { display: none; }
+@media (orientation: landscape) and (max-height: 500px) { /* a phone sideways: little height */
+  body { padding-top: 10px; padding-bottom: 72px; }
+  input, button { min-height: 42px; }
+  nav { display: flex; align-items: center; gap: 14px; padding-block: 6px calc(6px + env(safe-area-inset-bottom)); }
+  nav p { flex: 1 1 0; min-width: 0; margin: 0; } nav > div { flex: 2 1 0; }
+  nav div button { grid-auto-flow: column; gap: 6px; min-width: 0; }
+  #fx { width: min(520px, calc(100vw - 24px)); grid-template-columns: repeat(5, 1fr); } #fx button { min-height: 70px; }
+  #splash img { width: 96px; height: 96px; border-radius: 24px; }
+  #pinForm { gap: 10px; padding: 10px; } #pinForm p, #pinForm label { max-width: 90vw; } #pin { height: 60px; }
+  #watch { width: auto; max-width: 100%; height: min(58dvh, 260px); justify-self: center; }
+  #lockedOut { grid-auto-flow: column; align-items: center; gap: 36px; }
 }
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 720px) { li img { width: 62px; height: 36px; } li > div:not(.actions) { flex-basis: calc(100% - 76px); } nav p { display: none; } nav div button { grid-auto-flow: row; gap: 1px; font-size: 11px; } }
 </style>
 </head>
 <body>
@@ -87,7 +101,8 @@ nav > * { width: 100%; }
 <form id="pinForm" hidden><label for="pin"></label><input id="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required><div id="lockedOut" hidden><time role="timer"><b></b><b></b><s></s><b></b><b></b></time><i class="fa-solid fa-lock"></i></div><p role="status"></p></form>
 <div id="top"><input id="name" maxlength="30" autocomplete="nickname">
 <form id="find"><input id="query" type="search" enterkeyhint="search"><button class="gold" id="go"></button></form></div>
-<div id="extras"><button id="mic" hidden></button><button id="sayOpen" aria-expanded="false" aria-controls="sayForm"></button></div>
+<div id="extras"><button id="mic" hidden></button><button id="sayOpen" aria-expanded="false" aria-controls="sayForm"></button><button id="watchOpen" aria-expanded="false" aria-controls="watch"></button></div>
+<div id="watch" hidden><div></div></div>
 <form id="sayForm" hidden><input id="say" maxlength="40" autocomplete="off" enterkeyhint="send"><button class="gold"></button></form>
 <div id="micHelp" hidden><p></p><button class="gold"></button></div>
 <p id="message" role="status"></p>
@@ -215,7 +230,7 @@ function row(title, detail, official, buttons, id) {
   s.append(detail);
   div.append(p, s);
   const actions = document.createElement('div');
-  actions.className = 'actions'; actions.style.flex = 'none';
+  actions.className = 'actions';
   actions.append(...buttons);
   if (id) {
     const img = document.createElement('img');
@@ -261,11 +276,14 @@ function grip(title) {
 }
 async function refresh() {
   let s;
+  const asked = performance.now();
   try { s = await call('state'); } catch { if (pin) say(t('offline')); $('pin').value = ''; return; }
   if (!pin) { // let in from the computer
     pin = sessionStorage.pin = '0000';
     $('pinForm').hidden = true;
   }
+  follow(s, asked);
+  delete s.video; // changes all the time
   if (order.dragging || JSON.stringify(s) === shown) return;
   queued = s.queue;
   shown = JSON.stringify(s);
@@ -287,6 +305,58 @@ async function refresh() {
     iconButton(b, icon, t(key));
   }
 }
+
+// --- The same video on this phone, silent, kept in step with the computer.
+let player = null, playing = null, target = null;
+async function openWatch() {
+  $('watch').hidden = false;
+  $('watchOpen').setAttribute('aria-expanded', true);
+  if (window.YT?.Player) return;
+  await new Promise((done, fail) => {
+    window.onYouTubeIframeAPIReady = done;
+    const script = document.createElement('script');
+    script.src = 'https://www.youtube.com/iframe_api';
+    script.onerror = fail;
+    document.head.append(script);
+  });
+}
+function closeWatch() {
+  $('watch').hidden = true;
+  $('watchOpen').setAttribute('aria-expanded', false);
+  player?.destroy();
+  player = playing = null;
+  $('watch').replaceChildren(document.createElement('div'));
+}
+// Where the computer is now: half of the round trip has passed since it answered.
+const position = () => target.time + (target.paused ? 0 : ((performance.now() - target.at) / 1000) * target.tempo);
+function follow({ video, paused }, asked) {
+  if ($('watch').hidden || !window.YT?.Player) return;
+  if (!video) { player?.pauseVideo?.(); return; }
+  target = { ...video, paused, at: (asked + performance.now()) / 2 };
+  if (!player) {
+    playing = video.id;
+    player = new YT.Player($('watch').firstElementChild, {
+      videoId: video.id, host: 'https://www.youtube.com',
+      playerVars: { autoplay: 1, mute: 1, controls: 0, disablekb: 1, playsinline: 1, rel: 0, start: Math.floor(position()) },
+      events: { onReady: () => { player.mute(); keepUp(); }, onError: () => { closeWatch(); say(t('watchFailed')); } },
+    });
+  } else if (playing !== video.id) {
+    playing = video.id;
+    player.loadVideoById?.({ videoId: video.id, startSeconds: position() });
+  } else keepUp();
+}
+function keepUp() {
+  if (!player?.getCurrentTime) return; // still loading
+  if (target.paused) { player.pauseVideo(); return; }
+  if (player.getPlayerState() !== YT.PlayerState.PLAYING) player.playVideo();
+  player.setPlaybackRate?.(target.tempo);
+  if (Math.abs(player.getCurrentTime() - position()) > 0.6) player.seekTo(position() + 0.15, true);
+}
+$('watchOpen').append(symbol('fa-tv'), ` ${t('watch')}`);
+$('watchOpen').addEventListener('click', () => {
+  if (!$('watch').hidden) return closeWatch();
+  return openWatch().then(refresh, () => { closeWatch(); say(t('watchFailed')); });
+});
 
 // --- This phone as a microphone. Browsers require https for it, so the first
 // tap moves to the secure address of the same page.
