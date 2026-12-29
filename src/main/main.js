@@ -5,14 +5,15 @@ const {
 const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
-const QRCode = require('qrcode');
 const { isVideoId, parseVideoId, parseWebUrl, watchUrl, searchUrl, isYouTubeUrl, parseResults } = require('./youtube.js');
 const { Playlist } = require('./playlist.js');
 const { startRemote } = require('./remote.js');
-const { LANGUAGES, pickLanguage, translate } = require('../i18n.js');
-const { findLyrics, parseLrc } = require('./lyrics.js');
-const { prepareFolder, readFolder, writeMarquee } = require('./folder.js');
+const { LANGUAGES, pickLanguage, translate, textLanguage } = require('../i18n.js');
+const { findLyrics, parseLrc, setPart } = require('./lyrics.js');
+const { serveAd, prepareFolder, readFolder, writeMarquee } = require('./folder.js');
+const { EFFECTS } = require('../effects.js');
 const { Aligner } = require('./align.js');
+const { qrImage } = require('./qr.js');
 const { PRESETS, isColor } = require('../theme.js');
 
 const SRC = path.join(__dirname, '..');
@@ -21,29 +22,32 @@ const DEFAULTS = {
   vocalRemoval: 1, channel: 'stereo', key: 0, tempo: 1, volume: 1, bass: 0, mid: 0, treble: 0,
   micVolume: 1, micBass: 0, micTreble: 0, echo: 0.25, echoTime: 0.24, reverb: 0.35,
   input: '', output: '', language: 'auto', autoApplause: true, showLyrics: true,
+  nextLine: true, lyricsLayout: 'center', textSize: 1, quality: 'auto', enhance: true,
   accent: PRESETS[0][0], background: PRESETS[0][1],
 };
 const RANGES = {
   vocalRemoval: [0, 1], key: [-12, 12], tempo: [0.5, 1.5], volume: [0, 1.5], bass: [-12, 12], mid: [-12, 12], treble: [-12, 12],
   micVolume: [0, 2], micBass: [-12, 12], micTreble: [-12, 12], echo: [0, 0.6], echoTime: [0.08, 0.6], reverb: [0, 1],
+  textSize: [0.6, 1.6],
 };
+const QUALITIES = { auto: 'auto', 1080: 'hd1080', 720: 'hd720', 480: 'large', 360: 'medium' };
 
 // Serves the audio worklet to web pages, whose CSP would otherwise block it.
 protocol.registerSchemesAsPrivileged([{
   scheme: 'ktv',
-  privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, bypassCSP: true },
+  privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, bypassCSP: true, stream: true },
 }]);
 
 let win, stage, playlist, settings, ai, remote;
 let aiReady = false;
-const PANELS = ['songs', 'sound', 'lyrics', 'settings', 'about'];
+const PANELS = ['songs', 'sound', 'lyrics', 'settings', 'about', 'scan', 'effects'];
 let panel = null;     // null or one of PANELS
-let showQueue = true;
+let showQueue = false;
 let theater = false;
 let controls = true;     // false while full screen hides everything but the video
 let pointer = { x: 0, y: 0 };
 let touched = 0;         // when the mouse or keyboard was last used
-let queueWasOpen = true; // restored on leaving full screen
+let queueWasOpen = false; // restored on leaving full screen
 let slot = { x: 0, y: 0, width: 0, height: 0 };
 let playback = {};
 let notice = '';
@@ -55,7 +59,8 @@ let qr = null;        // { url, image }
 let lyrics = null;    // { uid, text, lines, offset } for the current song
 let ownLyrics = {};   // song id or url -> { text, offset } entered or adjusted by the user
 
-let folder = { warmup: [], marquee: '' };
+let folder = { warmup: [], ads: [], marquee: '' };
+let adTurn = 0;           // so that each song starts with the next ad
 
 const folderPath = () => path.join(app.getPath('videos'), 'KTV');
 const storePath = () => path.join(app.getPath('userData'), 'ktv.json');
@@ -79,6 +84,7 @@ function refreshFolder() {
   const now = readFolder(folderPath());
   if (JSON.stringify(now) === JSON.stringify(folder)) return;
   folder = now;
+  sendStageSettings();
   publish();
 }
 
@@ -95,7 +101,9 @@ function applySettings(patch) {
     if (Number.isFinite(patch[name])) settings[name] = Math.min(max, Math.max(min, patch[name]));
   }
   if (['stereo', 'left', 'right'].includes(patch.channel)) settings.channel = patch.channel;
-  for (const name of ['autoApplause', 'showLyrics']) if (typeof patch[name] === 'boolean') settings[name] = patch[name];
+  for (const name of ['autoApplause', 'showLyrics', 'nextLine', 'enhance']) if (typeof patch[name] === 'boolean') settings[name] = patch[name];
+  if (['center', 'sides'].includes(patch.lyricsLayout)) settings.lyricsLayout = patch.lyricsLayout;
+  if (Object.hasOwn(QUALITIES, patch.quality)) settings.quality = String(patch.quality);
   if (patch.language === 'auto' || Object.hasOwn(LANGUAGES, patch.language)) settings.language = patch.language;
   for (const name of ['accent', 'background']) if (isColor(patch[name])) settings[name] = patch[name];
   for (const name of ['input', 'output']) if (typeof patch[name] === 'string') settings[name] = patch[name].slice(0, 300);
@@ -105,8 +113,9 @@ function publish() {
   if (!win || win.isDestroyed()) return;
   win.webContents.send('state', {
     current: playlist.current, queue: playlist.queue, playback, panel, showQueue, theater, controls, notice, results, applause, qr,
-    lyrics: lyrics && { text: lyrics.text, offset: lyrics.offset, busy: lyrics.busy },
+    lyrics: lyrics && { lines: lyrics.lines.map(({ text, row, part }) => ({ text, row, part })), text: lyrics.text, offset: lyrics.offset, busy: lyrics.busy },
     language: language(),
+    lockedPhones: remote?.locked() || [],
     settings, folder: { ...folder, path: folderPath() },
   });
   if (!saveTimer) saveTimer = setTimeout(save, 500);
@@ -121,18 +130,18 @@ function layout() {
 
 function sendStageSettings() {
   stage.webContents.send('stage:command', 'settings', {
-    ...settings, uid: playlist.current?.uid, lyrics: settings.showLyrics && lyrics ? { lines: lyrics.lines, offset: lyrics.offset } : null,
-    text: { preparing: t('preparing'), applause: t('applauseBanner') }, hideCursor: !controls,
+    ...settings, uid: playlist.current?.uid, lyrics: settings.showLyrics && lyrics ? { lines: lyrics.lines, offset: lyrics.offset, language: textLanguage(lyrics.text) || language() } : null,
+    text: { preparing: t('preparing'), scan: t('scan'), scanHere: t('scanHere') }, ads: folder.ads.map((f) => `ktv://app/ads/${encodeURIComponent(f)}`), adTurn, qr: qr?.image, pin: qr?.pin, hideCursor: !controls,
   });
 }
 
 const songKey = (song) => song.id || song.url;
 
-function setLyrics(song, text, offset, busy = false) {
+function setLyrics(song, text, offset, { busy = false, slack = null } = {}) {
   const lines = parseLrc(text);
   // An offset the user chose is final; otherwise it is worked out while listening.
   const auto = !Number.isFinite(ownLyrics[songKey(song)]?.offset);
-  lyrics = { uid: song.uid, text, offset, busy, lines, aligner: auto && lines.length ? new Aligner(lines) : null };
+  lyrics = { uid: song.uid, text, offset, busy, lines, aligner: auto && lines.length ? new Aligner(lines, slack) : null };
   sendStageSettings();
   publish();
 }
@@ -141,9 +150,9 @@ function setLyrics(song, text, offset, busy = false) {
 async function loadLyrics(song, duration) {
   const own = ownLyrics[songKey(song)];
   if (own?.text) return setLyrics(song, own.text, own.offset || 0);
-  setLyrics(song, '', own?.offset || 0, true);
-  const text = await findLyrics(song.title, song.channel, duration, (url) => session.defaultSession.fetch(url));
-  if (playlist.current === song && lyrics?.busy) setLyrics(song, text, lyrics.offset);
+  setLyrics(song, '', own?.offset || 0, { busy: true });
+  const found = await findLyrics(song.title, song.channel, duration, (url) => session.defaultSession.fetch(url));
+  if (playlist.current === song && lyrics?.busy) setLyrics(song, found.text, lyrics.offset, { slack: found.duration ? duration - found.duration : null });
 }
 
 // In full screen the video has the screen to itself until someone reaches for the mouse.
@@ -173,6 +182,7 @@ function playNext() {
   applause = null;
   const song = playlist.next();
   playback = {};
+  adTurn++;
   lyrics = null;
   notice = '';
   settings.key = 0;
@@ -192,8 +202,9 @@ function finishSong() {
   publish();
 }
 
-function addSong(song) {
+function addSong(song, first = false) {
   const added = playlist.add(song);
+  if (first) playlist.bump(added.uid);
   if (added.id && !song.title) lookUpTitle(added);
   if (song.by) win?.webContents.send('announce', t('requested', { name: added.by, title: added.title }));
   if (!playlist.current && !applause) playNext();
@@ -236,11 +247,15 @@ const commands = {
     const found = await searchSongs(text);
     if (results === mine) { results = { query: text, busy: false, ...found }; publish(); }
   },
-  add(song) { if (isVideoId(song?.id)) addSong({ id: song.id, title: song.title, channel: song.channel }); },
+  add(song) { if (isVideoId(song?.id)) addSong({ id: song.id, title: song.title, channel: song.channel }, song.first === true); },
+  unlock(address) { remote?.unlock(address); },
+  letIn(address) { remote?.letIn(address); },
+  move(patch) { playlist.move(patch?.uid, patch?.to); },
   panel(name) { panel = PANELS.includes(name) && name !== panel ? name : null; },
   queue() { showQueue = !showQueue; },
   settings(patch) {
     applySettings(patch || {});
+    if (patch?.quality) setQuality();
     win.setTitle(t('appName'));
     sendStageSettings();
   },
@@ -261,7 +276,12 @@ const commands = {
   captions() { stageCommand('captions'); },
   cheer() {
     win.webContents.send('cheer');
-    stageCommand('cheer');
+    stageCommand('cheer', { text: t('applauseBanner') });
+  },
+  effect(name) {
+    if (!Object.hasOwn(EFFECTS, name)) return;
+    win.webContents.send('effect', name);
+    stageCommand('effect', { name, text: EFFECTS[name].says ? t('fxEncore') : '' });
   },
   theater() { setTheater(!theater); },
   folder() {
@@ -271,6 +291,7 @@ const commands = {
   lyrics(patch) {
     const song = playlist.current;
     if (!song || !lyrics) return;
+    if (patch?.mark) patch = { text: setPart(lyrics.text, patch.mark.row, patch.mark.part) };
     if (typeof patch?.text === 'string') { lyrics.text = patch.text.slice(0, 20000); lyrics.busy = false; }
     if (Number.isFinite(patch?.shift)) lyrics.offset = Math.round((lyrics.offset + patch.shift) * 10) / 10;
     const own = ownLyrics[songKey(song)] ||= {};
@@ -288,23 +309,58 @@ const commands = {
   },
 };
 
-const PHONE_COMMANDS = ['next', 'replay', 'toggle', 'cheer', 'jump', 'bump', 'remove'];
+const PHONE_COMMANDS = ['next', 'replay', 'toggle', 'cheer', 'effect', 'jump', 'bump', 'move', 'remove'];
+let micOffers = 0;
+// Asks YouTube's player for the chosen quality; it may not offer that one.
+let qualityFor = null; // the song it was last asked for
+function setQuality() {
+  if (!playlist.current?.id) return;
+  const q = JSON.stringify(QUALITIES[settings.quality]);
+  stage.webContents.executeJavaScript(`document.getElementById('movie_player')?.setPlaybackQualityRange?.(${q}, ${q}); 0`).catch(() => {});
+}
+
 const phoneApi = {
+  onLock: () => publish(),
   state: () => ({
     current: playlist.current && { title: playlist.current.title },
-    queue: playlist.queue.map(({ uid, title, by }) => ({ uid, title, by })),
+    queue: playlist.queue.map(({ uid, id, title, by }) => ({ uid, id, title, by })),
     paused: playback.paused !== false,
     theme: { accent: settings.accent, background: settings.background },
   }),
   search: searchSongs,
-  add({ id, title, channel, by, link }) {
+  add({ id, title, channel, by, link, first }) {
     const name = String(by || '').trim().slice(0, 30);
     const videoId = isVideoId(id) ? id : parseVideoId(link || '');
     const url = !videoId && link && parseWebUrl(link);
     if (!videoId && !url) return false;
     if (playlist.queue.length >= 200) return false;
-    addSong({ ...(videoId ? { id: videoId } : { url }), title: title && String(title).slice(0, 200), channel, by: name });
+    addSong({ ...(videoId ? { id: videoId } : { url }), title: title && String(title).slice(0, 200), channel, by: name }, first === true);
     return true;
+  },
+  // A greeting that floats across the picture.
+  say({ text, by }) {
+    const clean = (s, length) => [...String(s || '').replace(/\s+/g, ' ').trim()].slice(0, length).join('');
+    const words = clean(text, 40), name = clean(by, 30);
+    if (!words) return false;
+    const line = name ? `${name}: ${words}` : words;
+    if (playlist.current && !applause) stageCommand('say', line);
+    else win.webContents.send('say', line);
+    return true;
+  },
+  // The interface answers a phone's WebRTC offer and plays its microphone.
+  mic(offer) {
+    return new Promise((resolve, reject) => {
+      const id = ++micOffers;
+      const answered = (e, answerId, sdp) => { if (e.sender === win?.webContents && answerId === id) finish(sdp); };
+      const timer = setTimeout(() => finish(null), 8000);
+      const finish = (sdp) => {
+        clearTimeout(timer);
+        ipcMain.off('ui:phone-mic', answered);
+        if (sdp) resolve(sdp); else reject(new Error('No answer'));
+      };
+      ipcMain.on('ui:phone-mic', answered);
+      win.webContents.send('phone-mic', id, offer);
+    });
   },
   command(name, value) {
     if (!PHONE_COMMANDS.includes(name)) return false;
@@ -315,9 +371,11 @@ const phoneApi = {
 };
 
 async function refreshQr() {
-  const url = remote?.url() || null;
-  if (url === (qr?.url || null)) return;
-  qr = url && { url, image: await QRCode.toDataURL(url, { margin: 2, width: 320 }) };
+  const urls = remote?.urls() || [];
+  if (urls.join() === [qr?.url, qr?.other?.url].filter(Boolean).join()) return;
+  const [first, other] = await Promise.all(urls.map(async (url) => ({ url, image: await qrImage(url) })));
+  qr = first ? { ...first, other, pin: remote.pin } : null;
+  sendStageSettings();
   publish();
 }
 
@@ -384,8 +442,12 @@ function createWindow() {
 
 function setUpSessions() {
   const yt = youtubeSession();
+  // Shared with stage.js, which cannot load files itself.
+  for (const file of ['party.js', 'preload/sharpen.js']) yt.registerPreloadScript({ type: 'frame', filePath: path.join(SRC, file) });
   yt.protocol.handle('ktv', (req) => {
-    if (new URL(req.url).pathname !== '/ktv-processor.js') return new Response(null, { status: 404 });
+    const { pathname } = new URL(req.url);
+    if (pathname.startsWith('/ads/')) return serveAd(folderPath(), decodeURIComponent(pathname.slice(5)), req.headers.get('range'));
+    if (pathname !== '/ktv-processor.js') return new Response(null, { status: 404 });
     return new Response(fs.readFileSync(path.join(SRC, 'dsp/ktv-processor.js')), {
       headers: { 'content-type': 'text/javascript', 'access-control-allow-origin': '*' },
     });
@@ -447,7 +509,8 @@ ipcMain.on('stage:status', (e, s) => {
   const { id } = playlist.current;
   if (id && s.pageId !== id) return;
   if (s.ended || (id && s.id !== id)) return finishSong(); // or YouTube autoplay moved on by itself
-  playback = { time: s.time, duration: s.duration, paused: s.paused, ad: s.ad, effects: s.effects, ai: s.ai };
+  playback = { time: s.time, duration: s.duration, paused: s.paused, ad: s.ad, effects: s.effects, ai: s.ai, height: s.height };
+  if (!s.ad && s.duration && qualityFor !== s.uid) { qualityFor = s.uid; setQuality(); }
   notice = s.failed ? 'unplayable' : '';
   playlist.rename(s.uid, s.title);
   if (!lyrics && s.duration && !s.ad && s.effects !== 'loading') loadLyrics(playlist.current, s.duration);
@@ -457,6 +520,8 @@ ipcMain.on('stage:status', (e, s) => {
 if (!app.requestSingleInstanceLock()) app.quit();
 else {
   app.on('second-instance', () => { if (win) { win.restore(); win.focus(); } });
+  // Phones on the local network must be able to find this computer.
+  app.commandLine.appendSwitch('disable-features', 'WebRtcHideLocalIpsWithMdns');
   app.whenReady().then(async () => {
     load();
     setUpSessions();
@@ -468,7 +533,7 @@ else {
     setInterval(refreshFolder, 2000);
     startAi();
     try {
-      remote = await startRemote(phoneApi);
+      remote = await startRemote(phoneApi, { certFile: path.join(app.getPath('userData'), 'phone-certificate.json') });
       refreshQr();
       setInterval(refreshQr, 10000); // the Wi-Fi may change
     } catch (e) { console.error('Phone requests are off:', e.message); }

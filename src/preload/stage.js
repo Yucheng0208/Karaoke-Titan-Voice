@@ -50,7 +50,7 @@ class DelayedPicture {
   }
 
   async configure(video) {
-    const scale = Math.min(1, 1080 / video.videoHeight, 1920 / video.videoWidth);
+    const scale = Math.min(1, (Number(settings.quality) || 1080) / video.videoHeight, 1920 / video.videoWidth);
     const even = (n) => Math.max(2, Math.round((n * scale) / 2) * 2);
     const config = {
       codec: this.codec, width: even(video.videoWidth), height: even(video.videoHeight),
@@ -81,6 +81,7 @@ class DelayedPicture {
 
   // Draws the frame captured at `when`. False while there is nothing to show.
   draw(when) {
+    this.fresh = false;
     if (!this.decoder) return false;
     while (this.chunks.length && this.chunks[0].chunk.timestamp / 1e6 < when + 0.2 && this.decoder.decodeQueueSize < 8) {
       const { chunk, config } = this.chunks.shift();
@@ -94,9 +95,12 @@ class DelayedPicture {
     if (this.canvas.height !== frame.displayHeight) this.canvas.height = frame.displayHeight;
     this.g.drawImage(frame, 0, 0);
     this.frames.shift().close();
-    this.shown = true;
+    this.shown = this.fresh = true;
     return true;
   }
+
+  // Encode again at the size now wanted.
+  restart() { this.source = ''; }
 
   flush() {
     for (const f of this.frames) f.close();
@@ -119,24 +123,64 @@ const make = (tag, css, parent) => {
   return el;
 };
 const FONT = '-apple-system, "PingFang TC", "Hiragino Sans", "Noto Sans CJK TC", sans-serif';
+// Shared characters are drawn differently in each language.
+const FONTS = {
+  'zh-TW': '"PingFang TC", "Noto Sans CJK TC"', 'zh-CN': '"PingFang SC", "Noto Sans CJK SC"',
+  ja: '"Hiragino Sans", "Noto Sans CJK JP"', ko: '"Apple SD Gothic Neo", "Noto Sans CJK KR"',
+};
+
+const PART_COLOURS = { m: '#4aa8ff', f: '#ff7ab8', b: '#ffd23f' };
+
+// How much of a line has been sung, 0 to 1. Without word times it is estimated
+// from the length of the line, within the time it has.
+function progress(line, next, time) {
+  if (line.words) {
+    const { words, text } = line;
+    let i = words.length - 1;
+    while (i > 0 && words[i][0] > time) i--;
+    const [from, start] = words[i];
+    const [to, end] = words[i + 1] || [Math.min(from + 0.8, next?.time ?? Infinity), text.length];
+    return (start + (end - start) * Math.min(1, Math.max(0, (time - from) / Math.max(0.05, to - from)))) / text.length;
+  }
+  // One unit per character in Chinese, Japanese and Korean, per syllable elsewhere.
+  const units = (line.text.match(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]|[aeiouy\u00c0-\u024f\u1e00-\u1eff]+/gi) || []).length;
+  const length = Math.min(((next?.time ?? Infinity) - line.time) * 0.92, units * 0.36 + 0.6);
+  return Math.min(1, Math.max(0, (time - line.time) / length));
+}
 
 const overlay = {
   build() {
     this.host = make('div', 'all:initial;position:fixed;inset:0;z-index:2147483647;overflow:hidden;background:#000;');
     const root = this.host.attachShadow({ mode: 'closed' });
-    const layer = make('div', 'position:absolute;inset:0;container-type:size;color:#fff;cursor:default;', root);
+    const layer = make('div', 'position:absolute;inset:0;container-type:size;color:#fff;', root);
+    this.layer = layer;
     this.canvas = make('canvas', 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain;', layer);
-    this.message = make('div', `position:absolute;inset:0;display:grid;place-items:center;font:600 5cqh ${FONT};`, layer);
-    this.caption = make('div', `position:absolute;left:8%;right:8%;bottom:7%;text-align:center;white-space:pre-line;font:600 5cqh/1.35 ${FONT};text-shadow:0 0 6px #000,0 2px 4px #000;`, layer);
-    this.lyrics = make('div', `position:absolute;left:5%;right:5%;bottom:6%;text-align:center;font:700 6cqh/1.4 ${FONT};paint-order:stroke;-webkit-text-stroke:1.1cqh #000;`, layer);
-    this.line = make('div', '', this.lyrics);
-    this.nextLine = make('div', 'opacity:.75;font-size:.8em;', this.lyrics);
+    this.sharp = make('canvas', 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none;', layer);
+    this.message = make('div', `position:absolute;inset:0;background:#000;font:700 7cqh ${FONT};`, layer);
+    this.ads = make('div', 'position:absolute;inset:0;', this.message);
+    this.preparing = make('div', '', this.message);
+    this.caption = make('div', `position:absolute;left:8%;right:8%;bottom:7%;text-align:center;white-space:pre-line;font:600 calc(5cqh * var(--size))/1.35 ${FONT};text-shadow:0 0 6px #000,0 2px 4px #000;`, layer);
+    this.lyrics = make('div', `position:absolute;left:5%;right:5%;bottom:5%;display:grid;font:700 calc(7cqh * var(--size))/1.4 ${FONT};paint-order:stroke;-webkit-text-stroke:.17em #000;white-space:pre;`, layer);
+    // Each row is the words twice: plain, and coloured on top, uncovered from the left.
+    this.rows = [0, 1].map(() => {
+      const el = make('div', 'position:relative;width:max-content;height:1.4em;', this.lyrics);
+      return { el, plain: make('span', '', el), sung: make('span', 'position:absolute;left:0;top:0;', el), shown: null };
+    });
     this.dots = make('div', 'position:absolute;left:8%;bottom:24%;display:flex;gap:2.4cqh;', layer);
     for (let i = 0; i < 3; i++) make('i', 'width:6cqh;height:6cqh;border-radius:50%;border:.6cqh solid #fff;box-shadow:0 0 12px #000;', this.dots);
-    this.banner = make('div', `position:absolute;left:0;right:0;top:12%;padding:3cqh;text-align:center;font:800 8cqh ${FONT};display:none;`, layer);
+    this.banner = make('div', `position:absolute;left:0;right:0;top:12%;text-align:center;font:800 7cqh ${FONT};text-shadow:0 0 8px #000,0 2px 6px #000;display:none;`, layer);
+    this.party = new Party(make('canvas', 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;', layer));
+    // The QR code, bottom right: while a song is prepared and when nobody sings.
+    this.card = make('div', `position:absolute;right:2.5cqh;bottom:2.5cqh;display:none;align-items:center;gap:2cqh;max-width:70cqw;padding:1.6cqh;border-radius:2cqh;background:#000b;font:600 3.2cqh/1.35 ${FONT};`, layer);
+    this.qr = make('canvas', 'width:24cqh;border-radius:1cqh;flex:none;', this.card);
+    const beside = make('div', 'display:grid;gap:.6cqh;', this.card);
+    this.scan = make('div', 'max-width:34cqh;text-wrap:balance;', beside);
+    this.pin = make('div', 'font-size:5cqh;font-variant-numeric:tabular-nums;', beside);
     this.picture = new DelayedPicture(this.canvas);
+    this.sharpener = new Sharpener(this.sharp);
     document.documentElement.append(this.host);
     this.dots.style.display = 'none';
+    if (settings) this.drawQr(settings.qr);
     const loop = () => { requestAnimationFrame(loop); this.frame(); };
     loop();
   },
@@ -160,22 +204,34 @@ const overlay = {
     const when = audio ? audio.ctx.currentTime - DELAY : -1;
     const showing = on && this.picture.draw(when);
     this.canvas.style.display = showing ? 'block' : 'none';
-    this.message.textContent = showing || effects === 'unavailable' ? '' : settings.text.preparing;
+    if (!showing || !settings.enhance) this.sharp.style.display = 'none';
+    else if (this.picture.fresh || this.sharp.style.display === 'none') {
+      this.sharp.style.display = 'block'; // first, so that its size is known
+      if (!this.sharpener.draw(this.canvas)) this.sharp.style.display = 'none';
+    }
+    const preparing = !showing && effects !== 'unavailable';
+    this.prepare(preparing);
+    this.layer.style.setProperty('--size', settings.textSize);
+    this.layer.style.cursor = settings.hideCursor ? 'none' : 'default';
 
     while (this.captions.length > 1 && this.captions[1].at <= when) this.captions.shift();
     this.caption.textContent = showing && this.captions[0]?.at <= when ? this.captions[0].text : '';
 
     const words = showing && settings.lyrics?.lines.length ? settings.lyrics : null;
-    this.lyrics.style.display = words ? 'block' : 'none';
+    this.lyrics.style.display = words ? 'grid' : 'none';
     if (words) {
       this.caption.textContent = '';
       const time = media.currentTime - DELAY * settings.tempo - words.offset;
-      let i = words.lines.length - 1;
-      while (i >= 0 && words.lines[i].time > time) i--;
-      this.line.textContent = words.lines[i]?.text ?? '';
-      this.line.style.color = settings.accent;
-      this.nextLine.textContent = words.lines[i + 1]?.text ?? '';
+      this.sing(words, time);
     }
+    const resting = showing && (words ? this.interlude(words, media.currentTime - DELAY * settings.tempo - words.offset) : this.unsung());
+    if (resting) this.lyrics.style.display = 'none';
+    // The bar below shows the code too, except while full screen hides it.
+    const alone = settings.hideCursor;
+    this.card.style.display = settings.qr && (resting || (preparing && alone)) ? 'flex' : 'none';
+    this.qr.style.display = this.pin.style.display = alone ? 'block' : 'none';
+    this.pin.textContent = `PIN ${settings.pin}`;
+    this.scan.textContent = resting ? settings.text.scanHere : settings.text.scan;
 
     while (this.entries.length && this.entries[0] <= (audio?.ctx.currentTime ?? 0)) this.entries.shift();
     const left = this.entries.length ? this.entries[0] - audio.ctx.currentTime : Infinity;
@@ -183,15 +239,143 @@ const overlay = {
     [...this.dots.children].forEach((d, i) => { d.style.background = i < Math.ceil(left / DOT) ? settings.accent : 'transparent'; });
   },
 
-  cheer() {
-    Object.assign(this.banner.style, { display: 'block', background: settings.accent, color: '#101010' });
-    this.banner.textContent = settings.text.applause;
+  // While a song is being prepared: the user's own advertisements in turn, or
+  // moving lights with hopping letters.
+  prepare(on) {
+    this.message.style.display = on ? 'block' : 'none';
+    const ads = on ? settings.ads : [];
+    this.party.wait(on && !ads.length ? settings.accent : null);
+    const key = on ? JSON.stringify([settings.text.preparing, ads]) : '';
+    if (key === this.prepared) return;
+    this.prepared = key;
+    clearTimeout(this.adTimer);
+    this.ads.replaceChildren();
+    this.preparing.replaceChildren();
+    if (!on) return;
+    this.preparing.style.cssText = ads.length
+      ? 'position:absolute;left:2.5cqh;top:2.5cqh;padding:1cqh 2.2cqh;border-radius:9cqh;background:#000b;font-size:3.4cqh;'
+      : 'position:absolute;left:0;right:0;top:32%;text-align:center;white-space:pre;';
+    [...settings.text.preparing].forEach((letter, i) => {
+      const el = make('span', 'display:inline-block;white-space:pre;', this.preparing);
+      el.textContent = letter;
+      el.animate([{ transform: 'none' }, { transform: 'translateY(-.32em) rotate(-5deg)', offset: 0.2 }, { transform: 'none', offset: 0.4 }, { transform: 'none' }], { duration: 1500, delay: i * 90, iterations: Infinity });
+    });
+    let turn = settings.adTurn;
+    const next = () => {
+      const src = ads[turn++ % ads.length];
+      const el = make(/\.(mp4|m4v|mov|webm)$/i.test(src) ? 'video' : 'img', 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain;');
+      const after = (ms) => { if (el.isConnected) { clearTimeout(this.adTimer); this.adTimer = setTimeout(next, ms); } };
+      el.addEventListener('error', () => after(1000));
+      this.ads.replaceChildren(el);
+      if (el instanceof HTMLVideoElement) { el.muted = el.autoplay = true; el.addEventListener('ended', () => after(0)); }
+      else after(5000);
+      el.src = src;
+    };
+    if (ads.length) next();
+  },
+
+  // Whether nobody sings for a while: a few seconds after a line, until a few
+  // seconds before the next one.
+  interlude({ lines }, time) {
+    let i = lines.length - 1;
+    while (i >= 0 && lines[i].time > time) i--;
+    while (i > 0 && !lines[i].text && !lines[i - 1].text) i--;
+    const line = lines[i], next = lines.find((l) => l.text && l.time > time);
+    const from = !line ? 0 : line.text ? line.time + 7 : line.time + 1;
+    const to = next ? next.time - 4 : Infinity;
+    return time >= from && time < to && to - from >= 4;
+  },
+
+  // The same without lyrics, from the voice that the AI hears. It hears about
+  // four seconds ahead, so the hint is gone before the singing starts.
+  heard: 0, voiced: 0,
+  unsung() {
+    const now = audio.ctx.currentTime;
+    return usingAi && now - this.heard < 2 && now - this.voiced > 5;
+  },
+
+  // One line (or line and next line) of the lyrics.
+  sing(words, time) {
+    const lines = words.lines.filter((l) => l.text);
+    if (this.lyrics.lang !== words.language) {
+      this.lyrics.lang = words.language;
+      this.lyrics.style.fontFamily = `${FONTS[words.language] || ''}${FONTS[words.language] ? ', ' : ''}${FONT}`;
+    }
+    let i = lines.length - 1;
+    while (i >= 0 && lines[i].time > time) i--;
+    // A line stays until the next one, unless the words' own timing has a break.
+    const gap = words.lines.find((l) => !l.text && l.time > (lines[i]?.time ?? 0));
+    const over = i >= 0 && gap && gap.time <= time && gap.time > lines[i].time && gap.time < (lines[i + 1]?.time ?? Infinity);
+    const sides = settings.lyricsLayout === 'sides';
+    const now = over ? null : lines[i], next = settings.nextLine ? lines[i + 1] : null;
+    // Karaoke style: lines alternate between upper left and lower right.
+    const rows = sides && (i + 2) % 2 ? [next, now] : [now, next];
+    this.rows.forEach((row, n) => {
+      const line = rows[n];
+      row.el.style.display = line || !sides ? 'block' : 'none';
+      row.el.style.gridRow = n + 1;
+      row.el.style.justifySelf = !sides ? 'center' : n ? 'end' : 'start';
+      const colour = PART_COLOURS[line?.part] || settings.accent;
+      const waiting = line && line === next;
+      row.sung.style.color = colour;
+      row.plain.style.color = waiting && line.part ? colour : '#fff';
+      row.plain.style.opacity = waiting && !sides ? 0.75 : 1;
+      const key = `${line?.text}|${settings.textSize}|${this.layer.clientWidth}|${this.layer.clientHeight}`;
+      if (row.shown !== key) {
+        row.shown = key;
+        row.plain.textContent = row.sung.textContent = line?.text || '';
+        row.el.style.fontSize = '';
+        const room = this.lyrics.clientWidth, wide = row.el.offsetWidth;
+        if (wide > room) row.el.style.fontSize = `${room / wide}em`;
+      }
+      const done = line && line === now ? progress(line, lines[i + 1], time) : 0;
+      row.sung.style.clipPath = `inset(-20% ${done >= 1 ? -10 : 100 - done * 100}% -20% ${done > 0 ? -10 : 0}%)`;
+    });
+  },
+
+  effect({ name, text }) {
+    if (text) this.show(text);
+    this.party.play(name);
+  },
+
+  drawQr(url) {
+    if (url === this.qrShown) return;
+    this.qrShown = url;
+    if (!url) return;
+    // Drawn from bytes, since the page's own rules may refuse data: images.
+    const bytes = Uint8Array.from(atob(url.split(',')[1]), (c) => c.charCodeAt(0));
+    createImageBitmap(new Blob([bytes], { type: 'image/png' })).then((image) => {
+      Object.assign(this.qr, { width: image.width, height: image.height });
+      this.qr.getContext('2d').drawImage(image, 0, 0);
+    });
+  },
+
+  // A few clapping hands and the host's line drift across, small enough to sing under.
+  cheer({ text }) {
+    this.party.play('applause');
+    const el = make('div', `position:absolute;left:100%;top:5%;white-space:nowrap;font:700 5cqh ${FONT};text-shadow:0 0 6px #000,0 2px 4px #000;`, this.layer);
+    el.textContent = text;
+    el.animate([{ transform: 'none' }, { transform: 'translateX(calc(-100cqw - 100%))' }], { duration: 6000 }).finished.finally(() => el.remove());
+  },
+
+  // Greetings from the phones float over the upper half, clear of the lyrics.
+  say(text) {
+    this.lane = ((this.lane ?? -1) + 1) % 5;
+    const el = make('div', `position:absolute;left:100%;top:${6 + this.lane * 9}%;white-space:nowrap;font:600 4.6cqh ${FONT};text-shadow:0 0 6px #000,0 2px 4px #000;`, this.layer);
+    el.textContent = text;
+    el.animate([{ transform: 'none' }, { transform: 'translateX(calc(-100cqw - 100%))' }], { duration: 9000 }).finished.finally(() => el.remove());
+  },
+
+  show(text) {
+    this.banner.style.display = 'block';
+    this.banner.textContent = text;
     this.banner.animate([{ transform: 'translateY(-60cqh)' }, { transform: 'none' }], { duration: 350, easing: 'ease-out' });
     clearTimeout(this.cheerTimer);
     this.cheerTimer = setTimeout(() => { this.banner.style.display = 'none'; }, 5000);
   },
 
   flush() {
+    this.voiced = 0;
     this.picture.flush();
     this.captions = [];
     this.entries = [];
@@ -219,6 +403,8 @@ const audioReady = !isPlayer ? Promise.resolve() : (async () => {
       // `time` is the position in the song at which each note is sung.
       const heard = media ? media.currentTime - DELAY * settings.tempo : 0;
       ipcRenderer.send('stage:ahead', { uid: settings.uid, notes: data.notes.map((n) => ({ ...n, time: heard + n.in * settings.tempo })) });
+      overlay.heard = ctx.currentTime;
+      if (!overlay.voiced || data.notes.some((n) => n.singing)) overlay.voiced = ctx.currentTime;
       overlay.entries.push(...data.entries.filter((s) => s > DOT).map((s) => ctx.currentTime + s));
     }
   };
@@ -330,6 +516,7 @@ function report(extra) {
     ad: inAd,
     effects,
     ai: usingAi,
+    height: media?.videoHeight || 0,
     failed,
     ...extra,
   });
@@ -365,8 +552,16 @@ document.addEventListener('ended', (e) => {
 }, true);
 
 ipcRenderer.on('stage:command', (_e, name, value) => {
-  if (name === 'settings') { settings = value; apply(); return; }
-  if (name === 'cheer') { if (settings) overlay.cheer(); return; }
+  if (name === 'settings') {
+    if (settings && settings.quality !== value.quality) overlay.picture?.restart();
+    settings = value;
+    apply();
+    if (overlay.qr) overlay.drawQr(settings.qr);
+    return;
+  }
+  if (name === 'effect') { if (settings && overlay.layer) overlay.effect(value); return; }
+  if (name === 'say') { if (settings && overlay.layer) overlay.say(value); return; }
+  if (name === 'cheer') { if (settings && overlay.layer) overlay.cheer(value); return; }
   if (name === 'captions') { document.querySelector('.ytp-subtitles-button')?.click(); return; }
   const el = media || document.querySelector('#movie_player video, video, audio');
   if (!el) return;

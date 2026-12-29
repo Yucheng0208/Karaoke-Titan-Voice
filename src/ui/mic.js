@@ -1,38 +1,73 @@
 'use strict';
-// Microphone -> tone -> (dry + echo + reverb) -> the chosen headphones or speakers.
+// Voices (this computer's microphone and phones) -> tone -> dry + echo + reverb
+// -> the chosen headphones or speakers.
 const mic = {
-  live: null,
+  live: null,   // the effects, while any voice is connected
+  own: null,    // this computer's microphone: { stream, input }
   levels: null,
 
-  async start(levels) {
+  async start() {
+    const { input } = this.levels;
     const inputs = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'audioinput');
-    const chosen = levels.input && inputs.find((d) => d.label === levels.input);
+    const chosen = input && inputs.find((d) => d.label === input);
     const stream = await navigator.mediaDevices.getUserMedia({
       audio: {
         ...(chosen ? { deviceId: { exact: chosen.deviceId } } : {}),
         echoCancellation: false, noiseSuppression: false, autoGainControl: false, latency: 0,
       },
     });
-    const ctx = new AudioContext({ latencyHint: 'interactive' });
+    this.own = { stream, input };
+    this.add(stream);
+  },
+
+  stop() {
+    if (!this.own) return;
+    this.own.stream.getTracks().forEach((t) => t.stop());
+    this.remove(this.own.stream);
+    this.own = null;
+  },
+
+  add(stream) {
+    this.live ||= this.build();
+    const { ctx, lowCut, voices } = this.live;
     const source = ctx.createMediaStreamSource(stream);
+    source.connect(lowCut);
+    voices.set(stream, source);
+  },
+
+  remove(stream) {
+    const source = this.live?.voices.get(stream);
+    if (!source) return;
+    source.disconnect();
+    this.live.voices.delete(stream);
+    if (this.live.voices.size) return;
+    pitchLane.stop();
+    this.live.ctx.close();
+    this.live = null;
+  },
+
+  build() {
+    const ctx = new AudioContext({ latencyHint: 'interactive' });
     const lowCut = new BiquadFilterNode(ctx, { type: 'highpass', frequency: 90 });
     const bass = new BiquadFilterNode(ctx, { type: 'lowshelf', frequency: 250 });
     const treble = new BiquadFilterNode(ctx, { type: 'highshelf', frequency: 4000 });
     const volume = new GainNode(ctx, { channelCount: 1, channelCountMode: 'explicit' });
-    const delay = new DelayNode(ctx, { delayTime: levels.echoTime, maxDelayTime: 1 });
+    const delay = new DelayNode(ctx, { delayTime: this.levels.echoTime, maxDelayTime: 1 });
     const feedback = new GainNode(ctx, { gain: 0 });
     const echo = new GainNode(ctx, { gain: 0 });
     const room = new ConvolverNode(ctx, { buffer: this.impulse(ctx) });
     const reverb = new GainNode(ctx, { gain: 0 });
     const limiter = new DynamicsCompressorNode(ctx, { threshold: -8, ratio: 12, attack: 0.003, release: 0.15 });
     const analyser = new AnalyserNode(ctx, { fftSize: 4096 });
-    source.connect(lowCut).connect(bass).connect(treble).connect(volume).connect(limiter).connect(ctx.destination);
+    lowCut.connect(bass).connect(treble).connect(volume).connect(limiter).connect(ctx.destination);
     volume.connect(delay).connect(echo).connect(limiter);
     delay.connect(feedback).connect(delay);
     volume.connect(room).connect(reverb).connect(limiter);
     lowCut.connect(analyser);
-    this.live = { stream, ctx, analyser, bass, treble, volume, delay, echo, feedback, reverb, input: levels.input };
-    this.set(levels);
+    this.live = { ctx, lowCut, voices: new Map(), analyser, bass, treble, volume, delay, echo, feedback, reverb };
+    this.set(this.levels);
+    pitchLane.start(this.live);
+    return this.live;
   },
 
   impulse(ctx) {
@@ -58,12 +93,6 @@ const mic = {
     ramp(feedback.gain, levels.echo * 0.8);
     ramp(reverb.gain, levels.reverb);
     useOutput(ctx, levels.output);
-  },
-
-  stop() {
-    this.live?.stream.getTracks().forEach((t) => t.stop());
-    this.live?.ctx.close();
-    this.live = null;
   },
 };
 

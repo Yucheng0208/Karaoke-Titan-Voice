@@ -32,9 +32,17 @@ function renderText() {
   $('lyricsEarlier').setAttribute('aria-label', `${t('lyricsTiming')} −0.5`);
   $('lyricsLater').setAttribute('aria-label', `${t('lyricsTiming')} +0.5`);
   $('verdict').textContent = t('waitingVoice');
+  $('scan').setAttribute('aria-label', t('scan'));
+  showMic();
   document.querySelector('[data-set=language]').replaceChildren(
     make('option', t('followSystem'), { value: 'auto' }),
     ...Object.entries(i18n.LANGUAGES).map(([value, name]) => make('option', name, { value })));
+  $('fx').replaceChildren(...Object.entries(EFFECTS).map(([name, { icon }]) => {
+    const b = make('button', t(`fx${name[0].toUpperCase()}${name.slice(1)}`));
+    b.prepend(make('i', '', { className: `fa-solid ${icon}` }));
+    b.addEventListener('click', () => ktv.command('effect', name));
+    return b;
+  }));
   const [intro, points] = about[state.language];
   $('about').replaceChildren(make('h2', t('appName')), make('p', intro),
     ...points.flatMap(([title, text]) => [make('h3', title), make('p', text)]));
@@ -44,8 +52,10 @@ function renderQueue(queue) {
   $('count').textContent = queue.length || '';
   $('empty').hidden = queue.length > 0;
   $('queue').replaceChildren(...queue.map((song, i) => {
-    const li = make('li');
-    const actions = make('div');
+    const li = make('li'), info = make('div'), actions = make('div');
+    const grip = make('button', '', { className: 'grip', title: t('reorder') });
+    grip.append(make('i', '', { className: 'fa-solid fa-grip' }));
+    grip.setAttribute('aria-label', `${t('reorder')}: ${song.title}`);
     const action = (key, command) => {
       const b = make('button', t(key));
       b.setAttribute('aria-label', `${t(key)} ${song.title}`);
@@ -55,25 +65,48 @@ function renderQueue(queue) {
     action('singNow', 'jump');
     if (i > 0) action('playNext', 'bump');
     action('remove', 'remove');
-    li.append(make('p', song.title));
-    if (song.by) li.append(make('small', song.by));
-    li.append(actions);
+    info.append(make('p', song.title, { lang: i18n.textLanguage(song.title) }));
+    if (song.by) info.append(make('small', song.by));
+    info.append(actions);
+    li.append(grip, info);
     return li;
   }));
 }
+const queueOrder = reorderable($('queue'), (from, to) => {
+  delete seen.queue; // draw what the app says, even if the move is refused
+  ktv.command('move', { uid: state.queue[from]?.uid, to });
+});
 
 function renderResults(results) {
   $('searchNote').textContent = !results ? '' : results.busy ? '…' : results.error ? t('searchFailed') : results.songs.length ? '' : t('noResults');
   $('results').replaceChildren(...(results?.songs || []).map((song) => {
-    const li = make('li'), b = make('button'), info = make('div'), detail = make('small');
+    const li = make('li'), info = make('div'), detail = make('small'), actions = make('div');
     if (song.official) detail.append(make('b', `${t('officialMv')} `));
     detail.append([song.channel, song.duration].filter(Boolean).join(' · '));
-    info.append(make('p', song.title), detail);
-    b.append(make('img', '', { src: `https://i.ytimg.com/vi/${song.id}/mqdefault.jpg`, alt: '', loading: 'lazy' }), info);
-    b.addEventListener('click', () => {
-      ktv.command('add', { id: song.id, title: song.title, channel: song.channel });
-      detail.replaceChildren(make('b', t('added')));
-    });
+    for (const [key, first] of [['addSong', false], ['playNext', true]]) {
+      const b = make('button', t(key), { className: first ? '' : 'primary' });
+      b.setAttribute('aria-label', `${t(key)} ${song.title}`);
+      b.addEventListener('click', () => {
+        ktv.command('add', { id: song.id, title: song.title, channel: song.channel, first });
+        detail.replaceChildren(make('b', t('added')));
+      });
+      actions.append(b);
+    }
+    info.append(make('p', song.title, { lang: i18n.textLanguage(song.title) }), detail, actions);
+    li.append(make('img', '', { src: `https://i.ytimg.com/vi/${song.id}/mqdefault.jpg`, alt: '', loading: 'lazy' }), info);
+    return li;
+  }));
+}
+
+// Lyric lines with who sings them; a click moves on to the next singer.
+const PARTS = { m: ['male', '#4aa8ff'], f: ['female', '#ff7ab8'], b: ['both', '#ffd23f'] };
+function renderParts(lines) {
+  $('duet').hidden = !lines.length;
+  $('parts').replaceChildren(...lines.filter((l) => l.text).map(({ text, row, part }) => {
+    const li = make('li'), b = make('button', ''), who = make('b', part ? t(PARTS[part][0]) : '–');
+    if (part) who.style.color = PARTS[part][1];
+    b.append(who, make('span', text, { lang: i18n.textLanguage(state.lyrics.text) }));
+    b.addEventListener('click', () => ktv.command('lyrics', { mark: { row, part: { m: 'f', f: 'b' }[part] ?? (part ? null : 'm') } }));
     li.append(b);
     return li;
   }));
@@ -103,10 +136,13 @@ function render() {
   const language = changed('language', state.language);
   if (language) renderText();
   document.body.classList.toggle('theater', state.theater);
+  document.body.style.setProperty('--size', s.textSize);
+  $('playing').textContent = playback.height ? t('playingNow', { height: playback.height }) : '';
   document.body.classList.toggle('bare', !state.controls);
-  document.body.classList.toggle('idle', !current && !state.applause);
+  document.body.classList.toggle('clapping', Boolean(state.applause));
   document.body.classList.toggle('finding', panel === 'songs');
-  for (const id of ['songs', 'sound', 'lyrics', 'settings', 'about']) $(id).hidden = panel !== id;
+  for (const id of ['songs', 'sound', 'lyrics', 'settings', 'about', 'effects']) $(id).hidden = panel !== id;
+  $('scanPanel').hidden = panel !== 'scan';
   for (const b of all('[data-panel]')) b.setAttribute('aria-pressed', b.dataset.panel === panel);
   $('queuePanel').hidden = !state.showQueue;
   $('queueToggle').setAttribute('aria-pressed', state.showQueue);
@@ -116,6 +152,7 @@ function render() {
   }
 
   $('title').textContent = current ? current.title : state.applause?.title || t('idleTitle');
+  $('title').lang = $('clapTitle').lang = i18n.textLanguage($('title').textContent);
   $('status').textContent = statusText(state);
   const playing = playback.paused === false;
   $('toggle').firstChild.className = `fa-solid ${playing ? 'fa-pause' : 'fa-play'}`;
@@ -149,13 +186,36 @@ function render() {
   $('folderPath').textContent = state.folder.path;
   if (document.activeElement !== $('marqueeText')) $('marqueeText').value = state.folder.marquee;
 
-  if (changed('queue', queue) || language) renderQueue(queue);
+  if (!queueOrder.dragging && (changed('queue', queue) || language)) renderQueue(queue);
   if (changed('results', state.results) || language) renderResults(state.results);
-  if (changed('qr', state.qr)) for (const el of all('.qr')) { el.hidden = !state.qr; if (state.qr) el.querySelector('img').src = state.qr.image; }
-  if (changed('lyrics', state.lyrics)) {
+  const locked = state.lockedPhones.map(({ address, device, until }) => [address, device, Math.max(1, Math.ceil((until - Date.now()) / 60000))]);
+  if (changed('locked', locked) || language) {
+    $('locked').hidden = !locked.length;
+    $('locked').lastElementChild.replaceChildren(...locked.map(([address, device, minutes]) => {
+      const li = make('li'), b = make('button', t('unlock'), { className: 'primary' });
+      b.setAttribute('aria-label', `${t('unlock')} ${device} ${address}`);
+      b.addEventListener('click', () => ktv.command('unlock', address));
+      const letIn = make('button', t('letIn'));
+      letIn.setAttribute('aria-label', `${t('letIn')} ${device} ${address}`);
+      letIn.addEventListener('click', () => ktv.command('letIn', address));
+      li.append(make('span', `${device} ${address} (${minutes} min)`), b, letIn);
+      return li;
+    }));
+    $('scan').classList.toggle('alert', locked.length > 0);
+  }
+  if (changed('qr', state.qr)) {
+    for (const el of all('.qr')) { el.hidden = !state.qr; if (state.qr) el.querySelector('img').src = state.qr.image; }
+    $('address').textContent = state.qr?.url.replace('http://', '') || '';
+    for (const el of all('.pin')) el.textContent = state.qr ? `PIN ${state.qr.pin}` : '';
+    const other = state.qr?.other;
+    $('otherQr').hidden = !other;
+    if (other) { $('otherQr').firstElementChild.src = other.image; $('otherQr').lastElementChild.textContent = other.url.replace('http://', ''); }
+  }
+  if (changed('lyrics', state.lyrics) || language) {
     const l = state.lyrics;
     $('lyricsOffset').textContent = l ? `${l.offset > 0 ? '+' : ''}${l.offset.toFixed(1)}` : '';
     $('lyricsNote').hidden = !l || l.busy || Boolean(l.text);
+    renderParts(l?.lines || []);
     if (document.activeElement !== $('lyricsText')) $('lyricsText').value = l?.text || '';
   }
   for (const id of ['lyricsEarlier', 'lyricsLater', 'lyricsSave']) $(id).disabled = !state.lyrics;
@@ -165,7 +225,7 @@ function render() {
   if (changed('applause', Boolean(state.applause)) && state.applause) clapNow();
   renderWarmup(!current && !state.applause ? state.folder.warmup : [], s.volume);
   mic.set(s);
-  if (mic.live && mic.live.input !== s.input) restartMic();
+  if (mic.own && mic.own.input !== s.input) setMic(true);
 }
 
 // --- Warm-up pictures and videos ------------------------------------------------
@@ -205,8 +265,8 @@ const marquee = {
   pick() {
     if (this.announcements.length) return this.announcements.shift();
     const next = state?.current && state.queue[0];
-    // Full screen has no QR code, so the address runs here instead.
-    const address = state?.theater && state.qr?.url.replace('http://', '');
+    // Full screen hides the bar with the QR code, so the address runs here instead.
+    const address = state?.theater && state.qr && `${state.qr.url.replace('http://', '')} PIN ${state.qr.pin}`;
     const lines = [address && t('visit', { address }), next && t('nextSong', { title: next.title }), ...(state?.folder.marquee || '').split('\n').map((line) => line.trim())].filter(Boolean);
     return lines.length ? lines[this.turn++ % lines.length] : '';
   },
@@ -228,8 +288,24 @@ ktv.onAnnounce((text) => { marquee.announcements.push(text); marquee.run(); });
 
 // --- Input -----------------------------------------------------------------------
 
-const clapNow = () => cheer.play({ output: state.settings.output, volume: Math.max(0.3, state.settings.volume), language: state.language });
+const loudness = () => ({ output: state.settings.output, volume: Math.max(0.3, state.settings.volume) });
+// The song's page draws the effects itself; it covers this canvas.
+const party = new Party($('party'));
+const clapNow = () => { party.play('applause'); cheer.sound('applause', loudness()); cheer.say(t('applauseBanner'), state.language); };
 ktv.onCheer(clapNow);
+let lane = 0;
+ktv.onSay((text) => {
+  const el = make('p', text, { className: 'said' });
+  el.style.top = `${6 + (lane++ % 5) * 9}%`;
+  $('slot').append(el);
+  el.animate([{ transform: 'none' }, { transform: `translateX(-${$('slot').clientWidth + el.offsetWidth}px)` }], { duration: 9000 }).finished.finally(() => el.remove());
+});
+ktv.onEffect((name) => {
+  const { sound, says } = EFFECTS[name];
+  if (!state.current) party.play(name);
+  if (sound) cheer.sound(sound, loudness());
+  if (says) cheer.say(t('fxEncore'), state.language);
+});
 ktv.onState((next) => { state = next; render(); marquee.run(); });
 ktv.onAhead((notes) => pitchLane.hearAhead(notes));
 
@@ -287,20 +363,23 @@ async function setMic(on) {
   if (micBusy) return;
   micBusy = true;
   mic.stop();
-  pitchLane.stop();
   if (on) {
     try {
-      if (await ktv.askMic()) { await mic.start(state.settings); pitchLane.start(mic.live); listDevices(); } else $('status').textContent = t('micDenied');
+      if (await ktv.askMic()) { await mic.start(); listDevices(); } else $('status').textContent = t('micDenied');
     } catch (e) {
       console.error('Microphone:', e);
       $('status').textContent = t('micFailed');
     }
   }
-  $('mic').setAttribute('aria-pressed', Boolean(mic.live));
   micBusy = false;
+  showMic();
 }
-const restartMic = () => setMic(true);
-$('mic').addEventListener('click', () => setMic(!mic.live));
+function showMic() {
+  $('mic').setAttribute('aria-pressed', Boolean(mic.own));
+  $('mic').lastChild.textContent = t('mic') + (phones.count ? ` +${phones.count}` : '');
+}
+ktv.onPhoneMic((offer) => phones.answer(offer));
+$('mic').addEventListener('click', () => setMic(!mic.own));
 
 const report = () => {
   const { x, y, width, height } = $('slot').getBoundingClientRect();

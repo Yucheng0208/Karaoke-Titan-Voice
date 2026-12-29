@@ -13,4 +13,9 @@ contextBridge.exposeInMainWorld('ktv', {
   onAhead: listen('ahead'),
   onAnnounce: listen('announce'),
   onCheer: listen('cheer'),
+  onSay: (fn) => ipcRenderer.on('say', (_e, text) => fn(text)),
+  onEffect: listen('effect'),
+  onPhoneMic: (fn) => ipcRenderer.on('phone-mic', async (_e, id, offer) => {
+    ipcRenderer.send('ui:phone-mic', id, await fn(offer).catch(() => null));
+  }),
 });

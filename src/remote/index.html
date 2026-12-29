@@ -4,15 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KTV</title>
+<link rel="stylesheet" href="icons/css/fontawesome.min.css">
+<link rel="stylesheet" href="icons/css/solid.min.css">
 <style>
 :root { color-scheme: dark; --bg: #120d1c; --panel: #1d162b; --raised: #2c2340; --line: #3b3053; --text: #f5f0ff; --dim: #ab9fc4; --gold: #ffb938; --ink: #1c1200; }
 * { box-sizing: border-box; margin: 0; }
-body { background: var(--bg); color: var(--text); font: 16px/1.45 system-ui, sans-serif; padding: 16px max(16px, env(safe-area-inset-right)) 130px max(16px, env(safe-area-inset-left)); }
+body { background: var(--bg); color: var(--text); font: 16px/1.45 system-ui, sans-serif; padding: 16px max(16px, env(safe-area-inset-right)) 180px max(16px, env(safe-area-inset-left)); }
 main, #top, nav > * { max-width: 1100px; margin-inline: auto; }
 input, button { font: inherit; color: inherit; border: 0; border-radius: 10px; min-height: 46px; padding: 0 14px; white-space: nowrap; background: var(--raised); }
 button { cursor: pointer; }
 button.gold { background: var(--gold); color: var(--ink); font-weight: 600; }
 button:disabled { opacity: .5; }
+li p:lang(ja) { font-family: "Hiragino Sans", "Noto Sans CJK JP", sans-serif; } li p:lang(ko) { font-family: "Apple SD Gothic Neo", "Noto Sans CJK KR", sans-serif; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 form { display: flex; gap: 8px; margin: 10px 0 18px; }
 input { width: 100%; min-width: 0; border: 1px solid var(--line); background: var(--panel); }
@@ -21,6 +24,33 @@ ul { list-style: none; padding: 0; }
 li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 li > div { flex: 1; min-width: 0; }
 li p { overflow-wrap: anywhere; }
+li img { flex: none; width: 88px; height: 50px; object-fit: cover; border-radius: 6px; background: var(--raised); }
+#mic { width: 100%; } #mic[aria-pressed=true] { background: var(--gold); color: var(--ink); font-weight: 600; }
+#micHelp { display: grid; gap: 10px; padding: 14px 0; color: var(--dim); }
+#queue li { padding-left: 38px; position: relative; }
+.grip { position: absolute; left: -8px; top: 0; bottom: 0; width: 42px; margin: auto 0; padding: 0; display: grid; place-items: center; background: none; color: var(--dim); touch-action: none; cursor: grab; }
+.dragging { background: var(--raised); border-radius: 10px; }
+#splash { position: fixed; inset: 0; z-index: 9; display: grid; place-content: center; justify-items: center; gap: 16px; overflow: hidden; background: #05021a; color: #fff; animation: leave .4s 1.5s ease-in forwards; }
+#splash img { width: 130px; height: 130px; border-radius: 32px; animation: arrive .8s cubic-bezier(.2, 1.3, .4, 1) both; }
+#splash b { font-size: 28px; animation: rise .5s .4s ease-out both; }
+#splash i { position: absolute; bottom: -10%; left: 50%; width: 70vw; height: 130vh; transform-origin: 50% 100%; background: linear-gradient(to top, #ff4fd066, transparent 80%); clip-path: polygon(46% 100%, 54% 100%, 100% 0, 0 0); animation: sweep 1.8s ease-in-out both; }
+#splash i:nth-child(2) { background: linear-gradient(to top, #8b3dff77, transparent 80%); animation-direction: reverse; }
+@keyframes arrive { from { opacity: 0; transform: scale(.4) rotate(-14deg); } }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes sweep { from { transform: translateX(-50%) rotate(-45deg); } to { transform: translateX(-50%) rotate(45deg); } }
+@keyframes leave { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { #splash * { animation: none; } }
+#extras { display: flex; flex-wrap: wrap; gap: 8px; } #extras button { flex: 1 1 auto; width: auto; margin: 0; } #sayForm { margin: 8px 0 0; }
+#pinForm { position: fixed; inset: 0; margin: 0; z-index: 8; display: grid; place-content: center; justify-items: center; gap: 18px; padding: 24px; text-align: center; background: var(--bg, #0d0524); }
+#pinForm label { font-size: 20px; max-width: 300px; } #pin { width: 210px; height: 74px; font-size: 40px; text-align: center; letter-spacing: .3em; text-indent: .3em; font-variant-numeric: tabular-nums; } #pinForm p { min-height: 1.5em; max-width: 300px; text-wrap: balance; }
+#lockedOut { display: grid; justify-items: center; gap: 20px; } #lockedOut time { display: flex; align-items: center; gap: 6px; font: 700 64px/92px system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+#lockedOut b { position: relative; width: 58px; height: 92px; perspective: 260px; }
+#lockedOut b span { position: absolute; left: 0; right: 0; height: 46px; overflow: hidden; background: #1b1b1f; color: #fff; backface-visibility: hidden; }
+#lockedOut b .up { top: 0; border-radius: 9px 9px 0 0; transform-origin: 50% 100%; background: #26262b; border-bottom: 1px solid #000; }
+#lockedOut b .low { top: 46px; line-height: 0; border-radius: 0 0 9px 9px; transform-origin: 50% 0; }
+#lockedOut s { width: 9px; height: 34px; background: radial-gradient(circle 4.5px, var(--text) 95%, transparent) 0 0 / 9px 17px; } #lockedOut i { font-size: 92px; color: var(--gold); }
+nav div button { display: grid; justify-items: center; align-content: center; gap: 3px; font-size: 13px; } nav div button i { font-size: 17px; } nav div button span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+[hidden] { display: none !important; }
 small { color: var(--dim); }
 small b { color: var(--accent-text, var(--gold)); font-weight: 600; }
 .actions { display: flex; gap: 6px; }
@@ -30,10 +60,14 @@ nav p { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; margin-b
 nav div { display: flex; gap: 8px; }
 nav button { flex: 1 1 auto; font-size: 15px; padding: 0 6px; }
 nav > * { width: 100%; }
+#fx { position: fixed; z-index: 5; right: 12px; bottom: calc(var(--nav, 150px) + 10px); width: min(340px, calc(100vw - 24px)); max-height: calc(100vh - var(--nav, 150px) - 24px); overflow-y: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 10px 40px #000a; animation: pop .18s ease-out; }
+#fx button { display: grid; place-items: center; align-content: center; gap: 6px; min-height: 76px; padding: 6px 4px; font-size: 13px; line-height: 1.2; } #fx i { font-size: 24px; }
+@keyframes pop { from { opacity: 0; transform: translateY(24px); } }
 #message { color: var(--accent-text, var(--gold)); min-height: 24px; }
 @media (max-width: 360px) { nav button { font-size: 13px; padding: 0 3px; } nav div { gap: 5px; } }
-@media (max-width: 480px) { #queue li { flex-wrap: wrap; gap: 8px; } #queue li > div:first-child { flex-basis: 100%; } }
+@media (max-width: 480px) { #queue li { flex-wrap: wrap; gap: 8px; } #queue li > div:not(.actions), #results li > div:not(.actions) { flex-basis: calc(100% - 100px); } #results li { flex-wrap: wrap; gap: 8px; } .actions { flex: 1 1 100% !important; flex-wrap: wrap; } }
 @media (min-width: 700px) {
+  #mic { width: auto; margin-top: 8px; }
   main { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
   main h2 { margin-top: 0; }
   #top { display: grid; grid-template-columns: 220px 1fr; gap: 8px; }
@@ -43,39 +77,115 @@ nav > * { width: 100%; }
 }
 @media (max-height: 480px) { /* phone held sideways: one slim bar */
   body { padding-bottom: 80px; }
+  nav { display: flex; gap: 8px; } nav > * { flex: 1 1 0; min-width: 0; }
   nav > :first-child { display: none; }
 }
 </style>
 </head>
 <body>
+<div id="splash"><i></i><i></i><img src="logo.png" alt=""><b></b></div>
+<form id="pinForm" hidden><label for="pin"></label><input id="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required><div id="lockedOut" hidden><time role="timer"><b></b><b></b><s></s><b></b><b></b></time><i class="fa-solid fa-lock"></i></div><p role="status"></p></form>
 <div id="top"><input id="name" maxlength="30" autocomplete="nickname">
 <form id="find"><input id="query" type="search" enterkeyhint="search"><button class="gold" id="go"></button></form></div>
+<div id="extras"><button id="mic" hidden></button><button id="sayOpen" aria-expanded="false" aria-controls="sayForm"></button></div>
+<form id="sayForm" hidden><input id="say" maxlength="40" autocomplete="off" enterkeyhint="send"><button class="gold"></button></form>
+<div id="micHelp" hidden><p></p><button class="gold"></button></div>
 <p id="message" role="status"></p>
 <main>
 <ul id="results"></ul>
 <section><h2 id="queueTitle"></h2><ul id="queue"></ul></section>
 </main>
+<div id="fx" hidden></div>
 <nav><p id="now"></p><div>
-  <button data-do="toggle"></button><button data-do="replay"></button><button data-do="next"></button><button data-do="cheer"></button>
+  <button data-do="toggle"></button><button data-do="replay"></button><button data-do="next"></button><button data-do="cheer"></button><button id="fxOpen" aria-expanded="false" aria-controls="fx"></button>
 </div></nav>
 <script src="i18n.js"></script>
 <script src="theme.js"></script>
+<script src="effects.js"></script>
+<script src="reorder.js"></script>
 <script>
 'use strict';
 const $ = (id) => document.getElementById(id);
 const language = i18n.pickLanguage(navigator.languages);
 const t = (key, values) => i18n.translate(language, key, values);
 document.documentElement.lang = language;
-document.title = t('appName');
+document.title = $('splash').querySelector('b').textContent = t('appName');
+$('splash').addEventListener('click', () => $('splash').remove());
+$('splash').addEventListener('animationend', (e) => { if (e.animationName === 'leave') $('splash').remove(); });
+if (location.hash) $('splash').remove(); // already seen on the first address
 $('name').placeholder = t('yourName'); $('name').setAttribute('aria-label', t('yourName'));
 $('query').placeholder = t('searchHint'); $('query').setAttribute('aria-label', t('searchHint'));
 $('go').textContent = t('search');
 $('name').value = localStorage.name || '';
 $('name').addEventListener('input', () => { localStorage.name = $('name').value.trim(); });
 
+// The PIN is kept until this page is closed.
+let pin = sessionStorage.pin || '';
+function askPin(text = '') {
+  pin = '';
+  delete sessionStorage.pin;
+  $('pinForm').lastElementChild.textContent = text;
+  if (!$('pinForm').hidden && !text) return;
+  $('pinForm').hidden = false;
+  $('pin').value = '';
+  $('pin').focus();
+}
+// A flip clock: the upper half falls and turns into the new lower half.
+function flipTo(digits) {
+  const clock = $('lockedOut').firstElementChild;
+  clock.setAttribute('aria-label', `${digits.slice(0, 2)}:${digits.slice(2)}`);
+  clock.querySelectorAll('b').forEach((card, i) => {
+    const now = digits[i], old = card.dataset.digit;
+    if (now === old) return;
+    card.dataset.digit = now;
+    const half = (kind, digit) => { const el = document.createElement('span'); el.className = kind; el.textContent = digit; return el; };
+    const falling = half('up', old || now), landing = half('low', now), under = half('low', old || now);
+    card.replaceChildren(half('up', now), under, landing, falling);
+    if (!old || matchMedia('(prefers-reduced-motion: reduce)').matches) { card.replaceChildren(half('up', now), half('low', now)); return; }
+    falling.animate([{ transform: 'rotateX(0)' }, { transform: 'rotateX(-90deg)' }], { duration: 220, easing: 'ease-in', fill: 'forwards' });
+    landing.animate([{ transform: 'rotateX(90deg)' }, { transform: 'rotateX(0)' }], { duration: 220, delay: 220, easing: 'ease-out', fill: 'both' });
+  });
+}
+// After too many wrong PINs: how long is left, or until the computer unlocks it.
+let waiting;
+function countDown(seconds) {
+  clearInterval(waiting);
+  $('pin').hidden = $('pin').disabled = $('pinForm').firstElementChild.hidden = seconds > 0;
+  $('lockedOut').hidden = !seconds;
+  if (!seconds) return;
+  const end = Date.now() + seconds * 1000;
+  const tick = async () => {
+    const s = Math.ceil((end - Date.now()) / 1000);
+    flipTo(`${Math.floor(Math.max(0, s) / 60)}`.padStart(2, '0') + `${Math.max(0, s) % 60}`.padStart(2, '0'));
+    // Asking without a PIN is answered 401 once the phone is unlocked.
+    const open = s <= 0 || (s % 3 === 0 && [200, 401].includes((await fetch('/api/state', { headers: { 'x-ktv': '1' } }).catch(() => ({}))).status));
+    if (!open || !$('pin').disabled) return;
+    countDown(0);
+    askPin(' ');
+    refresh(); // the host may have let this phone in without the PIN
+  };
+  waiting = setInterval(tick, 1000);
+  tick();
+}
+$('pinForm').firstElementChild.textContent = t('enterPin');
+$('pin').addEventListener('input', () => { if (/^\d{4}$/.test($('pin').value)) $('pinForm').requestSubmit(); });
+$('pinForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  pin = $('pin').value;
+  await refresh();
+  if (!pin) return;
+  sessionStorage.pin = pin;
+  $('pin').blur();
+  $('pinForm').hidden = true;
+});
 async function call(path, body) {
-  const res = await fetch('/api/' + path, body
-    ? { method: 'POST', headers: { 'x-ktv': '1' }, body: JSON.stringify(body) } : { headers: { 'x-ktv': '1' } });
+  const headers = { 'x-ktv': '1', 'x-pin': pin }, used = pin;
+  const res = await fetch('/api/' + path, body ? { method: 'POST', headers, body: JSON.stringify(body) } : { headers });
+  if ((res.status === 401 || res.status === 429) && used === pin) {
+    const { wait, left } = await res.json();
+    askPin(wait ? t('pinWait') : left ? t('pinWrong', { left }) : '');
+    countDown(wait || 0);
+  }
   if (!res.ok) throw new Error(res.status);
   return res.json();
 }
@@ -85,6 +195,11 @@ function say(text) {
   clearTimeout(clearing);
   clearing = setTimeout(() => { $('message').textContent = ''; }, 4000);
 }
+function symbol(name) {
+  const i = document.createElement('i');
+  i.className = `fa-solid ${name}`;
+  return i;
+}
 function button(text, onClick, gold) {
   const b = document.createElement('button');
   b.textContent = text;
@@ -92,15 +207,21 @@ function button(text, onClick, gold) {
   b.addEventListener('click', onClick);
   return b;
 }
-function row(title, detail, official, buttons) {
+function row(title, detail, official, buttons, id) {
   const li = document.createElement('li'), div = document.createElement('div'), p = document.createElement('p'), s = document.createElement('small');
   p.textContent = title;
+  p.lang = i18n.textLanguage(title);
   if (official) { const b = document.createElement('b'); b.textContent = t('officialMv') + ' '; s.append(b); }
   s.append(detail);
   div.append(p, s);
   const actions = document.createElement('div');
   actions.className = 'actions'; actions.style.flex = 'none';
   actions.append(...buttons);
+  if (id) {
+    const img = document.createElement('img');
+    Object.assign(img, { src: `https://i.ytimg.com/vi/${id}/mqdefault.jpg`, alt: '', loading: 'lazy' });
+    li.append(img);
+  }
   li.append(div, actions);
   return li;
 }
@@ -120,32 +241,153 @@ $('find').addEventListener('submit', async (e) => {
   try {
     const { songs, error } = await call('search', { query });
     $('results').replaceChildren(...songs.map((s) => row(s.title, [s.channel, s.duration].filter(Boolean).join(' · '), s.official,
-      [button(t('songs'), (ev) => add({ id: s.id, title: s.title, channel: s.channel }, ev.target), true)])));
+      [
+        button(t('addSong'), (ev) => add({ id: s.id, title: s.title, channel: s.channel }, ev.target), true),
+        button(t('playNext'), (ev) => add({ id: s.id, title: s.title, channel: s.channel, first: true }, ev.target))], s.id)));
     if (error) say(t('searchFailed')); else if (!songs.length) say(t('noResults'));
   } catch { say(t('offline')); }
   $('go').disabled = false;
 });
 const command = (name, value) => call('command', { name, value }).then(refresh, () => say(t('offline')));
-document.querySelector('nav').addEventListener('click', (e) => { if (e.target.dataset.do) command(e.target.dataset.do); });
-let shown = '';
+document.querySelector('nav').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (b) command(b.dataset.do); });
+let shown = '', queued = [];
+const order = reorderable($('queue'), (from, to) => { shown = ''; command('move', { uid: queued[from]?.uid, to }); });
+function grip(title) {
+  const b = button('', () => {});
+  b.className = 'grip';
+  b.setAttribute('aria-label', `${t('reorder')}: ${title}`);
+  b.append(symbol('fa-grip'));
+  return b;
+}
 async function refresh() {
   let s;
-  try { s = await call('state'); } catch { say(t('offline')); return; }
-  if (JSON.stringify(s) === shown) return;
+  try { s = await call('state'); } catch { if (pin) say(t('offline')); $('pin').value = ''; return; }
+  if (!pin) { // let in from the computer
+    pin = sessionStorage.pin = '0000';
+    $('pinForm').hidden = true;
+  }
+  if (order.dragging || JSON.stringify(s) === shown) return;
+  queued = s.queue;
   shown = JSON.stringify(s);
   theme.apply(s.theme, document.documentElement);
   $('now').textContent = s.current ? `${t('nowSinging')}: ${s.current.title}` : t('idleTitle');
   $('queueTitle').textContent = `${t('queue')} ${s.queue.length || ''}`;
-  $('queue').replaceChildren(...s.queue.map((q, i) => row(q.title, q.by || '', false, [
+  $('queue').replaceChildren(...s.queue.map((q, i) => {
+    const li = row(q.title, q.by || '', false, [
     button(t('singNow'), () => command('jump', q.uid)),
     ...(i ? [button(t('playNext'), () => command('bump', q.uid))] : []),
-    button(t('remove'), () => command('remove', q.uid))])));
+    button(t('remove'), () => command('remove', q.uid))], q.id);
+    li.prepend(grip(q.title));
+    return li;
+  }));
+  securePort = s.securePort;
+  $('mic').hidden = !securePort;
   for (const b of document.querySelectorAll('[data-do]')) {
-    b.textContent = t({ toggle: s.paused ? 'play' : 'pause', cheer: 'applause' }[b.dataset.do] || b.dataset.do);
+    const [icon, key] = { toggle: s.paused ? ['fa-play', 'play'] : ['fa-pause', 'pause'], replay: ['fa-rotate-left', 'replay'], next: ['fa-forward-step', 'next'], cheer: ['fa-hands-clapping', 'applause'] }[b.dataset.do];
+    iconButton(b, icon, t(key));
   }
 }
+
+// --- This phone as a microphone. Browsers require https for it, so the first
+// tap moves to the secure address of the same page.
+let securePort = 0, voice = null, lock = null;
+function showMic() {
+  $('mic').replaceChildren(symbol(voice ? 'fa-microphone-slash' : 'fa-microphone'), ` ${t(voice ? 'phoneMicStop' : 'phoneMic')}`);
+  $('mic').setAttribute('aria-pressed', Boolean(voice));
+}
+function stopMic() {
+  voice?.stream.getTracks().forEach((track) => track.stop());
+  voice?.pc.close();
+  lock?.release().catch(() => {});
+  voice = lock = null;
+  showMic();
+}
+async function startMic() {
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+  } catch { say(t('micFailed')); return; }
+  const pc = new RTCPeerConnection();
+  voice = { stream, pc };
+  try {
+    pc.addTrack(stream.getAudioTracks()[0], stream);
+    pc.addEventListener('connectionstatechange', () => {
+      if (voice?.pc === pc && ['failed', 'disconnected'].includes(pc.connectionState)) { stopMic(); say(t('phoneMicFailed')); }
+    });
+    await pc.setLocalDescription();
+    if (pc.iceGatheringState !== 'complete') {
+      await new Promise((done) => {
+        pc.addEventListener('icegatheringstatechange', () => { if (pc.iceGatheringState === 'complete') done(); });
+        setTimeout(done, 1500);
+      });
+    }
+    // Short packets and a high bit rate: singing, not a phone call.
+    const sdp = pc.localDescription.sdp;
+    const answer = (await call('mic', { sdp })).sdp.replace(/useinbandfec=1/g, 'useinbandfec=1;maxaveragebitrate=96000;minptime=10;ptime=10');
+    await pc.setRemoteDescription({ type: 'answer', sdp: answer });
+    showMic();
+    lock = await navigator.wakeLock?.request('screen').catch(() => null); // a sleeping phone goes silent
+  } catch { stopMic(); say(t('phoneMicFailed')); }
+}
+$('mic').addEventListener('click', () => {
+  if (voice) stopMic();
+  else if (window.isSecureContext) startMic();
+  else $('micHelp').hidden = !$('micHelp').hidden;
+});
+function iconButton(b, icon, text) {
+  const label = document.createElement('span');
+  label.textContent = text;
+  b.replaceChildren(symbol(icon), label);
+}
+$('fx').append(...Object.entries(EFFECTS).map(([name, { icon }]) => {
+  const b = button('', () => command('effect', name));
+  iconButton(b, icon, t(`fx${name[0].toUpperCase()}${name.slice(1)}`));
+  return b;
+}));
+// The effects open above the bar, and close on a tap anywhere else.
+iconButton($('fxOpen'), 'fa-wand-magic-sparkles', t('sound'));
+function showFx(open) {
+  document.documentElement.style.setProperty('--nav', `${document.querySelector('nav').offsetHeight}px`);
+  $('fx').hidden = !open;
+  $('fxOpen').setAttribute('aria-expanded', open);
+}
+$('fxOpen').addEventListener('click', () => showFx($('fx').hidden));
+document.addEventListener('pointerdown', (e) => { if (!e.target.closest('#fx, #fxOpen')) showFx(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') showFx(false); });
+$('sayOpen').append(symbol('fa-comment-dots'), ` ${t('say')}`);
+$('say').placeholder = t('sayHint'); $('say').setAttribute('aria-label', t('sayHint'));
+$('sayForm').lastElementChild.append(symbol('fa-paper-plane'));
+$('sayForm').lastElementChild.setAttribute('aria-label', t('send'));
+$('sayOpen').addEventListener('click', () => {
+  $('sayForm').hidden = !$('sayForm').hidden;
+  $('sayOpen').setAttribute('aria-expanded', !$('sayForm').hidden);
+  if (!$('sayForm').hidden) $('say').focus();
+});
+$('sayForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const text = $('say').value.trim();
+  if (!text) return;
+  try {
+    await call('say', { text, by: $('name').value.trim() });
+    $('say').value = '';
+    say(t('sent'));
+  } catch (error) { say(t(error.message === '409' ? 'tooFast' : 'offline')); }
+});
+$('micHelp').firstChild.textContent = t('phoneMicHelp');
+$('micHelp').lastChild.textContent = t('goOn');
+$('micHelp').lastChild.addEventListener('click', () => {
+  location.href = `https://${location.hostname}:${securePort}/#${pin}${encodeURIComponent($('name').value.trim())}`;
+});
+if (location.hash) { // the PIN and name typed on the first address
+  try {
+    pin = sessionStorage.pin = location.hash.slice(1, 5);
+    $('name').value = localStorage.name = decodeURIComponent(location.hash.slice(5));
+  } catch { /* not ours */ }
+  history.replaceState(null, '', '/');
+}
+showMic();
 refresh();
-setInterval(() => { if (!document.hidden) refresh(); }, 2000);
+setInterval(() => { if (!document.hidden && pin && $('pinForm').hidden) refresh(); }, 2000);
 </script>
 </body>
 </html>

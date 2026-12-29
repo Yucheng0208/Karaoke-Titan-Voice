@@ -18,12 +18,31 @@
     queueEmpty: ['歌單是空的', '歌单是空的', 'The queue is empty', '予約はありません', '예약곡이 없습니다', 'La cola está vacía', 'La file est vide', 'Die Warteliste ist leer', 'A fila está vazia', 'Danh sách đang trống'],
     idleTitle: ['今晚唱什麼？', '今晚唱什么？', 'What will you sing?', '今夜は何を歌う？', '오늘 밤 뭐 부를까요?', '¿Qué vas a cantar?', 'On chante quoi ?', 'Was singst du heute?', 'O que vamos cantar?', 'Tối nay hát gì?'],
     scan: ['手機掃描點歌', '手机扫码点歌', 'Scan to pick songs', 'スキャンして選曲', '스캔해서 선곡하기', 'Escanea para elegir', 'Scannez pour choisir', 'Scannen und auswählen', 'Escaneie para escolher', 'Quét mã để chọn bài'],
-    sameWifi: ['手機要連同一個 Wi-Fi', '手机要连同一个 Wi-Fi', 'Use the same Wi-Fi', '同じ Wi-Fi に接続', '같은 Wi-Fi에 연결하세요', 'Usa la misma red Wi-Fi', 'Sur le même Wi-Fi', 'Im selben WLAN', 'Use o mesmo Wi-Fi', 'Dùng chung Wi-Fi'],
     play: ['播放', '播放', 'Play', '再生', '재생', 'Reproducir', 'Lecture', 'Abspielen', 'Tocar', 'Phát'],
     pause: ['暫停', '暂停', 'Pause', '一時停止', '일시정지', 'Pausa', 'Pause', 'Pause', 'Pausar', 'Tạm dừng'],
     replay: ['重唱', '重唱', 'Restart', '歌い直し', '다시 부르기', 'Repetir', 'Reprendre', 'Neustart', 'Recomeçar', 'Hát lại'],
     next: ['切歌', '切歌', 'Skip', '次の曲', '다음 곡', 'Siguiente', 'Passer', 'Weiter', 'Pular', 'Qua bài'],
     singNow: ['跳歌', '跳歌', 'Sing now', '今すぐ歌う', '바로 부르기', 'Cantar ya', 'Chanter', 'Jetzt singen', 'Cantar já', 'Hát ngay'],
+    addSong: ['加入', '加入', 'Add', '予約', '예약', 'Añadir', 'Ajouter', 'Hinzufügen', 'Adicionar', 'Thêm'],
+    reorder: ['拖曳調整順序', '拖动调整顺序', 'Drag to reorder', 'ドラッグで並べ替え', '드래그하여 순서 변경', 'Arrastra para ordenar', 'Glisser pour réordonner', 'Zum Sortieren ziehen', 'Arraste para ordenar', 'Kéo để sắp xếp'],
+    scanHere: ['掃描右下角 QR Code 即可點歌', '扫描右下角二维码即可点歌', 'Scan the QR code here to pick a song', '右下の QR コードから選曲できます', '오른쪽 아래 QR 코드로 선곡하세요', 'Escanea este código QR para elegir canción', 'Scannez ce QR code pour choisir une chanson', 'QR-Code hier scannen und Song wählen', 'Escaneie este QR code para escolher músicas', 'Quét mã QR này để chọn bài'],
+    enhance: ['畫質修復（銳化、去雜訊）', '画质修复（锐化、降噪）', 'Repair video (sharpen, less noise)', '画質補正（シャープ・ノイズ低減）', '화질 보정(선명하게, 노이즈 감소)', 'Mejorar vídeo (nitidez, menos ruido)', 'Améliorer la vidéo (netteté, moins de bruit)', 'Bild verbessern (schärfer, weniger Rauschen)', 'Melhorar vídeo (nitidez, menos ruído)', 'Cải thiện hình (sắc nét, ít nhiễu)'],
+    adsHint: ['歌曲準備中要輪播的廣告圖片或影片，請放在裡面的 Ads 資料夾（影片靜音播放）。', '歌曲准备中要轮播的广告图片或视频，请放在里面的 Ads 文件夹（视频静音播放）。', 'Ads to show while a song gets ready go in the Ads folder inside it (videos play without sound).', '曲の準備中に流す広告は、中の Ads フォルダに入れてください（動画は音なし）。', '곡 준비 중에 보여 줄 광고는 안에 있는 Ads 폴더에 넣으세요(영상은 무음).', 'Los anuncios para la espera van en la carpeta Ads de dentro (vídeos sin sonido).', 'Les publicités affichées pendant la préparation vont dans le dossier Ads (vidéos sans son).', 'Werbung für die Vorbereitungszeit kommt in den Ordner Ads darin (Videos ohne Ton).', 'Anúncios para o tempo de preparação ficam na pasta Ads (vídeos sem som).', 'Quảng cáo phát khi chuẩn bị bài đặt trong thư mục Ads bên trong (video không tiếng).'],
+    route1: ['同一個 Wi-Fi', '同一个 Wi-Fi', 'Same Wi-Fi', '同じ Wi-Fi', '같은 Wi-Fi', 'Misma red Wi-Fi', 'Même Wi-Fi', 'Gleiches WLAN', 'Mesmo Wi-Fi', 'Cùng Wi-Fi'],
+    route1How: ['手機和電腦連同一個 Wi-Fi，再掃描 QR Code。', '手机和电脑连同一个 Wi-Fi，再扫描二维码。', 'Connect the phone and this computer to the same Wi-Fi, then scan.', 'スマホとこのパソコンを同じ Wi-Fi につないでからスキャンします。', '휴대폰과 컴퓨터를 같은 Wi-Fi에 연결한 뒤 스캔하세요.', 'Conecta el móvil y este ordenador a la misma Wi-Fi y escanea.', 'Connectez le téléphone et cet ordinateur au même Wi-Fi, puis scannez.', 'Handy und Computer ins selbe WLAN bringen, dann scannen.', 'Conecte o celular e este computador ao mesmo Wi-Fi e escaneie.', 'Kết nối điện thoại và máy tính cùng Wi-Fi rồi quét mã.'],
+    route2: ['沒有共同 Wi-Fi：手機熱點', '没有共同 Wi-Fi：手机热点', 'No shared Wi-Fi: phone hotspot', '共通の Wi-Fi がない：テザリング', '공용 Wi-Fi가 없을 때: 핫스팟', 'Sin Wi-Fi común: punto de acceso', 'Pas de Wi-Fi commun : partage de connexion', 'Kein gemeinsames WLAN: Hotspot', 'Sem Wi-Fi em comum: ponto de acesso', 'Không có Wi-Fi chung: điểm phát sóng'],
+    route2How: ['用一支手機開個人熱點，讓電腦連上它；其他人的手機也連這個熱點。約 10 秒後 QR Code 會自動更新。', '用一部手机开个人热点，让电脑连上它；其他人的手机也连这个热点。约 10 秒后二维码会自动更新。', 'Turn on the hotspot of one phone and connect this computer to it; other phones join the same hotspot. The QR code updates within about 10 seconds.', '1 台のスマホでテザリングを始め、このパソコンをつなぎます。ほかのスマホも同じテザリングに接続します。QR コードは約 10 秒で更新されます。', '휴대폰 한 대에서 핫스팟을 켜고 컴퓨터를 연결하세요. 다른 휴대폰도 같은 핫스팟에 연결합니다. QR 코드는 약 10초 뒤 바뀝니다.', 'Activa el punto de acceso de un móvil y conecta este ordenador; los demás móviles se unen al mismo. El código QR cambia en unos 10 segundos.', 'Activez le partage de connexion d’un téléphone et connectez-y cet ordinateur ; les autres téléphones le rejoignent. Le QR code change en 10 secondes environ.', 'Hotspot eines Handys einschalten und diesen Computer verbinden; andere Handys nutzen denselben Hotspot. Der QR-Code wechselt in etwa 10 Sekunden.', 'Ative o ponto de acesso de um celular e conecte este computador; os outros celulares entram nele. O QR code muda em cerca de 10 segundos.', 'Bật điểm phát sóng trên một điện thoại và kết nối máy tính này; các điện thoại khác dùng chung điểm đó. Mã QR đổi sau khoảng 10 giây.'],
+    enterPin: ['請輸入電腦螢幕上的四位數 PIN', '请输入电脑屏幕上的四位数 PIN', 'Enter the 4-digit PIN shown on the computer', '画面に表示された 4 桁の PIN を入力', '컴퓨터 화면에 보이는 4자리 PIN을 입력하세요', 'Escribe el PIN de 4 cifras de la pantalla', 'Saisissez le code PIN à 4 chiffres affiché à l’écran', 'Vierstellige PIN vom Bildschirm eingeben', 'Digite o PIN de 4 dígitos exibido na tela', 'Nhập mã PIN 4 số trên màn hình máy tính'],
+    pinWrong: ['PIN 不對，還可以試 {left} 次', 'PIN 不对，还可以试 {left} 次', 'Wrong PIN. Tries left: {left}', 'PIN が違います。残り {left} 回', 'PIN이 틀렸습니다. 남은 횟수: {left}', 'PIN incorrecto. Intentos restantes: {left}', 'PIN incorrect. Essais restants : {left}', 'Falsche PIN. Versuche übrig: {left}', 'PIN incorreto. Tentativas restantes: {left}', 'Sai mã PIN. Còn {left} lần thử'],
+    pinWait: ['已鎖定。時間到後可以再試，或請電腦那邊解鎖', '已锁定。时间到后可以再试，或请电脑那边解锁', 'Locked. Try again when the time is up, or ask for it to be unlocked on the computer', 'ロック中。時間が来たら再入力するか、パソコンで解除してもらってください', '잠겼습니다. 시간이 지나면 다시 시도하거나 컴퓨터에서 해제해 달라고 하세요', 'Bloqueado. Inténtalo cuando acabe el tiempo o pide que lo desbloqueen en el ordenador', 'Bloqué. Réessayez à la fin du temps ou demandez le déblocage sur l’ordinateur', 'Gesperrt. Nach Ablauf erneut versuchen oder am Computer entsperren lassen', 'Bloqueado. Tente quando o tempo acabar ou peça o desbloqueio no computador', 'Đã khóa. Thử lại khi hết giờ hoặc nhờ mở khóa trên máy tính'],
+    lockedPhones: ['被鎖住的手機', '被锁住的手机', 'Locked phones', 'ロック中のスマホ', '잠긴 휴대폰', 'Móviles bloqueados', 'Téléphones bloqués', 'Gesperrte Handys', 'Celulares bloqueados', 'Điện thoại bị khóa'],
+    unlock: ['解鎖', '解锁', 'Unlock', '解除', '잠금 해제', 'Desbloquear', 'Débloquer', 'Entsperren', 'Desbloquear', 'Mở khóa'],
+    letIn: ['直接加入', '直接加入', 'Let in', 'そのまま許可', '바로 입장', 'Dejar entrar', 'Laisser entrer', 'Einlassen', 'Deixar entrar', 'Cho vào'],
+    say: ['彈幕', '弹幕', 'Message', 'コメント', '메시지', 'Mensaje', 'Message', 'Nachricht', 'Mensagem', 'Lời nhắn'],
+    sayHint: ['打字送上祝福，會飄過大螢幕', '打字送上祝福，会飘过大屏幕', 'Send a greeting to the big screen', '大画面にメッセージを流す', '큰 화면에 축하 메시지 보내기', 'Envía un saludo a la pantalla', 'Envoyer un message à l’écran', 'Gruß auf den Bildschirm senden', 'Envie uma mensagem para a tela', 'Gửi lời chúc lên màn hình'],
+    send: ['送出', '发送', 'Send', '送信', '보내기', 'Enviar', 'Envoyer', 'Senden', 'Enviar', 'Gửi'],
+    sent: ['已送出', '已发送', 'Sent', '送信しました', '보냈습니다', 'Enviado', 'Envoyé', 'Gesendet', 'Enviado', 'Đã gửi'],
+    tooFast: ['請等幾秒再送', '请等几秒再发送', 'Wait a few seconds before the next one', '数秒待ってから送信してください', '몇 초 뒤에 다시 보내세요', 'Espera unos segundos', 'Attendez quelques secondes', 'Bitte ein paar Sekunden warten', 'Espere alguns segundos', 'Hãy đợi vài giây'],
     playNext: ['插播', '插播', 'Play next', '割り込み', '우선 예약', 'Poner después', 'En suivant', 'Als Nächstes', 'Tocar depois', 'Ưu tiên'],
     remove: ['刪除', '删除', 'Remove', '削除', '삭제', 'Quitar', 'Retirer', 'Entfernen', 'Remover', 'Xóa'],
     original: ['原唱', '原唱', 'Original', '原曲', '원곡', 'Original', 'Original', 'Original', 'Original', 'Bản gốc'],
@@ -64,9 +83,38 @@
     onePerLine: ['一行一則', '一行一条', 'One message per line', '1 行に 1 件', '한 줄에 하나씩', 'Un mensaje por línea', 'Un message par ligne', 'Eine Nachricht pro Zeile', 'Uma mensagem por linha', 'Mỗi dòng một nội dung'],
     fileCount: ['{n} 個檔案', '{n} 个文件', '{n} files', '{n} 件', '파일 {n}개', '{n} archivos', '{n} fichiers', '{n} Dateien', '{n} arquivos', '{n} tệp'],
     autoApplause: ['唱完自動鼓掌', '唱完自动鼓掌', 'Applause after each song', '歌い終わりに拍手', '노래가 끝나면 박수', 'Aplausos al terminar', 'Applaudir après chaque chanson', 'Applaus nach jedem Song', 'Aplausos ao terminar', 'Vỗ tay sau mỗi bài'],
-    officialMv: ['官方 MV', '官方 MV', 'Official MV', '公式 MV', '공식 MV', 'MV oficial', 'Clip officiel', 'Offizielles MV', 'MV oficial', 'MV chính thức'],
+    officialMv: ['官方推薦', '官方推荐', 'Official', '公式おすすめ', '공식 추천', 'Oficial', 'Officiel', 'Offiziell', 'Oficial', 'Chính thức'],
     added: ['已點歌', '已点歌', 'Added', '予約しました', '예약됨', 'Añadida', 'Ajoutée', 'Hinzugefügt', 'Adicionada', 'Đã thêm'],
     requested: ['{name} 點歌：{title}', '{name} 点歌：{title}', '{name} requested: {title}', '{name} さんのリクエスト：{title}', '{name}님의 신청곡: {title}', '{name} pidió: {title}', '{name} a choisi : {title}', '{name} wünscht sich: {title}', '{name} pediu: {title}', '{name} yêu cầu: {title}'],
+    phoneMic: ['用手機唱歌', '用手机唱歌', 'Sing with this phone', 'このスマホで歌う', '이 휴대폰으로 노래하기', 'Cantar con este móvil', 'Chanter avec ce téléphone', 'Mit diesem Handy singen', 'Cantar com este celular', 'Hát bằng điện thoại này'],
+    phoneMicStop: ['關掉手機麥克風', '关闭手机麦克风', 'Turn off the microphone', 'マイクを切る', '마이크 끄기', 'Apagar el micrófono', 'Couper le micro', 'Mikrofon ausschalten', 'Desligar o microfone', 'Tắt micrô'],
+    phoneMicHelp: ['瀏覽器會先顯示「不安全」的警告，因為這個網頁是由你們自己的電腦提供的。選「進階」或「顯示詳細資訊」，再選繼續前往，然後允許麥克風。唱歌時手機請離喇叭遠一點。', '浏览器会先显示“不安全”的警告，因为这个网页是由你们自己的电脑提供的。选“高级”或“显示详细信息”，再选继续前往，然后允许麦克风。唱歌时手机请离音箱远一点。', 'Your browser will first show a security warning, because this page comes from the computer in the room. Choose Advanced or Show Details, continue to the site, then allow the microphone. Keep the phone away from the speakers.', 'このページは部屋のパソコンから届くため、最初に警告が出ます。「詳細」からサイトへ進み、マイクを許可してください。スマホはスピーカーから離してください。', '이 페이지는 방 안의 컴퓨터가 제공하므로 먼저 보안 경고가 나옵니다. 고급 또는 세부사항에서 계속 진행한 뒤 마이크를 허용하세요. 휴대폰은 스피커에서 떨어뜨려 주세요.', 'El navegador mostrará un aviso de seguridad, porque la página viene del ordenador de la sala. Elige Avanzado o Mostrar detalles, continúa y permite el micrófono. Mantén el móvil lejos de los altavoces.', 'Le navigateur affichera un avertissement, car la page vient de l’ordinateur de la pièce. Choisissez Avancé ou Afficher les détails, continuez, puis autorisez le micro. Éloignez le téléphone des enceintes.', 'Der Browser zeigt zuerst eine Warnung, weil die Seite vom Computer im Raum kommt. Wähle Erweitert oder Details einblenden, fahre fort und erlaube das Mikrofon. Halte das Handy von den Lautsprechern fern.', 'O navegador mostrará um aviso de segurança, porque a página vem do computador da sala. Escolha Avançado ou Mostrar detalhes, continue e permita o microfone. Mantenha o celular longe das caixas de som.', 'Trình duyệt sẽ hiện cảnh báo vì trang này do máy tính trong phòng cung cấp. Chọn Nâng cao hoặc Hiện chi tiết, tiếp tục rồi cho phép micrô. Để điện thoại xa loa.'],
+    goOn: ['繼續', '继续', 'Continue', '続ける', '계속', 'Continuar', 'Continuer', 'Weiter', 'Continuar', 'Tiếp tục'],
+    phoneMicFailed: ['麥克風沒有接上，請再試一次', '麦克风没有接上，请再试一次', 'The microphone did not connect. Try again.', 'マイクに接続できません。もう一度お試しください', '마이크가 연결되지 않았습니다. 다시 시도하세요', 'El micrófono no se conectó. Inténtalo de nuevo.', 'Le micro ne s’est pas connecté. Réessayez.', 'Das Mikrofon wurde nicht verbunden. Versuche es erneut.', 'O microfone não conectou. Tente de novo.', 'Micrô chưa kết nối. Hãy thử lại.'],
+    effects: ['氣氛', '气氛', 'Effects', '盛り上げ', '분위기', 'Ambiente', 'Ambiance', 'Stimmung', 'Efeitos', 'Hiệu ứng'],
+    fxCheer: ['歡呼', '欢呼', 'Cheer', '歓声', '환호', 'Vítores', 'Acclamations', 'Jubel', 'Vibração', 'Reo hò'],
+    fxEncore: ['安可！', '安可！', 'Encore!', 'アンコール！', '앙코르!', '¡Otra!', 'Une autre !', 'Zugabe!', 'Mais um!', 'Hát nữa đi!'],
+    fxLaugh: ['大笑', '大笑', 'Laugh', '爆笑', '웃음', 'Risas', 'Rires', 'Lachen', 'Risada', 'Cười'],
+    fxDrum: ['鼓聲', '鼓声', 'Drum roll', 'ドラム', '드럼', 'Redoble', 'Tambour', 'Trommel', 'Tambor', 'Trống'],
+    fxHorn: ['喇叭', '喇叭', 'Horn', 'ラッパ', '나팔', 'Bocina', 'Klaxon', 'Hupe', 'Buzina', 'Kèn'],
+    fxFireworks: ['煙火', '烟花', 'Fireworks', '花火', '불꽃놀이', 'Fuegos', 'Feux d’artifice', 'Feuerwerk', 'Fogos', 'Pháo hoa'],
+    fxHearts: ['愛心', '爱心', 'Hearts', 'ハート', '하트', 'Corazones', 'Cœurs', 'Herzen', 'Corações', 'Trái tim'],
+    fxBoo: ['噓聲', '嘘声', 'Boo', 'ブーイング', '야유', 'Abucheo', 'Huées', 'Buhrufe', 'Vaia', 'La ó'],
+    fxCrickets: ['冷場', '冷场', 'Crickets', 'しーん', '썰렁', 'Grillos', 'Silence gênant', 'Grillenzirpen', 'Silêncio', 'Im lặng'],
+    fxRooster: ['破音雞', '破音鸡', 'Voice crack', '声が裏返る', '삑사리', '¡Gallo!', 'Fausse note', 'Schiefer Ton', 'Desafinou', 'Vỡ giọng'],
+    quality: ['影像品質', '画质', 'Video quality', '画質', '화질', 'Calidad del vídeo', 'Qualité vidéo', 'Videoqualität', 'Qualidade do vídeo', 'Chất lượng video'],
+    automatic: ['自動', '自动', 'Automatic', '自動', '자동', 'Automática', 'Automatique', 'Automatisch', 'Automática', 'Tự động'],
+    playingNow: ['目前 {height}p', '当前 {height}p', 'Now {height}p', '現在 {height}p', '현재 {height}p', 'Ahora {height}p', 'Actuellement {height}p', 'Jetzt {height}p', 'Agora {height}p', 'Hiện tại {height}p'],
+    textSize: ['文字大小', '文字大小', 'Text size', '文字の大きさ', '글자 크기', 'Tamaño del texto', 'Taille du texte', 'Textgröße', 'Tamanho do texto', 'Cỡ chữ'],
+    layout: ['歌詞位置', '歌词位置', 'Position', '歌詞の位置', '가사 위치', 'Posición', 'Position', 'Position', 'Posição', 'Vị trí'],
+    centered: ['置中', '居中', 'Centered', '中央', '가운데', 'Centrada', 'Centré', 'Zentriert', 'Centralizada', 'Giữa'],
+    sides: ['左右交錯', '左右交错', 'Left and right', '左右交互', '좌우 번갈아', 'Izquierda y derecha', 'Gauche et droite', 'Links und rechts', 'Esquerda e direita', 'Trái và phải'],
+    nextLine: ['顯示下一句', '显示下一句', 'Show the next line', '次の行を表示', '다음 줄 표시', 'Mostrar la línea siguiente', 'Afficher la ligne suivante', 'Nächste Zeile zeigen', 'Mostrar a próxima linha', 'Hiện dòng tiếp theo'],
+    duet: ['對唱', '对唱', 'Duet', 'デュエット', '듀엣', 'Dúo', 'Duo', 'Duett', 'Dueto', 'Song ca'],
+    duetHint: ['點一下歌詞，從那句開始換人唱', '点一下歌词，从那句开始换人唱', 'Tap a line to change who sings from there on', '行を押すと、そこから歌う人が変わります', '줄을 누르면 거기서부터 부르는 사람이 바뀝니다', 'Toca una línea para cambiar quién canta desde ahí', 'Touchez une ligne pour changer de chanteur à partir de là', 'Tippe auf eine Zeile, um ab dort die Stimme zu wechseln', 'Toque em uma linha para mudar quem canta dali em diante', 'Chạm vào một dòng để đổi người hát từ đó'],
+    male: ['男', '男', 'Male', '男', '남', 'Hombre', 'Homme', 'Mann', 'Homem', 'Nam'],
+    female: ['女', '女', 'Female', '女', '여', 'Mujer', 'Femme', 'Frau', 'Mulher', 'Nữ'],
+    both: ['合', '合', 'Both', '合', '합', 'Ambos', 'Ensemble', 'Beide', 'Ambos', 'Cả hai'],
     visit: ['手機點歌請開：{address}（同一個 Wi-Fi）', '手机点歌请打开：{address}（同一个 Wi-Fi）', 'Pick songs on your phone: {address} (same Wi-Fi)', 'スマホで選曲：{address}（同じ Wi-Fi）', '휴대폰으로 선곡: {address} (같은 Wi-Fi)', 'Elige canciones con tu móvil: {address} (misma Wi-Fi)', 'Choisissez sur votre téléphone : {address} (même Wi-Fi)', 'Songs per Handy wählen: {address} (gleiches WLAN)', 'Escolha pelo celular: {address} (mesmo Wi-Fi)', 'Chọn bài bằng điện thoại: {address} (cùng Wi-Fi)'],
     nextSong: ['下一首：{title}', '下一首：{title}', 'Next: {title}', '次の曲：{title}', '다음 곡: {title}', 'Siguiente: {title}', 'À suivre : {title}', 'Als Nächstes: {title}', 'Próxima: {title}', 'Bài tiếp theo: {title}'],
     yourName: ['你的名字', '你的名字', 'Your name', 'あなたの名前', '이름', 'Tu nombre', 'Votre nom', 'Dein Name', 'Seu nome', 'Tên của bạn'],
@@ -118,7 +166,18 @@
     return TEXT[key][i].replace(/\{(\w+)\}/g, (_, name) => values[name] ?? '');
   }
 
-  const api = { LANGUAGES, TEXT, pickLanguage, translate };
+  const api = { textLanguage, LANGUAGES, TEXT, pickLanguage, translate };
+  // The language a song title or its lyrics are written in, whatever the interface uses.
+  const SIMPLIFIED = /[们这个来说时会过还没爱梦风飞泪听见谁给让从对开关进远边难欢乐离别无尽变样语谢轻声树阳温单双东车长门问间]/;
+  const TRADITIONAL = /[們這個來說時會過還沒愛夢風飛淚聽見誰給讓從對開關進遠邊難歡樂離別無盡變樣語謝輕聲樹陽溫單雙東車長門問間]/;
+  function textLanguage(text) {
+    if (/[\u3040-\u30ff]/.test(text)) return 'ja';
+    if (/[\uac00-\ud7af]/.test(text)) return 'ko';
+    if (!/[\u3400-\u9fff]/.test(text)) return '';
+    const count = (re) => [...text].filter((c) => re.test(c)).length;
+    return count(SIMPLIFIED) > count(TRADITIONAL) ? 'zh-CN' : 'zh-TW';
+  }
+
   if (typeof module !== 'undefined') module.exports = api;
   else root.i18n = api;
 })(globalThis);

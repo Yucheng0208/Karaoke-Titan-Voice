@@ -25,9 +25,11 @@ class Playlist {
   remove(songUid) { this.queue = this.queue.filter((s) => s.uid !== songUid); }
 
   // "插播": move a queued song to the front.
-  bump(songUid) {
+  bump(songUid) { this.move(songUid, 0); }
+
+  move(songUid, to) {
     const i = this.queue.findIndex((s) => s.uid === songUid);
-    if (i > 0) this.queue.unshift(...this.queue.splice(i, 1));
+    if (i >= 0 && Number.isInteger(to) && to >= 0) this.queue.splice(to, 0, ...this.queue.splice(i, 1));
   }
 
   next() {

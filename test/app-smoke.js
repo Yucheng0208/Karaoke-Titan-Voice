@@ -3,7 +3,7 @@
 // measures the sound that actually leaves the stage view. Needs ffmpeg.
 //   KTV_NO_AI=1  checks sound, queue, pitch and phone requests with plain tones
 //   otherwise    checks that the AI separation takes over; SONG=<file> uses real music
-const { app, screen, session } = require('electron');
+const { app, screen, session, BrowserWindow } = require('electron');
 const assert = require('node:assert');
 const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
@@ -58,7 +58,7 @@ app.whenReady().then(async () => {
   session.defaultSession.protocol.handle('https', (req) => {
     if (new URL(req.url).hostname !== 'lrclib.net') return new Response(null, { status: 404 });
     lyricLookups++;
-    return Response.json([{ duration: 41, syncedLyrics: '[00:01.00]第一句歌詞\n[00:09.00]第二句歌詞\n[00:30.00]第三句歌詞' }]);
+    return Response.json([{ duration: 41, syncedLyrics: '[00:01.00]男：第一句歌詞\n[00:09.00]女：第二句歌詞比較長一點\n[00:20.00]合：第三句歌詞' }]);
   });
   await until('window', () => ktv.views().win && !ktv.views().win.webContents.isLoading());
   const { win, stage } = ktv.views();
@@ -111,6 +111,12 @@ app.whenReady().then(async () => {
   }
 
   await click('#toggle');
+  await wait(1500);
+  await shot('preparing.png');
+  execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'smptebars=s=640x360:d=2', '-c:v', 'libvpx', path.join(tmp, 'KTV', 'Ads', '廣告 1.webm')]);
+  await until('ad found', () => state().folder.ads.length === 1, 4000);
+  await wait(500);
+  await shot('ad.png');
   await until('song playing with effects', () => state().playback.effects === 'on' && state().playback.time > 0.5);
   assert.strictEqual(state().playlist.current.title, 'Song aaaaaaaaaaa');
   assert.strictEqual(lyricLookups, 1);
@@ -119,12 +125,69 @@ app.whenReady().then(async () => {
   assert.strictEqual(hit, 'DIV', 'the page controls are covered');
   assert.ok(width > 600 && height > 300, `${x},${y} ${width}x${height}`);
 
+  await until('fill', () => state().playback.time > 2.2);
+  await shot('fill.png');
+  await ui("settings({ lyricsLayout: 'sides', textSize: 1.3, quality: '480' })");
+  await click('[data-panel=effects]');
+  assert.strictEqual((await fetch(`${state().qr.url}/api/say`, { method: 'POST', headers: { 'x-ktv': '1', 'x-pin': state().qr.pin }, body: JSON.stringify({ by: '小明', text: '生日快樂，天天開心' }) })).status, 200);
+  await wait(2500);
+  await click('#fx button:nth-child(6)');
+  await until('effect sound', () => ui('cheer.sounds.fireworks?.currentTime > 0.2'), 3000);
+  await wait(700);
+  await shot('effects.png');
+  await ui("ktv.command('panel','lyrics')");
+  await click('#parts button');
+  await until('singer changed', async () => /^\[00:01\.00\]女：/.test(await ui("(document.getElementById('lyricsText').value)")), 3000);
+  await ui("settings({ textSize: 1 })");
+  await ui("ktv.command('panel','lyrics')");
   await click('#mic');
   await until('microphone', () => ui("mic.live?.ctx.state === 'running'"));
   await until('note shown', async () => /^B4/.test(await ui("document.getElementById('note').textContent")));
   assert.match(await ui("document.getElementById('verdict').textContent"), /準/);
   await shot('playing.png');
   await click('#mic');
+
+  // A phone as the microphone: same page over https, then a direct connection.
+  await until('microphone off', () => ui("(!mic.live)"));
+  const phones = session.fromPartition('phone');
+  await phones.setProxy({ mode: 'direct' });
+  phones.setCertificateVerifyProc((_r, done) => done(0));
+  phones.setPermissionRequestHandler((_wc, _name, done) => done(true));
+  const phoneWindow = new BrowserWindow({ show: false, width: 390, height: 800, webPreferences: { partition: 'phone', backgroundThrottling: false } });
+  phoneWindow.webContents.on('console-message', (e) => { if (e.level === 'error') console.log('phone:', e.message); });
+  await phoneWindow.loadURL(state().qr.url);
+  await phoneWindow.webContents.executeJavaScript(`document.getElementById('pin').value = '${state().qr.pin}'; document.getElementById('pinForm').requestSubmit()`);
+  const onPhone = (code) => phoneWindow.webContents.executeJavaScript(code, true);
+  await until('phone let in', () => onPhone("Boolean(sessionStorage.pin)"));
+  await onPhone("document.getElementById('name').value = '小明'; refresh().then(() => { document.getElementById('mic').click(); document.querySelector('#micHelp button').click(); })").catch(() => {});
+  await until('secure page', () => phoneWindow.webContents.getURL().startsWith('https:') && !phoneWindow.webContents.isLoading());
+  assert.strictEqual(await onPhone("document.getElementById('name').value"), '小明');
+  await onPhone("document.getElementById('mic').click()");
+  await until('phone connected', () => ui("(phones.count === 1 && mic.live?.ctx.state === 'running' && !mic.own)"));
+  await ui("document.getElementById('note').textContent = ''");
+  await until('the note sung into the phone', async () => /^B4/.test(await ui("document.getElementById('note').textContent")));
+  assert.match(await ui("document.getElementById('mic').textContent"), /\+1/);
+  await onPhone("document.getElementById('mic').click()");
+  await until('phone gone', () => ui("(phones.count === 0 && !mic.live)"));
+  phoneWindow.destroy();
+
+  // Dragging a song by its grip, with real mouse input.
+  for (const id of ['1', '2', '3']) await ui(`ktv.command('add', { id: '${id.repeat(11)}', title: 'T${id}', first: ${id === '3'} })`);
+  await click('#queueToggle');
+  const titles = () => state().playlist.queue.map((s) => s.title).join();
+  await until('added in front', () => titles() === 'T3,T1,T2');
+  await until('list drawn', () => ui("(document.querySelectorAll('#queue li').length === 3)"));
+  await wait(300);
+  const [gx, gy, , down] = await ui("return (() => { const [a, , c] = [...document.querySelectorAll('#queue .grip')].map((g) => g.getBoundingClientRect()); return [a.x + 9, a.y + 9, c.x + 9, c.y + 60]; })()");
+  const mouse = (type, y) => win.webContents.sendInputEvent({ type, x: Math.round(gx), y: Math.round(y), button: 'left', clickCount: 1, ...(type === 'mouseMove' && { modifiers: ['leftButtonDown'] }) });
+  mouse('mouseDown', gy);
+  for (const part of [0.3, 0.7, 1]) { await wait(60); mouse('mouseMove', gy + (down - gy) * part); }
+  await wait(60);
+  await shot('drag.png');
+  mouse('mouseUp', down);
+  await until('dragged to the end', () => titles() === 'T1,T2,T3');
+  for (const song of [...state().playlist.queue]) await ui(`ktv.command('remove', '${song.uid}')`);
+  await click('#queueToggle');
 
   // Record the stage's sound (test only).
   session.defaultSession.setPermissionRequestHandler((_wc, _name, done) => done(true));
@@ -166,13 +229,19 @@ app.whenReady().then(async () => {
   await submit('測試歌');
   await until('results', () => state().results?.songs.length === 2);
   await wait(300);
+  await click('#scan');
+  await wait(300);
+  await shot('scan.png');
+  await click('#queueToggle');
+  await ui("ktv.command('panel','songs')");
+  await wait(300);
   await shot('songs.png');
-  assert.match(await ui("document.querySelector('#results li').textContent"), /Official Music Video.*官方 MV/);
+  assert.match(await ui("document.querySelector('#results li').textContent"), /Official Music Video.*官方推薦.*加入插播/);
   await click('#results button');
   await until('picked from the list', () => state().playlist.queue.length === 1);
 
   // A phone on the same network.
-  const phone = (p, body) => fetch(`${state().qr.url}/api/${p}`, { method: body ? 'POST' : 'GET', headers: { 'x-ktv': '1' }, body: body && JSON.stringify(body) });
+  const phone = (p, body) => fetch(`${state().qr.url}/api/${p}`, { method: body ? 'POST' : 'GET', headers: { 'x-ktv': '1', 'x-pin': state().qr.pin }, body: body && JSON.stringify(body) });
   assert.strictEqual((await phone('add', { id: 'bbbbbbbbbbb', title: '手機的歌', by: '小明' })).status, 200);
   assert.strictEqual((await (await phone('state')).json()).queue[1].by, '小明');
   await until('announcement', async () => /小明 點歌：手機的歌/.test(await ui("document.getElementById('marquee').textContent")), 20000);
@@ -192,14 +261,15 @@ app.whenReady().then(async () => {
   let cursor = { x: 5, y: 5 };
   screen.getCursorScreenPoint = () => cursor;
   await click('#theater');
+  await wait(100);
   await click('[data-do=cheer]');
-  await until('applause sound', () => ui('cheer.sound.currentTime > 0.2 && !cheer.sound.error'), 3000);
+  await until('applause sound', () => ui('cheer.sounds.applause?.currentTime > 0.2 && !cheer.sounds.applause.error'), 3000);
   await wait(900);
   assert.ok(state().theater);
-  assert.strictEqual(await ui("[...document.querySelectorAll('.qr')].filter((el) => el.offsetParent).length"), 0, 'no QR code in full screen');
   await until('address in the marquee', async () => (await ui("document.getElementById('marquee').textContent")).includes(state().qr.url.slice(7)), 30000);
   await wait(4000);
   assert.ok(!state().controls && !state().showQueue);
+  assert.strictEqual(await ui("[...document.querySelectorAll('.qr')].filter((el) => el.offsetParent).length"), 0, 'no QR code over the song in full screen');
   const full = stage.getBounds(), [w] = win.getContentSize();
   assert.ok(full.x === 0 && full.width === w, 'the video spans the whole width');
   await shot('theater.png');

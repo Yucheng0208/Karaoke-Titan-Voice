@@ -44,6 +44,11 @@ test('queue order, bump, remove, next, save', () => {
   p.remove(p.queue[1].uid);
   const b = p.add({ id: 'bbbbbbbbbbb', title: 'B' });
   const c = p.add({ id: 'ccccccccccc', by: '小明' });
+  p.move(c.uid, 1);
+  assert.strictEqual(p.queue[1].uid, c.uid);
+  p.move('nobody', 0);
+  p.move(c.uid, -1);
+  assert.strictEqual(p.queue[1].uid, c.uid);
   p.bump(c.uid);
   p.remove(b.uid);
   p.rename(c.uid, 'C');

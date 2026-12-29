@@ -7,13 +7,16 @@ vocal separation. Songs stream inside the app; nothing is downloaded.
 ## Features
 
 - **Songs**: search inside the app with official music videos first, or paste a link. Links to other sites open as a page, with the same effects where the site allows it.
-- **Phone requests**: scan the QR code, or type the address shown in full screen, on the same Wi-Fi to search, queue and skip. The name and song scroll across the screen.
+- **Phone requests**: scan the QR code, or type the address, then the four-digit PIN on the screen, to search, queue, reorder and skip. Without a shared Wi-Fi, connect the computer and the phones to one phone's hotspot. Ten wrong PINs lock a phone for 15 minutes unless the host unlocks it. Guests can also send greetings that float over the picture.
 - **AI vocal removal** in real time, with original, guide and karaoke modes or any amount in between
 - **Lyrics** from [LRCLIB](https://lrclib.net), lined up automatically with the singing; you can paste your own or shift them
 - **Intonation**: your note against the original melody, with a "now" line and about three seconds of preview
 - **Countdown dots** before the singing starts
 - **Sound**: key, speed, equalizer, microphone tone, echo and reverb, and a choice of microphone and headphones
-- **Show**: full screen, warm-up videos or pictures, applause, scrolling messages, custom colours. Put your own media and `marquee.txt` (one message per line) in `Movies/KTV`
+- **Duets**: male, female and joint lines in their own colours, filled from left to right as they are sung. Marks such as `男：` or `(Female)` in the lyrics are read, and you can set them by tapping lines
+- **Phones as microphones**: sing through a phone's browser on the same Wi-Fi
+- **Show**: party effects, full screen, warm-up videos or pictures, applause, scrolling messages, custom colours. Put your own media and `marquee.txt` (one message per line) in `Movies/KTV`, and advertisements to show while a song is prepared in `Movies/KTV/Ads`
+- **Picture**: choice of quality, and repair of low-quality video (sharpening, less noise and fewer blocks)
 - **Ten languages**, following the system language
 
 ## Install
@@ -67,8 +70,9 @@ KKBOX, LRCLIB or any record company. You are responsible for copyright, for the 
 sites you use, and for all consequences of misuse. Provided as is, without warranty. The full
 text is on the app's About page.
 
-The applause combines CC0 recordings from Freesound: 138114 by snakebarney, 149465 by Clagnut
-and 221568 by AlaskaRobotics.
+The sounds are CC0 recordings: applause and cheering from Freesound (138114 by snakebarney, 149465
+by Clagnut, 221567 and 221568 by AlaskaRobotics), the rest from the npm packages
+`game-sound-effects` (OpenGameArt) and `@fastmotion/sfx` (Wyzowl). The booing is synthesized.
 
 Third-party components: Electron, ONNX Runtime and Spleeter (MIT), Font Awesome Free (icons
 CC BY 4.0, fonts SIL OFL 1.1, code MIT), qrcode (MIT).
