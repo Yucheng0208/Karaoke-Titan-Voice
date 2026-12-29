@@ -10,7 +10,8 @@ const { Playlist } = require('./playlist.js');
 const { startRemote } = require('./remote.js');
 const { LANGUAGES, pickLanguage, translate, textLanguage } = require('../i18n.js');
 const { findLyrics, parseLrc, setPart } = require('./lyrics.js');
-const { serveAd, prepareFolder, readFolder, writeMarquee } = require('./folder.js');
+const { findSongs, isSong, songLyrics, songsFolder, pageUrl, songPage } = require('./library.js');
+const { serveAd, serveFile, prepareFolder, readFolder, writeMarquee } = require('./folder.js');
 const { EFFECTS } = require('../effects.js');
 const { Aligner } = require('./align.js');
 const { qrImage } = require('./qr.js');
@@ -135,7 +136,7 @@ function sendStageSettings() {
   });
 }
 
-const songKey = (song) => song.id || song.url;
+const songKey = (song) => song.id || song.file || song.url;
 
 function setLyrics(song, text, offset, { busy = false, slack = null } = {}) {
   const lines = parseLrc(text);
@@ -150,6 +151,8 @@ function setLyrics(song, text, offset, { busy = false, slack = null } = {}) {
 async function loadLyrics(song, duration) {
   const own = ownLyrics[songKey(song)];
   if (own?.text) return setLyrics(song, own.text, own.offset || 0);
+  const beside = song.file && songLyrics(folderPath(), song.file);
+  if (beside) return setLyrics(song, beside, own?.offset || 0, { slack: 0 });
   setLyrics(song, '', own?.offset || 0, { busy: true });
   const found = await findLyrics(song.title, song.channel, duration, (url) => session.defaultSession.fetch(url));
   if (playlist.current === song && lyrics?.busy) setLyrics(song, found.text, lyrics.offset, { slack: found.duration ? duration - found.duration : null });
@@ -187,7 +190,7 @@ function playNext() {
   notice = '';
   settings.key = 0;
   settings.tempo = 1;
-  stage.webContents.loadURL(song ? song.url || watchUrl(song.id) : 'about:blank').catch(() => { /* did-fail-load reports it */ });
+  stage.webContents.loadURL(song ? song.url || (song.file ? pageUrl(song.file) : watchUrl(song.id)) : 'about:blank').catch(() => { /* did-fail-load reports it */ });
   layout();
   publish();
 }
@@ -220,14 +223,17 @@ async function lookUpTitle(song) {
   } catch { /* the id stays as the title until the song plays */ }
 }
 
+// The user's own songs first, then official videos, then the rest.
 async function searchSongs(query) {
+  const own = findSongs(folderPath(), query);
+  if (!query.trim()) return { songs: own, error: false };
   try {
     const res = await youtubeSession().fetch(searchUrl(query), { headers: { 'accept-language': `${language()},en;q=0.5` } });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return { songs: parseResults(await res.text(), query), error: false };
+    return { songs: [...own, ...parseResults(await res.text(), query)], error: false };
   } catch (e) {
     console.error('Search failed:', e.message);
-    return { songs: [], error: true };
+    return { songs: own, error: !own.length };
   }
 }
 
@@ -236,7 +242,6 @@ const stageCommand = (name, value) => stage.webContents.send('stage:command', na
 const commands = {
   async submit(text) {
     text = String(text || '').trim();
-    if (!text) return;
     const id = parseVideoId(text);
     if (id) return addSong({ id });
     const url = parseWebUrl(text);
@@ -247,7 +252,10 @@ const commands = {
     const found = await searchSongs(text);
     if (results === mine) { results = { query: text, busy: false, ...found }; publish(); }
   },
-  add(song) { if (isVideoId(song?.id)) addSong({ id: song.id, title: song.title, channel: song.channel }, song.first === true); },
+  add(song) {
+    const from = isVideoId(song?.id) ? { id: song.id } : isSong(folderPath(), song?.file) ? { file: song.file } : null;
+    if (from) addSong({ ...from, title: song.title, channel: song.channel }, song.first === true);
+  },
   unlock(address) { remote?.unlock(address); },
   letIn(address) { remote?.letIn(address); },
   move(patch) { playlist.move(patch?.uid, patch?.to); },
@@ -330,13 +338,14 @@ const phoneApi = {
     theme: { accent: settings.accent, background: settings.background },
   }),
   search: searchSongs,
-  add({ id, title, channel, by, link, first }) {
+  add({ id, file, title, channel, by, link, first }) {
     const name = String(by || '').trim().slice(0, 30);
     const videoId = isVideoId(id) ? id : parseVideoId(link || '');
-    const url = !videoId && link && parseWebUrl(link);
-    if (!videoId && !url) return false;
+    const own = !videoId && isSong(folderPath(), file) && file;
+    const url = !videoId && !own && link && parseWebUrl(link);
+    if (!videoId && !own && !url) return false;
     if (playlist.queue.length >= 200) return false;
-    addSong({ ...(videoId ? { id: videoId } : { url }), title: title && String(title).slice(0, 200), channel, by: name }, first === true);
+    addSong({ ...(videoId ? { id: videoId } : own ? { file: own } : { url }), title: title && String(title).slice(0, 200), channel, by: name }, first === true);
     return true;
   },
   // A greeting that floats across the picture.
@@ -449,6 +458,12 @@ function setUpSessions() {
   yt.protocol.handle('ktv', (req) => {
     const { pathname } = new URL(req.url);
     if (pathname.startsWith('/ads/')) return serveAd(folderPath(), decodeURIComponent(pathname.slice(5)), req.headers.get('range'));
+    const name = decodeURIComponent(pathname.split('/').slice(2).join('/'));
+    if (/^\/(play|songs)\//.test(pathname)) {
+      if (!isSong(folderPath(), name)) return new Response(null, { status: 404 });
+      if (pathname.startsWith('/songs/')) return serveFile(path.join(songsFolder(folderPath()), name), req.headers.get('range'));
+      return new Response(songPage(name), { headers: { 'content-type': 'text/html; charset=utf-8' } });
+    }
     if (pathname !== '/ktv-processor.js') return new Response(null, { status: 404 });
     return new Response(fs.readFileSync(path.join(SRC, 'dsp/ktv-processor.js')), {
       headers: { 'content-type': 'text/javascript', 'access-control-allow-origin': '*' },

@@ -9,7 +9,8 @@ const DELAY = 4.5;        // must match KtvEngine
 const RATE = 44100;       // the separation model's sample rate
 const DOT = 0.8;          // seconds per countdown dot
 const isYouTube = /(^|\.)youtube\.com$/.test(location.hostname);
-const isPlayer = location.protocol === 'https:' && (!isYouTube || location.pathname === '/watch');
+const isOwn = location.protocol === 'ktv:'; // a file of the user's own
+const isPlayer = isOwn || location.protocol === 'https:' && (!isYouTube || location.pathname === '/watch');
 const currentId = () => (isYouTube ? new URLSearchParams(location.search).get('v') : null);
 const pageId = currentId(); // the song this page was opened for
 
@@ -169,6 +170,7 @@ const overlay = {
     this.dots = make('div', 'position:absolute;left:8%;bottom:24%;display:flex;gap:2.4cqh;', layer);
     for (let i = 0; i < 3; i++) make('i', 'width:6cqh;height:6cqh;border-radius:50%;border:.6cqh solid #fff;box-shadow:0 0 12px #000;', this.dots);
     this.banner = make('div', `position:absolute;left:0;right:0;top:12%;text-align:center;font:800 7cqh ${FONT};text-shadow:0 0 8px #000,0 2px 6px #000;display:none;`, layer);
+    this.name = make('div', `position:absolute;left:8%;right:8%;top:22%;text-align:center;text-wrap:balance;font:800 8cqh/1.3 ${FONT};`, layer);
     this.party = new Party(make('canvas', 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;', layer));
     // The QR code, bottom right: while a song is prepared and when nobody sings.
     this.card = make('div', `position:absolute;right:2.5cqh;bottom:2.5cqh;display:none;align-items:center;gap:2cqh;max-width:70cqw;padding:1.6cqh;border-radius:2cqh;background:#000b;font:600 3.2cqh/1.35 ${FONT};`, layer);
@@ -192,7 +194,7 @@ const overlay = {
     if (!settings) return;
     const on = effects === 'on' && !inAd;
     // Other sites keep their own page visible, so only the video itself is covered.
-    if (!isYouTube) {
+    if (!isYouTube && !isOwn) {
       const r = media instanceof HTMLVideoElement && on ? media.getBoundingClientRect() : { width: 0 };
       this.host.style.display = r.width ? 'block' : 'none';
       if (r.width) Object.assign(this.host.style, { inset: 'auto', left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, pointerEvents: 'none' });
@@ -202,15 +204,20 @@ const overlay = {
       this.host.style.background = effects === 'unavailable' ? 'transparent' : '#000';
     }
     const when = audio ? audio.ctx.currentTime - DELAY : -1;
-    const showing = on && this.picture.draw(when);
-    this.canvas.style.display = showing ? 'block' : 'none';
-    if (!showing || !settings.enhance) this.sharp.style.display = 'none';
+    // A song without a picture shows its name between moving lights.
+    const soundOnly = isOwn && on && media.readyState > 0 && !media.videoWidth;
+    this.begun ||= audio?.ctx.currentTime || 0;
+    const showing = on && (soundOnly ? when >= this.begun : this.picture.draw(when));
+    this.canvas.style.display = showing && !soundOnly ? 'block' : 'none';
+    this.name.style.display = showing && soundOnly ? 'block' : 'none';
+    this.name.textContent = document.title;
+    if (!showing || soundOnly || !settings.enhance) this.sharp.style.display = 'none';
     else if (this.picture.fresh || this.sharp.style.display === 'none') {
       this.sharp.style.display = 'block'; // first, so that its size is known
       if (!this.sharpener.draw(this.canvas)) this.sharp.style.display = 'none';
     }
     const preparing = !showing && effects !== 'unavailable';
-    this.prepare(preparing);
+    this.prepare(preparing, showing && soundOnly);
     this.layer.style.setProperty('--size', settings.textSize);
     this.layer.style.cursor = settings.hideCursor ? 'none' : 'default';
 
@@ -241,10 +248,10 @@ const overlay = {
 
   // While a song is being prepared: the user's own advertisements in turn, or
   // moving lights with hopping letters.
-  prepare(on) {
+  prepare(on, lights) {
     this.message.style.display = on ? 'block' : 'none';
     const ads = on ? settings.ads : [];
-    this.party.wait(on && !ads.length ? settings.accent : null);
+    this.party.wait(lights || (on && !ads.length) ? settings.accent : null, lights);
     const key = on ? JSON.stringify([settings.text.preparing, ads]) : '';
     if (key === this.prepared) return;
     this.prepared = key;
@@ -376,6 +383,7 @@ const overlay = {
 
   flush() {
     this.voiced = 0;
+    this.begun = audio?.ctx.currentTime || 0;
     this.picture.flush();
     this.captions = [];
     this.entries = [];

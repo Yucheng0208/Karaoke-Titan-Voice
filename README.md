@@ -7,6 +7,7 @@ vocal separation. Songs stream inside the app; nothing is downloaded.
 ## Features
 
 - **Songs**: search inside the app with official music videos first, or paste a link. Links to other sites open as a page, with the same effects where the site allows it.
+- **Your own songs**: put MP3, MP4, M4A, WAV, FLAC and other files in `Movies/KTV/Songs`. They come first in searches, and a `.lrc` file of the same name holds the lyrics.
 - **Phone requests**: scan the QR code, or type the address, then the four-digit PIN on the screen, to search, queue, reorder and skip. Without a shared Wi-Fi, connect the computer and the phones to one phone's hotspot. Ten wrong PINs lock a phone for 15 minutes unless the host unlocks it. Guests can also send greetings that float over the picture, and watch the same music video on their phone in step with the computer.
 - **AI vocal removal** in real time, with original, guide and karaoke modes or any amount in between
 - **Lyrics** from [LRCLIB](https://lrclib.net), lined up automatically with the singing; you can paste your own or shift them

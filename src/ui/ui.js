@@ -81,19 +81,20 @@ function renderResults(results) {
   $('searchNote').textContent = !results ? '' : results.busy ? '…' : results.error ? t('searchFailed') : results.songs.length ? '' : t('noResults');
   $('results').replaceChildren(...(results?.songs || []).map((song) => {
     const li = make('li'), info = make('div'), detail = make('small'), actions = make('div');
+    if (song.file) detail.append(make('b', `${t('mySongs')} `));
     if (song.official) detail.append(make('b', `${t('officialMv')} `));
     detail.append([song.channel, song.duration].filter(Boolean).join(' · '));
     for (const [key, first] of [['addSong', false], ['playNext', true]]) {
       const b = make('button', t(key), { className: first ? '' : 'primary' });
       b.setAttribute('aria-label', `${t(key)} ${song.title}`);
       b.addEventListener('click', () => {
-        ktv.command('add', { id: song.id, title: song.title, channel: song.channel, first });
+        ktv.command('add', { id: song.id, file: song.file, title: song.title, channel: song.channel, first });
         detail.replaceChildren(make('b', t('added')));
       });
       actions.append(b);
     }
     info.append(make('p', song.title, { lang: i18n.textLanguage(song.title) }), detail, actions);
-    li.append(make('img', '', { src: `https://i.ytimg.com/vi/${song.id}/mqdefault.jpg`, alt: '', loading: 'lazy' }), info);
+    li.append(song.file ? make('i', '', { className: 'fa-solid fa-music cover' }) : make('img', '', { src: `https://i.ytimg.com/vi/${song.id}/mqdefault.jpg`, alt: '', loading: 'lazy' }), info);
     return li;
   }));
 }

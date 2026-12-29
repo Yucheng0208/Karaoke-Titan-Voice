@@ -280,6 +280,19 @@ app.whenReady().then(async () => {
   await click('#theater');
   await wait(400);
   assert.ok(!state().theater && state().showQueue, 'the queue returns');
+  // A song of one's own, sound only, with its lyrics beside it.
+  const songs = path.join(tmp, 'KTV', 'Songs');
+  execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'sine=frequency=500:duration=30', path.join(songs, '小明 - 自己的歌.wav')]);
+  fs.writeFileSync(path.join(songs, '小明 - 自己的歌.lrc'), '[00:01.00]自己寫的第一句\n[00:20.00]第二句');
+  await submit('自己的歌');
+  await until('own song on top', async () => (await ui("document.querySelector('#results li')?.textContent || ''")).includes('我的歌曲'));
+  assert.ok(await ui("(document.querySelectorAll('#results li').length > 1)"), 'other results follow');
+  await click('#results li button:nth-child(2)');
+  await click('[data-do=next]');
+  await until('own song playing', () => state().playlist.current?.file && state().playback.effects === 'on' && state().playback.time > 2, 15000);
+  assert.strictEqual(state().playback.duration, 30);
+  assert.strictEqual(await ui("(state.lyrics.lines[0].text)"), '自己寫的第一句');
+  await shot('own.png');
   console.log('app smoke test passed');
   app.exit(0);
 }).catch((e) => { console.error(e?.stack || e, JSON.stringify(ktv.state(), (k, v) => (k === 'qr' ? undefined : v)).slice(0, 1500)); app.exit(1); });

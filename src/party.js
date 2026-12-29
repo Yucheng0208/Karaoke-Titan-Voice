@@ -183,7 +183,8 @@
     }
 
     // Swinging lights and hopping notes until called with null.
-    wait(accent) {
+    wait(accent, quiet = false) {
+      this.quiet = quiet; // lights without the notes
       if (accent === this.waiting) return;
       this.waiting = accent;
       if (accent) this.run();
@@ -226,7 +227,7 @@
         g.fillStyle = beam; g.fill();
       }
       g.restore();
-      for (let i = 0; i < 7; i++) {
+      for (let i = 0; i < 7 && !this.quiet; i++) {
         const hop = Math.abs(Math.sin(t * 3.4 + i * 0.55));
         draw(g, 'note', W / 2 + (i - 3) * 9, 70 - hop * 9, 8 + hop, Math.sin(t * 3.4 + i * 0.55) * 0.2, t, colors[i % 4]);
       }

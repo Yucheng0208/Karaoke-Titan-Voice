@@ -1,7 +1,7 @@
 'use strict';
 // The user's own folder: warm-up pictures and videos, and marquee.txt with one
 // scrolling message per line. The Ads folder inside it is shown while a song is
-// being prepared. Dropping files in or saving the text is enough.
+// being prepared, and Songs holds the user's own songs (see library.js). Dropping files in or saving the text is enough.
 const fs = require('node:fs');
 const path = require('node:path');
 const { Readable } = require('node:stream');
@@ -12,7 +12,7 @@ const textFile = (dir) => path.join(dir, 'marquee.txt');
 
 // Creates the folder (and an empty marquee.txt) when missing.
 function prepareFolder(dir, marquee = '') {
-  fs.mkdirSync(path.join(dir, 'Ads'), { recursive: true });
+  for (const inside of ['Ads', 'Songs']) fs.mkdirSync(path.join(dir, inside), { recursive: true });
   try { fs.writeFileSync(textFile(dir), marquee, { flag: 'wx' }); } catch (e) { if (e.code !== 'EEXIST') throw e; }
 }
 
@@ -30,15 +30,20 @@ function readFolder(dir) {
   return { warmup: mediaIn(dir).map((f) => pathToFileURL(path.join(dir, f)).href), ads: mediaIn(path.join(dir, 'Ads')), marquee };
 }
 
-const TYPES = { mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp', avif: 'image/avif' };
+const TYPES = { mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp', avif: 'image/avif',
+  mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', wav: 'audio/wav', flac: 'audio/flac', ogg: 'audio/ogg', opus: 'audio/ogg' };
 
-// Answers a request for one of the ads; videos are read in parts.
+// Answers a request for one of the ads.
 function serveAd(dir, name, range) {
-  if (!mediaIn(path.join(dir, 'Ads')).includes(name)) return new Response(null, { status: 404 });
-  const file = path.join(dir, 'Ads', name), { size } = fs.statSync(file);
+  return mediaIn(path.join(dir, 'Ads')).includes(name) ? serveFile(path.join(dir, 'Ads', name), range) : new Response(null, { status: 404 });
+}
+
+// Sends a file, or the part of it that was asked for.
+function serveFile(file, range) {
+  const { size } = fs.statSync(file);
   const [, from, to] = /^bytes=(\d+)-(\d*)$/.exec(range || '') || [];
   const start = Number(from || 0), end = Math.min(size - 1, to ? Number(to) : size - 1);
-  const headers = { 'content-type': TYPES[name.split('.').pop().toLowerCase()], 'accept-ranges': 'bytes' };
+  const headers = { 'content-type': TYPES[file.split('.').pop().toLowerCase()], 'accept-ranges': 'bytes' };
   if (!size) return new Response(null, { status: 404 });
   if (start > end) return new Response(null, { status: 416, headers: { 'content-range': `bytes */${size}` } });
   headers['content-length'] = String(end - start + 1);
@@ -51,4 +56,4 @@ function writeMarquee(dir, text) {
   fs.writeFileSync(textFile(dir), text);
 }
 
-module.exports = { serveAd, prepareFolder, readFolder, writeMarquee };
+module.exports = { serveAd, serveFile, prepareFolder, readFolder, writeMarquee };

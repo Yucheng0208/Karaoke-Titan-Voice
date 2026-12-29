@@ -41,6 +41,7 @@ li img { flex: none; width: 88px; height: 50px; object-fit: cover; border-radius
 @keyframes sweep { from { transform: translateX(-50%) rotate(-45deg); } to { transform: translateX(-50%) rotate(45deg); } }
 @keyframes leave { to { opacity: 0; visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { #splash * { animation: none; } }
+.cover { flex: none; display: grid; place-items: center; width: 88px; height: 50px; border-radius: 6px; font-size: 20px; background: var(--raised); color: var(--accent-text, var(--gold)); }
 #extras { display: flex; flex-wrap: wrap; gap: 8px; } #extras button { flex: 1 1 auto; width: auto; margin: 0; } #sayForm { margin: 8px 0 0; }
 #pinForm { position: fixed; inset: 0; margin: 0; z-index: 8; display: grid; place-content: center; justify-items: center; gap: 18px; padding: 24px; text-align: center; background: var(--bg, #0d0524); }
 #pinForm label { font-size: 20px; max-width: 300px; } #pin { width: 210px; height: 74px; font-size: 40px; text-align: center; letter-spacing: .3em; text-indent: .3em; font-variant-numeric: tabular-nums; } #pinForm p { min-height: 1.5em; max-width: 300px; text-wrap: balance; }
@@ -222,10 +223,11 @@ function button(text, onClick, gold) {
   b.addEventListener('click', onClick);
   return b;
 }
-function row(title, detail, official, buttons, id) {
+function row(title, detail, official, buttons, id, file) {
   const li = document.createElement('li'), div = document.createElement('div'), p = document.createElement('p'), s = document.createElement('small');
   p.textContent = title;
   p.lang = i18n.textLanguage(title);
+  if (file) { const b = document.createElement('b'); b.textContent = t('mySongs') + ' '; s.append(b); li.append(Object.assign(symbol('fa-music'), { className: 'fa-solid fa-music cover' })); }
   if (official) { const b = document.createElement('b'); b.textContent = t('officialMv') + ' '; s.append(b); }
   s.append(detail);
   div.append(p, s);
@@ -249,7 +251,6 @@ async function add(song, b) {
 $('find').addEventListener('submit', async (e) => {
   e.preventDefault();
   const query = $('query').value.trim();
-  if (!query) return;
   $('query').blur();
   if (/^https?:\/\//i.test(query)) { await add({ link: query }); return; }
   $('go').disabled = true;
@@ -257,8 +258,8 @@ $('find').addEventListener('submit', async (e) => {
     const { songs, error } = await call('search', { query });
     $('results').replaceChildren(...songs.map((s) => row(s.title, [s.channel, s.duration].filter(Boolean).join(' · '), s.official,
       [
-        button(t('addSong'), (ev) => add({ id: s.id, title: s.title, channel: s.channel }, ev.target), true),
-        button(t('playNext'), (ev) => add({ id: s.id, title: s.title, channel: s.channel, first: true }, ev.target))], s.id)));
+        button(t('addSong'), (ev) => add({ id: s.id, file: s.file, title: s.title, channel: s.channel }, ev.target), true),
+        button(t('playNext'), (ev) => add({ id: s.id, file: s.file, title: s.title, channel: s.channel, first: true }, ev.target))], s.id, s.file)));
     if (error) say(t('searchFailed')); else if (!songs.length) say(t('noResults'));
   } catch { say(t('offline')); }
   $('go').disabled = false;

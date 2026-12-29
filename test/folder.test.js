@@ -33,3 +33,19 @@ test('advertisements come from the Ads folder and are served in parts', async ()
   assert.strictEqual(serveAd(dir, '店 1.mp4', 'bytes=50-').status, 416);
   assert.strictEqual(serveAd(dir, '../marquee.txt').status, 404);
 });
+
+test('own songs are found by any words of their path and served', async () => {
+  const { findSongs, isSong, songLyrics, songPage } = require('../src/main/library.js');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ktv-'));
+  assert.deepStrictEqual(findSongs(dir), []);
+  prepareFolder(dir);
+  fs.mkdirSync(path.join(dir, 'Songs', '周杰倫'));
+  for (const f of ['周杰倫/晴天 & <b>.mp3', 'Hello.MP4', 'cover.jpg', '.x.mp3']) fs.writeFileSync(path.join(dir, 'Songs', f), 'x');
+  fs.writeFileSync(path.join(dir, 'Songs', 'Hello.lrc'), '\uFEFF[00:01.00]hi');
+  assert.deepStrictEqual(findSongs(dir).map((s) => s.title).sort(), ['Hello', '晴天 & <b>']);
+  assert.deepStrictEqual(findSongs(dir, '晴天 周杰倫').map((s) => s.file), ['周杰倫/晴天 & <b>.mp3']);
+  assert.deepStrictEqual(findSongs(dir, 'hELLO nothing'), []);
+  assert.ok(isSong(dir, 'Hello.MP4') && !isSong(dir, '../marquee.txt') && !isSong(dir, 'cover.jpg'));
+  assert.strictEqual(songLyrics(dir, 'Hello.MP4'), '[00:01.00]hi');
+  assert.ok(!songPage('周杰倫/晴天 & <b>.mp3').includes('<b>'));
+});
