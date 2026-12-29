@@ -103,6 +103,7 @@ function render() {
   const language = changed('language', state.language);
   if (language) renderText();
   document.body.classList.toggle('theater', state.theater);
+  document.body.classList.toggle('bare', !state.controls);
   document.body.classList.toggle('idle', !current && !state.applause);
   document.body.classList.toggle('finding', panel === 'songs');
   for (const id of ['songs', 'sound', 'lyrics', 'settings', 'about']) $(id).hidden = panel !== id;
@@ -144,7 +145,9 @@ function render() {
     if (el.type === 'checkbox') el.checked = s[name];
     else el.value = name === 'vocals' ? 1 - s.vocalRemoval : s[name];
   }
-  $('warmupCount').textContent = s.warmup.length ? t('fileCount', { n: s.warmup.length }) : '';
+  $('warmupCount').textContent = t('fileCount', { n: state.folder.warmup.length });
+  $('folderPath').textContent = state.folder.path;
+  if (document.activeElement !== $('marqueeText')) $('marqueeText').value = state.folder.marquee;
 
   if (changed('queue', queue) || language) renderQueue(queue);
   if (changed('results', state.results) || language) renderResults(state.results);
@@ -160,7 +163,7 @@ function render() {
   $('clap').hidden = !state.applause;
   $('clapTitle').textContent = state.applause?.title || '';
   if (changed('applause', Boolean(state.applause)) && state.applause) clapNow();
-  renderWarmup(!current && !state.applause ? s.warmup : [], s.volume);
+  renderWarmup(!current && !state.applause ? state.folder.warmup : [], s.volume);
   mic.set(s);
   if (mic.live && mic.live.input !== s.input) restartMic();
 }
@@ -204,7 +207,7 @@ const marquee = {
     const next = state?.current && state.queue[0];
     // Full screen has no QR code, so the address runs here instead.
     const address = state?.theater && state.qr?.url.replace('http://', '');
-    const lines = [address && t('visit', { address }), next && t('nextSong', { title: next.title }), state?.settings.marquee.trim()].filter(Boolean);
+    const lines = [address && t('visit', { address }), next && t('nextSong', { title: next.title }), ...(state?.folder.marquee || '').split('\n').map((line) => line.trim())].filter(Boolean);
     return lines.length ? lines[this.turn++ % lines.length] : '';
   },
 
@@ -261,6 +264,7 @@ $('seek').addEventListener('change', (e) => { seeking = false; ktv.command('seek
 $('lyricsEarlier').addEventListener('click', () => ktv.command('lyrics', { shift: -0.5 }));
 $('lyricsLater').addEventListener('click', () => ktv.command('lyrics', { shift: 0.5 }));
 $('lyricsSave').addEventListener('click', () => ktv.command('lyrics', { text: $('lyricsText').value }));
+$('marqueeText').addEventListener('input', (e) => ktv.command('marquee', e.target.value));
 $('splash').addEventListener('click', () => $('splash').remove());
 $('splash').addEventListener('animationend', (e) => { if (e.animationName === 'leave') $('splash').remove(); });
 $('splash').querySelector('b').textContent = t('appName');

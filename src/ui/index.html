@@ -57,8 +57,8 @@
     <section id="settings" class="panel" hidden>
       <h2 data-t="settings"></h2>
       <label class="wide"><span data-t="language"></span><select data-set="language"></select></label>
-      <label class="wide"><span data-t="marquee"></span><input type="text" data-set="marquee" maxlength="300"></label>
-      <div class="wide"><span data-t="warmup"></span><div class="row"><button data-do="warmup" data-t="choose"></button><button data-do="clearWarmup" data-t="clear"></button><span id="warmupCount"></span></div></div>
+      <label class="wide"><span data-t="marquee"></span><textarea id="marqueeText" rows="4" data-hint="onePerLine"></textarea></label>
+      <div class="wide"><span data-t="warmup"></span><div class="row"><button data-do="folder"><i class="fa-solid fa-folder-open"></i><span data-t="openFolder"></span></button><span id="warmupCount"></span></div><small data-t="folderHint"></small><small id="folderPath"></small></div>
       <label class="check"><input type="checkbox" data-set="autoApplause"><span data-t="autoApplause"></span></label>
       <h2 data-t="colors"></h2>
       <div id="presets" class="row"></div>

@@ -3,7 +3,7 @@
 // measures the sound that actually leaves the stage view. Needs ffmpeg.
 //   KTV_NO_AI=1  checks sound, queue, pitch and phone requests with plain tones
 //   otherwise    checks that the AI separation takes over; SONG=<file> uses real music
-const { app, session } = require('electron');
+const { app, screen, session } = require('electron');
 const assert = require('node:assert');
 const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
@@ -12,6 +12,9 @@ const path = require('node:path');
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ktv-smoke-'));
 app.setPath('userData', tmp);
+app.setPath('videos', tmp);
+fs.mkdirSync(path.join(tmp, 'KTV'));
+fs.writeFileSync(path.join(tmp, 'KTV', 'marquee.txt'), '\uFEFF歡迎光臨\r\n\r\n今晚八折\n');
 const ktv = require('../src/main/main.js');
 const clip = path.join(tmp, 'clip.webm');
 // Centre 1000 Hz = vocal, left 2500 Hz and right 3700 Hz = band.
@@ -26,7 +29,7 @@ app.commandLine.appendSwitch('use-fake-device-for-media-stream');
 app.commandLine.appendSwitch('use-file-for-fake-audio-capture', voice);
 // A queue left over from last time must be startable.
 fs.writeFileSync(path.join(tmp, 'ktv.json'), JSON.stringify({
-  queue: [{ id: 'aaaaaaaaaaa', title: 'Saved', channel: 'Someone' }], settings: { vocalRemoval: 0, language: 'zh-TW', marquee: '歡迎光臨' },
+  queue: [{ id: 'aaaaaaaaaaa', title: 'Saved', channel: 'Someone' }], settings: { vocalRemoval: 0, language: 'zh-TW' },
 }));
 
 const watch = (url) => `<title>Song ${url.searchParams.get('v')} - YouTube</title>
@@ -80,6 +83,15 @@ app.whenReady().then(async () => {
   await until('QR code', () => state().qr);
   await shot('idle.png');
   assert.strictEqual(state().playlist.current, null);
+  const running = () => ui("document.getElementById('marquee').textContent");
+  await until('first line', async () => (await running()) === '歡迎光臨', 5000);
+  if (process.env.KTV_NO_AI) {
+    // Files dropped into the folder show up by themselves.
+    execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'mandelbrot=s=640x360', '-frames:v', '1', path.join(tmp, 'KTV', 'warm.png')]);
+    await until('warm-up picture', () => ui("document.querySelector('#warm img')?.naturalWidth === 640"), 6000);
+    await until('second line', async () => (await running()) === '今晚八折', 15000);
+    await shot('warm.png');
+  }
 
   if (!process.env.KTV_NO_AI) {
     await until('model loaded', () => state().aiReady, 30000);
@@ -177,17 +189,27 @@ app.whenReady().then(async () => {
   await wait(500);
   await shot('applause.png');
   await until('then the next song', () => state().playlist.current?.id === 'bbbbbbbbbbb' && state().playback.time > 0.5, 20000);
+  let cursor = { x: 5, y: 5 };
+  screen.getCursorScreenPoint = () => cursor;
   await click('#theater');
   await click('[data-do=cheer]');
+  await until('applause sound', () => ui('cheer.sound.currentTime > 0.2 && !cheer.sound.error'), 3000);
   await wait(900);
   assert.ok(state().theater);
   assert.strictEqual(await ui("[...document.querySelectorAll('.qr')].filter((el) => el.offsetParent).length"), 0, 'no QR code in full screen');
   await until('address in the marquee', async () => (await ui("document.getElementById('marquee').textContent")).includes(state().qr.url.slice(7)), 30000);
   await wait(4000);
+  assert.ok(!state().controls && !state().showQueue);
+  const full = stage.getBounds(), [w] = win.getContentSize();
+  assert.ok(full.x === 0 && full.width === w, 'the video spans the whole width');
   await shot('theater.png');
+  cursor = { x: 300, y: 300 };
+  await until('controls back when the mouse moves', () => state().controls, 2000);
+  await wait(300);
+  await shot('controls.png');
   await click('#theater');
   await wait(400);
-  assert.ok(!state().theater);
+  assert.ok(!state().theater && state().showQueue, 'the queue returns');
   console.log('app smoke test passed');
   app.exit(0);
 }).catch((e) => { console.error(e?.stack || e, JSON.stringify(ktv.state(), (k, v) => (k === 'qr' ? undefined : v)).slice(0, 1500)); app.exit(1); });

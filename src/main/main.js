@@ -1,6 +1,6 @@
 'use strict';
 const {
-  app, BrowserWindow, WebContentsView, MessageChannelMain, dialog, ipcMain, session, protocol, shell, systemPreferences, Menu, utilityProcess,
+  app, BrowserWindow, WebContentsView, MessageChannelMain, ipcMain, session, protocol, screen, shell, systemPreferences, Menu, utilityProcess,
 } = require('electron');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -11,6 +11,7 @@ const { Playlist } = require('./playlist.js');
 const { startRemote } = require('./remote.js');
 const { LANGUAGES, pickLanguage, translate } = require('../i18n.js');
 const { findLyrics, parseLrc } = require('./lyrics.js');
+const { prepareFolder, readFolder, writeMarquee } = require('./folder.js');
 const { Aligner } = require('./align.js');
 const { PRESETS, isColor } = require('../theme.js');
 
@@ -19,7 +20,7 @@ const APPLAUSE_MS = 6000;
 const DEFAULTS = {
   vocalRemoval: 1, channel: 'stereo', key: 0, tempo: 1, volume: 1, bass: 0, mid: 0, treble: 0,
   micVolume: 1, micBass: 0, micTreble: 0, echo: 0.25, echoTime: 0.24, reverb: 0.35,
-  input: '', output: '', language: 'auto', marquee: '', warmup: [], autoApplause: true, showLyrics: true,
+  input: '', output: '', language: 'auto', autoApplause: true, showLyrics: true,
   accent: PRESETS[0][0], background: PRESETS[0][1],
 };
 const RANGES = {
@@ -39,6 +40,10 @@ const PANELS = ['songs', 'sound', 'lyrics', 'settings', 'about'];
 let panel = null;     // null or one of PANELS
 let showQueue = true;
 let theater = false;
+let controls = true;     // false while full screen hides everything but the video
+let pointer = { x: 0, y: 0 };
+let touched = 0;         // when the mouse or keyboard was last used
+let queueWasOpen = true; // restored on leaving full screen
 let slot = { x: 0, y: 0, width: 0, height: 0 };
 let playback = {};
 let notice = '';
@@ -50,6 +55,9 @@ let qr = null;        // { url, image }
 let lyrics = null;    // { uid, text, lines, offset } for the current song
 let ownLyrics = {};   // song id or url -> { text, offset } entered or adjusted by the user
 
+let folder = { warmup: [], marquee: '' };
+
+const folderPath = () => path.join(app.getPath('videos'), 'KTV');
 const storePath = () => path.join(app.getPath('userData'), 'ktv.json');
 const language = () => (settings.language === 'auto' ? pickLanguage(app.getPreferredSystemLanguages()) : settings.language);
 const t = (key, values) => translate(language(), key, values);
@@ -60,10 +68,18 @@ function load() {
   playlist = new Playlist(data.queue);
   settings = { ...DEFAULTS };
   applySettings(data.settings || {});
-  if (Array.isArray(data.settings?.warmup)) settings.warmup = data.settings.warmup.filter((f) => typeof f === 'string' && fs.existsSync(f));
+  try { prepareFolder(folderPath(), String(data.settings?.marquee || '')); } catch (e) { console.error('Could not create the folder:', e.message); }
+  folder = readFolder(folderPath());
   settings.key = 0;
   settings.tempo = 1;
   if (data.lyrics && typeof data.lyrics === 'object') ownLyrics = data.lyrics;
+}
+
+function refreshFolder() {
+  const now = readFolder(folderPath());
+  if (JSON.stringify(now) === JSON.stringify(folder)) return;
+  folder = now;
+  publish();
 }
 
 function save() {
@@ -82,16 +98,16 @@ function applySettings(patch) {
   for (const name of ['autoApplause', 'showLyrics']) if (typeof patch[name] === 'boolean') settings[name] = patch[name];
   if (patch.language === 'auto' || Object.hasOwn(LANGUAGES, patch.language)) settings.language = patch.language;
   for (const name of ['accent', 'background']) if (isColor(patch[name])) settings[name] = patch[name];
-  for (const name of ['input', 'output', 'marquee']) if (typeof patch[name] === 'string') settings[name] = patch[name].slice(0, 300);
+  for (const name of ['input', 'output']) if (typeof patch[name] === 'string') settings[name] = patch[name].slice(0, 300);
 }
 
 function publish() {
   if (!win || win.isDestroyed()) return;
   win.webContents.send('state', {
-    current: playlist.current, queue: playlist.queue, playback, panel, showQueue, theater, notice, results, applause, qr,
+    current: playlist.current, queue: playlist.queue, playback, panel, showQueue, theater, controls, notice, results, applause, qr,
     lyrics: lyrics && { text: lyrics.text, offset: lyrics.offset, busy: lyrics.busy },
     language: language(),
-    settings: { ...settings, warmup: settings.warmup.map((f) => pathToFileURL(f).href) },
+    settings, folder: { ...folder, path: folderPath() },
   });
   if (!saveTimer) saveTimer = setTimeout(save, 500);
 }
@@ -106,7 +122,7 @@ function layout() {
 function sendStageSettings() {
   stage.webContents.send('stage:command', 'settings', {
     ...settings, uid: playlist.current?.uid, lyrics: settings.showLyrics && lyrics ? { lines: lyrics.lines, offset: lyrics.offset } : null,
-    text: { preparing: t('preparing'), applause: t('applauseBanner') },
+    text: { preparing: t('preparing'), applause: t('applauseBanner') }, hideCursor: !controls,
   });
 }
 
@@ -130,9 +146,22 @@ async function loadLyrics(song, duration) {
   if (playlist.current === song && lyrics?.busy) setLyrics(song, text, lyrics.offset);
 }
 
+// In full screen the video has the screen to itself until someone reaches for the mouse.
+function updateControls() {
+  const at = screen.getCursorScreenPoint();
+  if (Math.abs(at.x - pointer.x) + Math.abs(at.y - pointer.y) > 3) { pointer = at; touched = Date.now(); }
+  const show = !theater || !playlist.current || Boolean(panel) || Date.now() - touched < 3000;
+  if (show === controls) return;
+  controls = show;
+  sendStageSettings();
+  publish();
+}
+
 function setTheater(on) {
+  if (on && !theater) { queueWasOpen = showQueue; showQueue = false; panel = null; }
+  if (!on && theater) showQueue = queueWasOpen;
   theater = on;
-  if (on && panel !== 'songs') panel = null;
+  touched = Date.now();
   win.setTitle(t('appName'));
   win.setFullScreen(on);
   publish();
@@ -235,12 +264,9 @@ const commands = {
     stageCommand('cheer');
   },
   theater() { setTheater(!theater); },
-  async warmup() {
-    const { canceled, filePaths } = await dialog.showOpenDialog(win, {
-      properties: ['openFile', 'multiSelections'],
-      filters: [{ name: t('warmup'), extensions: ['mp4', 'm4v', 'mov', 'webm', 'jpg', 'jpeg', 'png', 'gif', 'webp'] }],
-    });
-    if (!canceled) { settings.warmup = filePaths; publish(); }
+  folder() {
+    try { prepareFolder(folderPath()); } catch { /* shown as an empty folder */ }
+    shell.openPath(folderPath());
   },
   lyrics(patch) {
     const song = playlist.current;
@@ -255,7 +281,11 @@ const commands = {
   kkbox() {
     if (playlist.current) shell.openExternal(`https://www.kkbox.com/tw/tc/search?q=${encodeURIComponent(playlist.current.title)}`);
   },
-  clearWarmup() { settings.warmup = []; },
+  marquee(text) {
+    if (typeof text !== 'string') return;
+    try { writeMarquee(folderPath(), text.slice(0, 20000)); } catch (e) { console.error('Could not save the messages:', e.message); }
+    refreshFolder();
+  },
 };
 
 const PHONE_COMMANDS = ['next', 'replay', 'toggle', 'cheer', 'jump', 'bump', 'remove'];
@@ -342,10 +372,12 @@ function createWindow() {
   for (const wc of [win.webContents, stage.webContents]) {
     wc.on('before-input-event', (e, input) => {
       if (input.type === 'keyDown' && input.key === 'Escape' && theater) { e.preventDefault(); setTheater(false); }
+      touched = Date.now();
     });
   }
   win.on('leave-full-screen', () => { if (theater) setTheater(false); });
-  win.on('closed', () => { stage.webContents.close(); win = null; });
+  const watching = setInterval(updateControls, 150);
+  win.on('closed', () => { clearInterval(watching); stage.webContents.close(); win = null; });
   layout();
   win.loadFile(path.join(SRC, 'ui/index.html'));
 }
@@ -433,6 +465,7 @@ else {
       { role: 'editMenu' }, { role: 'windowMenu' },
     ]));
     createWindow();
+    setInterval(refreshFolder, 2000);
     startAi();
     try {
       remote = await startRemote(phoneApi);
@@ -446,5 +479,5 @@ else {
 
 module.exports = {
   views: () => ({ win, stage }),
-  state: () => ({ playlist, settings, playback, panel, theater, results, applause, aiReady, qr }),
+  state: () => ({ playlist, settings, folder, playback, panel, showQueue, theater, controls, results, applause, aiReady, qr }),
 };

@@ -1,7 +1,7 @@
 {
   "name": "ktv",
   "productName": "KTV",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "private": true,
   "description": "Turn YouTube videos into a karaoke room on macOS",
   "main": "src/main/main.js",

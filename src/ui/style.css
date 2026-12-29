@@ -38,6 +38,7 @@ main { min-height: 0; display: flex; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 #presets button { width: 44px; height: 44px; padding: 0; border: 2px solid var(--line); border-radius: 50%; }
 #presets button[aria-pressed=true] { border-color: var(--text); }
+#settings small { color: var(--dim); overflow-wrap: anywhere; } #folderPath { user-select: text; }
 #presets { margin-bottom: 10px; }
 #about h2 { font-size: 22px; } #about h3 { font-size: 15px; margin: 16px 0 4px; } #about p { color: var(--dim); user-select: text; }
 
@@ -100,6 +101,10 @@ footer { display: grid; gap: 10px; padding: 10px 16px 12px; background: var(--pa
 .step span { color: var(--dim); font-size: 12px; }
 
 body.theater .qr, body.idle .qr.small { display: none; }
+body.bare footer { display: none; }
+body.bare { cursor: none; }
+body.theater #pitch { height: 72px; }
+body.theater #lane { height: 71px; }
 body.theater header { display: none; }
 body.theater.finding header { display: block; padding-left: 16px; }
 

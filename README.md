@@ -13,7 +13,7 @@ vocal separation. Songs stream inside the app; nothing is downloaded.
 - **Intonation**: your note against the original melody, with a "now" line and about three seconds of preview
 - **Countdown dots** before the singing starts
 - **Sound**: key, speed, equalizer, microphone tone, echo and reverb, and a choice of microphone and headphones
-- **Show**: full screen, warm-up videos or pictures, applause, scrolling messages, custom colours
+- **Show**: full screen, warm-up videos or pictures, applause, scrolling messages, custom colours. Put your own media and `marquee.txt` (one message per line) in `Movies/KTV`
 - **Ten languages**, following the system language
 
 ## Install
@@ -66,6 +66,9 @@ For personal study, teaching and research only. The app is not affiliated with Y
 KKBOX, LRCLIB or any record company. You are responsible for copyright, for the terms of the
 sites you use, and for all consequences of misuse. Provided as is, without warranty. The full
 text is on the app's About page.
+
+The applause combines CC0 recordings from Freesound: 138114 by snakebarney, 149465 by Clagnut
+and 221568 by AlaskaRobotics.
 
 Third-party components: Electron, ONNX Runtime and Spleeter (MIT), Font Awesome Free (icons
 CC BY 4.0, fonts SIL OFL 1.1, code MIT), qrcode (MIT).
