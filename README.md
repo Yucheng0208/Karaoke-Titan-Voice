@@ -1,18 +1,20 @@
 # KTV
 
-A macOS app that turns YouTube videos into a karaoke room. Videos stream from
-YouTube inside the app; nothing is downloaded, and ads play as usual.
+A macOS app that turns YouTube videos into a karaoke room. It is a self-made project for
+teaching and as an open-source example of combining web video, real-time audio and AI
+vocal separation. Songs stream inside the app; nothing is downloaded.
 
 ## Features
 
-- Search YouTube or paste a link; clicking a result queues the song while the current one keeps playing
-- Song queue: play next, remove, skip, restart; the queue is kept between launches
-- Vocals: original, guide vocal, or instrumental (real-time vocal removal)
-- Left / right channel pick, for karaoke videos with the vocal on one side
-- Key ±12 semitones and speed 50–150%, reset for each song
-- Microphone with echo and reverb
-- Live intonation strip while the microphone is on: your note, and whether it is in tune, high or low
-- Full-screen stage (Esc to leave)
+- **Songs**: search inside the app with official music videos first, or paste a link. Links to other sites open as a page, with the same effects where the site allows it.
+- **Phone requests**: scan the QR code on the same Wi-Fi to search, queue and skip. The name and song scroll across the screen.
+- **AI vocal removal** in real time, with original, guide and karaoke modes or any amount in between
+- **Lyrics** from [LRCLIB](https://lrclib.net), lined up automatically with the singing; you can paste your own or shift them
+- **Intonation**: your note against the original melody, with a "now" line and about three seconds of preview
+- **Countdown dots** before the singing starts
+- **Sound**: key, speed, equalizer, microphone tone, echo and reverb, and a choice of microphone and headphones
+- **Show**: full screen, warm-up videos or pictures, applause, scrolling messages, custom colours
+- **Ten languages**, following the system language
 
 ## Install
 
@@ -20,26 +22,50 @@ YouTube inside the app; nothing is downloaded, and ads play as usual.
 2. Open it and drag KTV to Applications.
 3. The app is not notarized by Apple, so macOS blocks the first launch. Allow it under
    System Settings > Privacy & Security > Open Anyway.
+4. Allow the microphone and incoming network connections (for phones) when asked.
 
-Use headphones, or keep the microphone away from the speakers, to avoid feedback.
+Use headphones, or the microphone will pick up the music.
+
+## How it works
+
+The page plays the song normally. Its sound is routed through an AudioWorklet that plays it
+4.5 seconds late, which gives the [Spleeter](https://github.com/deezer/spleeter) model, run with
+ONNX Runtime in a separate process, time to separate the vocal. The picture is held back by the
+same amount. The early look at the vocal also drives the melody preview, the countdown and the
+lyrics alignment. If the model cannot keep up, centre cancellation takes over.
+
+| Path | Purpose |
+|---|---|
+| `src/main` | App logic: queue, search, lyrics, phone server |
+| `src/preload/stage.js` | Runs in the song's page: sound routing, delayed picture, overlay |
+| `src/dsp` | AudioWorklet: delay, vocal mix, key change, pitch detection |
+| `src/ai` | Streaming vocal separation |
+| `src/ui`, `src/remote` | App interface and phone page |
 
 ## Limits
 
-- Vocal removal cancels sound panned to the centre. It works best on studio stereo mixes;
-  mono videos lose most of the music, and vocal reverb or wide harmonies remain audible.
-  Searching for an instrumental version gives the best result.
-- The reference melody is estimated from the video's centre channel. When none is clear, as in most
-  instrumental videos, your note is compared with the nearest semitone instead. A lead instrument
-  in the centre can be mistaken for the vocal. Octaves are ignored. Use headphones, or the
-  microphone will pick up the music.
-- The app depends on the layout of YouTube's watch page, which may change.
+- After starting or jumping in a song there is a 4.5 second wait.
+- Backing vocals and strong vocal reverb may remain.
+- The app depends on the layout of YouTube's pages, which may change.
+- Instrumental versions have no vocal, so there is no melody preview, countdown or automatic lyrics alignment.
 
 ## Development
 
 ```bash
 npm install
-npm start          # run the app
-npm test           # DSP and queue tests
-npm run test:app   # end-to-end test against a stand-in page (needs ffmpeg)
-npm run dist       # build the dmg files (macOS only)
+npm start                      # downloads the models (35 MB) once, then runs the app
+npm test                       # DSP, separation, lyrics, queue and phone server tests
+KTV_NO_AI=1 npm run test:app   # end-to-end test against a stand-in page (needs ffmpeg)
+npm run test:app               # end-to-end test of the AI separation
+npm run dist                   # builds the dmg files (macOS only)
 ```
+
+## Disclaimer
+
+For personal study, teaching and research only. The app is not affiliated with YouTube, Google,
+KKBOX, LRCLIB or any record company. You are responsible for copyright, for the terms of the
+sites you use, and for all consequences of misuse. Provided as is, without warranty. The full
+text is on the app's About page.
+
+Third-party components: Electron, ONNX Runtime and Spleeter (MIT), Font Awesome Free (icons
+CC BY 4.0, fonts SIL OFL 1.1, code MIT), qrcode (MIT).

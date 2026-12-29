@@ -1,6 +1,8 @@
 'use strict';
 // End-to-end check: runs the real app against a stand-in for youtube.com and
 // measures the sound that actually leaves the stage view. Needs ffmpeg.
+//   KTV_NO_AI=1  checks sound, queue, pitch and phone requests with plain tones
+//   otherwise    checks that the AI separation takes over; SONG=<file> uses real music
 const { app, session } = require('electron');
 const assert = require('node:assert');
 const { execFileSync } = require('node:child_process');
@@ -13,42 +15,51 @@ app.setPath('userData', tmp);
 const ktv = require('../src/main/main.js');
 const clip = path.join(tmp, 'clip.webm');
 // Centre 1000 Hz = vocal, left 2500 Hz and right 3700 Hz = band.
-execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'testsrc=s=640x360:r=15:d=40', '-f', 'lavfi', '-i',
-  'aevalsrc=0.2*sin(2*PI*1000*t)+0.2*sin(2*PI*2500*t)|0.2*sin(2*PI*1000*t)+0.2*sin(2*PI*3700*t):s=48000:d=40',
-  '-c:v', 'libvpx', '-deadline', 'realtime', '-c:a', 'libopus', '-b:a', '192k', clip]);
-
-// The "singer" holds 500 Hz: an octave below the clip's vocal, so in tune.
+const sound = process.env.SONG ? ['-t', '26', '-i', process.env.SONG] : ['-f', 'lavfi', '-i',
+  'aevalsrc=0.2*sin(2*PI*1000*t)+0.2*sin(2*PI*2500*t)|0.2*sin(2*PI*1000*t)+0.2*sin(2*PI*3700*t):s=48000:d=40'];
+execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'testsrc=s=640x360:r=30:d=40', ...sound,
+  '-map', '0:v', '-map', '1:a', '-shortest', '-c:v', 'libvpx', '-deadline', 'realtime', '-cpu-used', '8', '-c:a', 'libopus', '-b:a', '192k', clip]);
+// The "singer" holds 500 Hz: an octave below the clip's vocal.
 const voice = path.join(tmp, 'voice.wav');
 execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'aevalsrc=0.3*sin(2*PI*500*t):s=48000:d=20', voice]);
 app.commandLine.appendSwitch('use-fake-device-for-media-stream');
 app.commandLine.appendSwitch('use-file-for-fake-audio-capture', voice);
 // A queue left over from last time must be startable.
-fs.writeFileSync(path.join(tmp, 'ktv.json'), JSON.stringify({ queue: [{ id: 'aaaaaaaaaaa', title: 'Saved' }] }));
+fs.writeFileSync(path.join(tmp, 'ktv.json'), JSON.stringify({
+  queue: [{ id: 'aaaaaaaaaaa', title: 'Saved', channel: 'Someone' }], settings: { vocalRemoval: 0, language: 'zh-TW', marquee: '歡迎光臨' },
+}));
 
-const page = (url) => (url.pathname === '/watch'
-  ? `<title>Song ${url.searchParams.get('v')} - YouTube</title><div id="masthead-container">MASTHEAD</div>
-     <div id="movie_player"><div class="html5-video-container"><video autoplay style="width:320px;height:180px"></video></div></div>
-     <script nonce="t">fetch('/clip.webm').then(r=>r.blob()).then(b=>{document.querySelector('video').src=URL.createObjectURL(b)})</script>`
-  : `<title>results</title><ytd-video-renderer><a id="video-title" title="Result Song" href="/watch?v=ccccccccccc&pp=x">Result Song</a></ytd-video-renderer>`);
+const watch = (url) => `<title>Song ${url.searchParams.get('v')} - YouTube</title>
+  <div id="movie_player"><video autoplay style="width:320px;height:180px"></video><button style="position:fixed;bottom:0">YT-CONTROL</button></div>
+  <script nonce="t">fetch('/clip.webm').then(r=>r.blob()).then(b=>{document.querySelector('video').src=URL.createObjectURL(b)})</script>`;
+const video = (videoId, title, badge) => ({ videoRenderer: { videoId, title: { runs: [{ text: title }] }, ownerText: { runs: [{ text: '頻道' }] }, lengthText: { simpleText: '4:00' }, ...(badge ? { ownerBadges: [{ x: 'BADGE_STYLE_TYPE_VERIFIED_ARTIST' }] } : {}) } });
+const results = `<script>var ytInitialData = ${JSON.stringify([video('ddddddddddd', '測試歌 翻唱'), video('ccccccccccc', '測試歌 Official Music Video', true)])};</script>`;
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 async function until(what, fn, ms = 15000) {
-  for (const end = Date.now() + ms; Date.now() < end; await wait(100)) if (await fn()) return;
+  for (const end = Date.now() + ms; Date.now() < end; await wait(50)) if (await fn()) return;
   throw new Error(`timed out: ${what}`);
 }
 
 app.whenReady().then(async () => {
-  const yt = session.fromPartition('persist:youtube');
-  yt.protocol.handle('https', (req) => {
+  session.fromPartition('persist:youtube').protocol.handle('https', (req) => {
     const url = new URL(req.url);
     if (url.pathname === '/clip.webm') return new Response(fs.readFileSync(clip), { headers: { 'content-type': 'video/webm' } });
-    return new Response(`<!DOCTYPE html>${page(url)}`, { headers: {
+    if (url.pathname === '/oembed') return Response.json({ title: 'Looked up' });
+    return new Response(`<!DOCTYPE html>${url.pathname === '/watch' ? watch(url) : results}`, { headers: {
       'content-type': 'text/html',
       'content-security-policy': "script-src 'nonce-t'; worker-src 'self'; connect-src 'self'; require-trusted-types-for 'script'",
     } });
   });
+  let lyricLookups = 0;
+  session.defaultSession.protocol.handle('https', (req) => {
+    if (new URL(req.url).hostname !== 'lrclib.net') return new Response(null, { status: 404 });
+    lyricLookups++;
+    return Response.json([{ duration: 41, syncedLyrics: '[00:01.00]第一句歌詞\n[00:09.00]第二句歌詞\n[00:30.00]第三句歌詞' }]);
+  });
   await until('window', () => ktv.views().win && !ktv.views().win.webContents.isLoading());
-  const { win, stage, search } = ktv.views();
+  const { win, stage } = ktv.views();
+  for (const wc of [win.webContents, stage.webContents]) wc.on('console-message', (e) => { if (e.level === 'error') console.log('page:', e.message); });
   const ui = async (code) => {
     const r = await win.webContents.executeJavaScript(`(async()=>{try{return{ok:await (()=>{${/^[(\w]/.test(code) && !code.includes(';') ? 'return ' + code : code}})()}}catch(e){return{error:String(e)}}})()`, true);
     if (r.error) throw new Error(`${r.error} in: ${code}`);
@@ -56,36 +67,53 @@ app.whenReady().then(async () => {
   };
   const click = (sel) => ui(`document.querySelector(${JSON.stringify(sel)}).click()`);
   const submit = (text) => ui(`document.getElementById('query').value=${JSON.stringify(text)};document.getElementById('find').requestSubmit()`);
-  const shots = process.env.SHOTS;
-  const shot = async (name) => { if (shots) fs.writeFileSync(path.join(shots, name), (await win.webContents.capturePage()).toPNG()); };
+  const shot = async (name) => {
+    if (process.env.SHOTS) execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'x11grab', '-i', process.env.DISPLAY, '-frames:v', '1', path.join(process.env.SHOTS, name)]);
+  };
+  const { state } = ktv;
+  win.setPosition(0, 0);
 
-  await wait(500);
+  await wait(900);
+  await shot('splash.png');
+  await wait(2200);
+  assert.strictEqual(win.getTitle(), '歌神上聲');
+  await until('QR code', () => state().qr);
   await shot('idle.png');
-  assert.strictEqual(ktv.state().playlist.current, null);
-  await click('#toggle');
-  await until('song playing with effects', () => ktv.state().playback.effects === 'on' && ktv.state().playback.time > 0.5);
-  assert.strictEqual(ktv.state().playlist.current.title, 'Song aaaaaaaaaaa');
-  const box = await stage.webContents.executeJavaScript('(()=>{const r=document.querySelector("video").getBoundingClientRect();return [r.width-innerWidth,r.height-innerHeight,getComputedStyle(document.querySelector("#masthead-container")).display]})()');
-  assert.deepStrictEqual(box, [0, 0, 'none'], 'player fills the stage');
+  assert.strictEqual(state().playlist.current, null);
 
-  // The microphone goes through the app's own permission rule.
+  if (!process.env.KTV_NO_AI) {
+    await until('model loaded', () => state().aiReady, 30000);
+    await ui('settings({vocalRemoval:1})');
+    await click('#toggle');
+    await until('AI separation in use', () => state().playback.ai, 20000);
+    console.log(`AI took over ${state().playback.time.toFixed(1)} s into the song`);
+    if (process.env.SHOTS) {
+      await click('#mic');
+      for (let i = 0; i < 12; i++) { await wait(1200); await shot(`ai${String(i).padStart(2, '0')}.png`); }
+    }
+    let basic = 0;
+    for (let i = 0; i < 20; i++) { await wait(200); if (!state().playback.ai && state().playback.effects === 'on') basic++; }
+    assert.ok(basic <= 2, `fell back to basic removal ${basic} of 20 times`);
+    console.log('AI smoke test passed');
+    return app.exit(0);
+  }
+
+  await click('#toggle');
+  await until('song playing with effects', () => state().playback.effects === 'on' && state().playback.time > 0.5);
+  assert.strictEqual(state().playlist.current.title, 'Song aaaaaaaaaaa');
+  assert.strictEqual(lyricLookups, 1);
+  const { x, y, width, height } = stage.getBounds();
+  const hit = await stage.webContents.executeJavaScript(`document.elementFromPoint(20, innerHeight - 8).tagName`);
+  assert.strictEqual(hit, 'DIV', 'the page controls are covered');
+  assert.ok(width > 600 && height > 300, `${x},${y} ${width}x${height}`);
+
   await click('#mic');
   await until('microphone', () => ui("mic.live?.ctx.state === 'running'"));
-  const verdict = () => ui("document.getElementById('verdict').dataset.verdict + document.getElementById('note').textContent + document.getElementById('against').textContent");
-  await until('in tune with the song', async () => /^goodB4.*B5/.test(await verdict()));
-  await ui('settings({key:3})');
-  await until('too low after key +3', async () => /^lowB4.*D6/.test(await verdict()));
-  await ui('settings({key:0})');
-  await wait(2500);
-  await shot('mic.png');
-  await ui('ktv.command("theater")');
-  await wait(1000);
-  await shot('theater.png');
-  const { height } = stage.getBounds();
-  assert.ok(win.getContentSize()[1] - height > 90, 'pitch strip stays visible in full screen');
-  await ui('ktv.command("theater")');
-  await wait(500);
+  await until('note shown', async () => /^B4/.test(await ui("document.getElementById('note').textContent")));
+  assert.match(await ui("document.getElementById('verdict').textContent"), /準/);
+  await shot('playing.png');
   await click('#mic');
+
   // Record the stage's sound (test only).
   session.defaultSession.setPermissionRequestHandler((_wc, _name, done) => done(true));
   session.defaultSession.setDisplayMediaRequestHandler((_req, done) => done({ video: stage.webContents.mainFrame, audio: stage.webContents.mainFrame }));
@@ -94,7 +122,7 @@ app.whenReady().then(async () => {
     const c=new AudioContext();await c.resume();const sp=c.createChannelSplitter(2);c.createMediaStreamSource(s).connect(sp);
     window.taps=[0,1].map(i=>{const a=new AnalyserNode(c,{fftSize:16384,smoothingTimeConstant:0});sp.connect(a,i);return a});window.sr=c.sampleRate})()`);
   const heard = async () => {
-    await wait(1500);
+    await wait(1300);
     return ui(`return taps.map(a=>{const d=new Float32Array(a.frequencyBinCount);a.getFloatFrequencyData(d);
       const o={};for(const f of [1000,1189,2500,3700]){const k=Math.round(f*16384/sr);o[f]=Math.round(Math.max(...d.slice(k-3,k+4)))}return o})`);
   };
@@ -104,9 +132,9 @@ app.whenReady().then(async () => {
   await click('#vocal [data-value="0"]');
   for (let i = 0; i < 3; i++) { await click('[data-step=key][data-by="1"]'); await wait(80); }
   const shifted = await heard();
-  await click('#channel [data-value="left"]');
-  await ui(`settings({key:0})`);
+  await ui(`settings({key:0,channel:'left'})`);
   const left = await heard();
+  await ui(`settings({channel:'stereo'})`);
   console.log({ original, karaoke, shifted, left });
   assert.ok(original[0][1000] > -40);
   assert.ok(original[0][1000] - karaoke[0][1000] > 25, 'vocal removed');
@@ -114,32 +142,50 @@ app.whenReady().then(async () => {
   assert.ok(shifted[0][1189] > -40 && shifted[0][1000] < shifted[0][1189] - 20, 'key +3');
   assert.ok(left[1][2500] > -40 && left[1][3700] < -60, 'left channel on both sides');
 
-  await submit('測試歌');
-  await until('search page', () => ktv.state().mode === 'search' && search.webContents.getTitle() === 'results');
-  assert.match(decodeURIComponent(search.webContents.getURL()), /測試歌 KTV 伴奏/);
-  await search.webContents.executeJavaScript('document.querySelector("a").click()');
-  await until('picked from search', () => ktv.state().playlist.queue.length === 1);
-  assert.strictEqual(ktv.state().playlist.queue[0].title, 'Result Song');
-  await submit('https://www.youtube.com/watch?v=bbbbbbbbbbb');
-  await click('#mode [data-value=stage]');
-  await wait(600);
-  await shot('playing.png');
-  if (shots) fs.writeFileSync(path.join(shots, 'stage.png'), (await stage.webContents.capturePage()).toPNG());
+  // Pausing must stop the buffered sound at once, and resuming must not lose any.
+  await click('#toggle');
+  await wait(700);
+  const paused = state().playback;
+  assert.ok(paused.paused);
+  await wait(700);
+  assert.strictEqual(state().playback.time, paused.time);
+  await click('#toggle');
 
-  await click('#next');
-  await until('second song', () => ktv.state().playback.time > 0.5);
-  await wait(1000);
-  assert.strictEqual(ktv.state().playlist.current.id, 'ccccccccccc');
-  assert.strictEqual(ktv.state().playlist.queue.length, 1, 'skip moves exactly one song');
-  await ui('ktv.command("seek", 39.5)');
-  await until('advance when a song ends', () => ktv.state().playlist.current?.id === 'bbbbbbbbbbb' && ktv.state().playback.time > 0.5);
-  await ui('ktv.command("theater")');
-  await wait(800);
-  assert.ok(ktv.state().theater);
-  await ui('ktv.command("next")');
+  await submit('測試歌');
+  await until('results', () => state().results?.songs.length === 2);
+  await wait(300);
+  await shot('songs.png');
+  assert.match(await ui("document.querySelector('#results li').textContent"), /Official Music Video.*官方 MV/);
+  await click('#results button');
+  await until('picked from the list', () => state().playlist.queue.length === 1);
+
+  // A phone on the same network.
+  const [base, key] = state().qr.url.split('/#');
+  const phone = (p, body) => fetch(`${base}/api/${p}`, { method: body ? 'POST' : 'GET', headers: { 'x-ktv-key': key }, body: body && JSON.stringify(body) });
+  assert.strictEqual((await phone('add', { id: 'bbbbbbbbbbb', title: '手機的歌', by: '小明' })).status, 200);
+  assert.strictEqual((await (await phone('state')).json()).queue[1].by, '小明');
+  await until('announcement', async () => /小明 點歌：手機的歌/.test(await ui("document.getElementById('marquee').textContent")), 20000);
+  await shot('announce.png');
+  for (const panel of ['sound', 'lyrics', 'settings', 'about']) { await ui(`ktv.command('panel','${panel}')`); await wait(350); await shot(`${panel}.png`); }
+  await ui("ktv.command('panel','about')");
+
+  await click('[data-do=next]');
+  await until('second song', () => state().playback.time > 0.5);
+  assert.strictEqual(state().playlist.current.id, 'ccccccccccc');
+  assert.strictEqual(state().playlist.queue.length, 1, 'skip moves exactly one song');
+  await ui('ktv.command("seek", 39)');
+  await until('applause when a song ends', () => state().applause, 12000);
   await wait(500);
-  assert.strictEqual(ktv.state().playlist.current, null);
-  assert.ok(!ktv.state().theater, 'leaves full screen when the queue is done');
+  await shot('applause.png');
+  await until('then the next song', () => state().playlist.current?.id === 'bbbbbbbbbbb' && state().playback.time > 0.5, 20000);
+  await click('#theater');
+  await click('[data-do=cheer]');
+  await wait(900);
+  assert.ok(state().theater);
+  await shot('theater.png');
+  await click('#theater');
+  await wait(400);
+  assert.ok(!state().theater);
   console.log('app smoke test passed');
   app.exit(0);
-}).catch((e) => { console.error(e?.stack || e?.message || e, ktv.state()); app.exit(1); });
+}).catch((e) => { console.error(e?.stack || e, JSON.stringify(ktv.state(), (k, v) => (k === 'qr' ? undefined : v)).slice(0, 1500)); app.exit(1); });

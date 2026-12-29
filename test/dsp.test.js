@@ -7,7 +7,7 @@ const SR = 48000;
 const sine = (hz, amp = 0.3) => (i) => amp * Math.sin((2 * Math.PI * hz * i) / SR);
 
 function render(settings, left, right, seconds = 2) {
-  const engine = new KtvEngine(SR);
+  const engine = new KtvEngine(SR, 0.1);
   engine.set(settings);
   const n = Math.floor((SR * seconds) / 128) * 128;
   const L = new Float32Array(n), R = new Float32Array(n);
@@ -85,18 +85,19 @@ test('detects sung pitch within 10 cents, and rejects noise and silence', () => 
   assert.strictEqual(detectPitch(Float32Array.from({ length: 4096 }, noise), SR), null);
 });
 
-test('reference pitch follows the centre vocal and the key', () => {
-  const engine = new KtvEngine(SR);
-  engine.set({ key: 2, vocalRemoval: 1 });
-  const v = sine(440, 0.2), g = sine(196, 0.2), k = sine(293, 0.2);
-  for (let b = 0; b < SR; b += 128) {
-    const l = Float32Array.from({ length: 128 }, (_, i) => v(b + i) + g(b + i));
-    const r = Float32Array.from({ length: 128 }, (_, i) => v(b + i) + k(b + i));
-    engine.process(l, r, new Float32Array(128), new Float32Array(128));
-  }
-  assert.ok(Math.abs(engine.reference() - 71) < 0.1, String(engine.reference()));
-  engine.set({ channel: 'left' });
-  assert.strictEqual(engine.reference(), null);
+test('uses the model output once it is there, and centre removal before that', () => {
+  const engine = new KtvEngine(SR, 0.5);
+  engine.set({ vocalRemoval: 1 });
+  const silence = new Float32Array(128), out = new Float32Array(SR * 2);
+  engine.addInstrumental(SR / 2, new Float32Array(SR / 2).fill(0.25), new Float32Array(SR / 2).fill(0.25));
+  for (let b = 0; b + 128 <= out.length; b += 128) engine.process(silence, silence, out.subarray(b, b + 128), new Float32Array(128));
+  assert.ok(Math.abs(out[SR * 0.8]) < 0.001, 'before the model result');
+  assert.ok(Math.abs(out[SR * 1.3] - 0.25) < 0.001, `during: ${out[SR * 1.3]}`);
+  assert.ok(Math.abs(out[SR * 1.7]) < 0.001, 'after it runs out');
+  engine.addInstrumental(engine.n - 10, silence, silence);
+  engine.flush();
+  engine.addInstrumental(engine.n - 100, silence.fill(1), silence);
+  assert.ok(engine.aiFrom < engine.start, 'results from before a flush are dropped');
 });
 
 test('judges intonation, ignoring octaves', () => {

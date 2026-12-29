@@ -1,13 +1,16 @@
 'use strict';
 const { contextBridge, ipcRenderer } = require('electron');
 
+const listen = (channel) => (fn) => { ipcRenderer.on(channel, (_e, value) => fn(value)); };
 contextBridge.exposeInMainWorld('ktv', {
   command: (name, value) => ipcRenderer.send('ui:command', name, value),
   slot: (rect) => ipcRenderer.send('ui:slot', rect),
   askMic: () => ipcRenderer.invoke('ui:mic'),
-  onPitch: (fn) => ipcRenderer.on('pitch', (_e, note) => fn(note)),
   onState: (fn) => {
-    ipcRenderer.on('state', (_e, state) => fn(state));
+    listen('state')(fn);
     ipcRenderer.invoke('ui:ready');
   },
+  onAhead: listen('ahead'),
+  onAnnounce: listen('announce'),
+  onCheer: listen('cheer'),
 });

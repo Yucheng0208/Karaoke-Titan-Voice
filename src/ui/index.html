@@ -1,88 +1,134 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html>
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' file: data: https://i.ytimg.com; media-src 'self' file:">
   <title>KTV</title>
+  <link rel="stylesheet" href="../../node_modules/@fortawesome/fontawesome-free/css/fontawesome.min.css">
+  <link rel="stylesheet" href="../../node_modules/@fortawesome/fontawesome-free/css/solid.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div id="splash"><i></i><i></i><img src="logo.png" alt=""><b data-t="appName"></b></div>
+
   <header>
     <form id="find">
-      <input id="query" type="search" placeholder="歌名、歌手，或貼上 YouTube 連結" aria-label="搜尋歌曲或貼上連結" autofocus>
-      <button class="primary">搜尋</button>
+      <input id="query" type="search" data-hint="searchHint">
+      <button class="primary"><i class="fa-solid fa-magnifying-glass"></i><span data-t="search"></span></button>
     </form>
-    <label class="check"><input id="prefer" type="checkbox">優先找伴奏版</label>
-    <div class="seg" id="mode" role="group" aria-label="畫面">
-      <button data-value="stage">舞台</button><button data-value="search">點歌</button>
-    </div>
   </header>
 
+  <div id="marquee" hidden><span></span></div>
+
   <main>
-    <section id="slot">
-      <div id="idle">
-        <h1>今晚唱什麼？</h1>
-        <p>在上方搜尋歌曲，點一下影片就會加入歌單。</p>
-      </div>
+    <section id="songs" class="panel" hidden>
+      <p id="searchNote" role="status"></p>
+      <ul id="results"></ul>
     </section>
-    <aside>
-      <h2>待唱 <span id="count">0</span></h2>
+
+    <section id="sound" class="panel" hidden>
+      <h2 data-t="music"></h2>
+      <label><span data-t="volume"></span><input type="range" data-set="volume" min="0" max="1.5" step="0.01"></label>
+      <label><span data-t="vocals"></span><input type="range" data-set="vocals" min="0" max="1" step="0.01"></label>
+      <label><span data-t="bass"></span><input type="range" data-set="bass" min="-12" max="12" step="0.5"></label>
+      <label><span data-t="mid"></span><input type="range" data-set="mid" min="-12" max="12" step="0.5"></label>
+      <label><span data-t="treble"></span><input type="range" data-set="treble" min="-12" max="12" step="0.5"></label>
+      <label><span data-t="channel"></span><select data-set="channel"><option value="stereo" data-t="stereo"></option><option value="left" data-t="left"></option><option value="right" data-t="right"></option></select></label>
+      <h2 data-t="mic"></h2>
+      <label><span data-t="volume"></span><input type="range" data-set="micVolume" min="0" max="2" step="0.01"></label>
+      <label><span data-t="echo"></span><input type="range" data-set="echo" min="0" max="0.6" step="0.01"></label>
+      <label><span data-t="echoTime"></span><input type="range" data-set="echoTime" min="0.08" max="0.6" step="0.01"></label>
+      <label><span data-t="reverb"></span><input type="range" data-set="reverb" min="0" max="1" step="0.01"></label>
+      <label><span data-t="bass"></span><input type="range" data-set="micBass" min="-12" max="12" step="0.5"></label>
+      <label><span data-t="treble"></span><input type="range" data-set="micTreble" min="-12" max="12" step="0.5"></label>
+      <label class="wide"><span data-t="input"></span><select data-set="input"></select></label>
+      <label class="wide"><span data-t="output"></span><select data-set="output"></select></label>
+    </section>
+
+    <section id="lyrics" class="panel" hidden>
+      <h2 data-t="lyrics"></h2>
+      <label class="check"><input type="checkbox" data-set="showLyrics"><span data-t="showLyrics"></span></label>
+      <div class="step"><span data-t="lyricsTiming"></span><button id="lyricsEarlier">−</button><output id="lyricsOffset"></output><button id="lyricsLater">+</button></div>
+      <p id="lyricsNote" data-t="lyricsNone"></p>
+      <label class="wide"><span data-t="lyricsPaste"></span><textarea id="lyricsText" rows="12" spellcheck="false"></textarea></label>
+      <div class="row"><button class="primary" id="lyricsSave" data-t="saveText"></button><button data-do="kkbox" data-t="openKkbox"></button></div>
+    </section>
+
+    <section id="settings" class="panel" hidden>
+      <h2 data-t="settings"></h2>
+      <label class="wide"><span data-t="language"></span><select data-set="language"></select></label>
+      <label class="wide"><span data-t="marquee"></span><input type="text" data-set="marquee" maxlength="300"></label>
+      <div class="wide"><span data-t="warmup"></span><div class="row"><button data-do="warmup" data-t="choose"></button><button data-do="clearWarmup" data-t="clear"></button><span id="warmupCount"></span></div></div>
+      <label class="check"><input type="checkbox" data-set="autoApplause"><span data-t="autoApplause"></span></label>
+      <h2 data-t="colors"></h2>
+      <div id="presets" class="row"></div>
+      <label><span data-t="accent"></span><input type="color" data-set="accent"></label>
+      <label><span data-t="background"></span><input type="color" data-set="background"></label>
+      <button data-panel="about"><i class="fa-solid fa-circle-info"></i><span data-t="about"></span></button>
+    </section>
+
+    <section id="about" class="panel" hidden></section>
+
+    <section id="slot">
+      <div id="warm"></div>
+      <div id="idle">
+        <h1 data-t="idleTitle"></h1>
+        <div class="qr"><img alt=""><p><b data-t="scan"></b><span data-t="sameWifi"></span></p></div>
+      </div>
+      <div id="clap" hidden><i class="fa-solid fa-hands-clapping"></i><h1 data-t="applauseBanner"></h1><p id="clapTitle"></p></div>
+    </section>
+
+    <aside id="queuePanel">
+      <h2><span data-t="queue"></span> <span id="count"></span></h2>
       <ol id="queue"></ol>
-      <p id="empty">歌單是空的</p>
+      <p id="empty" data-t="queueEmpty"></p>
+      <div class="qr small"><img alt=""><p><b data-t="scan"></b><span data-t="sameWifi"></span></p></div>
     </aside>
   </main>
 
-  <section id="pitch" hidden aria-label="音準">
-    <div class="read"><strong id="note">–</strong><span id="verdict">等待歌聲</span><small id="against"></small></div>
+  <section id="pitch" hidden>
+    <div class="read"><strong id="note">–</strong><span id="verdict"></span><small id="against"></small></div>
     <canvas id="lane"></canvas>
   </section>
 
   <footer>
     <div class="now">
-      <strong id="title">尚未播放</strong>
+      <strong id="title"></strong>
       <span id="status" role="status"></span>
-      <div class="seek">
-        <time id="time">0:00</time>
-        <input id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="播放進度">
-        <time id="duration">0:00</time>
-      </div>
-      <div class="row">
-        <button id="toggle" class="primary">播放</button>
-        <button id="replay">重唱</button>
-        <button id="next">切歌</button>
-        <button id="captions">字幕</button>
-        <button id="theater">全螢幕</button>
-      </div>
+      <div class="seek"><time id="time">0:00</time><input id="seek" type="range" min="0" max="1" step="0.1" value="0" data-label="seek"><time id="duration">0:00</time></div>
     </div>
-
-    <fieldset>
-      <legend>人聲</legend>
-      <div class="seg" id="vocal" role="group" aria-label="人聲模式">
-        <button data-value="0">原唱</button><button data-value="0.7">導唱</button><button data-value="1">伴唱</button>
+    <div class="buttons">
+      <button data-do="toggle" id="toggle"><i class="fa-solid fa-play"></i><span></span></button>
+      <button data-do="replay"><i class="fa-solid fa-rotate-left"></i><span data-t="replay"></span></button>
+      <button data-do="next"><i class="fa-solid fa-forward-step"></i><span data-t="next"></span></button>
+      <div class="seg" id="vocal">
+        <button data-value="0"><i class="fa-solid fa-user"></i><span data-t="original"></span></button>
+        <button data-value="0.7"><i class="fa-solid fa-user-group"></i><span data-t="guide"></span></button>
+        <button data-value="1"><i class="fa-solid fa-music"></i><span data-t="karaoke"></span></button>
       </div>
-      <div class="seg" id="channel" role="group" aria-label="聲道">
-        <button data-value="stereo">立體聲</button><button data-value="left">左聲道</button><button data-value="right">右聲道</button>
+      <div class="steps">
+        <div class="step"><span data-t="key"></span><button data-step="key" data-by="-1">−</button><output id="key"></output><button data-step="key" data-by="1">+</button></div>
+        <div class="step"><span data-t="tempo"></span><button data-step="tempo" data-by="-0.05">−</button><output id="tempo"></output><button data-step="tempo" data-by="0.05">+</button></div>
       </div>
-    </fieldset>
-
-    <fieldset>
-      <legend>調整</legend>
-      <div class="step"><span>Key</span><button data-step="key" data-by="-1" aria-label="降 Key">−</button><output id="key">0</output><button data-step="key" data-by="1" aria-label="升 Key">+</button></div>
-      <div class="step"><span>速度</span><button data-step="tempo" data-by="-0.05" aria-label="放慢">−</button><output id="tempo">100%</output><button data-step="tempo" data-by="0.05" aria-label="加快">+</button></div>
-      <label class="slide"><span>音樂</span><input id="volume" type="range" min="0" max="1.5" step="0.01"></label>
-    </fieldset>
-
-    <fieldset>
-      <legend>麥克風</legend>
-      <button id="mic" aria-pressed="false">開啟麥克風</button>
-      <label class="slide"><span>音量</span><input id="micVolume" type="range" min="0" max="2" step="0.01" value="1"></label>
-      <label class="slide"><span>回音</span><input id="echo" type="range" min="0" max="0.6" step="0.01" value="0.25"></label>
-      <label class="slide"><span>殘響</span><input id="reverb" type="range" min="0" max="1" step="0.01" value="0.35"></label>
-    </fieldset>
+      <button id="mic" aria-pressed="false"><i class="fa-solid fa-microphone"></i><span data-t="mic"></span></button>
+      <button data-do="cheer"><i class="fa-solid fa-hands-clapping"></i><span data-t="applause"></span></button>
+      <button data-do="captions"><i class="fa-solid fa-closed-captioning"></i><span data-t="captions"></span></button>
+      <button data-panel="songs"><i class="fa-solid fa-magnifying-glass"></i><span data-t="songs"></span></button>
+      <button data-panel="sound"><i class="fa-solid fa-sliders"></i><span data-t="sound"></span></button>
+      <button data-panel="lyrics"><i class="fa-solid fa-align-center"></i><span data-t="lyrics"></span></button>
+      <button data-panel="settings"><i class="fa-solid fa-gear"></i><span data-t="settings"></span></button>
+      <button data-do="queue" id="queueToggle"><i class="fa-solid fa-list-ol"></i><span data-t="queue"></span></button>
+      <button data-do="theater" id="theater"><i class="fa-solid fa-expand"></i><span></span></button>
+    </div>
   </footer>
+
+  <script src="../i18n.js"></script>
+  <script src="../theme.js"></script>
+  <script src="../about.js"></script>
   <script src="../dsp/ktv-processor.js"></script>
   <script src="pitch.js"></script>
   <script src="mic.js"></script>
+  <script src="cheer.js"></script>
   <script src="ui.js"></script>
 </body>
 </html>

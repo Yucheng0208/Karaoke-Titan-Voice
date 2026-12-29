@@ -1,21 +1,24 @@
 {
   "name": "ktv",
   "productName": "KTV",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Turn YouTube videos into a karaoke room on macOS",
   "main": "src/main/main.js",
   "scripts": {
-    "start": "electron .",
+    "models": "node scripts/fetch-models.js",
+    "start": "npm run models && electron .",
     "test": "node --test test/*.test.js",
     "test:app": "electron test/app-smoke.js --no-sandbox --disable-audio-output",
-    "dist": "electron-builder --mac --publish never"
+    "dist": "npm run models && node scripts/localize.js && electron-builder --mac --publish never"
   },
   "build": {
     "appId": "com.ktv.desktop",
     "productName": "KTV",
     "files": [
-      "src/**/*"
+      "src/**/*",
+      "!node_modules/onnxruntime-node/bin/napi-v6/{linux,win32}/**",
+      "!node_modules/@fortawesome/fontawesome-free/{js,less,scss,sprites,svgs,metadata,otfs}/**"
     ],
     "directories": {
       "output": "dist",
@@ -23,7 +26,15 @@
     },
     "electronLanguages": [
       "en",
-      "zh_TW"
+      "zh_TW",
+      "zh_CN",
+      "ja",
+      "ko",
+      "es",
+      "fr",
+      "de",
+      "pt_BR",
+      "vi"
     ],
     "mac": {
       "category": "public.app-category.music",
@@ -40,16 +51,36 @@
         }
       ],
       "extendInfo": {
-        "NSMicrophoneUsageDescription": "KTV uses the microphone so you can sing along with echo and reverb."
+        "NSMicrophoneUsageDescription": "KTV uses the microphone so you can sing along with echo and reverb.",
+        "LSHasLocalizedDisplayName": true,
+        "NSLocalNetworkUsageDescription": "Phones on the same Wi-Fi can request songs."
       }
     },
     "dmg": {
       "title": "KTV",
       "artifactName": "KTV-${version}-${arch}.dmg"
-    }
+    },
+    "extraResources": [
+      {
+        "from": "models",
+        "to": "models",
+        "filter": [
+          "*.onnx"
+        ]
+      },
+      {
+        "from": "build/localized",
+        "to": "."
+      }
+    ]
   },
   "devDependencies": {
     "electron": "^45.8.2",
     "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "^7.3.1",
+    "onnxruntime-node": "1.23.2",
+    "qrcode": "1.5.4"
   }
 }

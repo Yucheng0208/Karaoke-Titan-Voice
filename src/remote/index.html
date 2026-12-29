@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KTV</title>
+<style>
+:root { color-scheme: dark; --bg: #120d1c; --panel: #1d162b; --raised: #2c2340; --line: #3b3053; --text: #f5f0ff; --dim: #ab9fc4; --gold: #ffb938; --ink: #1c1200; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--text); font: 16px/1.45 system-ui, sans-serif; padding: 16px 16px 120px; max-width: 640px; margin: 0 auto; }
+input, button { font: inherit; color: inherit; border: 0; border-radius: 10px; min-height: 46px; padding: 0 14px; background: var(--raised); }
+button { cursor: pointer; }
+button.gold { background: var(--gold); color: var(--ink); font-weight: 600; }
+button:disabled { opacity: .5; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+form { display: flex; gap: 8px; margin: 10px 0 18px; }
+input { width: 100%; min-width: 0; border: 1px solid var(--line); background: var(--panel); }
+h2 { font-size: 17px; margin: 20px 0 6px; }
+ul { list-style: none; padding: 0; }
+li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+li > div { flex: 1; min-width: 0; }
+li p { overflow-wrap: anywhere; }
+small { color: var(--dim); }
+small b { color: var(--accent-text, var(--gold)); font-weight: 600; }
+.actions { display: flex; gap: 6px; }
+.actions button { font-size: 14px; min-height: 44px; padding: 0 10px; }
+nav { position: fixed; left: 0; right: 0; bottom: 0; background: var(--panel); border-top: 1px solid var(--line); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); }
+nav p { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; margin-bottom: 8px; }
+nav div { display: flex; gap: 8px; }
+nav button { flex: 1; font-size: 15px; padding: 0 4px; }
+#message { color: var(--accent-text, var(--gold)); min-height: 24px; }
+  button { white-space: nowrap; }
+</style>
+</head>
+<body>
+<input id="name" maxlength="30" autocomplete="nickname">
+<form id="find"><input id="query" type="search" enterkeyhint="search"><button class="gold" id="go"></button></form>
+<p id="message" role="status"></p>
+<ul id="results"></ul>
+<h2 id="queueTitle"></h2>
+<ul id="queue"></ul>
+<nav><p id="now"></p><div>
+  <button data-do="toggle"></button><button data-do="replay"></button><button data-do="next"></button><button data-do="cheer"></button>
+</div></nav>
+<script src="i18n.js"></script>
+<script src="theme.js"></script>
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const language = i18n.pickLanguage(navigator.languages);
+const t = (key, values) => i18n.translate(language, key, values);
+const key = location.hash.slice(1);
+document.documentElement.lang = language;
+document.title = t('appName');
+$('name').placeholder = t('yourName'); $('name').setAttribute('aria-label', t('yourName'));
+$('query').placeholder = t('searchHint'); $('query').setAttribute('aria-label', t('searchHint'));
+$('go').textContent = t('search');
+$('name').value = localStorage.name || '';
+$('name').addEventListener('input', () => { localStorage.name = $('name').value.trim(); });
+
+async function call(path, body) {
+  const res = await fetch('/api/' + path, body
+    ? { method: 'POST', headers: { 'x-ktv-key': key }, body: JSON.stringify(body) } : { headers: { 'x-ktv-key': key } });
+  if (!res.ok) throw new Error(res.status);
+  return res.json();
+}
+let clearing;
+function say(text) {
+  $('message').textContent = text;
+  clearTimeout(clearing);
+  clearing = setTimeout(() => { $('message').textContent = ''; }, 4000);
+}
+function button(text, onClick, gold) {
+  const b = document.createElement('button');
+  b.textContent = text;
+  if (gold) b.className = 'gold';
+  b.addEventListener('click', onClick);
+  return b;
+}
+function row(title, detail, official, buttons) {
+  const li = document.createElement('li'), div = document.createElement('div'), p = document.createElement('p'), s = document.createElement('small');
+  p.textContent = title;
+  if (official) { const b = document.createElement('b'); b.textContent = t('officialMv') + ' '; s.append(b); }
+  s.append(detail);
+  div.append(p, s);
+  const actions = document.createElement('div');
+  actions.className = 'actions'; actions.style.flex = 'none';
+  actions.append(...buttons);
+  li.append(div, actions);
+  return li;
+}
+async function add(song, b) {
+  if (!$('name').value.trim()) { $('name').focus(); say(t('yourName')); return; }
+  if (b) b.disabled = true;
+  try { await call('add', { ...song, by: $('name').value.trim() }); say(t('added')); refresh(); } catch { say(t('offline')); }
+  if (b) b.disabled = false;
+}
+$('find').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const query = $('query').value.trim();
+  if (!query) return;
+  $('query').blur();
+  if (/^https?:\/\//i.test(query)) { await add({ link: query }); return; }
+  $('go').disabled = true;
+  try {
+    const { songs, error } = await call('search', { query });
+    $('results').replaceChildren(...songs.map((s) => row(s.title, [s.channel, s.duration].filter(Boolean).join(' · '), s.official,
+      [button(t('songs'), (ev) => add({ id: s.id, title: s.title, channel: s.channel }, ev.target), true)])));
+    if (error) say(t('searchFailed')); else if (!songs.length) say(t('noResults'));
+  } catch { say(t('offline')); }
+  $('go').disabled = false;
+});
+const command = (name, value) => call('command', { name, value }).then(refresh, () => say(t('offline')));
+document.querySelector('nav').addEventListener('click', (e) => { if (e.target.dataset.do) command(e.target.dataset.do); });
+let shown = '';
+async function refresh() {
+  let s;
+  try { s = await call('state'); } catch { say(t('offline')); return; }
+  if (JSON.stringify(s) === shown) return;
+  shown = JSON.stringify(s);
+  theme.apply(s.theme, document.documentElement);
+  $('now').textContent = s.current ? `${t('nowSinging')}: ${s.current.title}` : t('idleTitle');
+  $('queueTitle').textContent = `${t('queue')} ${s.queue.length || ''}`;
+  $('queue').replaceChildren(...s.queue.map((q, i) => row(q.title, q.by || '', false, [
+    button(t('singNow'), () => command('jump', q.uid)),
+    ...(i ? [button(t('playNext'), () => command('bump', q.uid))] : []),
+    button(t('remove'), () => command('remove', q.uid))])));
+  for (const b of document.querySelectorAll('[data-do]')) {
+    b.textContent = t({ toggle: s.paused ? 'play' : 'pause', cheer: 'applause' }[b.dataset.do] || b.dataset.do);
+  }
+}
+refresh();
+setInterval(() => { if (!document.hidden) refresh(); }, 2000);
+</script>
+</body>
+</html>

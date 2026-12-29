@@ -21,7 +21,12 @@ jobs:
         with: { node-version: 24, cache: npm }
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg xvfb
       - run: npm ci
+      - uses: actions/cache@v5
+        with: { path: models, key: "models-${{ hashFiles('scripts/fetch-models.js') }}" }
+      - run: npm run models
       - run: npm test
+      - run: node node_modules/electron/install.js
+      - run: KTV_NO_AI=1 xvfb-run -a npm run test:app
       - run: xvfb-run -a npm run test:app
 
   dmg:
@@ -33,14 +38,20 @@ jobs:
         with: { node-version: 24, cache: npm }
       - run: npm ci
       - run: npm run dist
-      - name: Check that the packaged app is signed and starts
+      - name: Speed of the separation model on this Mac
+        run: node --test --test-reporter=spec test/ai.test.js
+        continue-on-error: true
+      - name: Check that the packaged app is signed, starts and loads the model
         run: |
           ls dist/KTV-*-arm64.dmg dist/KTV-*-x64.dmg
           codesign --verify --deep --strict dist/mac-arm64/KTV.app
           codesign --verify --deep --strict dist/mac/KTV.app
-          dist/mac-arm64/KTV.app/Contents/MacOS/KTV & pid=$!
-          sleep 10
+          plutil -p dist/mac-arm64/KTV.app/Contents/Resources/zh_TW.lproj/InfoPlist.strings
+          dist/mac-arm64/KTV.app/Contents/MacOS/KTV > app.log 2>&1 & pid=$!
+          for i in $(seq 30); do grep -q 'AI vocal separation ready' app.log && break; sleep 1; done
+          cat app.log
           kill $pid
+          grep -q 'AI vocal separation ready' app.log
       - uses: actions/upload-artifact@v7
         with:
           name: KTV-dmg

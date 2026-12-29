@@ -1,18 +1,23 @@
 'use strict';
+const { isVideoId, parseWebUrl } = require('./youtube.js');
 
 let counter = 0;
 const uid = () => `${Date.now().toString(36)}-${(counter++).toString(36)}`;
 
+// A song is a YouTube video ({ id }) or a page on another site ({ url }).
 class Playlist {
-  constructor(queue = []) {
+  constructor(saved = []) {
     this.current = null;
-    this.queue = (Array.isArray(queue) ? queue : [])
-      .filter((s) => s && /^[\w-]{11}$/.test(s.id))
-      .map((s) => ({ uid: uid(), id: s.id, title: String(s.title || s.id) }));
+    this.queue = [];
+    for (const s of Array.isArray(saved) ? saved : []) {
+      if (s && (isVideoId(s.id) || (s.url && parseWebUrl(s.url)))) this.add(s);
+    }
   }
 
-  add(id, title) {
-    const song = { uid: uid(), id, title: title || id };
+  add({ id, url, title, by, channel }) {
+    const song = { uid: uid(), ...(id ? { id } : { url }), title: String(title || id || new URL(url).hostname).slice(0, 200) };
+    if (channel) song.channel = String(channel).slice(0, 100);
+    if (by) song.by = String(by).slice(0, 30);
     this.queue.push(song);
     return song;
   }
@@ -30,9 +35,11 @@ class Playlist {
     return this.current;
   }
 
-  rename(id, title) {
-    for (const s of [this.current, ...this.queue]) if (s && s.id === id) s.title = title;
+  rename(songUid, title) {
+    for (const s of [this.current, ...this.queue]) if (s && s.uid === songUid && title) s.title = String(title).slice(0, 200);
   }
+
+  save() { return this.queue.map(({ id, url, title, by, channel }) => ({ id, url, title, by, channel })); }
 }
 
 module.exports = { Playlist };
