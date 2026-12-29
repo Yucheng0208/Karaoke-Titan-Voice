@@ -90,7 +90,7 @@ const utilityProcess = {
     const ai = Object.assign(new EventEmitter(), { postMessage: () => child.send({ connect: true }) });
     child.on('message', (m) => { if (m === 'ready') ai.emit('message', m); else page.sendSound(m); });
     child.on('exit', (code) => { page.toAi = nothing; ai.emit('exit', code); });
-    page.toAi = (block) => { if (child.connected) child.send({ block }); };
+    page.toAi = (block) => { if (child.connected) child.send({ block }, nothing); };
     return ai;
   },
 };

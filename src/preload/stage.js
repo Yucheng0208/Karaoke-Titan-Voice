@@ -219,7 +219,12 @@ const overlay = {
     this.canvas.style.display = showing && !soundOnly && !isEmbed ? 'block' : 'none';
     this.name.style.display = showing && soundOnly ? 'block' : 'none';
     this.name.textContent = document.title;
-    if (!showing || soundOnly || isEmbed || !settings.enhance) this.sharp.style.display = 'none';
+    // Without a graphics card the repair can hold everything up; then do without.
+    const now = performance.now();
+    if (this.sharp.style.display === 'block') this.pace = (this.pace || 16) * 0.95 + Math.min(300, now - this.lastFrame) * 0.05;
+    this.lastFrame = now;
+    if (this.pace > 60) this.tooSlow = true;
+    if (!showing || soundOnly || isEmbed || !settings.enhance || this.tooSlow) this.sharp.style.display = 'none';
     else if (this.picture.fresh || this.sharp.style.display === 'none') {
       this.sharp.style.display = 'block'; // first, so that its size is known
       if (!this.sharpener.draw(this.canvas)) this.sharp.style.display = 'none';

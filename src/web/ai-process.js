@@ -3,13 +3,15 @@
 const { EventEmitter } = require('node:events');
 
 let port = null;
-process.parentPort = Object.assign(new EventEmitter(), { postMessage: (m) => process.send(m) });
+const gone = () => {}; // the app has just closed
+
+process.parentPort = Object.assign(new EventEmitter(), { postMessage: (m) => process.send(m, gone) });
 process.on('message', ({ connect, block }) => {
   if (!connect) { port?.emit('message', { data: block }); return; }
   const mine = port = Object.assign(new EventEmitter(), {
     start() {},
     close() {},
-    postMessage: (m) => { if (mine === port) process.send(m); },
+    postMessage: (m) => { if (mine === port) process.send(m, gone); },
   });
   process.parentPort.emit('message', { ports: [mine] });
 });
