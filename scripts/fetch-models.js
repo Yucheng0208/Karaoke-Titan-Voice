@@ -22,5 +22,7 @@ if (actual !== SHA256) {
   fs.rmSync(archive);
   throw new Error(`Model checksum mismatch: ${actual}`);
 }
-execFileSync('tar', ['-xjf', archive, '-C', dir, '--strip-components=1', ...files.map((f) => `${NAME}/${f}`)]);
+// Windows' own tar unpacks bzip2 by itself; the one that comes with Git does not.
+const tar = process.platform === 'win32' ? path.join(process.env.SystemRoot, 'System32', 'tar.exe') : 'tar';
+execFileSync(tar, ['-xjf', archive, '-C', dir, '--strip-components=1', ...files.map((f) => `${NAME}/${f}`)]);
 fs.rmSync(archive);
