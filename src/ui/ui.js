@@ -202,7 +202,9 @@ const marquee = {
   pick() {
     if (this.announcements.length) return this.announcements.shift();
     const next = state?.current && state.queue[0];
-    const lines = [next && t('nextSong', { title: next.title }), state?.settings.marquee.trim()].filter(Boolean);
+    // Full screen has no QR code, so the address runs here instead.
+    const address = state?.theater && state.qr?.url.replace('http://', '');
+    const lines = [address && t('visit', { address }), next && t('nextSong', { title: next.title }), state?.settings.marquee.trim()].filter(Boolean);
     return lines.length ? lines[this.turn++ % lines.length] : '';
   },
 

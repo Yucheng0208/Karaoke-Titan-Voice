@@ -99,7 +99,7 @@ footer { display: grid; gap: 10px; padding: 10px 16px 12px; background: var(--pa
 .step output { text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; }
 .step span { color: var(--dim); font-size: 12px; }
 
-body.idle .qr.small { display: none; }
+body.theater .qr, body.idle .qr.small { display: none; }
 body.theater header { display: none; }
 body.theater.finding header { display: block; padding-left: 16px; }
 

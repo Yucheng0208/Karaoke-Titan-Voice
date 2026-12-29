@@ -61,7 +61,7 @@ app.whenReady().then(async () => {
   const { win, stage } = ktv.views();
   for (const wc of [win.webContents, stage.webContents]) wc.on('console-message', (e) => { if (e.level === 'error') console.log('page:', e.message); });
   const ui = async (code) => {
-    const r = await win.webContents.executeJavaScript(`(async()=>{try{return{ok:await (()=>{${/^[(\w]/.test(code) && !code.includes(';') ? 'return ' + code : code}})()}}catch(e){return{error:String(e)}}})()`, true);
+    const r = await win.webContents.executeJavaScript(`(async()=>{try{return{ok:await (()=>{${/^[[(\w]/.test(code) && !code.includes(';') ? 'return ' + code : code}})()}}catch(e){return{error:String(e)}}})()`, true);
     if (r.error) throw new Error(`${r.error} in: ${code}`);
     return r.ok;
   };
@@ -160,8 +160,7 @@ app.whenReady().then(async () => {
   await until('picked from the list', () => state().playlist.queue.length === 1);
 
   // A phone on the same network.
-  const [base, key] = state().qr.url.split('/#');
-  const phone = (p, body) => fetch(`${base}/api/${p}`, { method: body ? 'POST' : 'GET', headers: { 'x-ktv-key': key }, body: body && JSON.stringify(body) });
+  const phone = (p, body) => fetch(`${state().qr.url}/api/${p}`, { method: body ? 'POST' : 'GET', headers: { 'x-ktv': '1' }, body: body && JSON.stringify(body) });
   assert.strictEqual((await phone('add', { id: 'bbbbbbbbbbb', title: '手機的歌', by: '小明' })).status, 200);
   assert.strictEqual((await (await phone('state')).json()).queue[1].by, '小明');
   await until('announcement', async () => /小明 點歌：手機的歌/.test(await ui("document.getElementById('marquee').textContent")), 20000);
@@ -182,6 +181,9 @@ app.whenReady().then(async () => {
   await click('[data-do=cheer]');
   await wait(900);
   assert.ok(state().theater);
+  assert.strictEqual(await ui("[...document.querySelectorAll('.qr')].filter((el) => el.offsetParent).length"), 0, 'no QR code in full screen');
+  await until('address in the marquee', async () => (await ui("document.getElementById('marquee').textContent")).includes(state().qr.url.slice(7)), 30000);
+  await wait(4000);
   await shot('theater.png');
   await click('#theater');
   await wait(400);

@@ -5,7 +5,7 @@ const { startRemote } = require('../src/main/remote.js');
 const { pickLanguage, translate, TEXT, LANGUAGES } = require('../src/i18n.js');
 const { PRESETS, palette, contrast } = require('../src/theme.js');
 
-test('phones need the key from the QR code', async (t) => {
+test('phones can request songs, other web sites cannot', async (t) => {
   const added = [];
   const remote = await startRemote({
     state: () => ({ queue: [] }), search: async (q) => ({ songs: [q] }),
@@ -14,12 +14,12 @@ test('phones need the key from the QR code', async (t) => {
   t.after(remote.close);
   const url = remote.url();
   if (!url) return t.skip('no network interface');
-  const [base, key] = url.split('/#');
-  const call = (path, body, k = key) => fetch(base + path, { headers: { 'x-ktv-key': k }, ...(body ? { method: 'POST', body: JSON.stringify(body) } : {}) });
+  assert.match(url, /^http:\/\/[\d.]+:\d+$/);
+  const call = (path, body, headers = { 'x-ktv': '1' }) => fetch(url + path, { headers, ...(body ? { method: 'POST', body: JSON.stringify(body) } : {}) });
   assert.match(await (await call('/')).text(), /<title>KTV/);
   assert.strictEqual((await call('/i18n.js')).status, 200);
-  assert.strictEqual((await call('/api/state', null, 'wrong')).status, 403);
-  assert.strictEqual((await call('/api/add', { id: 'x' }, '')).status, 403);
+  assert.strictEqual((await call('/api/state', null, {})).status, 403);
+  assert.strictEqual((await call('/api/add', { id: 'x' }, { 'content-type': 'text/plain' })).status, 403);
   assert.deepStrictEqual(await (await call('/api/state')).json(), { queue: [] });
   assert.deepStrictEqual(await (await call('/api/search', { query: '晴天' })).json(), { songs: ['晴天'] });
   assert.strictEqual((await call('/api/add', { id: 'x', by: '小明' })).status, 200);
@@ -27,6 +27,10 @@ test('phones need the key from the QR code', async (t) => {
   assert.strictEqual((await call('/../package.json')).status, 404);
   assert.strictEqual((await call('/api/add', { id: 'y'.repeat(20000) })).status, 400);
   assert.strictEqual(added.length, 1);
+  const rebound = await new Promise((done) => {
+    require('node:http').get(`${url}/api/state`, { headers: { 'x-ktv': '1', host: 'evil.example:80' } }, (res) => { res.resume(); done(res.statusCode); });
+  });
+  assert.strictEqual(rebound, 403);
 });
 
 test('every text exists in ten languages, and the system language is matched', () => {

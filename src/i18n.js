@@ -66,6 +66,7 @@
     officialMv: ['官方 MV', '官方 MV', 'Official MV', '公式 MV', '공식 MV', 'MV oficial', 'Clip officiel', 'Offizielles MV', 'MV oficial', 'MV chính thức'],
     added: ['已點歌', '已点歌', 'Added', '予約しました', '예약됨', 'Añadida', 'Ajoutée', 'Hinzugefügt', 'Adicionada', 'Đã thêm'],
     requested: ['{name} 點歌：{title}', '{name} 点歌：{title}', '{name} requested: {title}', '{name} さんのリクエスト：{title}', '{name}님의 신청곡: {title}', '{name} pidió: {title}', '{name} a choisi : {title}', '{name} wünscht sich: {title}', '{name} pediu: {title}', '{name} yêu cầu: {title}'],
+    visit: ['手機點歌請開：{address}（同一個 Wi-Fi）', '手机点歌请打开：{address}（同一个 Wi-Fi）', 'Pick songs on your phone: {address} (same Wi-Fi)', 'スマホで選曲：{address}（同じ Wi-Fi）', '휴대폰으로 선곡: {address} (같은 Wi-Fi)', 'Elige canciones con tu móvil: {address} (misma Wi-Fi)', 'Choisissez sur votre téléphone : {address} (même Wi-Fi)', 'Songs per Handy wählen: {address} (gleiches WLAN)', 'Escolha pelo celular: {address} (mesmo Wi-Fi)', 'Chọn bài bằng điện thoại: {address} (cùng Wi-Fi)'],
     nextSong: ['下一首：{title}', '下一首：{title}', 'Next: {title}', '次の曲：{title}', '다음 곡: {title}', 'Siguiente: {title}', 'À suivre : {title}', 'Als Nächstes: {title}', 'Próxima: {title}', 'Bài tiếp theo: {title}'],
     yourName: ['你的名字', '你的名字', 'Your name', 'あなたの名前', '이름', 'Tu nombre', 'Votre nom', 'Dein Name', 'Seu nome', 'Tên của bạn'],
     nowSinging: ['正在唱', '正在唱', 'Now singing', '歌唱中', '지금 부르는 곡', 'Sonando', 'En cours', 'Jetzt läuft', 'Cantando', 'Đang hát'],

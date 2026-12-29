@@ -7,7 +7,7 @@ vocal separation. Songs stream inside the app; nothing is downloaded.
 ## Features
 
 - **Songs**: search inside the app with official music videos first, or paste a link. Links to other sites open as a page, with the same effects where the site allows it.
-- **Phone requests**: scan the QR code on the same Wi-Fi to search, queue and skip. The name and song scroll across the screen.
+- **Phone requests**: scan the QR code, or type the address shown in full screen, on the same Wi-Fi to search, queue and skip. The name and song scroll across the screen.
 - **AI vocal removal** in real time, with original, guide and karaoke modes or any amount in between
 - **Lyrics** from [LRCLIB](https://lrclib.net), lined up automatically with the singing; you can paste your own or shift them
 - **Intonation**: your note against the original melody, with a "now" line and about three seconds of preview

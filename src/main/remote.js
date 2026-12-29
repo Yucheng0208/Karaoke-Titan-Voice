@@ -1,11 +1,11 @@
 'use strict';
-// Song requests from phones on the same network. The link in the QR code
-// carries a random key; requests without it are refused.
+// Song requests from phones: anyone on the same network who opens the address
+// can take part. Requests must come from this server's own page, so that other
+// web sites open in a browser on the network cannot send any.
 const http = require('node:http');
 const os = require('node:os');
 const fs = require('node:fs');
 const path = require('node:path');
-const { randomBytes, timingSafeEqual } = require('node:crypto');
 
 const SRC = path.join(__dirname, '..');
 
@@ -19,11 +19,9 @@ function lanAddress() {
 
 // api: { state(), search(query), add(song), command(name, value) }
 function startRemote(api, port = 8686) {
-  const key = randomBytes(9).toString('base64url');
-  const authorized = (given) => {
-    const a = Buffer.from(String(given || '')), b = Buffer.from(key);
-    return a.length === b.length && timingSafeEqual(a, b);
-  };
+  // A custom header cannot be sent across sites without permission, and an IP
+  // address as the host rules out names that were pointed here (DNS rebinding).
+  const fromOwnPage = ({ headers }) => headers['x-ktv'] === '1' && /^[\d.]+(:\d+)?$/.test(headers.host || '');
   const files = {
     '/': ['remote/index.html', 'text/html'],
     '/i18n.js': ['i18n.js', 'text/javascript'],
@@ -49,7 +47,7 @@ function startRemote(api, port = 8686) {
         return send(200, fs.readFileSync(path.join(SRC, file)), type);
       }
       if (!pathname.startsWith('/api/')) return send(404, {});
-      if (!authorized(req.headers['x-ktv-key'])) return send(403, {});
+      if (!fromOwnPage(req)) return send(403, {});
       if (req.method === 'GET' && pathname === '/api/state') return send(200, api.state());
       if (req.method !== 'POST') return send(405, {});
       const body = await readJson(req);
@@ -67,7 +65,7 @@ function startRemote(api, port = 8686) {
     });
     server.on('listening', () => resolve({
       close: () => server.close(),
-      url: () => { const ip = lanAddress(); return ip && `http://${ip}:${server.address().port}/#${key}`; },
+      url: () => { const ip = lanAddress(); return ip && `http://${ip}:${server.address().port}`; },
     }));
     server.listen(port);
   });
