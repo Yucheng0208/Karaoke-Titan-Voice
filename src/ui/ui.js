@@ -5,6 +5,7 @@ const clock = (s) => `${Math.floor((s || 0) / 60)}:${String(Math.floor((s || 0) 
 
 let state = null;
 let seeking = false;
+document.body.classList.toggle('mac', navigator.platform.startsWith('Mac')); // room for the window buttons
 const seen = {}; // last rendered value per part, since state arrives twice a second
 
 const t = (key, values) => i18n.translate(state?.language || i18n.pickLanguage(navigator.languages), key, values);
@@ -145,7 +146,7 @@ function render() {
   for (const id of ['songs', 'sound', 'lyrics', 'settings', 'about', 'effects']) $(id).hidden = panel !== id;
   $('scanPanel').hidden = panel !== 'scan';
   for (const b of all('[data-panel]')) b.setAttribute('aria-pressed', b.dataset.panel === panel);
-  $('queuePanel').hidden = !state.showQueue;
+  $('queuePanel').hidden = !state.showQueue || Boolean(state.game);
   $('queueToggle').setAttribute('aria-pressed', state.showQueue);
   if (changed('panel', panel)) {
     if (panel === 'songs') $('query').focus();
@@ -221,10 +222,13 @@ function render() {
   }
   for (const id of ['lyricsEarlier', 'lyricsLater', 'lyricsSave']) $(id).disabled = !state.lyrics;
 
+  $('gameToggle').firstChild.className = `fa-solid ${state.game ? 'fa-right-from-bracket' : 'fa-gamepad'}`;
+  $('gameToggle').lastChild.textContent = t(state.game ? 'gameLeave' : 'game');
+  showGame();
   $('clap').hidden = !state.applause;
   $('clapTitle').textContent = state.applause?.title || '';
   if (changed('applause', Boolean(state.applause)) && state.applause) clapNow();
-  renderWarmup(!current && !state.applause ? state.folder.warmup : [], s.volume);
+  renderWarmup(!current && !state.applause && !state.game ? state.folder.warmup : [], s.volume);
   mic.set(s);
   if (mic.own && mic.own.input !== s.input) setMic(true);
 }

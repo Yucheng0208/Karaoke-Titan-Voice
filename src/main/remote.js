@@ -52,7 +52,7 @@ function listen(server, port) {
   });
 }
 
-// api: { state(), search(query), add(song), say(message), command(name, value), mic(offer) }
+// api: { state(), search(query), add(song), say(message), game(turn), command(name, value), mic(offer) }
 async function startRemote(api, { port = 8686, certFile, pin = String(randomInt(10000)).padStart(4, '0') } = {}) {
   // Ten wrong PINs from one phone and it has to wait, unless the host unlocks it.
   const said = new Map(); // when each phone last sent a message for the screen
@@ -84,6 +84,8 @@ async function startRemote(api, { port = 8686, certFile, pin = String(randomInt(
     '/': ['remote/index.html', 'text/html'],
     '/i18n.js': ['i18n.js', 'text/javascript'],
     '/party.js': ['party.js', 'text/javascript'],
+    '/gameview.js': ['gameview.js', 'text/javascript'],
+    '/game.css': ['game.css', 'text/css'],
     '/effects.js': ['effects.js', 'text/javascript'],
     '/reorder.js': ['reorder.js', 'text/javascript'],
     '/logo.png': ['ui/logo.png', 'image/png'],
@@ -119,6 +121,7 @@ async function startRemote(api, { port = 8686, certFile, pin = String(randomInt(
       const body = await readJson(req);
       if (pathname === '/api/search') return send(200, await api.search(String(body.query || '').slice(0, 200)));
       if (pathname === '/api/add') return send(api.add(body) ? 200 : 400, {});
+      if (pathname === '/api/game') return send(200, api.game(body));
       if (pathname === '/api/say') {
         const from = req.socket.remoteAddress;
         if (Date.now() - (said.get(from) || 0) < 3000) return send(409, {});

@@ -1,13 +1,15 @@
+**English** | [繁體中文](docs/README.zh-TW.md) | [简体中文](docs/README.zh-CN.md) | [日本語](docs/README.ja.md) | [한국어](docs/README.ko.md) | [Español](docs/README.es.md) | [Français](docs/README.fr.md) | [Deutsch](docs/README.de.md) | [Português](docs/README.pt.md) | [Tiếng Việt](docs/README.vi.md)
+
 # KTV
 
-A macOS app that turns YouTube videos into a karaoke room. It is a self-made project for
+An app for macOS, Windows and Linux that turns YouTube videos and your own songs into a karaoke room. It is a self-made project for
 teaching and as an open-source example of combining web video, real-time audio and AI
-vocal separation. Songs stream inside the app; nothing is downloaded.
+vocal separation. YouTube songs stream inside the app; nothing is downloaded.
 
 ## Features
 
 - **Songs**: search inside the app with official music videos first, or paste a link. Links to other sites open as a page, with the same effects where the site allows it.
-- **Your own songs**: put MP3, MP4, M4A, WAV, FLAC and other files in `Movies/KTV/Songs`. They come first in searches, and a `.lrc` file of the same name holds the lyrics.
+- **Your own songs**: put MP3, MP4, M4A, WAV, FLAC and other files in the `Songs` folder of the KTV folder. They come first in searches, and a `.lrc` file of the same name holds the lyrics.
 - **Phone requests**: scan the QR code, or type the address, then the four-digit PIN on the screen, to search, queue, reorder and skip. Without a shared Wi-Fi, connect the computer and the phones to one phone's hotspot. Ten wrong PINs lock a phone for 15 minutes unless the host unlocks it. Guests can also send greetings that float over the picture, and watch the same music video on their phone in step with the computer.
 - **AI vocal removal** in real time, with original, guide and karaoke modes or any amount in between
 - **Lyrics** from [LRCLIB](https://lrclib.net), lined up automatically with the singing; you can paste your own or shift them
@@ -16,17 +18,20 @@ vocal separation. Songs stream inside the app; nothing is downloaded.
 - **Sound**: key, speed, equalizer, microphone tone, echo and reverb, and a choice of microphone and headphones
 - **Duets**: male, female and joint lines in their own colours, filled from left to right as they are sung. Marks such as `男：` or `(Female)` in the lyrics are read, and you can set them by tapping lines
 - **Phones as microphones**: sing through a phone's browser on the same Wi-Fi
-- **Show**: party effects, full screen, warm-up videos or pictures, applause, scrolling messages, custom colours. Put your own media and `marquee.txt` (one message per line) in `Movies/KTV`, and advertisements to show while a song is prepared in `Movies/KTV/Ads`
+- **Games**, apart from singing: guess the song (by language and decade, by singer, or from your own files; five choices, with three kinds of help) and guess the note. Phones and the computer play at the same time, and faster answers score more
+- **Show**: party effects, full screen, warm-up videos or pictures, applause, scrolling messages, custom colours. Put your own media and `marquee.txt` (one message per line) in the `KTV` folder of your videos folder (`~/Movies/KTV` on macOS), and advertisements to show while a song is prepared in its `Ads` folder
 - **Picture**: choice of quality, and repair of low-quality video (sharpening, less noise and fewer blocks)
 - **Ten languages**, following the system language
 
 ## Install
 
-1. Download the dmg from the repository's Releases page: `arm64` for Apple silicon, `x64` for Intel.
-2. Open it and drag KTV to Applications.
-3. The app is not notarized by Apple, so macOS blocks the first launch. Allow it under
-   System Settings > Privacy & Security > Open Anyway.
-4. Allow the microphone and incoming network connections (for phones) when asked.
+1. Download from the repository's Releases page:
+   - macOS: the dmg, `arm64` for Apple silicon, `x64` for Intel. Drag KTV to Applications.
+   - Windows 10 or later (64-bit): `setup.exe`.
+   - Linux (64-bit): the `AppImage`, or the `deb` for Debian and Ubuntu.
+2. The app is not signed by a registered developer, so the system warns at the first launch. On macOS, allow it under
+   System Settings > Privacy & Security > Open Anyway. On Windows, choose More info > Run anyway.
+3. Allow the microphone and incoming network connections (for phones) when asked.
 
 Use headphones, or the microphone will pick up the music.
 
@@ -40,7 +45,7 @@ lyrics alignment. If the model cannot keep up, centre cancellation takes over.
 
 | Path | Purpose |
 |---|---|
-| `src/main` | App logic: queue, search, lyrics, phone server |
+| `src/main` | App logic: queue, search, lyrics, own songs, games, phone server |
 | `src/preload/stage.js` | Runs in the song's page: sound routing, delayed picture, overlay |
 | `src/dsp` | AudioWorklet: delay, vocal mix, key change, pitch detection |
 | `src/ai` | Streaming vocal separation |
@@ -60,8 +65,9 @@ npm install
 npm start                      # downloads the models (35 MB) once, then runs the app
 npm test                       # DSP, separation, lyrics, queue and phone server tests
 KTV_NO_AI=1 npm run test:app   # end-to-end test against a stand-in page (needs ffmpeg)
+KTV_NO_AI=1 KTV_GAME=1 npm run test:app   # the guessing games
 npm run test:app               # end-to-end test of the AI separation
-npm run dist                   # builds the dmg files (macOS only)
+npm run dist                   # builds the installers for the system it runs on
 ```
 
 ## Disclaimer

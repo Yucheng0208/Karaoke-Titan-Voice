@@ -1,23 +1,22 @@
 {
   "name": "ktv",
   "productName": "KTV",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "private": true,
-  "description": "Turn YouTube videos into a karaoke room on macOS",
+  "description": "Turn YouTube videos and your own songs into a karaoke room",
   "main": "src/main/main.js",
   "scripts": {
     "models": "node scripts/fetch-models.js",
     "start": "npm run models && electron .",
     "test": "node --test test/*.test.js",
     "test:app": "electron test/app-smoke.js --no-sandbox --disable-audio-output",
-    "dist": "npm run models && node scripts/localize.js && electron-builder --mac --publish never"
+    "dist": "npm run models && node scripts/localize.js && electron-builder --publish never"
   },
   "build": {
     "appId": "com.ktv.desktop",
     "productName": "KTV",
     "files": [
       "src/**/*",
-      "!node_modules/onnxruntime-node/bin/napi-v6/{linux,win32}/**",
       "!node_modules/@fortawesome/fontawesome-free/{js,less,scss,sprites,svgs,metadata,otfs}/**"
     ],
     "directories": {
@@ -54,7 +53,16 @@
         "NSMicrophoneUsageDescription": "KTV uses the microphone so you can sing along with echo and reverb.",
         "LSHasLocalizedDisplayName": true,
         "NSLocalNetworkUsageDescription": "Phones on the same Wi-Fi can request songs."
-      }
+      },
+      "files": [
+        "!node_modules/onnxruntime-node/bin/napi-v6/{linux,win32}/**"
+      ],
+      "extraResources": [
+        {
+          "from": "build/localized",
+          "to": "."
+        }
+      ]
     },
     "dmg": {
       "title": "KTV",
@@ -67,12 +75,53 @@
         "filter": [
           "*.onnx"
         ]
-      },
-      {
-        "from": "build/localized",
-        "to": "."
       }
-    ]
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "files": [
+        "!node_modules/onnxruntime-node/bin/napi-v6/{linux,darwin}/**",
+        "!node_modules/onnxruntime-node/bin/napi-v6/win32/arm64/**"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "KTV-${version}-windows-x64-setup.${ext}"
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "category": "AudioVideo",
+      "maintainer": "Yucheng0208 <45489725+Yucheng0208@users.noreply.github.com>",
+      "synopsis": "Karaoke room",
+      "artifactName": "KTV-${version}-linux-${arch}.${ext}",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "files": [
+        "!node_modules/onnxruntime-node/bin/napi-v6/{darwin,win32}/**",
+        "!node_modules/onnxruntime-node/bin/napi-v6/linux/arm64/**"
+      ]
+    }
   },
   "devDependencies": {
     "electron": "^45.8.2",
@@ -83,5 +132,6 @@
     "onnxruntime-node": "1.23.2",
     "qrcode": "1.5.4",
     "selfsigned": "5.5.0"
-  }
+  },
+  "homepage": "https://github.com/Yucheng0208/KTV"
 }

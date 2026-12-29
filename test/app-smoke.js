@@ -2,6 +2,7 @@
 // End-to-end check: runs the real app against a stand-in for youtube.com and
 // measures the sound that actually leaves the stage view. Needs ffmpeg.
 //   KTV_NO_AI=1  checks sound, queue, pitch and phone requests with plain tones
+//   KTV_GAME=1   with it, checks the guessing games instead
 //   otherwise    checks that the AI separation takes over; SONG=<file> uses real music
 const { app, screen, session, BrowserWindow } = require('electron');
 const assert = require('node:assert');
@@ -84,13 +85,67 @@ app.whenReady().then(async () => {
   await shot('idle.png');
   assert.strictEqual(state().playlist.current, null);
   const running = () => ui("document.getElementById('marquee').textContent");
-  await until('first line', async () => (await running()) === '歡迎光臨', 5000);
+  const lines = new Set(); // they take turns
+  if (!process.env.KTV_GAME) await until('both lines', async () => lines.add(await running()).has('歡迎光臨') && lines.has('今晚八折'), 30000);
   if (process.env.KTV_NO_AI) {
     // Files dropped into the folder show up by themselves.
     execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'mandelbrot=s=640x360', '-frames:v', '1', path.join(tmp, 'KTV', 'warm.png')]);
     await until('warm-up picture', () => ui("document.querySelector('#warm img')?.naturalWidth === 640"), 6000);
-    await until('second line', async () => (await running()) === '今晚八折', 15000);
     await shot('warm.png');
+  }
+
+  const phone = (p, body) => fetch(`${state().qr.url}/api/${p}`, { method: body ? 'POST' : 'GET', headers: { 'x-ktv': '1', 'x-pin': state().qr.pin }, body: body && JSON.stringify(body) });
+
+  if (process.env.KTV_GAME) {
+    const songs = path.join(tmp, 'KTV', 'Songs');
+    await click('#toggle');
+    await until('a song playing', () => state().playback.time > 0.5);
+    // The guessing games: a mode of its own, played here and on phones.
+    for (const [i, name] of ['紅', '橙', '黃', '綠', '藍'].entries()) {
+      execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', `sine=frequency=${300 + i * 90}:duration=60`, path.join(songs, `歌手${i} - ${name}.wav`)]);
+      fs.writeFileSync(path.join(songs, `歌手${i} - ${name}.lrc`), Array.from({ length: 12 }, (_, k) => `[00:${String(k * 4 + 10)}.00]歌詞第${k}行`).join('\n'));
+    }
+    await click('#gameToggle');
+    await until('game mode', () => state().game && !state().playlist.current && !stage.getVisible());
+    assert.strictEqual(state().playlist.queue.length, 1, 'the song waits in the queue');
+    await wait(400);
+    await shot('game-setup.png');
+    const guest = async (act) => (await phone('game', { player: 'p1', name: '小明', act })).json();
+    assert.strictEqual((await (await phone('state')).json()).game, true);
+    assert.strictEqual((await guest()).phase, 'setup');
+    const press = (text) => ui(`[...document.querySelectorAll('#gamePage button')].find((b) => b.textContent.trim() === ${JSON.stringify(text)}).click()`);
+    await press('我的歌曲');
+    await click('#gameStart');
+    await until('question heard', async () => (await guest()).phase === 'listening', 25000);
+    const asked = await guest();
+    assert.strictEqual(asked.options.length, 5);
+    assert.match(asked.hint, /歌詞第/);
+    assert.ok(!('answer' in asked));
+    assert.ok(await ui("getComputedStyle(document.querySelector('.g-hint')).display !== 'none'"));
+    await guest({ name: 'help', value: 'three' });
+    assert.strictEqual((await guest()).me.off.length, 2);
+    await press('隨機填字');
+    await wait(300);
+    await shot('game.png');
+    await click('.g-options button');
+    await guest({ name: 'answer', value: state().game.question.answer });
+    await until('reveal', async () => (await guest()).phase === 'reveal', 3000);
+    assert.ok((await guest()).ranking[0].score >= 500);
+    await wait(300);
+    await shot('game-reveal.png');
+    await until('next question', () => state().game.round === 2 && state().game.phase === 'listening', 30000);
+    await click('#gameToggle');
+    await until('back to singing', () => !state().game);
+    await click('#gameToggle');
+    await until('game again', () => state().game);
+    await press('猜音符');
+    await click('#gameStart');
+    await until('notes', async () => (await guest()).phase === 'listening', 5000);
+    await until('sound', () => ui("(synth.state === 'running')"), 2000);
+    await shot('game-note.png');
+    await click('#gameToggle');
+    console.log('game smoke test passed');
+    return app.exit(0);
   }
 
   if (!process.env.KTV_NO_AI) {
@@ -241,7 +296,6 @@ app.whenReady().then(async () => {
   await until('picked from the list', () => state().playlist.queue.length === 1);
 
   // A phone on the same network.
-  const phone = (p, body) => fetch(`${state().qr.url}/api/${p}`, { method: body ? 'POST' : 'GET', headers: { 'x-ktv': '1', 'x-pin': state().qr.pin }, body: body && JSON.stringify(body) });
   assert.strictEqual((await phone('add', { id: 'bbbbbbbbbbb', title: '手機的歌', by: '小明' })).status, 200);
   assert.strictEqual((await (await phone('state')).json()).queue[1].by, '小明');
   await until('announcement', async () => /小明 點歌：手機的歌/.test(await ui("document.getElementById('marquee').textContent")), 20000);
@@ -295,4 +349,4 @@ app.whenReady().then(async () => {
   await shot('own.png');
   console.log('app smoke test passed');
   app.exit(0);
-}).catch((e) => { console.error(e?.stack || e, JSON.stringify(ktv.state(), (k, v) => (k === 'qr' ? undefined : v)).slice(0, 1500)); app.exit(1); });
+}).catch((e) => { console.error(e?.stack || e, JSON.stringify(ktv.state(), (k, v) => (k === 'qr' ? undefined : k === 'game' && v ? [v.phase, v.error, v.round] : v)).slice(0, 1500)); app.exit(1); });

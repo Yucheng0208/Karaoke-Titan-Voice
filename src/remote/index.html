@@ -6,6 +6,7 @@
 <title>KTV</title>
 <link rel="stylesheet" href="icons/css/fontawesome.min.css">
 <link rel="stylesheet" href="icons/css/solid.min.css">
+<link rel="stylesheet" href="game.css">
 <style>
 :root { color-scheme: dark; --bg: #120d1c; --panel: #1d162b; --raised: #2c2340; --line: #3b3053; --text: #f5f0ff; --dim: #ab9fc4; --gold: #ffb938; --ink: #1c1200; }
 * { box-sizing: border-box; margin: 0; }
@@ -42,6 +43,9 @@ li img { flex: none; width: 88px; height: 50px; object-fit: cover; border-radius
 @keyframes leave { to { opacity: 0; visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { #splash * { animation: none; } }
 .cover { flex: none; display: grid; place-items: center; width: 88px; height: 50px; border-radius: 6px; font-size: 20px; background: var(--raised); color: var(--accent-text, var(--gold)); }
+#game { position: fixed; inset: 0; z-index: 7; overflow-y: auto; background: var(--bg); padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+#gamePage { padding-top: 56px; } #gamePage:is([data-phase=listening], [data-phase=reveal], [data-phase=loading]) { padding-top: 10px; } #gamePage .g-top { padding-left: 54px; min-height: 40px; } #gameClose { position: absolute; top: calc(6px + env(safe-area-inset-top)); left: calc(10px + env(safe-area-inset-left)); width: 46px; min-height: 42px; padding: 0; } #gamePage form { max-width: 420px; }
+#gameOpen { background: var(--gold); color: var(--ink); font-weight: 600; }
 #extras { display: flex; flex-wrap: wrap; gap: 8px; } #extras button { flex: 1 1 auto; width: auto; margin: 0; } #sayForm { margin: 8px 0 0; }
 #pinForm { position: fixed; inset: 0; margin: 0; z-index: 8; display: grid; place-content: center; justify-items: center; gap: 18px; padding: 24px; text-align: center; background: var(--bg, #0d0524); }
 #pinForm label { font-size: 20px; max-width: 300px; } #pin { width: 210px; height: 74px; font-size: 40px; text-align: center; letter-spacing: .3em; text-indent: .3em; font-variant-numeric: tabular-nums; } #pinForm p { min-height: 1.5em; max-width: 300px; text-wrap: balance; }
@@ -100,9 +104,10 @@ nav > * { width: 100%; }
 <body>
 <div id="splash"><i></i><i></i><img src="logo.png" alt=""><b></b></div>
 <form id="pinForm" hidden><label for="pin"></label><input id="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required><div id="lockedOut" hidden><time role="timer"><b></b><b></b><s></s><b></b><b></b></time><i class="fa-solid fa-lock"></i></div><p role="status"></p></form>
+<div id="game" class="g-box" hidden><div id="gamePage" class="g-page"></div><button id="gameClose"></button></div>
 <div id="top"><input id="name" maxlength="30" autocomplete="nickname">
 <form id="find"><input id="query" type="search" enterkeyhint="search"><button class="gold" id="go"></button></form></div>
-<div id="extras"><button id="mic" hidden></button><button id="sayOpen" aria-expanded="false" aria-controls="sayForm"></button><button id="watchOpen" aria-expanded="false" aria-controls="watch"></button></div>
+<div id="extras"><button id="mic" hidden></button><button id="sayOpen" aria-expanded="false" aria-controls="sayForm"></button><button id="watchOpen" aria-expanded="false" aria-controls="watch"></button><button id="gameOpen" hidden></button></div>
 <div id="watch" hidden><div></div></div>
 <form id="sayForm" hidden><input id="say" maxlength="40" autocomplete="off" enterkeyhint="send"><button class="gold"></button></form>
 <div id="micHelp" hidden><p></p><button class="gold"></button></div>
@@ -119,6 +124,7 @@ nav > * { width: 100%; }
 <script src="theme.js"></script>
 <script src="effects.js"></script>
 <script src="reorder.js"></script>
+<script src="gameview.js"></script>
 <script>
 'use strict';
 const $ = (id) => document.getElementById(id);
@@ -283,6 +289,7 @@ async function refresh() {
     pin = sessionStorage.pin = '0000';
     $('pinForm').hidden = true;
   }
+  gameOn(s.game);
   follow(s, asked);
   delete s.video; // changes all the time
   if (order.dragging || JSON.stringify(s) === shown) return;
@@ -306,6 +313,63 @@ async function refresh() {
     iconButton(b, icon, t(key));
   }
 }
+
+// --- The guessing game, shown while the computer plays it. -----------------------
+const playerId = sessionStorage.player ||= [...crypto.getRandomValues(new Uint8Array(12))].map((n) => n.toString(16).padStart(2, '0')).join('');
+let gaming = false, gameTimer = null, gameAway = false;
+const gameView = new GameView($('gamePage'), { t, act: (name, value) => playGame({ name, value }) });
+function gameOn(on) {
+  if (on === gaming) return;
+  gaming = on;
+  gameAway = false;
+  showGame();
+}
+function showGame() {
+  $('game').hidden = !gaming || gameAway;
+  $('gameOpen').hidden = !gaming;
+  clearInterval(gameTimer);
+  gameView.shown = '';
+  if ($('game').hidden) return;
+  gameTimer = setInterval(() => { if (!document.hidden) playGame(); }, 700);
+  playGame();
+}
+let gameAsked = 0;
+async function playGame(act) {
+  const name = $('name').value.trim();
+  if (!name) {
+    if (gameView.shown === 'name') return;
+    const form = document.createElement('form'), input = document.createElement('input'), title = document.createElement('h2');
+    Object.assign(input, { maxLength: 30, placeholder: t('yourName'), required: true });
+    input.setAttribute('aria-label', t('yourName'));
+    title.textContent = t('yourName');
+    form.append(input, button(t('goOn'), () => {}, true));
+    form.addEventListener('submit', (e) => { e.preventDefault(); $('name').value = input.value.trim(); $('name').dispatchEvent(new Event('input')); $('name').dispatchEvent(new Event('change')); gameView.shown = ''; playGame(); });
+    gameView.bar = null;
+    $('gamePage').replaceChildren(title, form);
+    gameView.shown = 'name';
+    return;
+  }
+  const mine = ++gameAsked;
+  let view;
+  try { view = await call('game', { player: playerId, name, act }); } catch { return; }
+  if (mine !== gameAsked || $('game').hidden) return; // a later answer is on its way
+  if (view.phase === 'none') { gameOn(false); return; }
+  if (view.phase !== 'setup') { gameView.show(view); return; }
+  const key = JSON.stringify(view.ranking);
+  if (gameView.shown === key) return;
+  const title = document.createElement('h2'), people = document.createElement('div');
+  title.textContent = t('gameWait');
+  people.className = 'g-people';
+  people.append(...view.ranking.filter((p) => !p.host).map((p) => { const el = document.createElement('span'); el.textContent = p.name; return el; }));
+  gameView.bar = null;
+  $('gamePage').dataset.phase = 'setup';
+  $('gamePage').replaceChildren(title, people);
+  gameView.shown = key;
+}
+$('gameOpen').append(symbol('fa-gamepad'), ` ${t('game')}`);
+$('gameClose').append(symbol('fa-arrow-left'));
+$('gameClose').setAttribute('aria-label', t('songs'));
+for (const [id, away] of [['gameOpen', false], ['gameClose', true]]) $(id).addEventListener('click', () => { gameAway = away; showGame(); });
 
 // --- The same video on this phone, silent, kept in step with the computer.
 let player = null, playing = null, target = null;

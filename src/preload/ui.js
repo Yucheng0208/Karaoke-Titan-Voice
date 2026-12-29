@@ -12,6 +12,7 @@ contextBridge.exposeInMainWorld('ktv', {
   },
   onAhead: listen('ahead'),
   onAnnounce: listen('announce'),
+  onGameNotes: listen('game-notes'),
   onCheer: listen('cheer'),
   onSay: (fn) => ipcRenderer.on('say', (_e, text) => fn(text)),
   onEffect: listen('effect'),

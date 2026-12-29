@@ -1,0 +1,52 @@
+/* The guessing games, on the computer and on phones; sizes follow the box. */
+.g-box { container-type: size; }
+.g-page { min-height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: clamp(8px, 2cqh, 20px); padding: clamp(10px, 2.5cqmin, 32px); text-align: center; color: var(--text); }
+.g-page > * { width: 100%; max-width: 1000px; }
+.g-page h2 { font-size: clamp(20px, 4cqmin, 44px); line-height: 1.25; margin: 0; text-wrap: balance; }
+.g-page button { min-height: 46px; }
+.g-page button i { margin: 0; }
+.g-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; color: var(--dim); font-size: clamp(14px, 2cqmin, 20px); }
+.g-top > :first-child { text-align: left; } .g-count { text-align: right; }
+.g-seconds { min-width: 2ch; min-height: 1.2em; font-size: clamp(26px, 5cqmin, 54px); line-height: 1.2; color: var(--text); font-variant-numeric: tabular-nums; }
+.g-bar { height: 8px; border-radius: 4px; background: var(--raised); overflow: hidden; flex: none; }
+.g-bar i { display: block; height: 100%; border-radius: 4px; background: var(--gold); transition: width .2s linear; } .g-bar.hurry i { background: #ff7a6a; }
+.g-hint { padding: clamp(10px, 2cqh, 24px) 16px; border-radius: 16px; background: var(--panel); }
+.g-hint small { display: block; color: var(--dim); font-size: clamp(13px, 1.8cqmin, 18px); }
+.g-hint p { font-size: clamp(20px, 4.4cqmin, 46px); font-weight: 700; line-height: 1.3; text-wrap: balance; }
+.g-letters { font-size: clamp(22px, 4.4cqmin, 42px); font-weight: 700; letter-spacing: .12em; color: var(--accent-text); }
+.g-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(7px, 1.4cqh, 14px); }
+.g-options button { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: clamp(52px, 9cqh, 92px); padding: 8px 14px; border-radius: 14px; white-space: normal; text-align: left; background: var(--raised); color: var(--text); font-size: clamp(16px, 2.6cqmin, 26px); font-weight: 400; }
+.g-options button:disabled { opacity: 1; } .g-options button.off { opacity: .25; text-decoration: line-through; }
+.g-number { display: grid; place-items: center; width: 1.8em; height: 1.8em; border-radius: 50%; background: var(--bg); font-size: .85em; }
+.g-words b { display: block; line-height: 1.25; overflow-wrap: anywhere; } .g-words small { color: var(--dim); font-size: .72em; }
+.g-options button.chosen { background: var(--gold); color: var(--ink); } .g-options button.chosen small { color: inherit; } .g-options .chosen .g-number { background: #0003; }
+.g-options button.right { background: #1f8f5a; color: #fff; } .g-options button.wrong { background: #a83a3a; color: #fff; } .g-options :is(.right, .wrong) small { color: inherit; }
+.g-votes { white-space: nowrap; font-size: .8em; }
+.g-notes { grid-template-columns: repeat(auto-fit, minmax(clamp(74px, 21cqw, 130px), 1fr)); } .g-notes button { grid-template-columns: 1fr; justify-items: center; gap: 2px; text-align: center; min-height: clamp(66px, 16cqh, 150px); } .g-notes .g-number { display: none; } .g-notes .g-votes:empty { display: none; }
+.g-helps { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; } .g-helps button { flex: 0 1 auto; padding: 0 16px; border-radius: 23px; }
+.g-answer h2 { font-size: clamp(26px, 6cqmin, 64px); color: var(--accent-text); } .g-answer p { font-size: clamp(15px, 2.6cqmin, 26px); }
+.g-result { min-height: 1.4em; font-size: clamp(18px, 3cqmin, 30px); font-weight: 700; } .g-result.good { color: #3fcf8a; } .g-result.bad { color: #ff7a6a; }
+[data-phase=reveal] .g-options button { min-height: 44px; padding-block: 4px; font-size: clamp(14px, 2cqmin, 19px); } [data-phase=reveal] .g-notes button { min-height: 52px; }
+.g-ranks { list-style: none; padding: 0; max-width: 620px; }
+.g-ranks li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto 4.5ch; align-items: center; gap: 10px; padding: 7px 12px; border: 0; border-radius: 10px; text-align: left; font-size: clamp(15px, 2.4cqmin, 22px); }
+.g-ranks li.me { background: var(--raised); } .g-ranks em { font-style: normal; color: #3fcf8a; } .g-ranks b { text-align: right; font-variant-numeric: tabular-nums; }
+.g-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .g-place { text-align: center; } .g-place i, .g-end i { color: #ffd23f; }
+.g-end { font-size: clamp(28px, 6cqmin, 60px) !important; }
+.g-wait { display: flex; justify-content: center; gap: .5em; font-size: clamp(26px, 6cqmin, 60px); color: var(--accent-text); }
+.g-wait i { animation: g-hop .9s ease-in-out infinite alternate; } .g-wait i:nth-child(2n) { animation-delay: -.45s; color: #ffd23f; } .g-wait i:nth-child(3n) { animation-delay: -.7s; color: #3bd6c6; }
+@keyframes g-hop { to { transform: translateY(-.6em) rotate(10deg); } }
+.g-people { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; } .g-people span { padding: 6px 14px; border-radius: 18px; background: var(--raised); }
+@container (max-height: 820px) and (max-width: 520px) {
+  .g-page { gap: 6px; } .g-page h2, .g-hint p { font-size: 18px; } .g-hint { padding: 6px 10px; } .g-letters { font-size: 18px; letter-spacing: .04em; }
+  .g-page .g-options button { min-height: 44px; padding-block: 2px; font-size: 15px; line-height: 1.2; } .g-page .g-notes button { min-height: 60px; }
+  .g-helps { flex-wrap: nowrap; gap: 5px; } .g-page .g-helps button { flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 0 4px; font-size: 12.5px; line-height: 1.15; white-space: normal; border-radius: 12px; }
+}
+/* A phone held sideways: question on the left, choices on the right. */
+@container (max-height: 440px) and (min-width: 520px) {
+  .g-page[data-phase=listening] { display: grid; grid-template-columns: 1fr 1.3fr; grid-template-rows: auto auto 1fr auto auto; align-content: center; column-gap: 14px; gap: 6px 14px; }
+  [data-phase=listening] :is(.g-top, .g-bar) { grid-column: 1 / -1; max-width: none; } [data-phase=listening] .g-options { grid-area: 3 / 2 / 6 / 3; grid-template-columns: 1fr; gap: 4px; align-content: center; }
+  [data-phase=listening] .g-options button { min-height: 0; padding-block: 3px; font-size: 14px; line-height: 1.2; } [data-phase=listening] .g-words { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; } [data-phase=listening] .g-notes { grid-template-columns: repeat(4, 1fr); } [data-phase=listening] .g-notes button { min-height: 60px; } [data-phase=listening] .g-notes .g-words { display: block; } [data-phase=listening] .g-hint { padding: 4px 8px; } [data-phase=listening] :is(.g-hint p, h2) { font-size: 17px; } .g-page .g-letters { font-size: 17px; letter-spacing: .04em; }
+  [data-phase=listening] :is(.g-hint, h2, .g-letters, .g-helps) { grid-column: 1; } .g-helps { flex-wrap: nowrap; gap: 5px; } .g-page .g-helps button { flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 0 5px; font-size: 12.5px; line-height: 1.15; white-space: normal; border-radius: 12px; }
+  .g-top { font-size: 13px; } .g-seconds { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .g-wait i { animation: none; } }

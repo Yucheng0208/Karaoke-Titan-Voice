@@ -27,6 +27,7 @@ jobs:
       - run: npm test
       - run: node node_modules/electron/install.js
       - run: KTV_NO_AI=1 xvfb-run -a npm run test:app
+      - run: KTV_NO_AI=1 KTV_GAME=1 xvfb-run -a npm run test:app
       - run: xvfb-run -a npm run test:app
 
   dmg:
@@ -58,10 +59,41 @@ jobs:
           path: dist/*.dmg
           if-no-files-found: error
 
-  # Publishes the dmg files once per version; bump "version" in package.json for a new one.
+  others:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, name: windows, app: dist/win-unpacked/KTV.exe, files: 'dist/*-setup.exe' }
+          - { os: ubuntu-22.04, name: linux, app: xvfb-run -a dist/linux-unpacked/ktv --no-sandbox, files: "dist/*.AppImage\ndist/*.deb" }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run: { shell: bash }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run dist
+      - name: Check that the packaged app starts and loads the model
+        run: |
+          ls -l dist
+          ${{ matrix.app }} > app.log 2>&1 & pid=$!
+          for i in $(seq 60); do grep -q 'AI vocal separation ready' app.log && break; sleep 1; done
+          cat app.log
+          kill $pid || true
+          grep -q 'AI vocal separation ready' app.log
+      - uses: actions/upload-artifact@v7
+        with:
+          name: KTV-${{ matrix.name }}
+          path: ${{ matrix.files }}
+          if-no-files-found: error
+
+  # Publishes the installers once per version; bump "version" in package.json for a new one.
   release:
     if: github.ref == 'refs/heads/main'
-    needs: [test, dmg]
+    needs: [test, dmg, others]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -72,9 +104,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v7
-        with: { name: KTV-dmg, path: dist }
+        with: { pattern: 'KTV-*', path: dist, merge-multiple: true }
       - run: |
           tag="v$(jq -r .version package.json)"
           if gh release view "$tag" >/dev/null 2>&1; then echo "$tag is already published"; exit 0; fi
-          gh release create "$tag" dist/*.dmg --target "$GITHUB_SHA" --title "KTV $tag" --notes "Apple silicon: arm64. Intel: x64.
-          The app is not notarized: on first launch, allow it under System Settings > Privacy & Security > Open Anyway."
+          gh release create "$tag" dist/* --target "$GITHUB_SHA" --title "KTV $tag" --notes "macOS: arm64.dmg for Apple silicon, x64.dmg for Intel. Windows: setup.exe. Linux: AppImage or deb.
+          The app is not signed by a registered developer. macOS: allow the first launch under System Settings > Privacy & Security > Open Anyway. Windows: More info > Run anyway."

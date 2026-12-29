@@ -11,6 +11,9 @@ const { startRemote } = require('./remote.js');
 const { LANGUAGES, pickLanguage, translate, textLanguage } = require('../i18n.js');
 const { findLyrics, parseLrc, setPart } = require('./lyrics.js');
 const { findSongs, isSong, songLyrics, songsFolder, pageUrl, songPage } = require('./library.js');
+const { Game, songQuestions, noteQuestions } = require('./game.js');
+const { gameSongs, prepareSong } = require('./gamesongs.js');
+const { choices } = require('./catalog.js');
 const { serveAd, serveFile, prepareFolder, readFolder, writeMarquee } = require('./folder.js');
 const { EFFECTS } = require('../effects.js');
 const { Aligner } = require('./align.js');
@@ -59,6 +62,11 @@ let saveTimer = null;
 let qr = null;        // { url, image }
 let lyrics = null;    // { uid, text, lines, offset } for the current song
 let ownLyrics = {};   // song id or url -> { text, offset } entered or adjusted by the user
+
+let game = null;          // the guessing game, a mode of its own
+let gameSong = null;      // what it plays: { uid, id or file, start }
+let gameBusy = false;
+const onStage = () => gameSong || playlist.current;
 
 let folder = { warmup: [], ads: [], marquee: '' };
 let adTurn = 0;           // so that each song starts with the next ad
@@ -117,6 +125,7 @@ function publish() {
     lyrics: lyrics && { lines: lyrics.lines.map(({ text, row, part }) => ({ text, row, part })), text: lyrics.text, offset: lyrics.offset, busy: lyrics.busy },
     language: language(),
     lockedPhones: remote?.locked() || [],
+    game: game && { ...game.view('host'), choices, busy: gameBusy, names: game.ranking().filter((p) => !p.host).map((p) => p.name) },
     settings, folder: { ...folder, path: folderPath() },
   });
   if (!saveTimer) saveTimer = setTimeout(save, 500);
@@ -131,7 +140,7 @@ function layout() {
 
 function sendStageSettings() {
   stage.webContents.send('stage:command', 'settings', {
-    ...settings, uid: playlist.current?.uid, lyrics: settings.showLyrics && lyrics ? { lines: lyrics.lines, offset: lyrics.offset, language: textLanguage(lyrics.text) || language() } : null,
+    ...settings, ...(gameSong && { vocalRemoval: 0, key: 0, tempo: 1, channel: 'stereo' }), uid: onStage()?.uid, lyrics: !gameSong && settings.showLyrics && lyrics ? { lines: lyrics.lines, offset: lyrics.offset, language: textLanguage(lyrics.text) || language() } : null,
     text: { preparing: t('preparing'), scan: t('scan'), scanHere: t('scanHere') }, ads: folder.ads.map((f) => `ktv://app/ads/${encodeURIComponent(f)}`), adTurn, qr: qr?.image, pin: qr?.pin, hideCursor: !controls,
   });
 }
@@ -180,6 +189,11 @@ function setTheater(on) {
   win.webContents.focus();
 }
 
+function showOnStage(song) {
+  const url = !song ? 'about:blank' : song.url || (song.file ? pageUrl(song.file) : watchUrl(song.id));
+  stage.webContents.loadURL(url).catch(() => { /* did-fail-load reports it */ });
+}
+
 function playNext() {
   clearTimeout(applauseTimer);
   applause = null;
@@ -190,7 +204,7 @@ function playNext() {
   notice = '';
   settings.key = 0;
   settings.tempo = 1;
-  stage.webContents.loadURL(song ? song.url || (song.file ? pageUrl(song.file) : watchUrl(song.id)) : 'about:blank').catch(() => { /* did-fail-load reports it */ });
+  showOnStage(song);
   layout();
   publish();
 }
@@ -210,7 +224,7 @@ function addSong(song, first = false) {
   if (first) playlist.bump(added.uid);
   if (added.id && !song.title) lookUpTitle(added);
   if (song.by) win?.webContents.send('announce', t('requested', { name: added.by, title: added.title }));
-  if (!playlist.current && !applause) playNext();
+  if (!playlist.current && !applause && !game) playNext();
   publish();
 }
 
@@ -237,6 +251,89 @@ async function searchSongs(query) {
   }
 }
 
+// --- The guessing games: a mode apart from singing. The queue waits meanwhile. ---
+
+const gameTools = () => ({ dir: folderPath(), search: searchSongs, fetch: (url) => session.defaultSession.fetch(url) });
+const gameHost = {
+  prepare: (question) => (question.notes ? Promise.resolve({}) : prepareSong(question.song, gameTools())),
+  play(question) {
+    if (question.notes) {
+      setTimeout(() => {
+        if (game?.question !== question) return;
+        win?.webContents.send('game-notes', question.notes);
+        game.heard();
+      }, 1500);
+      return;
+    }
+    gameSong = { uid: `game-${game.turn}-${game.round}`, ...question.play, start: question.start };
+    playback = {};
+    showOnStage(gameSong);
+  },
+  stop() {
+    if (gameSong) showOnStage(null);
+    gameSong = null;
+  },
+  changed() {
+    if (game?.phase === 'end' && playback.gameOver !== game.turn) { playback = { gameOver: game.turn }; commands.effect('cheer'); }
+    publish();
+  },
+};
+
+function enterGame() {
+  clearTimeout(applauseTimer);
+  applause = null;
+  if (playlist.current) playlist.queue.unshift(playlist.current); // it comes first again afterwards
+  playlist.current = null;
+  lyrics = null;
+  playback = {};
+  panel = null;
+  showOnStage(null);
+  game = new Game(gameHost);
+  layout();
+}
+
+function leaveGame() {
+  game?.stop();
+  game = null;
+  playback = {};
+}
+
+let gameChoice = null;
+async function startGame(pick) {
+  if (!game || gameBusy) return;
+  const rounds = [5, 10, 15].includes(pick?.rounds) ? pick.rounds : 5, mine = game;
+  gameChoice = pick;
+  if (pick?.kind === 'note') return mine.start('note', noteQuestions(pick.tune === true, rounds), rounds);
+  gameBusy = true;
+  mine.error = '';
+  publish();
+  const songs = await gameSongs(pick || {}, gameTools()).catch(() => []);
+  gameBusy = false;
+  if (game !== mine) return undefined;
+  const questions = songQuestions(songs);
+  if (questions.length) return mine.start('song', questions, rounds);
+  mine.stop();
+  mine.error = 'gameFew';
+  return publish();
+}
+
+// The song's page reports where it is: jump to the clip, then the clock starts once it is heard.
+function gameStatus(s) {
+  const { id } = gameSong;
+  if (s.uid !== gameSong.uid || (id && s.pageId !== id)) return;
+  if (s.failed || s.ended || (id && s.id !== id)) return game.failed();
+  if (s.ad || !s.duration || s.effects === 'loading') return;
+  if (!gameSong.sought) {
+    const { start } = gameSong;
+    gameSong.from = start !== null && start < s.duration - 25 ? Math.max(0, start - 0.3) : s.duration * 0.35;
+    gameSong.sought = true;
+    stageCommand('seek', gameSong.from);
+  } else if (!s.paused && s.time > gameSong.from && s.time < gameSong.from + 15) game.heard();
+}
+
+// These belong to singing, or would give away or disturb a question.
+const NOT_IN_GAME = ['submit', 'panel', 'queue', 'jump', 'next', 'toggle', 'replay', 'seek', 'captions', 'lyrics', 'kkbox'];
+
 const stageCommand = (name, value) => stage.webContents.send('stage:command', name, value);
 
 const commands = {
@@ -256,6 +353,10 @@ const commands = {
     const from = isVideoId(song?.id) ? { id: song.id } : isSong(folderPath(), song?.file) ? { file: song.file } : null;
     if (from) addSong({ ...from, title: song.title, channel: song.channel }, song.first === true);
   },
+  game() { if (game) leaveGame(); else enterGame(); },
+  gameStart(pick) { startGame(pick); },
+  gameAgain() { startGame(gameChoice); },
+  gameAct(act) { gameAct('host', act); },
   unlock(address) { remote?.unlock(address); },
   letIn(address) { remote?.letIn(address); },
   move(patch) { playlist.move(patch?.uid, patch?.to); },
@@ -317,6 +418,12 @@ const commands = {
   },
 };
 
+function gameAct(id, act) {
+  if (!game?.join(id)) return;
+  if (act?.name === 'answer') game.answer(id, act.value);
+  if (act?.name === 'help') game.help(id, act.value);
+}
+
 const PHONE_COMMANDS = ['next', 'replay', 'toggle', 'cheer', 'effect', 'jump', 'bump', 'move', 'remove'];
 let micOffers = 0;
 // Asks YouTube's player for the chosen quality; it may not offer that one.
@@ -332,12 +439,19 @@ const phoneApi = {
   state: () => ({
     current: playlist.current && { title: playlist.current.title },
     queue: playlist.queue.map(({ uid, id, title, by }) => ({ uid, id, title, by })),
+    game: Boolean(game),
     paused: playback.paused !== false,
     // For phones that show the same video: what is on the screen right now.
     video: playlist.current?.id && playback.duration && !playback.ad && !applause ? { id: playlist.current.id, time: playback.time, tempo: settings.tempo } : null,
     theme: { accent: settings.accent, background: settings.background },
   }),
   search: searchSongs,
+  // A phone playing along: joins, answers, and gets back what it may see.
+  game({ player, name, act }) {
+    if (!game || player === 'host' || !game.join(player, name)) return { phase: 'none' };
+    gameAct(player, act);
+    return game.view(player);
+  },
   add({ id, file, title, channel, by, link, first }) {
     const name = String(by || '').trim().slice(0, 30);
     const videoId = isVideoId(id) ? id : parseVideoId(link || '');
@@ -374,7 +488,7 @@ const phoneApi = {
     });
   },
   command(name, value) {
-    if (!PHONE_COMMANDS.includes(name)) return false;
+    if (!PHONE_COMMANDS.includes(name) || (game && NOT_IN_GAME.includes(name))) return false;
     commands[name](value);
     publish();
     return true;
@@ -403,7 +517,7 @@ function startAi() {
 }
 
 function connectAi() {
-  if (!aiReady || !playlist.current) return;
+  if (!aiReady || !playlist.current) return; // the games play songs as they are
   const { port1, port2 } = new MessageChannelMain();
   ai.postMessage(null, [port1]);
   stage.webContents.postMessage('stage:ai', null, [port2]);
@@ -413,6 +527,7 @@ function createWindow() {
   win = new BrowserWindow({
     width: 1360, height: 860, minWidth: 1080, minHeight: 680,
     title: t('appName'), backgroundColor: settings.background,
+    autoHideMenuBar: true, icon: path.join(SRC, 'ui/logo.png'),
     titleBarStyle: process.platform === 'darwin' ? 'hiddenInset' : 'default',
     webPreferences: { preload: path.join(SRC, 'preload/ui.js'), sandbox: true, contextIsolation: true, backgroundThrottling: false },
   });
@@ -426,11 +541,12 @@ function createWindow() {
   win.contentView.addChildView(stage);
   stage.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   stage.webContents.on('will-navigate', (e) => {
-    const allowed = playlist.current?.url ? e.url.startsWith('https://') : isYouTubeUrl(e.url);
+    const allowed = onStage()?.url ? e.url.startsWith('https://') : isYouTubeUrl(e.url);
     if (!allowed) e.preventDefault();
   });
   stage.webContents.on('did-fail-load', (_e, code, _text, _url, isMainFrame) => {
     if (!isMainFrame || code === -3) return; // -3: superseded by another load
+    if (gameSong) { game.failed(); return; }
     notice = 'loadFailed';
     publish();
   });
@@ -494,19 +610,19 @@ ipcMain.on('ui:slot', (e, r) => {
   layout();
 });
 ipcMain.on('ui:command', (e, name, value) => {
-  if (e.sender !== win?.webContents || !Object.hasOwn(commands, name)) return;
+  if (e.sender !== win?.webContents || !Object.hasOwn(commands, name) || (game && NOT_IN_GAME.includes(name))) return;
   commands[name](value);
   publish();
 });
 
-const fromStage = (e) => e.sender === stage?.webContents && win && playlist.current;
+const fromStage = (e) => e.sender === stage?.webContents && win && onStage();
 ipcMain.on('stage:ready', (e) => {
   if (!fromStage(e)) return;
   sendStageSettings();
   connectAi();
 });
 ipcMain.on('stage:ahead', (e, data) => {
-  if (!fromStage(e)) return;
+  if (!fromStage(e) || gameSong) return;
   win.webContents.send('ahead', data?.notes || null);
   if (!data || !lyrics?.aligner || data.uid !== lyrics.uid) return;
   for (const n of data.notes) lyrics.aligner.hear(n.time, (2048 / 44100) * settings.tempo, n.singing);
@@ -521,6 +637,7 @@ ipcMain.on('stage:skip-ad', (e, p) => {
   stage.webContents.sendInputEvent({ type: 'mouseUp', ...at });
 });
 ipcMain.on('stage:status', (e, s) => {
+  if (gameSong) { if (fromStage(e)) gameStatus(s); return; }
   // Late messages from the previous song's page must not affect this one.
   if (!fromStage(e) || s.uid !== playlist.current.uid) return;
   const { id } = playlist.current;
@@ -561,5 +678,5 @@ else {
 
 module.exports = {
   views: () => ({ win, stage }),
-  state: () => ({ playlist, settings, folder, playback, panel, showQueue, theater, controls, results, applause, aiReady, qr }),
+  state: () => ({ playlist, settings, folder, playback, panel, showQueue, theater, controls, results, applause, aiReady, qr, game }),
 };
