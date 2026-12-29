@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'">
+  <title>KTV</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <form id="find">
+      <input id="query" type="search" placeholder="歌名、歌手，或貼上 YouTube 連結" aria-label="搜尋歌曲或貼上連結" autofocus>
+      <button class="primary">搜尋</button>
+    </form>
+    <label class="check"><input id="prefer" type="checkbox">優先找伴奏版</label>
+    <div class="seg" id="mode" role="group" aria-label="畫面">
+      <button data-value="stage">舞台</button><button data-value="search">點歌</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="slot">
+      <div id="idle">
+        <h1>今晚唱什麼？</h1>
+        <p>在上方搜尋歌曲，點一下影片就會加入歌單。</p>
+      </div>
+    </section>
+    <aside>
+      <h2>待唱 <span id="count">0</span></h2>
+      <ol id="queue"></ol>
+      <p id="empty">歌單是空的</p>
+    </aside>
+  </main>
+
+  <section id="pitch" hidden aria-label="音準">
+    <div class="read"><strong id="note">–</strong><span id="verdict">等待歌聲</span><small id="against"></small></div>
+    <canvas id="lane"></canvas>
+  </section>
+
+  <footer>
+    <div class="now">
+      <strong id="title">尚未播放</strong>
+      <span id="status" role="status"></span>
+      <div class="seek">
+        <time id="time">0:00</time>
+        <input id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="播放進度">
+        <time id="duration">0:00</time>
+      </div>
+      <div class="row">
+        <button id="toggle" class="primary">播放</button>
+        <button id="replay">重唱</button>
+        <button id="next">切歌</button>
+        <button id="captions">字幕</button>
+        <button id="theater">全螢幕</button>
+      </div>
+    </div>
+
+    <fieldset>
+      <legend>人聲</legend>
+      <div class="seg" id="vocal" role="group" aria-label="人聲模式">
+        <button data-value="0">原唱</button><button data-value="0.7">導唱</button><button data-value="1">伴唱</button>
+      </div>
+      <div class="seg" id="channel" role="group" aria-label="聲道">
+        <button data-value="stereo">立體聲</button><button data-value="left">左聲道</button><button data-value="right">右聲道</button>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>調整</legend>
+      <div class="step"><span>Key</span><button data-step="key" data-by="-1" aria-label="降 Key">−</button><output id="key">0</output><button data-step="key" data-by="1" aria-label="升 Key">+</button></div>
+      <div class="step"><span>速度</span><button data-step="tempo" data-by="-0.05" aria-label="放慢">−</button><output id="tempo">100%</output><button data-step="tempo" data-by="0.05" aria-label="加快">+</button></div>
+      <label class="slide"><span>音樂</span><input id="volume" type="range" min="0" max="1.5" step="0.01"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>麥克風</legend>
+      <button id="mic" aria-pressed="false">開啟麥克風</button>
+      <label class="slide"><span>音量</span><input id="micVolume" type="range" min="0" max="2" step="0.01" value="1"></label>
+      <label class="slide"><span>回音</span><input id="echo" type="range" min="0" max="0.6" step="0.01" value="0.25"></label>
+      <label class="slide"><span>殘響</span><input id="reverb" type="range" min="0" max="1" step="0.01" value="0.35"></label>
+    </fieldset>
+  </footer>
+  <script src="../dsp/ktv-processor.js"></script>
+  <script src="pitch.js"></script>
+  <script src="mic.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>

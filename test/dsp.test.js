@@ -1,0 +1,118 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert');
+const { KtvEngine, detectPitch } = require('../src/dsp/ktv-processor.js');
+
+const SR = 48000;
+const sine = (hz, amp = 0.3) => (i) => amp * Math.sin((2 * Math.PI * hz * i) / SR);
+
+function render(settings, left, right, seconds = 2) {
+  const engine = new KtvEngine(SR);
+  engine.set(settings);
+  const n = Math.floor((SR * seconds) / 128) * 128;
+  const L = new Float32Array(n), R = new Float32Array(n);
+  for (let b = 0; b < n; b += 128) {
+    const il = Float32Array.from({ length: 128 }, (_, i) => left(b + i));
+    const ir = Float32Array.from({ length: 128 }, (_, i) => right(b + i));
+    engine.process(il, ir, L.subarray(b, b + 128), R.subarray(b, b + 128));
+  }
+  return { L: L.subarray(SR / 2), R: R.subarray(SR / 2) };
+}
+
+function level(x, hz) {
+  let c = 0, s = 0;
+  for (let i = 0; i < x.length; i++) {
+    const w = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / x.length);
+    c += w * x[i] * Math.cos((2 * Math.PI * hz * i) / SR);
+    s += w * x[i] * Math.sin((2 * Math.PI * hz * i) / SR);
+  }
+  return (4 * Math.hypot(c, s)) / x.length;
+}
+
+test('neutral settings pass audio through unchanged', () => {
+  const { L, R } = render({ vocalRemoval: 0, channel: 'stereo', key: 0 }, sine(440), sine(660));
+  assert.ok(Math.abs(level(L, 440) - 0.3) < 0.003);
+  assert.ok(Math.abs(level(R, 660) - 0.3) < 0.003);
+  assert.ok(level(L, 660) < 0.001);
+});
+
+test('vocal removal cuts the centre but keeps sides and bass', () => {
+  const vocal = sine(1000), guitar = sine(2500), keys = sine(3700), bass = sine(60);
+  const { L, R } = render({ vocalRemoval: 1 },
+    (i) => vocal(i) + bass(i) + guitar(i), (i) => vocal(i) + bass(i) + keys(i));
+  assert.ok(level(L, 1000) < 0.003, `vocal left: ${level(L, 1000)}`);
+  assert.ok(level(R, 1000) < 0.003);
+  assert.ok(level(L, 2500) > 0.28);
+  assert.ok(level(R, 3700) > 0.28);
+  assert.ok(level(L, 2500) > 50 * level(R, 2500), 'stereo image kept');
+  assert.ok(level(L, 60) > 0.27, `bass: ${level(L, 60)}`);
+});
+
+test('partial removal leaves a guide vocal', () => {
+  const { L } = render({ vocalRemoval: 0.7 }, sine(1000), sine(1000));
+  assert.ok(Math.abs(level(L, 1000) - 0.09) < 0.01);
+});
+
+test('channel pick plays one side on both speakers and ignores removal', () => {
+  const { L, R } = render({ channel: 'right', vocalRemoval: 1 }, sine(1000), sine(2000));
+  for (const x of [L, R]) {
+    assert.ok(Math.abs(level(x, 2000) - 0.3) < 0.005);
+    assert.ok(level(x, 1000) < 0.001);
+  }
+});
+
+for (const key of [-12, -5, -1, 1, 4, 12]) {
+  test(`key ${key} shifts pitch cleanly`, () => {
+    const { L } = render({ key }, sine(440), sine(440), 3);
+    const target = 440 * 2 ** (key / 12);
+    assert.ok(level(L, target) > 0.25, `target level ${level(L, target)}`);
+    assert.ok(level(L, 440) < 0.03, `residue ${level(L, 440)}`);
+    let peak = 0;
+    for (const v of L) peak = Math.max(peak, Math.abs(v));
+    assert.ok(peak < 0.36, `peak ${peak}`);
+  });
+}
+
+test('detects sung pitch within 10 cents, and rejects noise and silence', () => {
+  for (const hz of [82, 110, 220, 311, 440, 659, 988]) {
+    const tone = (i) => [1, 0.6, 0.4, 0.2].reduce((s, a, h) => s + 0.1 * a * Math.sin((2 * Math.PI * hz * (h + 1) * i) / SR), 0);
+    const note = detectPitch(Float32Array.from({ length: 4096 }, (_, i) => tone(i)), SR);
+    assert.ok(note !== null && Math.abs(note - (69 + 12 * Math.log2(hz / 440))) < 0.1, `${hz} Hz -> ${note}`);
+  }
+  assert.strictEqual(detectPitch(new Float32Array(4096), SR), null);
+  let seed = 1;
+  const noise = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 - 0.5; };
+  assert.strictEqual(detectPitch(Float32Array.from({ length: 4096 }, noise), SR), null);
+});
+
+test('reference pitch follows the centre vocal and the key', () => {
+  const engine = new KtvEngine(SR);
+  engine.set({ key: 2, vocalRemoval: 1 });
+  const v = sine(440, 0.2), g = sine(196, 0.2), k = sine(293, 0.2);
+  for (let b = 0; b < SR; b += 128) {
+    const l = Float32Array.from({ length: 128 }, (_, i) => v(b + i) + g(b + i));
+    const r = Float32Array.from({ length: 128 }, (_, i) => v(b + i) + k(b + i));
+    engine.process(l, r, new Float32Array(128), new Float32Array(128));
+  }
+  assert.ok(Math.abs(engine.reference() - 71) < 0.1, String(engine.reference()));
+  engine.set({ channel: 'left' });
+  assert.strictEqual(engine.reference(), null);
+});
+
+test('judges intonation, ignoring octaves', () => {
+  const { judge, noteName } = require('../src/ui/pitch.js');
+  assert.strictEqual(judge(69.1, 69).verdict, 'good');
+  assert.strictEqual(judge(57.1, 69).verdict, 'good');
+  assert.strictEqual(judge(70, 69).verdict, 'high');
+  assert.strictEqual(judge(80, 69).verdict, 'low');
+  assert.strictEqual(judge(69.1, null).verdict, 'good');
+  assert.strictEqual(judge(69.4, null).verdict, 'high');
+  assert.strictEqual(noteName(69), 'A4');
+  assert.strictEqual(noteName(59.9), 'C4');
+});
+
+test('fast enough for real time', () => {
+  const t = process.hrtime.bigint();
+  render({ vocalRemoval: 1, key: 3 }, sine(440), sine(660), 5);
+  assert.ok(Number(process.hrtime.bigint() - t) / 1e9 < 2.5);
+});

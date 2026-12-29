@@ -1,0 +1,46 @@
+name: Build
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg xvfb
+      - run: npm ci
+      - run: npm test
+      - run: xvfb-run -a npm run test:app
+
+  dmg:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run dist
+      - name: Check that the packaged app is signed and starts
+        run: |
+          codesign --verify --deep --strict dist/mac-arm64/KTV.app
+          dist/mac-arm64/KTV.app/Contents/MacOS/KTV & pid=$!
+          sleep 10
+          kill $pid
+      - uses: actions/upload-artifact@v7
+        with:
+          name: KTV-dmg
+          path: dist/*.dmg
+          if-no-files-found: error
