@@ -35,7 +35,9 @@ jobs:
       - run: npm run dist
       - name: Check that the packaged app is signed and starts
         run: |
+          ls dist/KTV-*-arm64.dmg dist/KTV-*-x64.dmg
           codesign --verify --deep --strict dist/mac-arm64/KTV.app
+          codesign --verify --deep --strict dist/mac/KTV.app
           dist/mac-arm64/KTV.app/Contents/MacOS/KTV & pid=$!
           sleep 10
           kill $pid

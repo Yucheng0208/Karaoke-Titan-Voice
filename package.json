@@ -9,7 +9,7 @@
     "start": "electron .",
     "test": "node --test test/*.test.js",
     "test:app": "electron test/app-smoke.js --no-sandbox --disable-audio-output",
-    "dist": "electron-builder --mac dmg --publish never"
+    "dist": "electron-builder --mac --publish never"
   },
   "build": {
     "appId": "com.ktv.desktop",
