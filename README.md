@@ -16,8 +16,8 @@ YouTube inside the app; nothing is downloaded, and ads play as usual.
 
 ## Install
 
-1. Open the latest **Build** run under the repository's Actions tab and download `KTV-dmg`.
-2. Open the `arm64` dmg on Apple silicon, or `x64` on Intel, and drag KTV to Applications.
+1. Download the dmg from the repository's Releases page: `arm64` for Apple silicon, `x64` for Intel.
+2. Open it and drag KTV to Applications.
 3. The app is not notarized by Apple, so macOS blocks the first launch. Allow it under
    System Settings > Privacy & Security > Open Anyway.
 

@@ -46,3 +46,24 @@ jobs:
           name: KTV-dmg
           path: dist/*.dmg
           if-no-files-found: error
+
+  # Publishes the dmg files once per version; bump "version" in package.json for a new one.
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: [test, dmg]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with: { name: KTV-dmg, path: dist }
+      - run: |
+          tag="v$(jq -r .version package.json)"
+          if gh release view "$tag" >/dev/null 2>&1; then echo "$tag is already published"; exit 0; fi
+          gh release create "$tag" dist/*.dmg --target "$GITHUB_SHA" --title "KTV $tag" --notes "Apple silicon: arm64. Intel: x64.
+          The app is not notarized: on first launch, allow it under System Settings > Privacy & Security > Open Anyway."
