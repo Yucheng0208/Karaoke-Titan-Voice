@@ -1,7 +1,7 @@
 {
   "name": "ktv",
   "productName": "KTV",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "Turn YouTube videos and your own songs into a karaoke room",
   "main": "src/main/main.js",
@@ -10,7 +10,9 @@
     "start": "npm run models && electron .",
     "test": "node --test test/*.test.js",
     "test:app": "electron test/app-smoke.js --no-sandbox --disable-audio-output",
-    "dist": "npm run models && node scripts/localize.js && electron-builder --publish never"
+    "dist": "npm run models && node scripts/localize.js && electron-builder --publish never",
+    "web": "npm run models && node src/web/server.js",
+    "test:web": "node test/web-smoke.js"
   },
   "build": {
     "appId": "com.ktv.desktop",
@@ -119,7 +121,8 @@
       ],
       "files": [
         "!node_modules/onnxruntime-node/bin/napi-v6/{darwin,win32}/**",
-        "!node_modules/onnxruntime-node/bin/napi-v6/linux/arm64/**"
+        "!node_modules/onnxruntime-node/bin/napi-v6/linux/arm64/**",
+        "!node_modules/onnxruntime-node/bin/napi-v6/linux/x64/libonnxruntime_providers_*"
       ]
     }
   },
@@ -130,8 +133,10 @@
   "dependencies": {
     "@fortawesome/fontawesome-free": "^7.3.1",
     "onnxruntime-node": "1.23.2",
+    "pngjs": "5.0.0",
     "qrcode": "1.5.4",
-    "selfsigned": "5.5.0"
+    "selfsigned": "5.5.0",
+    "ws": "8.23.4"
   },
   "homepage": "https://github.com/Yucheng0208/KTV"
 }

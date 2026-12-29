@@ -56,4 +56,4 @@ function writeMarquee(dir, text) {
   fs.writeFileSync(textFile(dir), text);
 }
 
-module.exports = { serveAd, serveFile, prepareFolder, readFolder, writeMarquee };
+module.exports = { serveAd, serveFile, mediaIn, prepareFolder, readFolder, writeMarquee };

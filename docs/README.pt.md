@@ -35,6 +35,24 @@ Transforma vídeos do YouTube e as suas próprias músicas em uma sala de karaok
 | `marquee.txt` | mensagens, uma por linha |
 | outras imagens ou vídeos | tela de espera |
 
+## No navegador, com Docker
+
+Baixe este projeto e troque `192.168.1.23` pelo IP do seu computador na rede local:
+
+```bash
+mkdir -p KTV
+```
+
+```bash
+KTV_ADDRESS=192.168.1.23 docker compose up -d --build
+```
+
+Abra <http://localhost:8080> no Chrome ou no Edge. Músicas, anúncios e `marquee.txt` ficam na pasta `KTV`, ao lado de `compose.yaml`.
+
+- As suas músicas: tudo o que o aplicativo oferece, inclusive a remoção de voz com IA.
+- Músicas do YouTube: tocam no player incorporado do YouTube, com fila, letras, celulares e jogos. O navegador não dá acesso ao som, então não há remoção de voz, mudança de tom nem linha de afinação; pode haver anúncios, e alguns vídeos não permitem incorporação. O aplicativo para computador não tem esses limites.
+- A tela de karaokê só abre no próprio computador. Para abrir em outros, remova `127.0.0.1:` em `compose.yaml`, defina `KTV_PASSWORD` e acesse `https://<IP>:8081`; o navegador avisa uma vez por causa do certificado próprio.
+
 ## Limites
 
 - Depois de começar ou saltar há uma espera de 4,5 segundos.

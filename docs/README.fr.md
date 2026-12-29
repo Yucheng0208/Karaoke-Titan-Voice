@@ -35,6 +35,24 @@ Transforme les vidéos YouTube et vos propres chansons en salle de karaoké, sou
 | `marquee.txt` | messages défilants, un par ligne |
 | autres images ou vidéos | écran d’attente |
 
+## Dans le navigateur, avec Docker
+
+Récupérez ce projet et remplacez `192.168.1.23` par l’adresse IP locale de votre ordinateur :
+
+```bash
+mkdir -p KTV
+```
+
+```bash
+KTV_ADDRESS=192.168.1.23 docker compose up -d --build
+```
+
+Ouvrez <http://localhost:8080> dans Chrome ou Edge. Les chansons, les publicités et `marquee.txt` vont dans le dossier `KTV`, à côté de `compose.yaml`.
+
+- Vos chansons : tout ce que propose l’application, y compris la suppression de la voix par IA.
+- Chansons YouTube : elles passent dans le lecteur intégré de YouTube, avec file d’attente, paroles, téléphones et jeux. Le navigateur ne donne pas accès à leur son : pas de suppression de la voix, de changement de tonalité ni de ligne de justesse. Des publicités peuvent apparaître et certaines vidéos refusent l’intégration. L’application de bureau n’a pas ces limites.
+- L’écran de karaoké ne s’ouvre que sur l’ordinateur lui-même. Pour l’ouvrir ailleurs, retirez `127.0.0.1:` dans `compose.yaml`, définissez `KTV_PASSWORD` et ouvrez `https://<IP>:8081` ; le navigateur avertit une fois à cause du certificat fait maison.
+
 ## Limites
 
 - Après un départ ou un saut, il faut attendre 4,5 secondes.

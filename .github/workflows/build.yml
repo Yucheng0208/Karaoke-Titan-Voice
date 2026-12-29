@@ -90,10 +90,34 @@ jobs:
           path: ${{ matrix.files }}
           if-no-files-found: error
 
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: npm ci
+      - run: npm run models
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: npm run test:web
+      - name: Build the Docker image and check that it starts and loads the model
+        run: |
+          mkdir KTV
+          sudo chown 1000:1000 KTV
+          KTV_ADDRESS=127.0.0.1 docker compose up -d --build
+          for i in $(seq 30); do docker compose logs | grep -q 'AI vocal separation ready' && break; sleep 1; done
+          docker compose logs
+          docker compose logs | grep -q 'AI vocal separation ready'
+          curl -fsS http://localhost:8080/ | grep -q bridge.js
+          curl -fsS http://127.0.0.1:8686/ > /dev/null
+        env: { KTV_ADDRESS: 127.0.0.1 }
+
   # Publishes the installers once per version; bump "version" in package.json for a new one.
   release:
     if: github.ref == 'refs/heads/main'
-    needs: [test, dmg, others]
+    needs: [test, dmg, others, web]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

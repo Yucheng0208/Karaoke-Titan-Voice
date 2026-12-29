@@ -35,6 +35,24 @@ Convierte los vídeos de YouTube y tus propias canciones en una sala de karaoke,
 | `marquee.txt` | mensajes, uno por línea |
 | otras imágenes o vídeos | pantalla de espera |
 
+## En el navegador, con Docker
+
+Descarga este proyecto y cambia `192.168.1.23` por la IP de tu ordenador en la red local:
+
+```bash
+mkdir -p KTV
+```
+
+```bash
+KTV_ADDRESS=192.168.1.23 docker compose up -d --build
+```
+
+Abre <http://localhost:8080> en Chrome o Edge. Las canciones, los anuncios y `marquee.txt` van en la carpeta `KTV`, junto a `compose.yaml`.
+
+- Tus canciones: todo lo que ofrece la aplicación, incluida la eliminación de voz con IA.
+- Canciones de YouTube: suenan en el reproductor insertado de YouTube, con cola, letras, móviles y juegos. El navegador no da acceso a su sonido, así que no hay eliminación de voz, cambio de tono ni línea de entonación; puede haber anuncios y algunos vídeos no permiten insertarse. La aplicación de escritorio no tiene estos límites.
+- La pantalla de karaoke solo se abre en el propio ordenador. Para abrirla desde otros, quita `127.0.0.1:` en `compose.yaml`, define `KTV_PASSWORD` y entra en `https://<IP>:8081`; el navegador avisará una vez por el certificado propio.
+
 ## Límites
 
 - Tras empezar o saltar hay una espera de 4,5 segundos.

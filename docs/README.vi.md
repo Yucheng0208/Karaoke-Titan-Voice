@@ -35,6 +35,24 @@ Biến video YouTube và bài hát của bạn thành phòng karaoke trên macOS
 | `marquee.txt` | chữ chạy, mỗi dòng một câu |
 | hình hoặc video khác | màn hình chờ |
 
+## Dùng trên trình duyệt, với Docker
+
+Tải dự án này về và thay `192.168.1.23` bằng địa chỉ IP nội bộ của máy tính:
+
+```bash
+mkdir -p KTV
+```
+
+```bash
+KTV_ADDRESS=192.168.1.23 docker compose up -d --build
+```
+
+Mở <http://localhost:8080> bằng Chrome hoặc Edge. Bài hát, quảng cáo và `marquee.txt` đặt trong thư mục `KTV` cạnh `compose.yaml`.
+
+- Bài hát của bạn: có đủ tính năng như ứng dụng, kể cả tách giọng bằng AI.
+- Bài hát YouTube: phát trong trình phát nhúng của YouTube, có danh sách chờ, lời, điện thoại và trò chơi. Trình duyệt không cho lấy âm thanh nên không có tách giọng, đổi tông và đường cao độ; có thể có quảng cáo và một số video không cho nhúng. Ứng dụng máy tính không có các giới hạn này.
+- Màn hình karaoke mặc định chỉ mở được trên chính máy đó. Để mở từ máy khác, bỏ `127.0.0.1:` trong `compose.yaml`, đặt `KTV_PASSWORD` rồi mở `https://<IP>:8081`; trình duyệt sẽ cảnh báo một lần vì chứng chỉ tự tạo.
+
 ## Giới hạn
 
 - Sau khi bắt đầu hoặc tua phải chờ khoảng 4,5 giây.

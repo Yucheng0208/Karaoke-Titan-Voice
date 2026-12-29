@@ -9,9 +9,11 @@ const DELAY = 4.5;        // must match KtvEngine
 const RATE = 44100;       // the separation model's sample rate
 const DOT = 0.8;          // seconds per countdown dot
 const isYouTube = /(^|\.)youtube\.com$/.test(location.hostname);
-const isOwn = location.protocol === 'ktv:'; // a file of the user's own
-const isPlayer = isOwn || location.protocol === 'https:' && (!isYouTube || location.pathname === '/watch');
-const currentId = () => (isYouTube ? new URLSearchParams(location.search).get('v') : null);
+const web = globalThis.ktvWeb; // 'own' or 'youtube' in the web version, see ../web/frame.js
+const isEmbed = web === 'youtube'; // YouTube's embedded player: its sound and picture stay as they are
+const isOwn = location.protocol === 'ktv:' || web === 'own'; // a file of the user's own
+const isPlayer = isOwn || isEmbed || location.protocol === 'https:' && (!isYouTube || location.pathname === '/watch');
+const currentId = () => (isEmbed ? youtubeMedia.id : isYouTube ? new URLSearchParams(location.search).get('v') : null);
 const pageId = currentId(); // the song this page was opened for
 
 let settings = null;
@@ -178,8 +180,10 @@ const overlay = {
     const beside = make('div', 'display:grid;gap:.6cqh;', this.card);
     this.scan = make('div', 'max-width:34cqh;text-wrap:balance;', beside);
     this.pin = make('div', 'font-size:5cqh;font-variant-numeric:tabular-nums;', beside);
-    this.picture = new DelayedPicture(this.canvas);
-    this.sharpener = new Sharpener(this.sharp);
+    if (!isEmbed) {
+      this.picture = new DelayedPicture(this.canvas);
+      this.sharpener = new Sharpener(this.sharp);
+    }
     document.documentElement.append(this.host);
     this.dots.style.display = 'none';
     if (settings) this.drawQr(settings.qr);
@@ -194,7 +198,10 @@ const overlay = {
     if (!settings) return;
     const on = effects === 'on' && !inAd;
     // Other sites keep their own page visible, so only the video itself is covered.
-    if (!isYouTube && !isOwn) {
+    if (isEmbed) { // clicks reach the player, for its ads
+      this.host.style.pointerEvents = 'none';
+      this.host.style.background = 'transparent';
+    } else if (!isYouTube && !isOwn) {
       const r = media instanceof HTMLVideoElement && on ? media.getBoundingClientRect() : { width: 0 };
       this.host.style.display = r.width ? 'block' : 'none';
       if (r.width) Object.assign(this.host.style, { inset: 'auto', left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, pointerEvents: 'none' });
@@ -207,16 +214,17 @@ const overlay = {
     // A song without a picture shows its name between moving lights.
     const soundOnly = isOwn && on && media.readyState > 0 && !media.videoWidth;
     this.begun ||= audio?.ctx.currentTime || 0;
-    const showing = on && (soundOnly ? when >= this.begun : this.picture.draw(when));
-    this.canvas.style.display = showing && !soundOnly ? 'block' : 'none';
+    const showing = isEmbed ? Boolean(media) : on && (soundOnly ? when >= this.begun : this.picture.draw(when));
+    const late = isEmbed ? 0 : DELAY * settings.tempo;
+    this.canvas.style.display = showing && !soundOnly && !isEmbed ? 'block' : 'none';
     this.name.style.display = showing && soundOnly ? 'block' : 'none';
     this.name.textContent = document.title;
-    if (!showing || soundOnly || !settings.enhance) this.sharp.style.display = 'none';
+    if (!showing || soundOnly || isEmbed || !settings.enhance) this.sharp.style.display = 'none';
     else if (this.picture.fresh || this.sharp.style.display === 'none') {
       this.sharp.style.display = 'block'; // first, so that its size is known
       if (!this.sharpener.draw(this.canvas)) this.sharp.style.display = 'none';
     }
-    const preparing = !showing && effects !== 'unavailable';
+    const preparing = !showing && (isEmbed ? !youtubeMedia.failed : effects !== 'unavailable');
     this.prepare(preparing, showing && soundOnly);
     this.layer.style.setProperty('--size', settings.textSize);
     this.layer.style.cursor = settings.hideCursor ? 'none' : 'default';
@@ -228,10 +236,10 @@ const overlay = {
     this.lyrics.style.display = words ? 'grid' : 'none';
     if (words) {
       this.caption.textContent = '';
-      const time = media.currentTime - DELAY * settings.tempo - words.offset;
+      const time = media.currentTime - late - words.offset;
       this.sing(words, time);
     }
-    const resting = showing && (words ? this.interlude(words, media.currentTime - DELAY * settings.tempo - words.offset) : this.unsung());
+    const resting = showing && (words ? this.interlude(words, media.currentTime - late - words.offset) : this.unsung());
     if (resting) this.lyrics.style.display = 'none';
     // The bar below shows the code too, except while full screen hides it.
     const alone = settings.hideCursor;
@@ -297,6 +305,7 @@ const overlay = {
   // four seconds ahead, so the hint is gone before the singing starts.
   heard: 0, voiced: 0,
   unsung() {
+    if (!audio) return false;
     const now = audio.ctx.currentTime;
     return usingAi && now - this.heard < 2 && now - this.voiced > 5;
   },
@@ -392,9 +401,9 @@ const overlay = {
 
 // --- Sound -------------------------------------------------------------------
 
-const audioReady = !isPlayer ? Promise.resolve() : (async () => {
+const audioReady = !isPlayer || isEmbed ? Promise.resolve() : (async () => {
   const ctx = new AudioContext({ latencyHint: 'playback', sampleRate: RATE });
-  await ctx.audioWorklet.addModule('ktv://app/ktv-processor.js');
+  await ctx.audioWorklet.addModule(web ? '/ktv-processor.js' : 'ktv://app/ktv-processor.js');
   const node = new AudioWorkletNode(ctx, 'ktv-processor', {
     outputChannelCount: [2], channelCount: 2, channelCountMode: 'explicit',
   });
@@ -509,10 +518,10 @@ function watchCaptions() {
 
 function report(extra) {
   if (!settings || !isPlayer) return;
-  const failed = isYouTube && Boolean(document.querySelector('#movie_player .ytp-error, yt-playability-error-supported-renderers:not([hidden])'));
+  const failed = isEmbed ? youtubeMedia.failed : isYouTube && Boolean(document.querySelector('#movie_player .ytp-error, yt-playability-error-supported-renderers:not([hidden])'));
   if (!media && !failed) return;
   const late = effects === 'on' ? DELAY * settings.tempo : 0;
-  const title = isYouTube ? document.title.replace(/^\(\d+\)\s*/, '').replace(/ - YouTube$/, '').replace(/^YouTube$/, '') : document.title;
+  const title = isEmbed ? youtubeMedia.title : isYouTube ? document.title.replace(/^\(\d+\)\s*/, '').replace(/ - YouTube$/, '').replace(/^YouTube$/, '') : document.title;
   ipcRenderer.send('stage:status', {
     uid: settings.uid,
     pageId,
@@ -559,6 +568,15 @@ document.addEventListener('ended', (e) => {
   }, 100);
 }, true);
 
+if (isEmbed) {
+  effects = 'unavailable';
+  window.addEventListener('youtube', ({ detail }) => {
+    if (detail === 'playing') media = youtubeMedia;
+    apply();
+    report(detail === 'ended' ? { ended: true } : {});
+  });
+}
+
 ipcRenderer.on('stage:command', (_e, name, value) => {
   if (name === 'settings') {
     if (settings && settings.quality !== value.quality) overlay.picture?.restart();
@@ -583,10 +601,11 @@ ipcRenderer.on('stage:command', (_e, name, value) => {
 });
 
 if (isPlayer) {
-  window.addEventListener('DOMContentLoaded', () => {
+  const begin = () => {
     overlay.build();
-    setInterval(() => { watchAds(); watchCaptions(); }, 100);
+    if (!isEmbed) setInterval(() => { watchAds(); watchCaptions(); }, 100);
     setInterval(report, 500);
-  });
+  };
+  if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', begin); else begin();
 }
 ipcRenderer.send('stage:ready');

@@ -4,3 +4,5 @@ dist/
 *.log
 models/
 build/localized/
+data/
+KTV/

@@ -1,0 +1,10 @@
+node_modules
+dist
+models
+.git
+.github
+docs
+test
+build
+data
+*.log

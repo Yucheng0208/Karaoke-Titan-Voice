@@ -35,6 +35,24 @@ Macht aus YouTube-Videos und eigenen Songs einen Karaoke-Raum, unter macOS, Wind
 | `marquee.txt` | Laufschrift, eine Nachricht pro Zeile |
 | andere Bilder oder Videos | Pausenbild |
 
+## Im Browser, mit Docker
+
+Dieses Projekt herunterladen und `192.168.1.23` durch die lokale IP-Adresse des Computers ersetzen:
+
+```bash
+mkdir -p KTV
+```
+
+```bash
+KTV_ADDRESS=192.168.1.23 docker compose up -d --build
+```
+
+Dann <http://localhost:8080> in Chrome oder Edge öffnen. Songs, Werbung und `marquee.txt` kommen in den Ordner `KTV` neben `compose.yaml`.
+
+- Eigene Songs: alles wie in der App, auch die KI-Stimmentfernung.
+- YouTube-Songs laufen im eingebetteten YouTube-Player, mit Warteschlange, Text, Handys und Spielen. Browser geben den Ton nicht frei, daher gibt es keine Stimmentfernung, Tonartänderung oder Tonhöhenlinie. Werbung ist möglich, und manche Videos erlauben kein Einbetten. Die Desktop-App hat diese Grenzen nicht.
+- Der Karaoke-Bildschirm öffnet sich nur auf dem Computer selbst. Für andere Computer `127.0.0.1:` in `compose.yaml` entfernen, `KTV_PASSWORD` setzen und `https://<IP>:8081` öffnen; wegen des selbst erstellten Zertifikats warnt der Browser einmal.
+
 ## Grenzen
 
 - Nach Start oder Sprung dauert es 4,5 Sekunden.

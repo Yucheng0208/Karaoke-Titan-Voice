@@ -103,7 +103,7 @@ async function startRemote(api, { port = 8686, certFile, pin = String(randomInt(
   };
   const handle = async (req, res) => {
     const send = (status, body, type = 'application/json') => {
-      res.writeHead(status, { 'content-type': type.startsWith('text/') || type.endsWith('json') ? `${type}; charset=utf-8` : type, 'cache-control': 'no-store', 'referrer-policy': 'no-referrer', 'x-content-type-options': 'nosniff' });
+      res.writeHead(status, { 'content-type': type.startsWith('text/') || type.endsWith('json') ? `${type}; charset=utf-8` : type, 'cache-control': 'no-store', 'referrer-policy': 'strict-origin-when-cross-origin', 'x-content-type-options': 'nosniff' });
       res.end(type === 'application/json' ? JSON.stringify(body) : body);
     };
     try {
@@ -147,7 +147,8 @@ async function startRemote(api, { port = 8686, certFile, pin = String(randomInt(
   }
   return {
     close: () => servers.forEach((s) => s.close()),
-    urls: () => lanAddresses().map((ip) => `http://${ip}:${openPort}`),
+    // In a container the computer's own address has to be told.
+    urls: () => (process.env.KTV_ADDRESS ? [process.env.KTV_ADDRESS] : lanAddresses()).map((ip) => `http://${ip}:${openPort}`),
     pin,
     locked,
     unlock: (address) => wrong.delete(address),
@@ -156,4 +157,4 @@ async function startRemote(api, { port = 8686, certFile, pin = String(randomInt(
   };
 }
 
-module.exports = { lanAddresses, startRemote };
+module.exports = { lanAddresses, startRemote, certificate };

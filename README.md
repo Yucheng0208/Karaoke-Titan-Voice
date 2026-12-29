@@ -35,6 +35,25 @@ vocal separation. YouTube songs stream inside the app; nothing is downloaded.
 
 Use headphones, or the microphone will pick up the music.
 
+## In a browser, with Docker
+
+The web version runs on a computer or server with Docker. In a copy of this repository, with your computer's own network address in place of `192.168.1.23`:
+
+```bash
+mkdir -p KTV
+```
+
+```bash
+KTV_ADDRESS=192.168.1.23 docker compose up -d --build
+```
+
+Then open <http://localhost:8080> in Chrome or Edge. Songs, advertisements and `marquee.txt` go in the `KTV` folder next to `compose.yaml`.
+
+- Your own songs have everything the app has, AI vocal removal included.
+- YouTube songs play in YouTube's own embedded player, with queue, lyrics, phones and games. Browsers do not let other pages at its sound, so there is no vocal removal, key change or melody for them; YouTube may show ads, and some videos do not allow embedding. The desktop app has none of these limits.
+- The karaoke screen opens only on the computer itself. To open it from others, remove `127.0.0.1:` in `compose.yaml`, set `KTV_PASSWORD`, and use `https://<address>:8081`; the browser warns once about the self-made certificate.
+- Without Docker: `npm install`, then `npm run web`.
+
 ## How it works
 
 The page plays the song normally. Its sound is routed through an AudioWorklet that plays it
@@ -49,6 +68,7 @@ lyrics alignment. If the model cannot keep up, centre cancellation takes over.
 | `src/preload/stage.js` | Runs in the song's page: sound routing, delayed picture, overlay |
 | `src/dsp` | AudioWorklet: delay, vocal mix, key change, pitch detection |
 | `src/ai` | Streaming vocal separation |
+| `src/web` | Web version: stands in for Electron |
 | `src/ui`, `src/remote` | App interface and phone page |
 
 ## Limits
@@ -67,6 +87,7 @@ npm test                       # DSP, separation, lyrics, queue and phone server
 KTV_NO_AI=1 npm run test:app   # end-to-end test against a stand-in page (needs ffmpeg)
 KTV_NO_AI=1 KTV_GAME=1 npm run test:app   # the guessing games
 npm run test:app               # end-to-end test of the AI separation
+npm run test:web               # end-to-end test of the web version (needs ffmpeg and playwright)
 npm run dist                   # builds the installers for the system it runs on
 ```
 
@@ -82,4 +103,4 @@ by Clagnut, 221567 and 221568 by AlaskaRobotics), the rest from the npm packages
 `game-sound-effects` (OpenGameArt) and `@fastmotion/sfx` (Wyzowl). The booing is synthesized.
 
 Third-party components: Electron, ONNX Runtime and Spleeter (MIT), Font Awesome Free (icons
-CC BY 4.0, fonts SIL OFL 1.1, code MIT), qrcode (MIT).
+CC BY 4.0, fonts SIL OFL 1.1, code MIT), qrcode, pngjs, selfsigned and ws (MIT).

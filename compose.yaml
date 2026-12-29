@@ -1,0 +1,22 @@
+services:
+  ktv:
+    build: .
+    image: ktv
+    restart: unless-stopped
+    environment:
+      # This computer's own address, which phones open: 192.168.1.23 for example.
+      KTV_ADDRESS: ${KTV_ADDRESS:?Set KTV_ADDRESS to the address of this computer on your network}
+      # Asked for by the karaoke screen; needed once it is open to other computers.
+      KTV_PASSWORD: ${KTV_PASSWORD:-}
+    ports:
+      # The karaoke screen, for this computer only. Remove "127.0.0.1:" to open it from others.
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:8081:8081"
+      # The phones' page.
+      - "8686:8686"
+      - "8687:8687"
+    volumes:
+      - ./KTV:/data/KTV # Songs, Ads, marquee.txt and warm-up pictures
+      - state:/data/state
+volumes:
+  state:
