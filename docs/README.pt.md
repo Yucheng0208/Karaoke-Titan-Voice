@@ -1,5 +1,7 @@
 [English](../README.md) | [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | **Português** | [Tiếng Việt](README.vi.md)
 
+<p align="center"><img src="../src/ui/logo.png" width="180" alt="Cantástico"></p>
+
 # Cantástico (KTV)
 
 Transforma vídeos do YouTube e as suas próprias músicas em uma sala de karaokê, no macOS, Windows e Linux. É um projeto próprio para ensino e um exemplo de código aberto que une vídeo da web, áudio em tempo real e separação de voz com IA. As músicas do YouTube tocam dentro do aplicativo; nada é baixado.
@@ -24,6 +26,18 @@ Transforma vídeos do YouTube e as suas próprias músicas em uma sala de karaok
 3. Permita o microfone e a rede local quando solicitado (necessária para os celulares).
 4. Use fones, ou o microfone vai captar a música.
 
+## Como usar
+
+1. **Escolher uma música.** Digite um título, artista ou link no campo do topo e clique em **Buscar**. Em um resultado, **Adicionar** coloca no fim da fila e **Tocar depois** deixa para a próxima. A primeira começa sozinha.
+2. **Pedir pelo celular.** Escaneie o QR code no canto inferior direito e digite o PIN de quatro dígitos abaixo dele. Se um celular for bloqueado, clique no QR code do computador e em **Desbloquear**.
+3. **Cantar.** Ative **Microfone** e escolha **Original**, **Guia** ou **Karaokê**. Mude **Tom** e **Velocidade** com − e +.
+4. **Ordem.** **Recomeçar** volta ao início e **Pular** passa para a próxima. Em **Na fila**, arraste o botão de grade para reordenar, ou remova músicas.
+5. **Letra.** Em **Letra**, ajuste com **Tempo da letra**, cole a sua ou toque nas linhas para dividir o dueto.
+6. **Som.** Em **Som**, escolha o microfone e os fones e ajuste volume, eco e reverberação.
+7. **Jogos.** Clique em **Jogos**, escolha **Adivinhe a música** ou **Adivinhe a nota** e depois **Começar**. Os celulares entram pelo mesmo QR code; **Sair do jogo** volta às músicas.
+8. **Clima.** **Efeitos** e **Aplausos** para animar, **Tela cheia** para ver em tamanho grande.
+9. **Ajustes.** Em **Ajustes** ficam idioma, qualidade do vídeo, mensagens e cores. **Abrir pasta** abre a pasta das suas músicas e imagens.
+
 ## A sua pasta
 
 `KTV` dentro da pasta de vídeos (`~/Movies/KTV` no macOS):
@@ -37,17 +51,56 @@ Transforma vídeos do YouTube e as suas próprias músicas em uma sala de karaok
 
 ## No navegador, com Docker
 
-Baixe este projeto e troque `192.168.1.23` pelo IP do seu computador na rede local:
+1. Instale o [Docker Desktop](https://www.docker.com/products/docker-desktop/) e abra-o.
+2. Baixe o projeto:
+
+   ```bash
+   git clone https://github.com/Yucheng0208/KTV.git
+   ```
+
+   ```bash
+   cd KTV
+   ```
+
+3. Crie nessa pasta um arquivo de texto chamado `.env` com o IP do computador na rede local (macOS: Ajustes do Sistema > Wi-Fi > Detalhes; Windows: `ipconfig`):
+
+   ```text
+   KTV_ADDRESS=192.168.1.23
+   ```
+
+4. Crie a pasta das músicas, depois compile e inicie. A primeira vez leva alguns minutos:
+
+   ```bash
+   mkdir KTV
+   ```
+
+   ```bash
+   docker compose up -d --build
+   ```
+
+5. Abra <http://localhost:8080> no Chrome ou no Edge e clique no botão de começar. Músicas, anúncios e `marquee.txt` ficam na pasta `KTV`.
+
+Parar:
 
 ```bash
-mkdir -p KTV
+docker compose down
+```
+
+Atualizar para a versão mais nova:
+
+```bash
+git pull
 ```
 
 ```bash
-KTV_ADDRESS=192.168.1.23 docker compose up -d --build
+docker compose up -d --build
 ```
 
-Abra <http://localhost:8080> no Chrome ou no Edge. Músicas, anúncios e `marquee.txt` ficam na pasta `KTV`, ao lado de `compose.yaml`.
+Se algo não funcionar, veja as mensagens:
+
+```bash
+docker compose logs
+```
 
 - As suas músicas: tudo o que o aplicativo oferece, inclusive a remoção de voz com IA.
 - Músicas do YouTube: tocam no player incorporado do YouTube, com fila, letras, celulares e jogos. O navegador não dá acesso ao som, então não há remoção de voz, mudança de tom nem linha de afinação; pode haver anúncios, e alguns vídeos não permitem incorporação. O aplicativo para computador não tem esses limites.
@@ -65,3 +118,7 @@ Funcionamento e desenvolvimento: [versão em inglês](../README.md#how-it-works)
 ## Aviso legal
 
 Somente para estudo pessoal, ensino e pesquisa. O aplicativo não tem ligação com YouTube, Google, KKBOX, LRCLIB ou qualquer gravadora. Você é responsável pelos direitos autorais, pelos termos dos sites usados e por todas as consequências do mau uso. Fornecido como está, sem garantia. O texto completo está na página de informações do aplicativo.
+
+## Licença
+
+[GNU General Public License v3](../LICENSE)

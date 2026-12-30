@@ -8,3 +8,5 @@ test
 build
 data
 *.log
+.env
+KTV

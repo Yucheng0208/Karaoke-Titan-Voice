@@ -1,5 +1,7 @@
 [English](../README.md) | **繁體中文** | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Tiếng Việt](README.vi.md)
 
+<p align="center"><img src="../src/ui/logo.png" width="180" alt="歌神上聲"></p>
+
 # 歌神上聲（KTV）
 
 把 YouTube 影片和你自己的歌變成一間 KTV，支援 macOS、Windows、Linux。這是自製專案，供教學使用，也是結合網頁影音、即時音訊處理與 AI 人聲分離的開源範例。YouTube 的歌直接在程式裡播放，不會下載。
@@ -24,6 +26,18 @@
 3. 出現詢問時，允許使用麥克風和區域網路連線（手機點歌需要）。
 4. 請戴耳機唱，否則麥克風會收到音樂。
 
+## 操作步驟
+
+1. **點歌**：在最上面的欄位輸入歌名、歌手或連結，按 **搜尋**。在結果上按 **加入** 排到最後，按 **插播** 就下一首唱。第一首會自動開始。
+2. **手機點歌**：掃描右下角的 QR Code，輸入下方的四位數 PIN。手機被鎖住時，在電腦點一下 QR Code，再按 **解鎖**。
+3. **唱歌**：按 **麥克風** 開啟麥克風，再選 **原唱**、**導唱** 或 **伴唱**。**Key** 和 **速度** 用 − 和 + 調整。
+4. **控制順序**：**重唱** 從頭唱，**切歌** 換下一首。在 **待唱** 裡拖曳九宮格按鈕可以調整順序，也可以刪除。
+5. **歌詞**：在 **歌詞** 用 **歌詞時間** 微調快慢，也可以貼上自己的歌詞，或點歌詞分配男、女、合唱。
+6. **聲音**：在 **音效** 選擇麥克風和耳機，調整音量、echo 和 reverb。
+7. **遊戲**：按 **遊戲**，選 **猜歌** 或 **猜音符**，再按 **開始**。手機掃同一個 QR Code 就能加入，按 **離開遊戲** 回到唱歌。
+8. **氣氛**：**氣氛** 和 **掌聲** 炒熱場子，**全螢幕** 放大畫面。
+9. **設定**：**設定** 裡有語言、影像品質、跑馬燈和配色。按 **打開資料夾** 可以放自己的歌和圖片。
+
 ## 你的資料夾
 
 影片資料夾裡的 `KTV`（macOS 是 `~/Movies/KTV`）：
@@ -37,17 +51,56 @@
 
 ## 用瀏覽器開（Docker）
 
-把這個專案抓下來，`192.168.1.23` 換成你電腦的區網 IP：
+1. 安裝 [Docker Desktop](https://www.docker.com/products/docker-desktop/) 並啟動。
+2. 下載這個專案：
+
+   ```bash
+   git clone https://github.com/Yucheng0208/KTV.git
+   ```
+
+   ```bash
+   cd KTV
+   ```
+
+3. 在這個資料夾建立名為 `.env` 的文字檔，填入你電腦的區網 IP（macOS：系統設定 > Wi-Fi > 詳細資訊；Windows：執行 `ipconfig`）：
+
+   ```text
+   KTV_ADDRESS=192.168.1.23
+   ```
+
+4. 建立放歌的資料夾，然後建置並啟動。第一次需要幾分鐘：
+
+   ```bash
+   mkdir KTV
+   ```
+
+   ```bash
+   docker compose up -d --build
+   ```
+
+5. 用 Chrome 或 Edge 開 <http://localhost:8080>，按下開始。歌曲、廣告和 `marquee.txt` 放在 `KTV` 資料夾。
+
+停止：
 
 ```bash
-mkdir -p KTV
+docker compose down
+```
+
+更新到最新版：
+
+```bash
+git pull
 ```
 
 ```bash
-KTV_ADDRESS=192.168.1.23 docker compose up -d --build
+docker compose up -d --build
 ```
 
-接著用 Chrome 或 Edge 開 <http://localhost:8080>。歌曲、廣告和 `marquee.txt` 放在 `compose.yaml` 旁邊的 `KTV` 資料夾。
+不正常時，查看訊息：
+
+```bash
+docker compose logs
+```
 
 - 自己的歌：功能和電腦版相同，包含 AI 去人聲。
 - YouTube 的歌：用 YouTube 內嵌播放器，可以點歌、排歌、顯示歌詞、用手機和玩遊戲。瀏覽器不讓網頁取得它的聲音，所以沒有去人聲、升降 Key 和音準線；可能有廣告，有些影片也不允許內嵌。電腦版沒有這些限制。
@@ -65,3 +118,7 @@ KTV_ADDRESS=192.168.1.23 docker compose up -d --build
 ## 免責聲明
 
 僅供個人學習、教學與研究。本軟體與 YouTube、Google、KKBOX、LRCLIB 及任何唱片公司無關。著作權、所用網站的條款，以及不當使用的一切後果，由使用者自行負責。本軟體依現狀提供，不附任何保證。完整內容請看程式裡的「關於」頁面。
+
+## 授權
+
+[GNU General Public License v3](../LICENSE)

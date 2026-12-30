@@ -1,5 +1,7 @@
 **English** | [繁體中文](docs/README.zh-TW.md) | [简体中文](docs/README.zh-CN.md) | [日本語](docs/README.ja.md) | [한국어](docs/README.ko.md) | [Español](docs/README.es.md) | [Français](docs/README.fr.md) | [Deutsch](docs/README.de.md) | [Português](docs/README.pt.md) | [Tiếng Việt](docs/README.vi.md)
 
+<p align="center"><img src="src/ui/logo.png" width="180" alt="Singcerely"></p>
+
 # KTV
 
 An app for macOS, Windows and Linux that turns YouTube videos and your own songs into a karaoke room. It is a self-made project for
@@ -35,19 +37,70 @@ vocal separation. YouTube songs stream inside the app; nothing is downloaded.
 
 Use headphones, or the microphone will pick up the music.
 
+## How to use
+
+1. **Choose a song.** Type a title, a singer or a link in the box at the top and press **Search**. On a result, press **Add** to put it last in the queue or **Play next** to sing it next. The first song starts by itself.
+2. **Request from a phone.** Scan the QR code at the bottom right and type the four-digit PIN below it. If a phone gets locked, click the QR code on the computer and press **Unlock**.
+3. **Sing.** Press **Microphone**, then choose **Original**, **Guide** or **Karaoke**. Change **Key** and **Speed** with − and +.
+4. **Run the queue.** **Restart** starts the song again and **Skip** skips it. Under **Up next**, drag the grid button to reorder songs, or delete them.
+5. **Lyrics.** Under **Lyrics**, shift them with **Lyrics timing**, paste your own, or tap lines to give them to the duet parts.
+6. **Sound.** Under **Sound**, choose the microphone and the headphones, and set volume, echo and reverb.
+7. **Games.** Press **Games**, choose **Guess the song** or **Guess the note**, then **Start**. Phones join with the same QR code; **Leave game** goes back to singing.
+8. **Mood.** **Effects** and **Applause** for the party, **Full screen** for the big picture.
+9. **Settings.** **Settings** holds the language, video quality, scrolling messages and colours. **Open folder** there opens the folder for your own songs and pictures.
+
 ## In a browser, with Docker
 
-The web version runs on a computer or server with Docker. In a copy of this repository, with your computer's own network address in place of `192.168.1.23`:
+1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) and start it.
+2. Get the project:
+
+   ```bash
+   git clone https://github.com/Yucheng0208/KTV.git
+   ```
+
+   ```bash
+   cd KTV
+   ```
+
+3. Create a text file named `.env` in that folder, with the address of your computer on the local network (macOS: System Settings > Wi-Fi > Details; Windows: `ipconfig`):
+
+   ```text
+   KTV_ADDRESS=192.168.1.23
+   ```
+
+4. Make the folder for your songs, then build and start. The first time takes a few minutes:
+
+   ```bash
+   mkdir KTV
+   ```
+
+   ```bash
+   docker compose up -d --build
+   ```
+
+5. Open <http://localhost:8080> in Chrome or Edge and press the start button. Songs, advertisements and `marquee.txt` go in the `KTV` folder.
+
+Stop:
 
 ```bash
-mkdir -p KTV
+docker compose down
+```
+
+Update to the newest version:
+
+```bash
+git pull
 ```
 
 ```bash
-KTV_ADDRESS=192.168.1.23 docker compose up -d --build
+docker compose up -d --build
 ```
 
-Then open <http://localhost:8080> in Chrome or Edge. Songs, advertisements and `marquee.txt` go in the `KTV` folder next to `compose.yaml`.
+If something does not work, look at the messages:
+
+```bash
+docker compose logs
+```
 
 - Your own songs have everything the app has, AI vocal removal included.
 - YouTube songs play in YouTube's own embedded player, with queue, lyrics, phones and games. Browsers do not let other pages at its sound, so there is no vocal removal, key change or melody for them; YouTube may show ads, and some videos do not allow embedding. The desktop app has none of these limits.
@@ -104,3 +157,7 @@ by Clagnut, 221567 and 221568 by AlaskaRobotics), the rest from the npm packages
 
 Third-party components: Electron, ONNX Runtime and Spleeter (MIT), Font Awesome Free (icons
 CC BY 4.0, fonts SIL OFL 1.1, code MIT), qrcode, pngjs, selfsigned and ws (MIT).
+
+## License
+
+[GNU General Public License v3](LICENSE)

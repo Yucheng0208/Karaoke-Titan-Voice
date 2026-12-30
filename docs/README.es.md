@@ -1,5 +1,7 @@
 [English](../README.md) | [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | **Español** | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Tiếng Việt](README.vi.md)
 
+<p align="center"><img src="../src/ui/logo.png" width="180" alt="Encantados"></p>
+
 # Encantados (KTV)
 
 Convierte los vídeos de YouTube y tus propias canciones en una sala de karaoke, en macOS, Windows y Linux. Es un proyecto propio para la enseñanza y un ejemplo de código abierto que combina vídeo web, audio en tiempo real y separación de voz con IA. Las canciones de YouTube se reproducen dentro de la aplicación; no se descarga nada.
@@ -24,6 +26,18 @@ Convierte los vídeos de YouTube y tus propias canciones en una sala de karaoke,
 3. Permite el micrófono y la red local cuando se pida (necesaria para los móviles).
 4. Usa auriculares para que el micrófono no recoja la música.
 
+## Cómo se usa
+
+1. **Elegir una canción.** Escribe un título, un artista o un enlace en la barra de arriba y pulsa **Buscar**. En un resultado, **Añadir** la pone al final de la cola y **Poner después** la deja para la siguiente. La primera empieza sola.
+2. **Pedir desde el móvil.** Escanea el código QR de abajo a la derecha y escribe el PIN de cuatro cifras que aparece debajo. Si un móvil se bloquea, haz clic en el código QR del ordenador y pulsa **Desbloquear**.
+3. **Cantar.** Pulsa **Micrófono** y elige **Original**, **Guía** o **Karaoke**. Cambia **Tono** y **Velocidad** con − y +.
+4. **Orden.** **Repetir** vuelve al principio y **Siguiente** pasa de canción. En **En cola**, arrastra el botón de cuadrícula para reordenar, o elimina canciones.
+5. **Letra.** En **Letra**, ajústala con **Sincronía de la letra**, pega la tuya o toca las líneas para repartir el dúo.
+6. **Sonido.** En **Sonido**, elige micrófono y auriculares y ajusta volumen, eco y reverberación.
+7. **Juegos.** Pulsa **Juegos**, elige **Adivina la canción** o **Adivina la nota** y luego **Empezar**. Los móviles entran con el mismo código QR; **Salir del juego** vuelve a las canciones.
+8. **Ambiente.** **Ambiente** y **Aplausos** para animar, **Pantalla completa** para verlo en grande.
+9. **Ajustes.** En **Ajustes** están el idioma, la calidad del vídeo, los mensajes y los colores. **Abrir carpeta** abre la carpeta para tus canciones e imágenes.
+
 ## Tu carpeta
 
 `KTV` dentro de la carpeta de vídeos (`~/Movies/KTV` en macOS):
@@ -37,17 +51,56 @@ Convierte los vídeos de YouTube y tus propias canciones en una sala de karaoke,
 
 ## En el navegador, con Docker
 
-Descarga este proyecto y cambia `192.168.1.23` por la IP de tu ordenador en la red local:
+1. Instala [Docker Desktop](https://www.docker.com/products/docker-desktop/) y ábrelo.
+2. Descarga el proyecto:
+
+   ```bash
+   git clone https://github.com/Yucheng0208/KTV.git
+   ```
+
+   ```bash
+   cd KTV
+   ```
+
+3. Crea en esa carpeta un archivo de texto llamado `.env` con la IP de tu ordenador en la red local (macOS: Ajustes del Sistema > Wi-Fi > Detalles; Windows: `ipconfig`):
+
+   ```text
+   KTV_ADDRESS=192.168.1.23
+   ```
+
+4. Crea la carpeta de canciones, compila e inicia. La primera vez tarda unos minutos:
+
+   ```bash
+   mkdir KTV
+   ```
+
+   ```bash
+   docker compose up -d --build
+   ```
+
+5. Abre <http://localhost:8080> en Chrome o Edge y pulsa el botón de empezar. Las canciones, los anuncios y `marquee.txt` van en la carpeta `KTV`.
+
+Detener:
 
 ```bash
-mkdir -p KTV
+docker compose down
+```
+
+Actualizar a la última versión:
+
+```bash
+git pull
 ```
 
 ```bash
-KTV_ADDRESS=192.168.1.23 docker compose up -d --build
+docker compose up -d --build
 ```
 
-Abre <http://localhost:8080> en Chrome o Edge. Las canciones, los anuncios y `marquee.txt` van en la carpeta `KTV`, junto a `compose.yaml`.
+Si algo falla, mira los mensajes:
+
+```bash
+docker compose logs
+```
 
 - Tus canciones: todo lo que ofrece la aplicación, incluida la eliminación de voz con IA.
 - Canciones de YouTube: suenan en el reproductor insertado de YouTube, con cola, letras, móviles y juegos. El navegador no da acceso a su sonido, así que no hay eliminación de voz, cambio de tono ni línea de entonación; puede haber anuncios y algunos vídeos no permiten insertarse. La aplicación de escritorio no tiene estos límites.
@@ -65,3 +118,7 @@ Funcionamiento y desarrollo: [versión en inglés](../README.md#how-it-works).
 ## Aviso legal
 
 Solo para estudio personal, enseñanza e investigación. La aplicación no está vinculada a YouTube, Google, KKBOX, LRCLIB ni a ninguna discográfica. Eres responsable de los derechos de autor, de las condiciones de los sitios que uses y de todas las consecuencias de un mal uso. Se ofrece tal cual, sin garantía. El texto completo está en la página de información de la aplicación.
+
+## Licencia
+
+[GNU General Public License v3](../LICENSE)

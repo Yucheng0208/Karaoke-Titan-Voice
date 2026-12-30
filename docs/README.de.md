@@ -1,5 +1,7 @@
 [English](../README.md) | [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | **Deutsch** | [Português](README.pt.md) | [Tiếng Việt](README.vi.md)
 
+<p align="center"><img src="../src/ui/logo.png" width="180" alt="Singsationell"></p>
+
 # Singsationell (KTV)
 
 Macht aus YouTube-Videos und eigenen Songs einen Karaoke-Raum, unter macOS, Windows und Linux. Ein selbst gebautes Projekt für den Unterricht und ein Open-Source-Beispiel, das Webvideo, Echtzeit-Audio und KI-Stimmtrennung verbindet. YouTube-Songs laufen in der App; nichts wird heruntergeladen.
@@ -24,6 +26,18 @@ Macht aus YouTube-Videos und eigenen Songs einen Karaoke-Raum, unter macOS, Wind
 3. Mikrofon und lokales Netzwerk erlauben (für die Handys nötig).
 4. Kopfhörer benutzen, sonst nimmt das Mikrofon die Musik auf.
 
+## Bedienung
+
+1. **Song wählen.** Titel, Interpret oder Link oben eingeben und **Suchen** drücken. Bei einem Treffer setzt **Hinzufügen** den Song ans Ende, **Als Nächstes** direkt als nächsten. Der erste Song startet von selbst.
+2. **Vom Handy wünschen.** Den QR-Code unten rechts scannen und die vierstellige PIN darunter eingeben. Ist ein Handy gesperrt, am Computer auf den QR-Code klicken und **Entsperren** drücken.
+3. **Singen.** **Mikrofon** einschalten, dann **Original**, **Begleitstimme** oder **Karaoke** wählen. **Tonart** und **Tempo** mit − und + ändern.
+4. **Reihenfolge.** **Neustart** beginnt von vorn, **Weiter** springt zum nächsten Song. Unter **Warteliste** die Rastertaste ziehen, um umzusortieren, oder Songs löschen.
+5. **Text.** Unter **Songtext** mit **Timing des Textes** verschieben, eigenen Text einfügen oder Zeilen antippen, um sie im Duett aufzuteilen.
+6. **Klang.** Unter **Klang** Mikrofon und Kopfhörer wählen sowie Lautstärke, Echo und Hall einstellen.
+7. **Spiele.** **Spiele** drücken, **Song erraten** oder **Ton erraten** wählen, dann **Starten**. Handys machen über denselben QR-Code mit; **Spiel verlassen** führt zurück zum Singen.
+8. **Stimmung.** **Stimmung** und **Applaus** für die Party, **Vollbild** für das große Bild.
+9. **Einstellungen.** Unter **Einstellungen** stehen Sprache, Videoqualität, Laufschrift und Farben. **Ordner öffnen** öffnet den Ordner für eigene Songs und Bilder.
+
 ## Dein Ordner
 
 `KTV` im Video-Ordner (`~/Movies/KTV` unter macOS):
@@ -37,17 +51,56 @@ Macht aus YouTube-Videos und eigenen Songs einen Karaoke-Raum, unter macOS, Wind
 
 ## Im Browser, mit Docker
 
-Dieses Projekt herunterladen und `192.168.1.23` durch die lokale IP-Adresse des Computers ersetzen:
+1. [Docker Desktop](https://www.docker.com/products/docker-desktop/) installieren und starten.
+2. Das Projekt herunterladen:
+
+   ```bash
+   git clone https://github.com/Yucheng0208/KTV.git
+   ```
+
+   ```bash
+   cd KTV
+   ```
+
+3. In diesem Ordner eine Textdatei namens `.env` mit der lokalen IP-Adresse des Computers anlegen (macOS: Systemeinstellungen > WLAN > Details; Windows: `ipconfig`):
+
+   ```text
+   KTV_ADDRESS=192.168.1.23
+   ```
+
+4. Den Ordner für Songs anlegen, dann bauen und starten. Beim ersten Mal dauert es einige Minuten:
+
+   ```bash
+   mkdir KTV
+   ```
+
+   ```bash
+   docker compose up -d --build
+   ```
+
+5. <http://localhost:8080> in Chrome oder Edge öffnen und auf Starten drücken. Songs, Werbung und `marquee.txt` kommen in den Ordner `KTV`.
+
+Beenden:
 
 ```bash
-mkdir -p KTV
+docker compose down
+```
+
+Auf die neueste Version aktualisieren:
+
+```bash
+git pull
 ```
 
 ```bash
-KTV_ADDRESS=192.168.1.23 docker compose up -d --build
+docker compose up -d --build
 ```
 
-Dann <http://localhost:8080> in Chrome oder Edge öffnen. Songs, Werbung und `marquee.txt` kommen in den Ordner `KTV` neben `compose.yaml`.
+Bei Problemen die Meldungen ansehen:
+
+```bash
+docker compose logs
+```
 
 - Eigene Songs: alles wie in der App, auch die KI-Stimmentfernung.
 - YouTube-Songs laufen im eingebetteten YouTube-Player, mit Warteschlange, Text, Handys und Spielen. Browser geben den Ton nicht frei, daher gibt es keine Stimmentfernung, Tonartänderung oder Tonhöhenlinie. Werbung ist möglich, und manche Videos erlauben kein Einbetten. Die Desktop-App hat diese Grenzen nicht.
@@ -65,3 +118,7 @@ Funktionsweise und Entwicklung: [englische Fassung](../README.md#how-it-works).
 ## Haftungsausschluss
 
 Nur für privates Lernen, Unterricht und Forschung. Die App steht in keiner Verbindung zu YouTube, Google, KKBOX, LRCLIB oder einer Plattenfirma. Für Urheberrecht, Nutzungsbedingungen der verwendeten Seiten und alle Folgen von Missbrauch bist du selbst verantwortlich. Bereitgestellt wie besehen, ohne Gewähr. Der vollständige Text steht auf der Info-Seite der App.
+
+## Lizenz
+
+[GNU General Public License v3](../LICENSE)
