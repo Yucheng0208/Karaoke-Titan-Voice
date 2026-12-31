@@ -13,7 +13,19 @@
 
 <p align="center"><a href="#fonctions">Fonctions</a> · <a href="#installation">Installation</a> · <a href="#mode-demploi">Mode d’emploi</a> · <a href="#dans-le-navigateur-avec-docker">Dans le navigateur, avec Docker</a> · <a href="#avertissement">Avertissement</a></p>
 
-<p align="center"><sub><a href="../README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <b>Français</b> · <a href="README.de.md">Deutsch</a> · <a href="README.pt.md">Português</a> · <a href="README.vi.md">Tiếng Việt</a></sub></p>
+<p align="center">
+  <a href="../README.md"><img src="images/languages/en.svg" width="150" alt="English: Singcerely"></a>
+  <a href="README.zh-TW.md"><img src="images/languages/zh-TW.svg" width="150" alt="繁體中文: 歌神上聲"></a>
+  <a href="README.zh-CN.md"><img src="images/languages/zh-CN.svg" width="150" alt="简体中文: 麦霸天下"></a>
+  <a href="README.ja.md"><img src="images/languages/ja.svg" width="150" alt="日本語: 歌らオケ"></a>
+  <a href="README.ko.md"><img src="images/languages/ko.svg" width="150" alt="한국어: 노래방구석"></a>
+  <br>
+  <a href="README.es.md"><img src="images/languages/es.svg" width="150" alt="Español: Encantados"></a>
+  <a href="README.fr.md"><img src="images/languages/fr-on.svg" width="150" alt="Français: EnChanté"></a>
+  <a href="README.de.md"><img src="images/languages/de.svg" width="150" alt="Deutsch: Singsationell"></a>
+  <a href="README.pt.md"><img src="images/languages/pt.svg" width="150" alt="Português: Cantástico"></a>
+  <a href="README.vi.md"><img src="images/languages/vi.svg" width="150" alt="Tiếng Việt: Hay Hát"></a>
+</p>
 
 ---
 
