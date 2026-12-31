@@ -217,10 +217,36 @@ npm run dist                   # builds the installers for the system it runs on
 ## Disclaimer
 
 > [!IMPORTANT]
-> For personal study, teaching and research only. The app is not affiliated with YouTube, Google,
-> KKBOX, LRCLIB or any record company. You are responsible for copyright, for the terms of the
-> sites you use, and for all consequences of misuse. Provided as is, without warranty. The full
-> text is on the app's About page.
+> For private use, teaching, learning and research only: not for businesses, public performance or any commercial purpose. The app is not affiliated with YouTube, Google, Spotify, Apple Music, KKBOX, LRCLIB or any record company. You are responsible for copyright, for the terms of the sites you use, and for all consequences of misuse. Provided as is, without warranty. Using the app means accepting the full text below, which is also on its About page.
+
+<details>
+<summary><b>Full disclaimer and terms of use</b></summary>
+
+This is a self-made app for private use, teaching, learning and as an open-source example. It shows how web video, real-time audio processing and AI vocal separation fit together. It is not a commercial product, nor a video or music service.
+
+1. **Personal use**: The app is made for individuals in private settings, such as practising alone or singing at home with family and friends, and for teaching, learning and technical research.
+2. **Where not to use it**: Do not use it in karaoke bars, restaurants, pubs or other businesses, for public performances or events, for live streams or uploaded recordings, in paid services or for any other commercial purpose.
+3. **Teaching and open source**: The project demonstrates principles with existing technology. It does not encourage infringement or breaking a platform’s terms. The authors earn nothing from what users play.
+4. **No affiliation**: The app is not affiliated with, endorsed, sponsored or licensed by YouTube, Google, Spotify, Apple Music, KKBOX, LRCLIB, any record company or any collecting society. Names and trademarks belong to their owners and are used only to describe.
+5. **Copyright**: The app does not supply, download or distribute songs, videos or lyrics. They come from the platforms or from you, and the rights belong to their holders. Make sure you are entitled to use them; public performance, broadcast or transmission usually needs a separate licence.
+6. **Platform terms**: You must know and follow the terms of the sites you use. Muting, covering or skipping ads, hiding a site’s interface and altering sound may not be allowed by some platforms and may lead to a restricted account or connection. Using these features is your decision and your responsibility.
+7. **Your own files and playlists**: Songs, videos, pictures and lyrics that you add, and playlists that you import, must be ones you are entitled to use. The app does not check where they come from or whether they are lawful.
+8. **Automatic results**: Vocal separation, pitch, scores, lyrics, timing and search results are automatic or come from third parties. They may be wrong, incomplete or unsuitable, are for entertainment only, and are no basis for grading or professional judgement.
+9. **What users display**: Scrolling messages, greetings, singers’ names, warm-up clips and advertisements come from users, not from the authors. Do not show anything unlawful, infringing or harassing, or other people’s personal data. Whoever hosts is in charge of this.
+10. **No warranty**: The app is provided free of charge, “as is” and “as available”, without warranty of any kind, express or implied, including accuracy, uninterrupted or error-free operation, security, compatibility, fitness for a particular purpose and non-infringement. Features may stop working whenever a platform changes. The authors have no duty to maintain, update or support it.
+11. **Limit of liability**: To the fullest extent the law allows, the authors and contributors are not liable for any direct, indirect, incidental or consequential damage from using, or being unable to use, the app, including lost data, damaged equipment, restricted accounts, lost business and third-party claims, even if told that it might happen.
+12. **Hearing and equipment**: Keep the volume at a safe level and take breaks; loud sound over a long time can damage your hearing. Turn the volume down before you start, to avoid microphone feedback. The screen shows flashes and movement: if you are sensitive to light, take care and stop using it.
+13. **Privacy and connections**: The authors collect no personal data and run no server. Settings, queues and corrected lyrics stay on this computer. Microphone sound is processed as you sing and is never recorded or sent to the internet. Searching and playing connect to YouTube, looking up lyrics sends the title and channel name to LRCLIB, importing a playlist connects to its platform, and checking for updates connects to GitHub. Those services handle data under their own privacy policies.
+14. **Phones and your network**: Phone requests and phone microphones reach this computer over your local network. Use it only on networks you trust and look after the PIN. Problems that come from network settings or from letting others connect are your responsibility.
+15. **Minors**: Minors should use the app with the consent and company of a parent or guardian. Videos on the platforms may not suit children; an adult should check first.
+16. **Misuse and claims**: Users alone bear all consequences and costs of breaking the law, infringing the rights of others, breaching platform terms or using the app against this notice, and must deal with any third-party claim against the authors that results from it.
+17. **Notice to rights holders**: The authors respect intellectual property. If you believe that the code or documents of this project infringe your rights, open an issue on its GitHub page and say what right is concerned and where; once verified, the authors will change or remove the material promptly. Videos and lyrics on the platforms are neither supplied nor kept by the authors; please contact the platform concerned.
+18. **Modified copies**: Whoever changes, repackages or distributes the app is responsible for that version. It does not speak for the authors, who are not liable for its content or safety. Download only from this project’s GitHub page.
+19. **Governing law and disputes**: Without affecting mandatory rules where the user lives, this notice is governed by the laws of the Republic of China (Taiwan). Both sides should first try to settle any dispute by talking in good faith.
+20. **Open-source licence and validity**: The code is licensed under the GNU GPL v3, and this notice does not narrow the rights to copy, change and share it that the licence gives you. What is said above about use is a reminder about rights in content, platform terms and risks. If any part of this notice is invalid in law, the rest still applies. Liability and consumer rights that the law does not allow to be excluded are not affected. This notice is not legal advice.
+21. **Agreement**: By using the app you confirm that you have read, understood and accept the above. If you do not, stop using it and remove it. The text may change with new versions; the one in the version you use applies.
+
+</details>
 
 The sounds are CC0 recordings: cheering from Freesound (138114 by snakebarney, 149465
 by Clagnut, 221567 and 221568 by AlaskaRobotics), the rest from the npm packages

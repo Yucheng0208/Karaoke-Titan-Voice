@@ -41,7 +41,7 @@ function renderText() {
   effectButtons($('fx'), t, (name) => ktv.command('effect', name));
   const [intro, points] = about[state.language];
   $('about').replaceChildren(make('h2', t('appName')), make('p', intro),
-    ...points.flatMap(([title, text]) => [make('h3', title), make('p', text)]));
+    ...points.flatMap(([title, text], i) => [make('h3', `${i + 1}. ${title}`), make('p', text)]));
 }
 
 function renderQueue(queue) {

@@ -176,7 +176,36 @@ Funcionamento e desenvolvimento: [versão em inglês](../README.md#how-it-works)
 ## Aviso legal
 
 > [!IMPORTANT]
-> Somente para estudo pessoal, ensino e pesquisa. O aplicativo não tem ligação com YouTube, Google, KKBOX, LRCLIB ou qualquer gravadora. Você é responsável pelos direitos autorais, pelos termos dos sites usados e por todas as consequências do mau uso. Fornecido como está, sem garantia. O texto completo está na página de informações do aplicativo.
+> Somente para uso privado, ensino, aprendizado e pesquisa: não para negócios, apresentações públicas ou fins comerciais. O app não tem ligação com YouTube, Google, Spotify, Apple Music, KKBOX, LRCLIB ou qualquer gravadora. Você é responsável pelos direitos autorais, pelos termos dos sites usados e por todas as consequências do mau uso. Fornecido como está, sem garantia. Usar o app significa aceitar o texto completo abaixo, que também está na página de informações dele.
+
+<details>
+<summary><b>Aviso legal e termos de uso completos</b></summary>
+
+Este app feito em casa destina-se a uso privado, ensino, aprendizado e serve de exemplo de código aberto. Mostra como unir vídeo da web, processamento de áudio em tempo real e separação de voz por IA. Não é um produto comercial nem um serviço de vídeo ou música.
+
+1. **Uso pessoal**: O app foi feito para pessoas em ambientes privados, como praticar sozinho ou cantar em casa com a família e os amigos, e para ensino, aprendizado e pesquisa técnica.
+2. **Onde não usar**: Não use em karaokês, restaurantes, bares ou outros negócios, em apresentações ou eventos públicos, em transmissões ao vivo ou gravações publicadas, em serviços pagos nem para qualquer outro fim comercial.
+3. **Ensino e código aberto**: O projeto demonstra princípios com tecnologia existente. Não incentiva a violação de direitos nem dos termos de nenhuma plataforma. Os autores não ganham nada com o que os usuários tocam.
+4. **Sem vínculo**: O app não tem vínculo, apoio, patrocínio nem licença de YouTube, Google, Spotify, Apple Music, KKBOX, LRCLIB, gravadoras ou entidades de gestão de direitos. Nomes e marcas pertencem a seus donos e são usados só para descrever.
+5. **Direitos autorais**: O app não fornece, baixa nem distribui músicas, vídeos ou letras. Eles vêm das plataformas ou de você, e os direitos são dos titulares. Confirme que você pode usá-los; execução, difusão ou transmissão pública costuma exigir outra licença.
+6. **Termos das plataformas**: Você deve conhecer e cumprir os termos dos sites que usa. Silenciar, cobrir ou pular anúncios, esconder a interface de um site e alterar o som pode não ser permitido em algumas plataformas e levar à restrição da conta ou da conexão. Usar essas funções é decisão e responsabilidade sua.
+7. **Seus arquivos e playlists**: Músicas, vídeos, imagens e letras que você adiciona e playlists que importa devem ser conteúdos que você tem direito de usar. O app não verifica a origem nem a legalidade.
+8. **Resultados automáticos**: Separação de voz, afinação, pontuação, letras, sincronia e buscas são automáticas ou vêm de terceiros. Podem estar erradas, incompletas ou inadequadas, servem só para diversão e não são base para avaliação nem juízo profissional.
+9. **O que os usuários exibem**: Mensagens na tela, recados, nomes, vídeos de espera e anúncios são colocados pelos usuários, não pelos autores. Não exiba nada ilegal, que viole direitos, que ofenda ou que revele dados pessoais de outros. Quem organiza cuida disso.
+10. **Sem garantia**: O app é oferecido de graça, “no estado em que se encontra” e “conforme disponível”, sem garantia expressa ou implícita, inclusive de exatidão, funcionamento sem interrupções ou erros, segurança, compatibilidade, adequação a um fim ou não violação. Funções podem parar quando uma plataforma mudar. Os autores não têm obrigação de manter, atualizar ou dar suporte.
+11. **Limite de responsabilidade**: Na máxima medida permitida por lei, os autores e colaboradores não respondem por danos diretos, indiretos, incidentais ou consequentes de usar ou não conseguir usar o app, incluindo perda de dados, danos a equipamentos, contas restritas, perda de negócios e reclamações de terceiros, mesmo que avisados.
+12. **Audição e equipamentos**: Use um volume seguro e faça pausas; som alto por muito tempo pode prejudicar a audição. Abaixe o volume antes de começar para evitar microfonia. A tela mostra flashes e movimento: se você é sensível à luz, tenha cuidado e pare de usar.
+13. **Privacidade e conexões**: Os autores não coletam dados pessoais nem têm servidores. Ajustes, fila e letras corrigidas ficam neste computador. O som do microfone é processado na hora e nunca é gravado nem enviado à internet. Buscar e tocar conecta ao YouTube, procurar letras envia o título e o nome do canal ao LRCLIB, importar uma playlist conecta à plataforma dela e procurar atualizações conecta ao GitHub. Esses serviços tratam os dados conforme suas próprias políticas.
+14. **Celulares e sua rede**: Pedidos e microfones dos celulares chegam a este computador pela sua rede local. Use só em redes de confiança e cuide do PIN. Problemas por configuração da rede ou por deixar outros se conectarem são responsabilidade sua.
+15. **Menores de idade**: Menores devem usar o app com autorização e companhia dos pais ou responsáveis. Vídeos das plataformas podem não ser adequados para crianças; um adulto deve conferir antes.
+16. **Mau uso e reclamações**: O usuário arca sozinho com todas as consequências e custos de violar a lei, os direitos de outros, os termos das plataformas ou este aviso, e deve responder por reclamações de terceiros contra os autores que resultem disso.
+17. **Aviso aos titulares de direitos**: Os autores respeitam a propriedade intelectual. Se você acredita que o código ou os documentos deste projeto violam seus direitos, abra uma issue na página do GitHub e diga qual direito e onde; após verificação, os autores vão alterar ou remover o material rapidamente. Vídeos e letras das plataformas não são fornecidos nem guardados pelos autores; fale com a plataforma em questão.
+18. **Cópias modificadas**: Quem modifica, reempacota ou distribui o app responde por essa versão. Ela não representa os autores, que não respondem por seu conteúdo nem por sua segurança. Baixe somente da página deste projeto no GitHub.
+19. **Lei aplicável e disputas**: Sem prejuízo das normas obrigatórias do local onde o usuário vive, este aviso segue as leis da República da China (Taiwan). Em caso de disputa, as partes devem primeiro tentar resolvê-la conversando de boa-fé.
+20. **Licença aberta e validade**: O código usa a licença GNU GPL v3, e este aviso não reduz os direitos de copiar, modificar e compartilhar que ela dá a você. O que se diz sobre o uso é um lembrete sobre direitos dos conteúdos, termos das plataformas e riscos. Se alguma parte deste aviso for inválida, o restante continua valendo. Responsabilidades e direitos do consumidor que a lei não permite excluir não são afetados. Este aviso não é orientação jurídica.
+21. **Concordância**: Ao usar o app, você confirma que leu, entendeu e aceita o que está acima. Se não aceitar, pare de usar e remova-o. O texto pode mudar em novas versões; vale o da versão que você usa.
+
+</details>
 
 ## Licença
 

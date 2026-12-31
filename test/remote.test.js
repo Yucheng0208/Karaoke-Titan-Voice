@@ -79,7 +79,13 @@ test('every text exists in ten languages, and the system language is matched', (
   require('../src/about.js');
   assert.strictEqual(Object.keys(LANGUAGES).length, 10);
   for (const [key, row] of Object.entries(TEXT)) assert.ok(row.length === 10 && row.every(Boolean), key);
-  for (const code of Object.keys(LANGUAGES)) assert.strictEqual(globalThis.about[code][1].length, 9, code);
+  for (const code of Object.keys(LANGUAGES)) {
+    const [purpose, points] = globalThis.about[code];
+    assert.strictEqual(points.length, 21, code);
+    // The README says the same as the app.
+    const readme = fs.readFileSync(path.join(__dirname, '..', code === 'en' ? 'README.md' : `docs/README.${code}.md`), 'utf8');
+    for (const text of [purpose, ...points.flat()]) assert.ok(text && readme.includes(text), `${code}: ${text}`);
+  }
   for (const [tags, want] of [[['zh-Hant-TW'], 'zh-TW'], [['zh-HK'], 'zh-TW'], [['zh-Hans-CN'], 'zh-CN'], [['pt-BR'], 'pt'], [['it-IT', 'fr-FR'], 'fr'], [['th'], 'en']]) {
     assert.strictEqual(pickLanguage(tags), want);
   }
