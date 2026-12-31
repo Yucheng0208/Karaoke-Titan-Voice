@@ -55,11 +55,11 @@ YouTube 영상과 내 노래로 노래방을 만드는 앱입니다. macOS, Wind
 2. 프로젝트를 내려받으세요:
 
    ```bash
-   git clone https://github.com/Yucheng0208/KTV.git
+   git clone https://github.com/Yucheng0208/Karaoke-Titan-Voice.git
    ```
 
    ```bash
-   cd KTV
+   cd Karaoke-Titan-Voice
    ```
 
 3. 그 폴더에 `.env`라는 텍스트 파일을 만들고 컴퓨터의 내부 네트워크 IP를 적으세요(macOS: 시스템 설정 > Wi-Fi > 세부사항, Windows: `ipconfig`):

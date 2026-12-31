@@ -55,11 +55,11 @@ Convierte los vídeos de YouTube y tus propias canciones en una sala de karaoke,
 2. Descarga el proyecto:
 
    ```bash
-   git clone https://github.com/Yucheng0208/KTV.git
+   git clone https://github.com/Yucheng0208/Karaoke-Titan-Voice.git
    ```
 
    ```bash
-   cd KTV
+   cd Karaoke-Titan-Voice
    ```
 
 3. Crea en esa carpeta un archivo de texto llamado `.env` con la IP de tu ordenador en la red local (macOS: Ajustes del Sistema > Wi-Fi > Detalles; Windows: `ipconfig`):

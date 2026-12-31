@@ -55,11 +55,11 @@ Transforme les vidéos YouTube et vos propres chansons en salle de karaoké, sou
 2. Récupérez le projet :
 
    ```bash
-   git clone https://github.com/Yucheng0208/KTV.git
+   git clone https://github.com/Yucheng0208/Karaoke-Titan-Voice.git
    ```
 
    ```bash
-   cd KTV
+   cd Karaoke-Titan-Voice
    ```
 
 3. Créez dans ce dossier un fichier texte nommé `.env` avec l’adresse IP locale de votre ordinateur (macOS : Réglages Système > Wi-Fi > Détails ; Windows : `ipconfig`) :

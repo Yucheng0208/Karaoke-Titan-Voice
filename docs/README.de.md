@@ -55,11 +55,11 @@ Macht aus YouTube-Videos und eigenen Songs einen Karaoke-Raum, unter macOS, Wind
 2. Das Projekt herunterladen:
 
    ```bash
-   git clone https://github.com/Yucheng0208/KTV.git
+   git clone https://github.com/Yucheng0208/Karaoke-Titan-Voice.git
    ```
 
    ```bash
-   cd KTV
+   cd Karaoke-Titan-Voice
    ```
 
 3. In diesem Ordner eine Textdatei namens `.env` mit der lokalen IP-Adresse des Computers anlegen (macOS: Systemeinstellungen > WLAN > Details; Windows: `ipconfig`):

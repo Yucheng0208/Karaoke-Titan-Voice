@@ -55,11 +55,11 @@ Biến video YouTube và bài hát của bạn thành phòng karaoke trên macOS
 2. Tải dự án về:
 
    ```bash
-   git clone https://github.com/Yucheng0208/KTV.git
+   git clone https://github.com/Yucheng0208/Karaoke-Titan-Voice.git
    ```
 
    ```bash
-   cd KTV
+   cd Karaoke-Titan-Voice
    ```
 
 3. Tạo trong thư mục đó một tệp văn bản tên `.env`, ghi địa chỉ IP nội bộ của máy tính (macOS: Cài đặt hệ thống > Wi-Fi > Chi tiết; Windows: `ipconfig`):

@@ -55,11 +55,11 @@ Use headphones, or the microphone will pick up the music.
 2. Get the project:
 
    ```bash
-   git clone https://github.com/Yucheng0208/KTV.git
+   git clone https://github.com/Yucheng0208/Karaoke-Titan-Voice.git
    ```
 
    ```bash
-   cd KTV
+   cd Karaoke-Titan-Voice
    ```
 
 3. Create a text file named `.env` in that folder, with the address of your computer on the local network (macOS: System Settings > Wi-Fi > Details; Windows: `ipconfig`):

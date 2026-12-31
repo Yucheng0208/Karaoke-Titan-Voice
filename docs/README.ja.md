@@ -55,11 +55,11 @@ YouTube の動画と手持ちの曲でカラオケルームを作るアプリで
 2. このプロジェクトを取得します。
 
    ```bash
-   git clone https://github.com/Yucheng0208/KTV.git
+   git clone https://github.com/Yucheng0208/Karaoke-Titan-Voice.git
    ```
 
    ```bash
-   cd KTV
+   cd Karaoke-Titan-Voice
    ```
 
 3. そのフォルダに `.env` というテキストファイルを作り、パソコンの LAN 内 IP を書きます（macOS：システム設定 > Wi-Fi > 詳細、Windows：`ipconfig`）。

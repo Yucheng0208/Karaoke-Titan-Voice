@@ -55,11 +55,11 @@
 2. 下載這個專案：
 
    ```bash
-   git clone https://github.com/Yucheng0208/KTV.git
+   git clone https://github.com/Yucheng0208/Karaoke-Titan-Voice.git
    ```
 
    ```bash
-   cd KTV
+   cd Karaoke-Titan-Voice
    ```
 
 3. 在這個資料夾建立名為 `.env` 的文字檔，填入你電腦的區網 IP（macOS：系統設定 > Wi-Fi > 詳細資訊；Windows：執行 `ipconfig`）：

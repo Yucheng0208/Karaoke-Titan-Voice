@@ -55,11 +55,11 @@
 2. 下载本项目：
 
    ```bash
-   git clone https://github.com/Yucheng0208/KTV.git
+   git clone https://github.com/Yucheng0208/Karaoke-Titan-Voice.git
    ```
 
    ```bash
-   cd KTV
+   cd Karaoke-Titan-Voice
    ```
 
 3. 在这个文件夹里新建名为 `.env` 的文本文件，填入电脑的局域网 IP（macOS：系统设置 > Wi-Fi > 详细信息；Windows：运行 `ipconfig`）：
