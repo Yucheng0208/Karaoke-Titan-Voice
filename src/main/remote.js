@@ -120,7 +120,10 @@ async function startRemote(api, { port = 8686, certFile, pin = String(randomInt(
       if (req.method !== 'POST') return send(405, {});
       const body = await readJson(req);
       if (pathname === '/api/search') return send(200, await api.search(String(body.query || '').slice(0, 200)));
-      if (pathname === '/api/add') return send(api.add(body) ? 200 : 400, {});
+      if (pathname === '/api/add') {
+        const done = await api.add(body);
+        return send(done ? 200 : 400, done?.imported ? done : {});
+      }
       if (pathname === '/api/game') return send(200, api.game(body));
       if (pathname === '/api/say') {
         const from = req.socket.remoteAddress;

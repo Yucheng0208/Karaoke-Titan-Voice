@@ -29,7 +29,7 @@
 
 ---
 
-Escolha qualquer música do YouTube, ou traga as suas, e deixe a IA tirar o cantor do palco. O microfone é seu. Para macOS, Windows e Linux. É um projeto próprio para ensino e um exemplo de código aberto que une vídeo da web, áudio em tempo real e separação de voz com IA. As músicas do YouTube tocam dentro do aplicativo; nada é baixado.
+Escolha qualquer música do YouTube, ou traga as suas, e deixe a IA tirar o cantor do palco. O microfone é seu. Já tem a playlist perfeita no Spotify, Apple Music ou YouTube? Cole o link e ela se organiza sozinha. Para macOS, Windows e Linux. É um projeto próprio para ensino e um exemplo de código aberto que une vídeo da web, áudio em tempo real e separação de voz com IA. As músicas do YouTube tocam dentro do aplicativo; nada é baixado.
 
 <table>
 <tr>
@@ -49,15 +49,19 @@ Escolha qualquer música do YouTube, ou traga as suas, e deixe a IA tirar o cant
 <table>
 <tr>
 <td width="50%" valign="top"><img src="images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>A música que quiser, na hora</b><br>Busque dentro do aplicativo: seus arquivos na primeira fila, clipes oficiais logo atrás. Tem um link? Cole e cante.</td>
+<td width="50%" valign="top"><img src="images/icons/list-ul.svg" width="24" height="24" alt=""> <b>Traga as suas playlists</b><br>Cole uma playlist pública do Spotify, Apple Music ou YouTube e ela entra inteira na fila, até pelo celular. Para as músicas do Spotify e do Apple Music, o aplicativo acha o vídeo no YouTube, oficiais primeiro. Pedido feito na hora passa na frente, e <b>Desfazer</b> tira tudo de volta.</td>
+</tr>
+<tr>
 <td width="50%" valign="top"><img src="images/icons/mobile-screen.svg" width="24" height="24" alt=""> <b>Todo celular é controle remoto</b><br>Escaneie o QR code, digite o PIN de quatro dígitos e peça, organize ou pule músicas sem sair do sofá. Sem Wi-Fi em comum? O ponto de acesso de um celular resolve. Também manda recados e efeitos, e vira microfone. Errou o PIN dez vezes? 15 minutos no banco, a não ser que o computador libere.</td>
-</tr>
-<tr>
 <td width="50%" valign="top"><img src="images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>Agora o cantor é você</b><br>A IA tira a voz em tempo real: original, guia, karaokê ou qualquer ponto no meio.</td>
-<td width="50%" valign="top"><img src="images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>Letra que acompanha</b><br>A letra do LRCLIB se alinha sozinha à voz e ganha cor enquanto você canta. Troque de idioma, alfabeto ou versão, ou cole só o texto: o tempo se ajusta sozinho. Já sabe de cor? Desligue em <b>Legendas</b>.</td>
 </tr>
 <tr>
+<td width="50%" valign="top"><img src="images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>Letra que acompanha</b><br>A letra do LRCLIB se alinha sozinha à voz e ganha cor enquanto você canta. Troque de idioma, alfabeto ou versão, ou cole só o texto: o tempo se ajusta sozinho. Já sabe de cor? Desligue em <b>Legendas</b>.</td>
 <td width="50%" valign="top"><img src="images/icons/user-group.svg" width="24" height="24" alt=""> <b>Dueto sem confusão</b><br>Uma cor para ele, uma para ela e outra para os dois: todo mundo sabe a sua vez.</td>
+</tr>
+<tr>
 <td width="50%" valign="top"><img src="images/icons/music.svg" width="24" height="24" alt=""> <b>Afinação sem segredo</b><br>Sua nota ao lado da melodia original, com cerca de três segundos de antecedência.</td>
+<td width="50%" valign="top"><img src="images/icons/star.svg" width="24" height="24" alt=""> <b>E aí, quanto deu?</b><br>Com o microfone ligado, clique em <b>Afinação</b> e veja a nota ao vivo, com o resultado no fim. Só quer soltar a voz? Deixe desligado.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="images/icons/sliders.svg" width="24" height="24" alt=""> <b>Som do seu jeito</b><br>Tom, velocidade, equalizador, eco e reverb. Microfone e fones escolhidos separadamente.</td>
@@ -80,15 +84,15 @@ Escolha qualquer música do YouTube, ou traga as suas, e deixe a IA tirar o cant
 
 ## Como usar
 
-1. **Escolher uma música.** Digite um título, artista ou link no campo do topo e clique em **Buscar**. Em um resultado, **Adicionar** coloca no fim da fila e **Tocar depois** deixa para a próxima. A primeira começa sozinha.
+1. **Escolher uma música.** Digite um título, artista ou link no campo do topo e clique em **Buscar**. Em um resultado, **Adicionar** coloca no fim da fila e **Tocar depois** deixa para a próxima. A primeira começa sozinha. O link de uma playlist pública do Spotify, Apple Music ou YouTube coloca tudo na fila.
 2. **Pedir pelo celular.** Escaneie o QR code no canto inferior direito e digite o PIN de quatro dígitos abaixo dele. Se um celular for bloqueado, clique no QR code do computador e em **Desbloquear**. Fora isso, um clique mostra o código grande por alguns segundos.
-3. **Cantar.** Ative **Microfone** e escolha **Original**, **Guia** ou **Karaokê**. Mude **Tom** e **Velocidade** com − e +.
+3. **Cantar.** Ative **Microfone** e escolha **Original**, **Guia** ou **Karaokê**. Mude **Tom** e **Velocidade** com − e +. Com o microfone ligado, **Afinação** mostra ou esconde a sua afinação e os pontos.
 4. **Ordem.** **Recomeçar** volta ao início e **Pular** passa para a próxima. Em **Na fila**, arraste o botão de grade para reordenar, ou remova músicas.
 5. **Letra.** Em **Letra**, ajuste com **Tempo da letra**, cole a sua ou toque nas linhas para dividir o dueto. **Legendas** mostra ou esconde a letra; se estiver errada, mude **Idioma da letra** ou **Versão da letra**.
-6. **Som.** Em **Som**, escolha o microfone e os fones e ajuste volume, eco e reverberação.
+6. **Som.** Em **Som**, escolha o microfone e os fones e ajuste volume, eco e reverberação. **Metrônomo** liga e desliga quando quiser; em **Som**, ajuste o BPM ou use **Marque o ritmo** junto com a música.
 7. **Jogos.** Clique em **Jogos**, escolha **Adivinhe a música** ou **Adivinhe a nota** e depois **Começar**. Os celulares entram pelo mesmo QR code; **Sair do jogo** volta às músicas.
 8. **Clima.** **Efeitos** e **Aplausos** para animar, **Tela cheia** para ver em tamanho grande.
-9. **Ajustes.** Em **Ajustes** ficam idioma, qualidade do vídeo, mensagens e cores. **Abrir pasta** abre a pasta das suas músicas e imagens.
+9. **Ajustes.** Em **Ajustes** ficam idioma, qualidade do vídeo, mensagens e cores. **Abrir pasta** abre a pasta das suas músicas e imagens. Quando sai uma versão nova, **Atualizar para** aparece no topo: um clique baixa e instala. Ou use **Procurar atualizações** em **Ajustes**. No macOS, no fim arraste o KTV para Aplicativos.
 
 ## A sua pasta
 
@@ -164,6 +168,8 @@ docker compose logs
 - Coros e muita reverberação podem permanecer.
 - Depende do layout das páginas do YouTube, que pode mudar.
 - Versões instrumentais não têm voz, então não há prévia da melodia, contagem nem alinhamento automático da letra.
+- As playlists precisam ser públicas. Do Spotify vêm no máximo as 100 primeiras músicas, e as que não têm vídeo são puladas.
+- A pontuação é uma estimativa a partir da voz separada, só por diversão.
 
 Funcionamento e desenvolvimento: [versão em inglês](../README.md#how-it-works).
 

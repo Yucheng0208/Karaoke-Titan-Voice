@@ -29,7 +29,7 @@
 
 ---
 
-Pick any song on YouTube, or drop in your own, and let AI take the singer out. The mic is yours. Runs on macOS, Windows and Linux. A self-made project for teaching, and an open-source example of web video, real-time audio and AI vocal separation working together. YouTube songs stream inside the app; nothing is downloaded.
+Pick any song on YouTube, or drop in your own, and let AI take the singer out. The mic is yours. Already have the perfect playlist on Spotify, Apple Music or YouTube? Paste the link and it lines itself up. Runs on macOS, Windows and Linux. A self-made project for teaching, and an open-source example of web video, real-time audio and AI vocal separation working together. YouTube songs stream inside the app; nothing is downloaded.
 
 <table>
 <tr>
@@ -49,15 +49,19 @@ Pick any song on YouTube, or drop in your own, and let AI take the singer out. T
 <table>
 <tr>
 <td width="50%" valign="top"><img src="docs/images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>Any song, right now</b><br>Search inside the app and the official video comes first. Got a link? Paste it. Other sites open as a page, with the same effects where the site allows it.</td>
+<td width="50%" valign="top"><img src="docs/images/icons/list-ul.svg" width="24" height="24" alt=""> <b>Bring your playlists</b><br>Paste a public Spotify, Apple Music or YouTube playlist and the whole thing joins the queue, on the computer or from a phone. Songs from Spotify and Apple Music are matched with their YouTube videos, official ones first. Anything picked by hand cuts in ahead of the list, and <b>Undo</b> takes the lot back out.</td>
+</tr>
+<tr>
 <td width="50%" valign="top"><img src="docs/images/icons/folder-open.svg" width="24" height="24" alt=""> <b>Your files, front row</b><br>Drop MP3, MP4, M4A, WAV, FLAC and more into the <code>Songs</code> folder and they top every search. A <code>.lrc</code> file of the same name brings the lyrics.</td>
-</tr>
-<tr>
 <td width="50%" valign="top"><img src="docs/images/icons/mobile-screen.svg" width="24" height="24" alt=""> <b>Every phone is a remote</b><br>Scan the QR code, type the four-digit PIN, and queue, reorder or skip from the sofa. No shared Wi-Fi? One phone's hotspot does it. Fire off effects and greetings too. Ten wrong PINs and a phone sits out for 15 minutes, unless the host unlocks it.</td>
-<td width="50%" valign="top"><img src="docs/images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>Singer, step aside</b><br>AI pulls the vocal out in real time. Go original, guided or full karaoke, or stop anywhere in between.</td>
 </tr>
 <tr>
+<td width="50%" valign="top"><img src="docs/images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>Singer, step aside</b><br>AI pulls the vocal out in real time. Go original, guided or full karaoke, or stop anywhere in between.</td>
 <td width="50%" valign="top"><img src="docs/images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>Lyrics that keep up</b><br>Words from <a href="https://lrclib.net">LRCLIB</a> line themselves up with the singing. Switch between Traditional and Simplified Chinese, original and romanized, pick another version, or paste your own: plain text gets its timing by itself. Hit <b>Captions</b> to go without.</td>
+</tr>
+<tr>
 <td width="50%" valign="top"><img src="docs/images/icons/music.svg" width="24" height="24" alt=""> <b>Nail every note</b><br>Your pitch against the original melody, with a "now" line and about three seconds of warning.</td>
+<td width="50%" valign="top"><img src="docs/images/icons/star.svg" width="24" height="24" alt=""> <b>So, how did you do?</b><br>Turn on <b>Pitch</b> while the microphone is on and get a live score out of 100, plus the final verdict when the song ends. Just here to shout? Leave it off.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/images/icons/hourglass-start.svg" width="24" height="24" alt=""> <b>Three, two, one</b><br>Countdown dots tell you exactly when to come in.</td>
@@ -92,15 +96,15 @@ Pick any song on YouTube, or drop in your own, and let AI take the singer out. T
 
 ## How to use
 
-1. **Choose a song.** Type a title, a singer or a link in the box at the top and press **Search**. On a result, press **Add** to put it last in the queue or **Play next** to sing it next. The first song starts by itself.
+1. **Choose a song.** Type a title, a singer or a link in the box at the top and press **Search**. On a result, press **Add** to put it last in the queue or **Play next** to sing it next. The first song starts by itself. A link to a public Spotify, Apple Music or YouTube playlist queues all of it.
 2. **Request from a phone.** Scan the QR code at the bottom right and type the four-digit PIN below it. If a phone gets locked, click the QR code on the computer and press **Unlock**. Otherwise a click on the code shows it large for a few seconds.
-3. **Sing.** Press **Microphone**, then choose **Original**, **Guide** or **Karaoke**. Change **Key** and **Speed** with − and +.
+3. **Sing.** Press **Microphone**, then choose **Original**, **Guide** or **Karaoke**. Change **Key** and **Speed** with − and +. With the microphone on, **Pitch** shows or hides your intonation and score.
 4. **Run the queue.** **Restart** starts the song again and **Skip** skips it. Under **Up next**, drag the grid button to reorder songs, or delete them.
 5. **Lyrics.** Under **Lyrics**, shift them with **Lyrics timing**, paste your own, or tap lines to give them to the duet parts. The **Captions** button turns them on and off; **Lyrics language** and **Lyrics version** choose another script, language or source when the words are wrong.
-6. **Sound.** Under **Sound**, choose the microphone and the headphones, and set volume, echo and reverb.
+6. **Sound.** Under **Sound**, choose the microphone and the headphones, and set volume, echo and reverb. The **Metronome** button starts and stops the clicks; under **Sound**, set the BPM or press **Tap the beat** along with the song.
 7. **Games.** Press **Games**, choose **Guess the song** or **Guess the note**, then **Start**. Phones join with the same QR code; **Leave game** goes back to singing.
 8. **Mood.** **Effects** and **Applause** for the party, **Full screen** for the big picture.
-9. **Settings.** **Settings** holds the language, video quality, scrolling messages and colours. **Open folder** there opens the folder for your own songs and pictures.
+9. **Settings.** **Settings** holds the language, video quality, scrolling messages and colours. **Open folder** there opens the folder for your own songs and pictures. The app looks for new versions by itself: press **Update to** at the top when one is out, or **Check for updates** under **Settings**. On a Mac, drag the new KTV into Applications at the end.
 
 ## Your folder
 
@@ -194,6 +198,8 @@ lyrics alignment. If the model cannot keep up, centre cancellation takes over.
 - Backing vocals and strong vocal reverb may remain.
 - The app depends on the layout of YouTube's pages, which may change.
 - Instrumental versions have no vocal, so there is no melody preview, countdown or automatic lyrics alignment.
+- Playlists have to be public. From Spotify at most the first 100 songs arrive, and songs with no matching video are skipped.
+- The score is an estimate from the separated vocal, made for fun.
 
 ## Development
 

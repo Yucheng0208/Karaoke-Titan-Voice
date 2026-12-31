@@ -248,14 +248,20 @@ function row(title, detail, official, buttons, id, file) {
 async function add(song, b) {
   if (!$('name').value.trim()) { $('name').focus(); say(t('yourName')); return; }
   if (b) b.disabled = true;
-  try { await call('add', { ...song, by: $('name').value.trim() }); say(t('added')); refresh(); } catch { say(t('offline')); }
+  const list = !song.id && /[?&]list=(?!RD)|spotify\.com\/|music\.apple\.com\//.test(song.link || '');
+  if (list) say(t('importing'));
+  try {
+    const { imported } = await call('add', { ...song, by: $('name').value.trim() });
+    say(imported ? t('imported', imported) : t('added'));
+    refresh();
+  } catch { say(t(list ? 'importFailed' : 'offline')); }
   if (b) b.disabled = false;
 }
 $('find').addEventListener('submit', async (e) => {
   e.preventDefault();
   const query = $('query').value.trim();
   $('query').blur();
-  if (/^https?:\/\//i.test(query)) { await add({ link: query }); return; }
+  if (/^https?:\/\//i.test(query)) { $('go').disabled = true; await add({ link: query }); $('go').disabled = false; return; }
   $('go').disabled = true;
   try {
     const { songs, error } = await call('search', { query });
@@ -286,7 +292,6 @@ async function refresh() {
     $('pinForm').hidden = true;
   }
   gameOn(s.game);
-  delete s.video; // changes all the time
   if (order.dragging || JSON.stringify(s) === shown) return;
   queued = s.queue;
   shown = JSON.stringify(s);

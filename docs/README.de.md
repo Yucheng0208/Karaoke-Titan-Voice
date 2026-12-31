@@ -29,7 +29,7 @@
 
 ---
 
-Such dir einen Song auf YouTube aus oder bring deine eigenen mit, und die KI schickt den Sänger in die Pause. Das Mikro gehört dir. Für macOS, Windows und Linux. Ein selbst gebautes Projekt für den Unterricht und ein Open-Source-Beispiel, das Webvideo, Echtzeit-Audio und KI-Stimmtrennung verbindet. YouTube-Songs laufen in der App; nichts wird heruntergeladen.
+Such dir einen Song auf YouTube aus oder bring deine eigenen mit, und die KI schickt den Sänger in die Pause. Das Mikro gehört dir. Die perfekte Playlist liegt schon bei Spotify, Apple Music oder YouTube? Link einfügen, und sie reiht sich von selbst ein. Für macOS, Windows und Linux. Ein selbst gebautes Projekt für den Unterricht und ein Open-Source-Beispiel, das Webvideo, Echtzeit-Audio und KI-Stimmtrennung verbindet. YouTube-Songs laufen in der App; nichts wird heruntergeladen.
 
 <table>
 <tr>
@@ -49,15 +49,19 @@ Such dir einen Song auf YouTube aus oder bring deine eigenen mit, und die KI sch
 <table>
 <tr>
 <td width="50%" valign="top"><img src="images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>Dein Song, sofort</b><br>Direkt in der App suchen: eigene Dateien in der ersten Reihe, offizielle Videos gleich dahinter. Link dabei? Einfügen und lossingen.</td>
+<td width="50%" valign="top"><img src="images/icons/list-ul.svg" width="24" height="24" alt=""> <b>Bring deine Playlists mit</b><br>Eine öffentliche Playlist von Spotify, Apple Music oder YouTube einfügen, und sie landet komplett in der Warteliste, auch vom Handy aus. Zu Songs von Spotify und Apple Music sucht die App das YouTube-Video, offizielle zuerst. Spontane Wünsche kommen vor der Liste dran, und <b>Rückgängig</b> räumt alles wieder ab.</td>
+</tr>
+<tr>
 <td width="50%" valign="top"><img src="images/icons/mobile-screen.svg" width="24" height="24" alt=""> <b>Jedes Handy eine Fernbedienung</b><br>QR-Code scannen, vierstellige PIN eintippen und vom Sofa aus wünschen, sortieren, überspringen. Kein gemeinsames WLAN? Der Hotspot eines Handys reicht. Grüße und Effekte gehen auch, und als Mikrofon taugt es ebenfalls. Zehn falsche PINs heißen 15 Minuten Pause, außer der Computer lässt Gnade walten.</td>
-</tr>
-<tr>
 <td width="50%" valign="top"><img src="images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>Jetzt singst du</b><br>Die KI nimmt die Stimme in Echtzeit heraus: Original, Führung, Karaoke oder alles dazwischen.</td>
-<td width="50%" valign="top"><img src="images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>Text, der mitkommt</b><br>Songtexte von LRCLIB passen sich dem Gesang an und füllen sich beim Singen mit Farbe. Sprache, Schrift oder Version wechseln, oder einfach Text einfügen: Die Zeiten kommen von allein. Auswendig gelernt? Mit <b>Untertitel</b> ausschalten.</td>
 </tr>
 <tr>
+<td width="50%" valign="top"><img src="images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>Text, der mitkommt</b><br>Songtexte von LRCLIB passen sich dem Gesang an und füllen sich beim Singen mit Farbe. Sprache, Schrift oder Version wechseln, oder einfach Text einfügen: Die Zeiten kommen von allein. Auswendig gelernt? Mit <b>Untertitel</b> ausschalten.</td>
 <td width="50%" valign="top"><img src="images/icons/user-group.svg" width="24" height="24" alt=""> <b>Duette ohne Chaos</b><br>Eine Farbe für ihn, eine für sie, eine für beide: Jeder weiß, wann er dran ist.</td>
+</tr>
+<tr>
 <td width="50%" valign="top"><img src="images/icons/music.svg" width="24" height="24" alt=""> <b>Schief? Sieht man</b><br>Dein Ton neben der Originalmelodie, mit rund drei Sekunden Vorschau.</td>
+<td width="50%" valign="top"><img src="images/icons/star.svg" width="24" height="24" alt=""> <b>Und, wie viele Punkte?</b><br>Bei eingeschaltetem Mikrofon auf <b>Tonhöhe</b> drücken: Punkte live beim Singen, das Urteil am Ende. Heute nur zum Spaß? Einfach auslassen.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="images/icons/sliders.svg" width="24" height="24" alt=""> <b>Dein Sound</b><br>Tonart, Tempo, Equalizer, Echo und Hall. Mikrofon und Kopfhörer getrennt wählbar.</td>
@@ -80,15 +84,15 @@ Such dir einen Song auf YouTube aus oder bring deine eigenen mit, und die KI sch
 
 ## Bedienung
 
-1. **Song wählen.** Titel, Interpret oder Link oben eingeben und **Suchen** drücken. Bei einem Treffer setzt **Hinzufügen** den Song ans Ende, **Als Nächstes** direkt als nächsten. Der erste Song startet von selbst.
+1. **Song wählen.** Titel, Interpret oder Link oben eingeben und **Suchen** drücken. Bei einem Treffer setzt **Hinzufügen** den Song ans Ende, **Als Nächstes** direkt als nächsten. Der erste Song startet von selbst. Der Link einer öffentlichen Playlist von Spotify, Apple Music oder YouTube reiht sie komplett ein.
 2. **Vom Handy wünschen.** Den QR-Code unten rechts scannen und die vierstellige PIN darunter eingeben. Ist ein Handy gesperrt, am Computer auf den QR-Code klicken und **Entsperren** drücken. Sonst zeigt ein Klick den Code einige Sekunden lang groß.
-3. **Singen.** **Mikrofon** einschalten, dann **Original**, **Begleitstimme** oder **Karaoke** wählen. **Tonart** und **Tempo** mit − und + ändern.
+3. **Singen.** **Mikrofon** einschalten, dann **Original**, **Begleitstimme** oder **Karaoke** wählen. **Tonart** und **Tempo** mit − und + ändern. Bei eingeschaltetem Mikrofon blendet **Tonhöhe** Tonhöhe und Punkte ein oder aus.
 4. **Reihenfolge.** **Neustart** beginnt von vorn, **Weiter** springt zum nächsten Song. Unter **Warteliste** die Rastertaste ziehen, um umzusortieren, oder Songs löschen.
 5. **Text.** Unter **Songtext** mit **Timing des Textes** verschieben, eigenen Text einfügen oder Zeilen antippen, um sie im Duett aufzuteilen. **Untertitel** blendet ihn ein und aus; passt er nicht, **Sprache des Songtexts** oder **Version des Songtexts** ändern.
-6. **Klang.** Unter **Klang** Mikrofon und Kopfhörer wählen sowie Lautstärke, Echo und Hall einstellen.
+6. **Klang.** Unter **Klang** Mikrofon und Kopfhörer wählen sowie Lautstärke, Echo und Hall einstellen. **Metronom** lässt sich jederzeit ein- und ausschalten; unter **Klang** die BPM einstellen oder mit **Takt klopfen** an den Song anpassen.
 7. **Spiele.** **Spiele** drücken, **Song erraten** oder **Ton erraten** wählen, dann **Starten**. Handys machen über denselben QR-Code mit; **Spiel verlassen** führt zurück zum Singen.
 8. **Stimmung.** **Stimmung** und **Applaus** für die Party, **Vollbild** für das große Bild.
-9. **Einstellungen.** Unter **Einstellungen** stehen Sprache, Videoqualität, Laufschrift und Farben. **Ordner öffnen** öffnet den Ordner für eigene Songs und Bilder.
+9. **Einstellungen.** Unter **Einstellungen** stehen Sprache, Videoqualität, Laufschrift und Farben. **Ordner öffnen** öffnet den Ordner für eigene Songs und Bilder. Gibt es eine neue Version, erscheint oben ein Update-Knopf, der sie lädt und installiert; auch **Nach Updates suchen** unter **Einstellungen** hilft. Unter macOS KTV zum Schluss in den Ordner „Programme“ ziehen.
 
 ## Dein Ordner
 
@@ -164,6 +168,8 @@ docker compose logs
 - Chor und starker Hall können bleiben.
 - Die App hängt vom Aufbau der YouTube-Seiten ab, der sich ändern kann.
 - Instrumentalversionen haben keine Stimme, daher keine Melodievorschau, kein Einzählen und keine automatische Textanpassung.
+- Playlists müssen öffentlich sein. Von Spotify kommen höchstens die ersten 100 Songs, und Songs ohne passendes Video werden übersprungen.
+- Die Punkte sind aus der getrennten Stimme geschätzt und nur zum Spaß.
 
 Funktionsweise und Entwicklung: [englische Fassung](../README.md#how-it-works).
 

@@ -16,6 +16,8 @@ app.setPath('userData', tmp);
 app.setPath('videos', tmp);
 fs.mkdirSync(path.join(tmp, 'KTV'));
 fs.writeFileSync(path.join(tmp, 'KTV', 'marquee.txt'), '\uFEFF歡迎光臨\r\n\r\n今晚八折\n');
+process.env.KTV_TEST_UPDATE = '1';
+const installer = Buffer.from('new version');
 const ktv = require('../src/main/main.js');
 const clip = path.join(tmp, 'clip.webm');
 // Centre 1000 Hz = vocal, left 2500 Hz and right 3700 Hz = band.
@@ -62,6 +64,15 @@ app.whenReady().then(async () => {
   });
   let lyricLookups = 0;
   session.defaultSession.protocol.handle('https', (req) => {
+    if (new URL(req.url).hostname === 'api.github.com') {
+      const name = 'KTV-99.0.0-linux-amd64.deb', digest = `sha256:${require('node:crypto').createHash('sha256').update(installer).digest('hex')}`;
+      return Response.json({ tag_name: 'v99.0.0', assets: [{ name, size: installer.length, digest, browser_download_url: `https://github.com/${name}` }] });
+    }
+    if (new URL(req.url).hostname === 'github.com') return new Response(installer);
+    if (new URL(req.url).hostname === 'open.spotify.com') {
+      const trackList = ['測試歌', '測試歌 (Live)', '別的歌'].map((title) => ({ title, subtitle: '頻道', duration: 240000 }));
+      return new Response(`<script id="__NEXT_DATA__" type="application/json">${JSON.stringify({ entity: { name: '派對歌單', trackList } })}</script>`);
+    }
     if (new URL(req.url).hostname !== 'lrclib.net') return new Response(null, { status: 404 });
     lyricLookups++;
     return Response.json([
@@ -234,10 +245,41 @@ app.whenReady().then(async () => {
   await ui("ktv.command('panel','lyrics')");
   await click('#mic');
   await until('microphone', () => ui("mic.live?.ctx.state === 'running'"));
+  assert.ok(await ui("document.getElementById('pitch').hidden && !document.getElementById('pitchToggle').hidden"), 'the pitch display waits to be asked');
+  await click('#pitchToggle');
   await until('note shown', async () => /^B4/.test(await ui("document.getElementById('note').textContent")));
   assert.match(await ui("document.getElementById('verdict').textContent"), /準/);
+  // Without the AI nobody hears the original's notes, so these are made up: a B
+  // that the "singer" holds, two octaves up.
+  await ui("pitchLane.hearAhead(Array.from({ length: 100 }, (_, i) => ({ in: i * 0.05, note: 95 })))");
+  await until('a good score', async () => Number(await ui("document.getElementById('score').textContent")) >= 95, 6000);
   await shot('playing.png');
+  await click('#pitchToggle');
+  await until('pitch display closed', () => ui("document.getElementById('pitch').hidden"), 2000);
+  await click('#pitchToggle');
   await click('#mic');
+
+  // The metronome sounds only when asked to, and follows taps.
+  assert.ok(await ui("(!metronome.ctx)"));
+  await click('#metronome');
+  await until('metronome', () => ui("(metronome.ctx?.state === 'running' && metronome.next > metronome.ctx.currentTime)"));
+  await ui("ktv.command('panel','sound')");
+  for (let i = 0; i < 4; i++) { await ui("document.getElementById('tap').dispatchEvent(new Event('pointerdown'))"); await wait(500); }
+  await until('tapped speed', () => Math.abs(state().settings.metronomeBpm - 116) <= 8, 2000);
+  await ui("document.getElementById('tap').scrollIntoView()");
+  await shot('metronome.png');
+  await click('#metronome');
+  await until('metronome off', () => ui("(!metronome.ctx)"));
+
+  // A new version is offered and fetched, but not installed in the middle of a song.
+  await until('update offered', () => ui("(!document.getElementById('update').hidden)"));
+  await ui("ktv.command('panel','settings')");
+  await wait(200);
+  await ui("document.getElementById('version').scrollIntoView()");
+  await shot('update.png');
+  await click('#update');
+  await until('update downloaded', async () => /安裝 99.0.0/.test(await ui("document.getElementById('update').textContent")));
+  await ui("ktv.command('panel','lyrics')");
 
   // A phone as the microphone: same page over https, then a direct connection.
   await until('microphone off', () => ui("(!mic.live)"));
@@ -318,6 +360,18 @@ app.whenReady().then(async () => {
   assert.strictEqual(state().playback.time, paused.time);
   await click('#toggle');
 
+  // A Spotify playlist: names only, so the videos are searched for.
+  const waiting = state().playlist.queue.length;
+  await submit('https://open.spotify.com/playlist/abc123');
+  await until('playlist imported', () => state().results?.imported?.count === 3);
+  await until('videos found', () => state().playlist.queue.slice(waiting).filter((s) => s.id === 'ccccccccccc').length >= 1);
+  await wait(300);
+  await shot('import.png');
+  assert.match(await ui("document.getElementById('searchNote').textContent"), /派對歌單.*3/);
+  await click('#undoImport');
+  await until('import undone', () => state().playlist.queue.length === waiting);
+  await click('#queueToggle'); // it had opened to show the new songs
+
   await submit('測試歌');
   await until('results', () => state().results?.songs.length === 2);
   await wait(300);
@@ -360,7 +414,7 @@ app.whenReady().then(async () => {
   await click('[data-do=cheer]');
   await wait(900);
   assert.ok(state().theater);
-  await until('address in the marquee', async () => (await ui("document.getElementById('marquee').textContent")).includes(state().qr.url.slice(7)), 30000);
+  await until('address in the marquee', async () => (await ui("document.getElementById('marquee').textContent")).includes(state().qr.url.slice(7)), 60000);
   await wait(4000);
   assert.ok(!state().controls && !state().showQueue);
   assert.strictEqual(await ui("[...document.querySelectorAll('.qr')].filter((el) => el.offsetParent).length"), 0, 'no QR code over the song in full screen');

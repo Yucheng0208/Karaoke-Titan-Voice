@@ -17,6 +17,7 @@
       <input id="query" type="search" data-hint="searchHint">
       <button class="primary"><i class="fa-solid fa-magnifying-glass"></i><span data-t="search"></span></button>
     </form>
+    <button id="update" class="primary" data-do="update" hidden><i class="fa-solid fa-download"></i><span></span></button>
   </header>
 
   <div id="marquee" hidden><span></span></div>
@@ -24,6 +25,8 @@
   <main>
     <section id="songs" class="panel" hidden>
       <p id="searchNote" role="status"></p>
+      <button data-do="undoImport" id="undoImport" hidden><i class="fa-solid fa-rotate-left"></i> <span data-t="undo"></span></button>
+      <p id="importHint"><i class="fa-solid fa-list-ul"></i> <span data-t="importHint"></span></p>
       <ul id="results"></ul>
     </section>
 
@@ -44,6 +47,13 @@
       <label><span data-t="treble"></span><input type="range" data-set="micTreble" min="-12" max="12" step="0.5"></label>
       <label class="wide"><span data-t="input"></span><select data-set="input"></select></label>
       <label class="wide"><span data-t="output"></span><select data-set="output"></select></label>
+      <h2 data-t="metronome"></h2>
+      <label class="check"><input type="checkbox" data-set="metronome"><span data-t="metronomeOn"></span><span id="beatDots"></span></label>
+      <div class="step"><span data-t="metronomeBpm"></span><button data-step="metronomeBpm" data-by="-1">−</button><output id="bpm"></output><button data-step="metronomeBpm" data-by="1">+</button></div>
+      <button id="tap"><i class="fa-solid fa-hand-pointer"></i><span data-t="tap"></span></button>
+      <small data-t="tapHint"></small>
+      <label><span data-t="beats"></span><select data-set="metronomeBeats"><option>1</option><option>2</option><option>3</option><option>4</option><option>6</option></select></label>
+      <label><span data-t="volume"></span><input type="range" data-set="metronomeVolume" min="0" max="1" step="0.01"></label>
     </section>
 
     <section id="lyrics" class="panel" hidden>
@@ -79,6 +89,12 @@
       <div id="presets" class="row"></div>
       <label><span data-t="accent"></span><input type="color" data-set="accent"></label>
       <label><span data-t="background"></span><input type="color" data-set="background"></label>
+      <div id="version" hidden>
+        <h2 data-t="updates"></h2>
+        <p id="versionText" role="status"></p>
+        <button data-do="checkUpdate" id="checkUpdate"><i class="fa-solid fa-rotate"></i><span data-t="checkUpdate"></span></button>
+        <label class="check"><input type="checkbox" data-set="autoUpdate"><span data-t="autoUpdate"></span></label>
+      </div>
       <button data-panel="about"><i class="fa-solid fa-circle-info"></i><span data-t="about"></span></button>
     </section>
 
@@ -105,7 +121,7 @@
       <div id="idle">
         <h1 data-t="idleTitle"></h1>
       </div>
-      <div id="clap" hidden><h1 data-t="applauseBanner"></h1><p id="clapTitle"></p></div>
+      <div id="clap" hidden><h1 data-t="applauseBanner"></h1><p id="clapTitle"></p><p id="clapScore"></p></div>
       <div id="game" class="g-box" hidden><div id="gamePage" class="g-page"></div></div>
       <canvas id="party"></canvas>
       <button id="bigQr" hidden><span class="qr"><img alt=""></span><b data-t="scan"></b><b class="pin"></b></button>
@@ -121,6 +137,7 @@
   <section id="pitch" hidden>
     <div class="read"><strong id="note">–</strong><span id="verdict"></span><small id="against"></small></div>
     <canvas id="lane"></canvas>
+    <div class="read points"><small data-t="score"></small><strong id="score">–</strong></div>
   </section>
 
   <footer>
@@ -143,6 +160,8 @@
         <div class="step"><span data-t="tempo"></span><button data-step="tempo" data-by="-0.05">−</button><output id="tempo"></output><button data-step="tempo" data-by="0.05">+</button></div>
       </div>
       <button id="mic" aria-pressed="false"><i class="fa-solid fa-microphone"></i><span></span></button>
+      <button id="pitchToggle" hidden><i class="fa-solid fa-wave-square"></i><span data-t="intonation"></span></button>
+      <button id="metronome"><i class="fa-solid fa-drum"></i><span data-t="metronome"></span></button>
       <button data-do="cheer"><i class="fa-solid fa-hands-clapping"></i><span data-t="applause"></span></button>
       <button data-panel="effects"><i class="fa-solid fa-wand-magic-sparkles"></i><span data-t="effects"></span></button>
       <button data-do="captions"><i class="fa-solid fa-closed-captioning"></i><span data-t="captions"></span></button>
@@ -165,6 +184,7 @@
   <script src="../about.js"></script>
   <script src="../dsp/ktv-processor.js"></script>
   <script src="pitch.js"></script>
+  <script src="metronome.js"></script>
   <script src="mic.js"></script>
   <script src="phones.js"></script>
   <script src="cheer.js"></script>

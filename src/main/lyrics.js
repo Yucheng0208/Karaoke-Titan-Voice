@@ -207,4 +207,4 @@ function timeText(text, versions) {
   return rows.map((r) => (r.key ? clock(r.time) : '') + r.raw).join('\n');
 }
 
-module.exports = { parseLrc, setPart, lyricQueries, rankLyrics, findLyrics, languagesOf, versionsFor, inScript, sameTiming, timeText };
+module.exports = { songKey: key, parseLrc, setPart, lyricQueries, rankLyrics, findLyrics, languagesOf, versionsFor, inScript, sameTiming, timeText };

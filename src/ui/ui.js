@@ -78,8 +78,24 @@ const queueOrder = reorderable($('queue'), (from, to) => {
   ktv.command('move', { uid: state.queue[from]?.uid, to });
 });
 
+function renderUpdate(u) {
+  $('version').hidden = !u;
+  $('update').hidden = !['available', 'downloading', 'ready'].includes(u?.phase);
+  if (!u) return;
+  const percent = `${Math.round(u.progress * 100)}%`;
+  $('update').lastElementChild.textContent = u.phase === 'downloading' ? percent : t(u.phase === 'ready' ? 'updateInstall' : 'updateTo', { version: u.version });
+  $('update').disabled = u.phase === 'downloading';
+  $('checkUpdate').disabled = ['checking', 'downloading'].includes(u.phase);
+  const about = { checking: 'updateChecking', latest: 'updateLatest', available: 'updateTo', downloading: 'updateDownloading', ready: 'updateInstall', drag: 'updateDrag', failed: 'updateFailed' }[u.phase];
+  $('versionText').textContent = [t('version', { version: u.current }), about && t(about, { version: u.version, percent })].filter(Boolean).join(' · ');
+}
+
 function renderResults(results) {
-  $('searchNote').textContent = !results ? '' : results.busy ? '…' : results.error ? t('searchFailed') : results.songs.length ? '' : t('noResults');
+  const { imported } = results || {};
+  $('importHint').hidden = Boolean(results);
+  $('undoImport').hidden = !imported?.count;
+  $('searchNote').textContent = !results ? '' : results.importing ? `${t('importing')}…` : results.busy ? '…' : results.importFailed ? t('importFailed')
+    : imported ? t('imported', { title: imported.title, n: imported.count }) : results.error ? t('searchFailed') : results.songs.length ? '' : t('noResults');
   $('results').replaceChildren(...(results?.songs || []).map((song) => {
     const li = make('li'), info = make('div'), detail = make('small'), actions = make('div');
     if (song.file) detail.append(make('b', `${t('mySongs')} `));
@@ -249,6 +265,18 @@ function render() {
   showGame();
   $('clap').hidden = !state.applause;
   $('clapTitle').textContent = state.applause?.title || '';
+  metronome.set({ on: s.metronome && !state.game, bpm: s.metronomeBpm, beats: s.metronomeBeats, volume: s.metronomeVolume, tempo: s.tempo, output: s.output });
+  $('metronome').setAttribute('aria-pressed', s.metronome);
+  $('bpm').textContent = s.metronomeBpm;
+  if ($('beatDots').childElementCount !== s.metronomeBeats) $('beatDots').replaceChildren(...Array.from({ length: s.metronomeBeats }, () => make('i')));
+  renderUpdate(state.update);
+  pitchLane.want(s.showPitch);
+  $('pitchToggle').setAttribute('aria-pressed', s.showPitch);
+  if (changed('song', current?.uid)) {
+    const score = pitchLane.finish();
+    $('clapScore').textContent = score === null ? '' : t('yourScore', { n: score });
+    if (score !== null && !state.applause) { marquee.announcements.push(t('yourScore', { n: score })); marquee.run(); }
+  }
   if (changed('applause', Boolean(state.applause)) && state.applause) clapNow();
   renderWarmup(!current && !state.applause && !state.game ? state.folder.warmup : [], s.volume);
   mic.set(s);
@@ -363,6 +391,12 @@ document.addEventListener('click', (e) => {
     settings({ [step]: Math.round((state.settings[step] + Number(by)) * 100) / 100 });
   }
 });
+$('metronome').addEventListener('click', () => settings({ metronome: !state.settings.metronome }));
+$('tap').addEventListener('pointerdown', () => {
+  const bpm = metronome.tap(state.settings.tempo);
+  if (bpm) settings({ metronomeBpm: bpm });
+});
+$('pitchToggle').addEventListener('click', () => settings({ showPitch: !state.settings.showPitch }));
 $('vocal').addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (b) settings({ vocalRemoval: Number(b.dataset.value) });
@@ -422,6 +456,7 @@ async function setMic(on) {
 function showMic() {
   $('mic').setAttribute('aria-pressed', Boolean(mic.own));
   $('mic').lastChild.textContent = t('mic') + (phones.count ? ` +${phones.count}` : '');
+  $('pitchToggle').hidden = !mic.live;
 }
 ktv.onPhoneMic((offer) => phones.answer(offer));
 $('mic').addEventListener('click', () => setMic(!mic.own));

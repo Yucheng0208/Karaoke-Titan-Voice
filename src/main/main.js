@@ -7,6 +7,8 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { isVideoId, parseVideoId, parseWebUrl, watchUrl, searchUrl, isYouTubeUrl, parseResults } = require('./youtube.js');
 const { Playlist } = require('./playlist.js');
+const updates = require('./update.js');
+const { parsePlaylist, readPlaylist, pickVideo } = require('./playlists.js');
 const { startRemote } = require('./remote.js');
 const { LANGUAGES, pickLanguage, translate, textLanguage } = require('../i18n.js');
 const { findLyrics, parseLrc, setPart, languagesOf, versionsFor, inScript, timeText } = require('./lyrics.js');
@@ -27,13 +29,14 @@ const DEFAULTS = {
   vocalRemoval: 1, channel: 'stereo', key: 0, tempo: 1, volume: 1, bass: 0, mid: 0, treble: 0,
   micVolume: 1, micBass: 0, micTreble: 0, echo: 0.25, echoTime: 0.24, reverb: 0.35,
   input: '', output: '', language: 'auto', autoApplause: true, showLyrics: true, lyricsLanguage: 'auto',
-  nextLine: true, lyricsLayout: 'center', textSize: 1, quality: 'auto', enhance: true,
+  nextLine: true, lyricsLayout: 'center', textSize: 1, quality: 'auto', enhance: true, showPitch: false,
+  metronome: false, metronomeBpm: 100, metronomeBeats: 4, metronomeVolume: 0.6, autoUpdate: true,
   accent: PRESETS[0][0], background: PRESETS[0][1],
 };
 const RANGES = {
   vocalRemoval: [0, 1], key: [-12, 12], tempo: [0.5, 1.5], volume: [0, 1.5], bass: [-12, 12], mid: [-12, 12], treble: [-12, 12],
   micVolume: [0, 2], micBass: [-12, 12], micTreble: [-12, 12], echo: [0, 0.6], echoTime: [0.08, 0.6], reverb: [0, 1],
-  textSize: [0.6, 1.6],
+  textSize: [0.6, 1.6], metronomeBpm: [40, 240], metronomeVolume: [0, 1],
 };
 const QUALITIES = { auto: 'auto', 1080: 'hd1080', 720: 'hd720', 480: 'large', 360: 'medium' };
 
@@ -56,6 +59,7 @@ let queueWasOpen = false; // restored on leaving full screen
 let slot = { x: 0, y: 0, width: 0, height: 0 };
 let playback = {};
 let notice = '';
+let skipping = null; // about to leave a song that cannot be played
 let enlargedUntil = 0; // when the large QR code goes away
 let results = null;   // { query, songs, busy, error }
 let applause = null;  // { title } while the room claps between songs
@@ -88,6 +92,7 @@ function load() {
   folder = readFolder(folderPath());
   settings.key = 0;
   settings.tempo = 1;
+  settings.metronome = false; // nobody expects clicks at the next start
   if (data.lyrics && typeof data.lyrics === 'object') ownLyrics = data.lyrics;
 }
 
@@ -112,7 +117,8 @@ function applySettings(patch) {
     if (Number.isFinite(patch[name])) settings[name] = Math.min(max, Math.max(min, patch[name]));
   }
   if (['stereo', 'left', 'right'].includes(patch.channel)) settings.channel = patch.channel;
-  for (const name of ['autoApplause', 'showLyrics', 'nextLine', 'enhance']) if (typeof patch[name] === 'boolean') settings[name] = patch[name];
+  for (const name of ['autoApplause', 'showLyrics', 'nextLine', 'enhance', 'showPitch', 'metronome', 'autoUpdate']) if (typeof patch[name] === 'boolean') settings[name] = patch[name];
+  if (['1', '2', '3', '4', '6'].includes(String(patch.metronomeBeats))) settings.metronomeBeats = Number(patch.metronomeBeats);
   if (['center', 'sides'].includes(patch.lyricsLayout)) settings.lyricsLayout = patch.lyricsLayout;
   if (patch.lyricsLanguage === 'auto' || patch.lyricsLanguage === 'latin' || Object.hasOwn(LANGUAGES, patch.lyricsLanguage)) settings.lyricsLanguage = patch.lyricsLanguage;
   if (Object.hasOwn(QUALITIES, patch.quality)) settings.quality = String(patch.quality);
@@ -130,7 +136,7 @@ function publish() {
     language: language(),
     lockedPhones: remote?.locked() || [],
     game: game && { ...game.view('host'), choices, busy: gameBusy, names: game.ranking().filter((p) => !p.host).map((p) => p.name) },
-    settings, folder: { ...folder, path: folderPath() },
+    update, settings, folder: { ...folder, path: folderPath() },
   });
   if (!saveTimer) saveTimer = setTimeout(save, 500);
 }
@@ -150,7 +156,7 @@ function sendStageSettings() {
   });
 }
 
-const songKey = (song) => song.id || song.file || song.url;
+const songKey = (song) => song.id || song.file || song.url || song.title;
 
 // What the singer wants to read, for lyrics that come in several languages.
 const lyricsLanguage = () => settings.lyricsLanguage;
@@ -161,7 +167,7 @@ function setLyrics(song, text, { offset = 0, slack = 0, ...rest } = {}) {
   const lines = parseLrc(text);
   // An offset the user chose is final; otherwise it is worked out while listening.
   const auto = !Number.isFinite(ownLyrics[songKey(song)]?.offset);
-  const aligner = auto && lines.length ? new Aligner(lines, slack) : null;
+  const aligner = auto && lines.length ? new Aligner(lines, slack, !/伴奏|karaoke|instrumental|カラオケ|노래방/i.test(song.title)) : null;
   const heard = lyrics?.heard || [];
   if (aligner) {
     for (const h of heard) aligner.hear(...h);
@@ -255,7 +261,7 @@ function setTheater(on) {
 }
 
 function showOnStage(song) {
-  const url = !song ? 'about:blank' : song.url || (song.file ? pageUrl(song.file) : watchUrl(song.id));
+  const url = !song || Number.isFinite(song.find) ? 'about:blank' : song.url || (song.file ? pageUrl(song.file) : watchUrl(song.id));
   stage.webContents.loadURL(url).catch(() => { /* did-fail-load reports it */ });
 }
 
@@ -272,6 +278,18 @@ function playNext() {
   showOnStage(song);
   layout();
   publish();
+  if (Number.isFinite(song?.find)) playWhenFound(song);
+}
+
+async function playWhenFound(song) {
+  notice = 'finding';
+  publish();
+  const found = await findVideo(song);
+  if (playlist.current !== song) return;
+  if (found) { notice = ''; showOnStage(song); publish(); return; }
+  notice = 'notFound';
+  publish();
+  if (found === null) setTimeout(() => { if (playlist.current === song) playNext(); }, 3000); // but wait when offline
 }
 
 function finishSong() {
@@ -314,6 +332,96 @@ async function searchSongs(query) {
     console.error('Search failed:', e.message);
     return { songs: own, error: !own.length };
   }
+}
+
+// --- New versions ---
+
+const computer = { platform: process.platform, arch: process.arch, appImage: process.env.APPIMAGE };
+// { phase, current, version, progress }; null where the app cannot replace itself.
+let update = app.isPackaged || process.env.KTV_TEST_UPDATE ? { phase: 'idle', current: require('../../package.json').version, progress: 0 } : null;
+let installer = null; // what to download, then { file } to start
+const setUpdate = (patch) => { update = { ...update, ...patch }; publish(); };
+
+// `quiet`: nobody asked, so nothing is said when it does not work.
+async function checkUpdate(quiet = false) {
+  if (!update || !['idle', 'latest', 'failed', 'drag'].includes(update.phase)) return;
+  const before = update.phase;
+  if (!quiet) setUpdate({ phase: 'checking' });
+  try {
+    const found = await updates.findUpdate((...a) => session.defaultSession.fetch(...a), update.current, computer);
+    installer = found;
+    setUpdate(found ? { phase: 'available', version: found.version } : { phase: 'latest' });
+  } catch (e) {
+    console.error('Could not look for a new version:', e.message);
+    setUpdate({ phase: quiet ? before : 'failed' });
+  }
+}
+
+async function fetchUpdate() {
+  if (update?.phase !== 'available') return;
+  setUpdate({ phase: 'downloading', progress: 0 });
+  try {
+    let shown = 0;
+    installer.file = await updates.download((...a) => session.defaultSession.fetch(...a), installer, path.join(app.getPath('temp'), 'ktv-update'), (progress) => {
+      if (progress - shown >= 0.01) setUpdate({ progress: shown = progress });
+    });
+    setUpdate({ phase: 'ready', progress: 1 });
+    if (!playlist.current && !applause && !game) await installUpdate(); // never in the middle of a song
+  } catch (e) {
+    console.error('Could not download the new version:', e.message);
+    setUpdate({ phase: 'failed' });
+  }
+}
+
+async function installUpdate() {
+  try {
+    save();
+    await updates.install(installer.file, computer, { app, shell });
+    if (process.platform === 'darwin') setUpdate({ phase: 'drag' }); // the open window shows where to
+    setTimeout(() => app.quit(), process.platform === 'darwin' ? 6000 : 500);
+  } catch (e) {
+    console.error('Could not start the installer:', e.message);
+    setUpdate({ phase: 'failed' });
+  }
+}
+
+// --- Playlists from other places ---
+
+const MAX_QUEUE = 500;
+
+// Puts a whole playlist at the end of the queue.
+async function importPlaylist(from, by = '') {
+  const { title, songs } = await readPlaylist(from, (url, options) => (from.site === 'youtube' ? youtubeSession() : session.defaultSession).fetch(url, options));
+  const room = Math.max(0, MAX_QUEUE - playlist.queue.length);
+  const uids = songs.slice(0, room).map((s) => playlist.add({ ...(s.id ? { id: s.id } : { find: Math.round(s.seconds) || 0 }), title: s.title, channel: s.channel, by, list: true }).uid);
+  if (uids.length && by) win?.webContents.send('announce', t('requested', { name: by, title: `${title} (${uids.length})` }));
+  if (!playlist.current && !applause && !game) playNext();
+  prepareNext();
+  publish();
+  return { title, count: uids.length, uids };
+}
+
+// Finds the video of a song that is only known by name. True when it was found,
+// null when there is none, false when the search did not work.
+const searching = new Map();
+function findVideo(song) {
+  if (!searching.has(song)) {
+    searching.set(song, (async () => {
+      const { songs, error } = await searchSongs(`${song.channel || ''} ${song.title}`.trim());
+      const best = pickVideo({ ...song, seconds: song.find }, songs);
+      if (!best) return error ? false : null;
+      Object.assign(song, best.file ? { file: best.file } : { id: best.id });
+      delete song.find;
+      publish();
+      return true;
+    })().finally(() => setTimeout(() => searching.delete(song), 20000)));
+  }
+  return searching.get(song);
+}
+
+// The next songs are looked up early, so that nobody waits for them.
+function prepareNext() {
+  if (!game) for (const song of playlist.queue.slice(0, 3)) if (Number.isFinite(song.find)) findVideo(song);
 }
 
 // --- The guessing games: a mode apart from singing. The queue waits meanwhile. ---
@@ -404,6 +512,20 @@ const stageCommand = (name, value) => stage.webContents.send('stage:command', na
 const commands = {
   async submit(text) {
     text = String(text || '').trim();
+    const list = parsePlaylist(text);
+    if (list) {
+      panel = 'songs';
+      const mine = results = { query: text, songs: [], busy: true, importing: true };
+      publish();
+      let imported = null;
+      try { imported = await importPlaylist(list); } catch (e) {
+        console.error('Could not read the playlist:', e.message);
+        const one = parseVideoId(text); // one video, watched from a list that is private
+        if (one) { if (results === mine) results = null; return addSong({ id: one }); }
+      }
+      if (results === mine) { results = { query: text, songs: [], imported, importFailed: !imported }; showQueue ||= Boolean(imported); publish(); }
+      return;
+    }
     const id = parseVideoId(text);
     if (id) return addSong({ id });
     const url = parseWebUrl(text);
@@ -418,6 +540,14 @@ const commands = {
     const from = isVideoId(song?.id) ? { id: song.id } : isSong(folderPath(), song?.file) ? { file: song.file } : null;
     if (from) addSong({ ...from, title: song.title, channel: song.channel }, song.first === true);
   },
+  // Takes the songs of an imported playlist out again, unless they were sung.
+  undoImport() {
+    const uids = new Set(results?.imported?.uids);
+    playlist.queue = playlist.queue.filter((s) => !uids.has(s.uid));
+    results = null;
+  },
+  checkUpdate() { checkUpdate(); },
+  update() { return update?.phase === 'ready' ? installUpdate() : fetchUpdate(); },
   game() { if (game) leaveGame(); else enterGame(); },
   gameStart(pick) { startGame(pick); },
   gameAgain() { startGame(gameChoice); },
@@ -545,11 +675,21 @@ const phoneApi = {
   },
   add({ id, file, title, channel, by, link, first }) {
     const name = String(by || '').trim().slice(0, 30);
+    const list = link && parsePlaylist(link);
+    if (list) {
+      return importPlaylist(list, name).then(({ title: from, count }) => ({ imported: { title: from, n: count } }), (e) => {
+        console.error('Could not read the playlist:', e.message);
+        const one = parseVideoId(link);
+        if (!one) return false;
+        addSong({ id: one, by: name });
+        return true;
+      });
+    }
     const videoId = isVideoId(id) ? id : parseVideoId(link || '');
     const own = !videoId && isSong(folderPath(), file) && file;
     const url = !videoId && !own && link && parseWebUrl(link);
     if (!videoId && !own && !url) return false;
-    if (playlist.queue.length >= 200) return false;
+    if (playlist.queue.length >= MAX_QUEUE) return false;
     addSong({ ...(videoId ? { id: videoId } : own ? { file: own } : { url }), title: title && String(title).slice(0, 200), channel, by: name }, first === true);
     return true;
   },
@@ -742,6 +882,11 @@ ipcMain.on('stage:status', (e, s) => {
   playback = { time: s.time, duration: s.duration, paused: s.paused, ad: s.ad, effects: s.effects, ai: s.ai, height: s.height };
   if (!s.ad && s.duration && qualityFor !== s.uid) { qualityFor = s.uid; setQuality(); }
   notice = s.failed ? 'unplayable' : '';
+  // Lists hold videos that are gone or may not be shown; go on to the next song.
+  if (s.failed && playlist.current.list && !skipping) {
+    const song = playlist.current;
+    skipping = setTimeout(() => { skipping = null; if (playlist.current === song && notice === 'unplayable') playNext(); }, 4000);
+  }
   playlist.rename(s.uid, s.title);
   if (!lyrics && s.duration && !s.ad && s.effects !== 'loading') loadLyrics(playlist.current, s.duration);
   publish();
@@ -761,6 +906,10 @@ else {
     ]));
     createWindow();
     setInterval(refreshFolder, 2000);
+    setInterval(prepareNext, 5000);
+    const lookForUpdate = () => { if (settings.autoUpdate) checkUpdate(true); };
+    setTimeout(lookForUpdate, 5000);
+    setInterval(lookForUpdate, 6 * 3600 * 1000);
     startAi();
     try {
       remote = await startRemote(phoneApi, { certFile: path.join(app.getPath('userData'), 'phone-certificate.json') });

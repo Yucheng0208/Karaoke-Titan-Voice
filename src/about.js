@@ -3,7 +3,7 @@
 globalThis.about = {
   'zh-TW': ['這是一套自製軟體，供教學、學習與開源範例使用，示範如何結合網頁影音、即時音訊處理與 AI 人聲分離。它不是商業產品。', [
     ['用途', '僅供個人學習、教學與技術研究。請勿用於營業場所、公開演出、付費服務或其他商業用途。'],
-    ['與平台的關係', '本軟體與 YouTube、Google、KKBOX、LRCLIB 及任何唱片公司均無隸屬、合作或授權關係，各商標屬於其所有人。'],
+    ['與平台的關係', '本軟體與 YouTube、Google、Spotify、Apple Music、KKBOX、LRCLIB 及任何唱片公司均無隸屬、合作或授權關係，各商標屬於其所有人。'],
     ['著作權', '本軟體不提供、不儲存、也不散布任何歌曲或影片。歌曲、影片與歌詞的權利屬於原權利人。使用前請確認你有權使用；公開演出或公開傳輸通常須另外取得授權。'],
     ['平台條款', '你須自行遵守所使用網站的服務條款。靜音、遮蓋或略過廣告，以及調整聲音等功能，可能不符合部分平台的條款，是否使用由你自行決定並負責。'],
     ['不提供保證', '本軟體依「現狀」提供，不保證正確、不中斷或適合特定用途。人聲分離、音準與歌詞都是自動產生或來自第三方，可能有誤。'],
@@ -13,7 +13,7 @@ globalThis.about = {
     ['同意', '使用本軟體即表示你已閱讀並同意以上內容；若不同意，請停止使用並移除。']]],
   'zh-CN': ['这是一套自制软件，供教学、学习与开源示例使用，演示如何结合网页影音、实时音频处理与 AI 人声分离。它不是商业产品。', [
     ['用途', '仅供个人学习、教学与技术研究。请勿用于营业场所、公开演出、付费服务或其他商业用途。'],
-    ['与平台的关系', '本软件与 YouTube、Google、KKBOX、LRCLIB 及任何唱片公司均无隶属、合作或授权关系，各商标属于其所有人。'],
+    ['与平台的关系', '本软件与 YouTube、Google、Spotify、Apple Music、KKBOX、LRCLIB 及任何唱片公司均无隶属、合作或授权关系，各商标属于其所有人。'],
     ['著作权', '本软件不提供、不存储、也不传播任何歌曲或视频。歌曲、视频与歌词的权利属于原权利人。使用前请确认你有权使用；公开表演或网络传播通常须另外取得授权。'],
     ['平台条款', '你须自行遵守所使用网站的服务条款。静音、遮盖或跳过广告，以及调整声音等功能，可能不符合部分平台的条款，是否使用由你自行决定并负责。'],
     ['不提供保证', '本软件按“现状”提供，不保证正确、不中断或适合特定用途。人声分离、音准与歌词都是自动产生或来自第三方，可能有误。'],
@@ -23,7 +23,7 @@ globalThis.about = {
     ['同意', '使用本软件即表示你已阅读并同意以上内容；若不同意，请停止使用并卸载。']]],
   en: ['This is a self-made app for teaching, learning and use as an open-source example. It shows how web video, real-time audio processing and AI vocal separation fit together. It is not a commercial product.', [
     ['Purpose', 'For personal study, teaching and technical research only. Do not use it in a business, for public performance, in a paid service or for any other commercial purpose.'],
-    ['No affiliation', 'This app is not affiliated with, endorsed by or licensed by YouTube, Google, KKBOX, LRCLIB or any record company. Trademarks belong to their owners.'],
+    ['No affiliation', 'This app is not affiliated with, endorsed by or licensed by YouTube, Google, Spotify, Apple Music, KKBOX, LRCLIB or any record company. Trademarks belong to their owners.'],
     ['Copyright', 'The app does not supply, store or distribute songs or videos. Rights in songs, videos and lyrics belong to their holders. Make sure you are entitled to use them; public performance or transmission usually needs a separate licence.'],
     ['Platform terms', 'You are responsible for following the terms of the sites you use. Muting, covering or skipping ads and altering sound may not be allowed by some platforms. Using these features is your decision and your responsibility.'],
     ['No warranty', 'The app is provided “as is”, with no promise that it is accurate, uninterrupted or fit for a particular purpose. Vocal separation, pitch marks and lyrics are automatic or come from third parties and may be wrong.'],
@@ -33,7 +33,7 @@ globalThis.about = {
     ['Agreement', 'By using this app you confirm that you have read and accept these terms. If you do not, stop using it and remove it.']]],
   ja: ['これは教育・学習・オープンソースの見本を目的とした自作ソフトウェアです。Web 動画、リアルタイム音声処理、AI ボーカル分離の組み合わせ方を示すもので、商用製品ではありません。', [
     ['目的', '個人の学習、教育、技術研究に限ります。店舗、公の上演、有料サービスなどの商用目的では使用しないでください。'],
-    ['提携関係', 'YouTube、Google、KKBOX、LRCLIB およびレコード会社とは、提携・承認・許諾の関係にありません。商標は各所有者に帰属します。'],
+    ['提携関係', 'YouTube、Google、Spotify、Apple Music、KKBOX、LRCLIB およびレコード会社とは、提携・承認・許諾の関係にありません。商標は各所有者に帰属します。'],
     ['著作権', '本ソフトは楽曲や動画を提供・保存・配布しません。楽曲、動画、歌詞の権利は各権利者に帰属します。利用する権利があることを確認してください。公の演奏や送信には通常、別途許諾が必要です。'],
     ['各サービスの規約', '利用するサイトの規約は、ご自身の責任で守ってください。広告の消音・非表示・スキップや音声の加工は、規約で認められない場合があります。使用の判断と責任は利用者にあります。'],
     ['無保証', '本ソフトは「現状のまま」提供され、正確性、継続性、特定目的への適合性を保証しません。ボーカル分離、音程表示、歌詞は自動生成または第三者提供のため、誤りを含むことがあります。'],
@@ -43,7 +43,7 @@ globalThis.about = {
     ['同意', '本ソフトを使用した時点で、以上を読み同意したものとみなします。同意できない場合は使用を中止し、削除してください。']]],
   ko: ['교육과 학습, 오픈 소스 예제를 위해 직접 만든 소프트웨어입니다. 웹 영상, 실시간 오디오 처리, AI 보컬 분리를 결합하는 방법을 보여 주며 상업용 제품이 아닙니다.', [
     ['용도', '개인 학습, 교육, 기술 연구 용도로만 사용하세요. 영업장, 공개 공연, 유료 서비스 등 상업적 목적으로 사용하지 마세요.'],
-    ['제휴 관계 없음', 'YouTube, Google, KKBOX, LRCLIB 및 음반사와 제휴, 보증, 허가 관계가 없습니다. 상표는 각 소유자의 자산입니다.'],
+    ['제휴 관계 없음', 'YouTube, Google, Spotify, Apple Music, KKBOX, LRCLIB 및 음반사와 제휴, 보증, 허가 관계가 없습니다. 상표는 각 소유자의 자산입니다.'],
     ['저작권', '이 앱은 노래나 영상을 제공, 저장, 배포하지 않습니다. 노래, 영상, 가사의 권리는 각 권리자에게 있습니다. 사용할 권리가 있는지 확인하세요. 공개 공연이나 전송에는 대개 별도 허가가 필요합니다.'],
     ['플랫폼 약관', '이용하는 사이트의 약관은 사용자가 직접 지켜야 합니다. 광고 음소거, 가리기, 건너뛰기와 소리 변경은 일부 플랫폼에서 허용되지 않을 수 있으며, 사용 여부와 책임은 사용자에게 있습니다.'],
     ['보증 없음', '앱은 “있는 그대로” 제공되며 정확성, 중단 없는 작동, 특정 목적 적합성을 보증하지 않습니다. 보컬 분리, 음정 표시, 가사는 자동 생성되거나 제삼자가 제공하므로 틀릴 수 있습니다.'],
@@ -53,7 +53,7 @@ globalThis.about = {
     ['동의', '앱을 사용하면 위 내용을 읽고 동의한 것으로 봅니다. 동의하지 않으면 사용을 중단하고 삭제하세요.']]],
   es: ['Es una aplicación de creación propia para enseñar, aprender y servir de ejemplo de código abierto. Muestra cómo combinar vídeo web, audio en tiempo real y separación de voz con IA. No es un producto comercial.', [
     ['Finalidad', 'Solo para estudio personal, enseñanza e investigación técnica. No la uses en negocios, actuaciones públicas, servicios de pago ni otros fines comerciales.'],
-    ['Sin afiliación', 'No está afiliada, respaldada ni autorizada por YouTube, Google, KKBOX, LRCLIB ni ninguna discográfica. Las marcas pertenecen a sus dueños.'],
+    ['Sin afiliación', 'No está afiliada, respaldada ni autorizada por YouTube, Google, Spotify, Apple Music, KKBOX, LRCLIB ni ninguna discográfica. Las marcas pertenecen a sus dueños.'],
     ['Derechos de autor', 'La aplicación no ofrece, guarda ni distribuye canciones o vídeos. Los derechos de canciones, vídeos y letras son de sus titulares. Comprueba que puedes usarlos; la comunicación pública suele requerir otra licencia.'],
     ['Condiciones de las plataformas', 'Debes cumplir las condiciones de los sitios que uses. Silenciar, tapar u omitir anuncios y modificar el sonido puede no estar permitido en algunas plataformas. Usar esas funciones es decisión y responsabilidad tuya.'],
     ['Sin garantía', 'Se ofrece «tal cual», sin garantizar que sea exacta, ininterrumpida o adecuada para un fin concreto. La separación de voz, la afinación y las letras son automáticas o de terceros y pueden contener errores.'],
@@ -63,7 +63,7 @@ globalThis.about = {
     ['Aceptación', 'Al usar la aplicación confirmas que has leído y aceptas estas condiciones. Si no, deja de usarla y elimínala.']]],
   fr: ['Application faite maison pour enseigner, apprendre et servir d’exemple open source. Elle montre comment associer vidéo web, traitement audio en temps réel et séparation de la voix par IA. Ce n’est pas un produit commercial.', [
     ['Usage prévu', 'Réservée à l’étude personnelle, à l’enseignement et à la recherche technique. Ne l’utilisez pas dans un commerce, en représentation publique, dans un service payant ni à d’autres fins commerciales.'],
-    ['Aucune affiliation', 'L’application n’est ni affiliée à YouTube, Google, KKBOX, LRCLIB ou une maison de disques, ni approuvée ou autorisée par eux. Les marques appartiennent à leurs propriétaires.'],
+    ['Aucune affiliation', 'L’application n’est ni affiliée à YouTube, Google, Spotify, Apple Music, KKBOX, LRCLIB ou une maison de disques, ni approuvée ou autorisée par eux. Les marques appartiennent à leurs propriétaires.'],
     ['Droit d’auteur', 'L’application ne fournit, ne stocke et ne distribue aucune chanson ni vidéo. Les droits sur les chansons, vidéos et paroles appartiennent à leurs titulaires. Vérifiez que vous pouvez les utiliser ; une diffusion publique exige en général une autre autorisation.'],
     ['Conditions des plateformes', 'Vous devez respecter les conditions des sites utilisés. Couper le son des publicités, les masquer, les passer ou modifier le son peut être interdit par certaines plateformes. L’usage de ces fonctions relève de votre choix et de votre responsabilité.'],
     ['Absence de garantie', 'L’application est fournie « en l’état », sans garantie d’exactitude, de continuité ou d’adéquation à un usage donné. La séparation de la voix, la justesse et les paroles sont automatiques ou fournies par des tiers et peuvent être fausses.'],
@@ -73,7 +73,7 @@ globalThis.about = {
     ['Accord', 'En utilisant l’application, vous confirmez avoir lu et accepté ces conditions. Sinon, cessez de l’utiliser et supprimez-la.']]],
   de: ['Eine selbst entwickelte App zum Lehren, Lernen und als Open-Source-Beispiel. Sie zeigt, wie Webvideo, Echtzeit-Audio und KI-Gesangstrennung zusammenspielen. Sie ist kein kommerzielles Produkt.', [
     ['Zweck', 'Nur für privates Lernen, Unterricht und technische Forschung. Nicht für Geschäftsräume, öffentliche Aufführungen, bezahlte Dienste oder andere kommerzielle Zwecke verwenden.'],
-    ['Keine Verbindung', 'Die App ist nicht mit YouTube, Google, KKBOX, LRCLIB oder einer Plattenfirma verbunden und wird von ihnen weder unterstützt noch lizenziert. Marken gehören ihren Inhabern.'],
+    ['Keine Verbindung', 'Die App ist nicht mit YouTube, Google, Spotify, Apple Music, KKBOX, LRCLIB oder einer Plattenfirma verbunden und wird von ihnen weder unterstützt noch lizenziert. Marken gehören ihren Inhabern.'],
     ['Urheberrecht', 'Die App liefert, speichert und verbreitet keine Songs oder Videos. Die Rechte an Songs, Videos und Texten liegen bei den Inhabern. Prüfe, ob du sie nutzen darfst; öffentliche Wiedergabe erfordert meist eine eigene Lizenz.'],
     ['Plattformbedingungen', 'Du musst die Bedingungen der genutzten Seiten selbst einhalten. Werbung stummzuschalten, abzudecken oder zu überspringen und Ton zu verändern, ist auf manchen Plattformen nicht erlaubt. Die Nutzung ist deine Entscheidung und Verantwortung.'],
     ['Keine Gewährleistung', 'Die App wird „wie besehen“ bereitgestellt, ohne Zusage, dass sie fehlerfrei, durchgehend verfügbar oder für einen bestimmten Zweck geeignet ist. Gesangstrennung, Tonhöhe und Texte entstehen automatisch oder stammen von Dritten und können falsch sein.'],
@@ -83,7 +83,7 @@ globalThis.about = {
     ['Zustimmung', 'Mit der Nutzung bestätigst du, dies gelesen zu haben und zuzustimmen. Andernfalls nutze die App nicht weiter und entferne sie.']]],
   pt: ['Aplicativo feito por conta própria para ensino, aprendizado e exemplo de código aberto. Mostra como unir vídeo da web, áudio em tempo real e separação de voz por IA. Não é um produto comercial.', [
     ['Finalidade', 'Somente para estudo pessoal, ensino e pesquisa técnica. Não use em estabelecimentos, apresentações públicas, serviços pagos ou outros fins comerciais.'],
-    ['Sem vínculo', 'O aplicativo não tem vínculo, apoio ou licença do YouTube, Google, KKBOX, LRCLIB ou de gravadoras. As marcas pertencem a seus donos.'],
+    ['Sem vínculo', 'O aplicativo não tem vínculo, apoio ou licença do YouTube, Google, Spotify, Apple Music, KKBOX, LRCLIB ou de gravadoras. As marcas pertencem a seus donos.'],
     ['Direitos autorais', 'O aplicativo não fornece, armazena nem distribui músicas ou vídeos. Os direitos sobre músicas, vídeos e letras são de seus titulares. Confirme que você pode usá-los; a execução pública costuma exigir outra licença.'],
     ['Termos das plataformas', 'Você deve cumprir os termos dos sites que usar. Silenciar, cobrir ou pular anúncios e alterar o som pode não ser permitido em algumas plataformas. Usar esses recursos é decisão e responsabilidade sua.'],
     ['Sem garantia', 'Fornecido “no estado em que se encontra”, sem garantia de exatidão, continuidade ou adequação a um fim. Separação de voz, afinação e letras são automáticas ou de terceiros e podem ter erros.'],
@@ -93,7 +93,7 @@ globalThis.about = {
     ['Concordância', 'Ao usar o aplicativo, você confirma que leu e aceita estes termos. Caso contrário, pare de usar e remova-o.']]],
   vi: ['Đây là phần mềm tự làm để dạy học, học tập và làm ví dụ mã nguồn mở. Phần mềm minh họa cách kết hợp video web, xử lý âm thanh thời gian thực và AI tách giọng hát. Đây không phải sản phẩm thương mại.', [
     ['Mục đích', 'Chỉ dùng để học cá nhân, giảng dạy và nghiên cứu kỹ thuật. Không dùng tại nơi kinh doanh, biểu diễn công cộng, dịch vụ thu phí hay mục đích thương mại khác.'],
-    ['Không liên kết', 'Phần mềm không liên kết, không được bảo trợ hay cấp phép bởi YouTube, Google, KKBOX, LRCLIB hoặc hãng đĩa nào. Nhãn hiệu thuộc về chủ sở hữu.'],
+    ['Không liên kết', 'Phần mềm không liên kết, không được bảo trợ hay cấp phép bởi YouTube, Google, Spotify, Apple Music, KKBOX, LRCLIB hoặc hãng đĩa nào. Nhãn hiệu thuộc về chủ sở hữu.'],
     ['Bản quyền', 'Phần mềm không cung cấp, lưu trữ hay phát tán bài hát hoặc video. Quyền đối với bài hát, video và lời thuộc về chủ sở hữu. Hãy chắc chắn bạn có quyền sử dụng; biểu diễn công cộng thường cần giấy phép riêng.'],
     ['Điều khoản nền tảng', 'Bạn phải tự tuân thủ điều khoản của trang web mình dùng. Tắt tiếng, che hoặc bỏ qua quảng cáo và thay đổi âm thanh có thể không được một số nền tảng cho phép. Việc dùng các tính năng này do bạn quyết định và chịu trách nhiệm.'],
     ['Không bảo đảm', 'Phần mềm được cung cấp “nguyên trạng”, không bảo đảm chính xác, liên tục hay phù hợp với mục đích cụ thể. Tách giọng, cao độ và lời bài hát là tự động hoặc từ bên thứ ba nên có thể sai.'],

@@ -62,7 +62,7 @@ test('aligns lyrics to a longer intro and leaves a good fit alone', () => {
   lines.splice(4, 0, { time: 26, text: '' });
   const sings = (t) => (t >= 10 && t < 25.6) || (t >= 40 && t < 53);
   for (const intro of [0, 17.3, -6]) {
-    const a = new Aligner(lines);
+    const a = new Aligner(lines, Math.min(0, intro));
     let offset = 0;
     for (let t = 0; t < 70; t += 0.05) {
       a.hear(t, 0.05, sings(t - intro));
@@ -89,6 +89,28 @@ test('lyrics follow a video that has talking added in the middle', () => {
     if (t < middle) assert.ok(Math.abs(offset) <= 0.5, `at ${t}: ${offset}`);
   }
   assert.ok(Math.abs(offset - added) <= 0.5, String(offset));
+});
+
+test('the first line waits for the voice, unless there is none', () => {
+  const lines = [{ time: 10, text: '第一句歌詞' }, { time: 14, text: '第二句歌詞' }];
+  const at = (seconds, slack, patient) => {
+    const a = new Aligner(lines, slack, patient);
+    let offset = 0;
+    for (let t = 0; t < seconds; t += 0.05) { a.hear(t, 0.05, false); offset = a.offset(offset); }
+    return offset;
+  };
+  assert.ok(Math.abs(at(22, 20) - 12) < 0.6, 'a long intro, nobody sang so far');
+  assert.strictEqual(at(22, 0), 0, 'a backing track');
+  assert.strictEqual(at(13, 20, false), 0, 'known to be one');
+});
+
+test('voices in the intro do not pull the lyrics forward', () => {
+  const lines = [], sung = [[3, 4.4], [5.2, 6.8], [7.5, 9]];
+  for (let i = 0, t = 24; i < 12; i++, t += 3.2) { lines.push({ time: t, text: '字'.repeat(7) }); sung.push([t, t + 2.2]); }
+  const a = new Aligner(lines);
+  let offset = 0;
+  for (let t = 0; t < 60; t += 0.05) { a.hear(t, 0.05, sung.some(([x, y]) => t >= x && t < y)); offset = a.offset(offset); assert.ok(offset > -1, `at ${t}: ${offset}`); }
+  assert.ok(Math.abs(offset) <= 0.5, String(offset));
 });
 
 test('a wrong length of the listed song does not mislead', () => {

@@ -112,6 +112,23 @@ test('judges intonation, ignoring octaves', () => {
   assert.strictEqual(noteName(59.9), 'C4');
 });
 
+test('scores against the notes of the original only', () => {
+  const { Score } = require('../src/ui/pitch.js');
+  const sing = (...diffs) => { const s = new Score(); for (let i = 0; i < 300; i++) s.add(diffs[i % diffs.length]); return s.value(); };
+  assert.strictEqual(sing(0.1), 100);
+  assert.strictEqual(sing(3), 0);
+  assert.strictEqual(sing(null), 0);
+  assert.strictEqual(sing(0, 0.8, 4, null), 44);
+  assert.strictEqual(new Score().value(), null, 'nothing sung yet');
+});
+
+test('taps set the speed of the metronome', () => {
+  const { tappedBpm } = require('../src/ui/metronome.js');
+  assert.strictEqual(tappedBpm([0]), null);
+  assert.strictEqual(tappedBpm([0, 500, 1010, 1500]), 120);
+  assert.strictEqual(tappedBpm([0, 50]), 240);
+});
+
 test('fast enough for real time', () => {
   const t = process.hrtime.bigint();
   render({ vocalRemoval: 1, key: 3 }, sine(440), sine(660), 5);

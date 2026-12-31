@@ -81,4 +81,4 @@ function parseResults(html, query = '') {
   return list.map(({ rank, ...song }) => song);
 }
 
-module.exports = { isVideoId, parseVideoId, parseWebUrl, watchUrl, searchUrl, isYouTubeUrl, parseResults };
+module.exports = { toUrl, isVideoId, parseVideoId, parseWebUrl, watchUrl, searchUrl, isYouTubeUrl, parseResults };

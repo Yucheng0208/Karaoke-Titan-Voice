@@ -29,7 +29,7 @@
 
 ---
 
-Choisissez n’importe quel titre sur YouTube, ou apportez les vôtres, et laissez l’IA faire sortir le chanteur de scène. Le micro est à vous. Pour macOS, Windows et Linux. C’est un projet personnel destiné à l’enseignement et un exemple open source mêlant vidéo web, audio en temps réel et séparation de la voix par IA. Les chansons YouTube sont lues dans l’application ; rien n’est téléchargé.
+Choisissez n’importe quel titre sur YouTube, ou apportez les vôtres, et laissez l’IA faire sortir le chanteur de scène. Le micro est à vous. La playlist parfaite vous attend déjà sur Spotify, Apple Music ou YouTube ? Collez le lien, elle prend place toute seule. Pour macOS, Windows et Linux. C’est un projet personnel destiné à l’enseignement et un exemple open source mêlant vidéo web, audio en temps réel et séparation de la voix par IA. Les chansons YouTube sont lues dans l’application ; rien n’est téléchargé.
 
 <table>
 <tr>
@@ -49,15 +49,19 @@ Choisissez n’importe quel titre sur YouTube, ou apportez les vôtres, et laiss
 <table>
 <tr>
 <td width="50%" valign="top"><img src="images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>Votre chanson, tout de suite</b><br>Cherchez dans l’application : vos fichiers au premier rang, les clips officiels juste derrière. Un lien ? Collez-le et chantez.</td>
+<td width="50%" valign="top"><img src="images/icons/list-ul.svg" width="24" height="24" alt=""> <b>Venez avec vos playlists</b><br>Collez une playlist publique Spotify, Apple Music ou YouTube : elle rejoint la file en entier, même depuis un téléphone. Pour Spotify et Apple Music, l’application trouve les vidéos YouTube, clips officiels d’abord. Les demandes du moment passent devant, et <b>Annuler</b> retire le tout.</td>
+</tr>
+<tr>
 <td width="50%" valign="top"><img src="images/icons/mobile-screen.svg" width="24" height="24" alt=""> <b>Chaque téléphone est une télécommande</b><br>Scannez le QR code, tapez le PIN à quatre chiffres, puis ajoutez, réordonnez ou passez sans quitter le canapé. Pas de Wi-Fi commun ? Le partage de connexion d’un téléphone suffit. Il envoie aussi messages et effets, et sert de micro. Dix PIN ratés : 15 minutes sur la touche, sauf grâce de l’ordinateur.</td>
-</tr>
-<tr>
 <td width="50%" valign="top"><img src="images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>La vedette, c’est vous</b><br>L’IA retire la voix en temps réel : original, guide, karaoké, ou tout réglage entre les deux.</td>
-<td width="50%" valign="top"><img src="images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>Des paroles qui suivent</b><br>Les paroles de LRCLIB se calent seules sur la voix et se colorent au fil du chant. Changez de langue, d’alphabet ou de version, ou collez un simple texte : le minutage se fait tout seul. Vous les connaissez par cœur ? Coupez-les avec <b>Sous-titres</b>.</td>
 </tr>
 <tr>
+<td width="50%" valign="top"><img src="images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>Des paroles qui suivent</b><br>Les paroles de LRCLIB se calent seules sur la voix et se colorent au fil du chant. Changez de langue, d’alphabet ou de version, ou collez un simple texte : le minutage se fait tout seul. Vous les connaissez par cœur ? Coupez-les avec <b>Sous-titres</b>.</td>
 <td width="50%" valign="top"><img src="images/icons/user-group.svg" width="24" height="24" alt=""> <b>Duos sans fausse entrée</b><br>Une couleur pour lui, une pour elle, une pour les deux : chacun sait quand chanter.</td>
+</tr>
+<tr>
 <td width="50%" valign="top"><img src="images/icons/music.svg" width="24" height="24" alt=""> <b>La justesse, sans pitié</b><br>Votre note face à la mélodie originale, avec environ trois secondes d’avance.</td>
+<td width="50%" valign="top"><img src="images/icons/star.svg" width="24" height="24" alt=""> <b>Alors, combien ?</b><br>Micro allumé, appuyez sur <b>Justesse</b> : votre score s’affiche en direct, avec le verdict à la fin. Juste envie de vous défouler ? Laissez-le éteint.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="images/icons/sliders.svg" width="24" height="24" alt=""> <b>Un son à votre goût</b><br>Tonalité, vitesse, égaliseur, écho et réverbération. Micro et casque se choisissent séparément.</td>
@@ -80,15 +84,15 @@ Choisissez n’importe quel titre sur YouTube, ou apportez les vôtres, et laiss
 
 ## Mode d’emploi
 
-1. **Choisir une chanson.** Saisissez un titre, un artiste ou un lien dans le champ du haut, puis **Rechercher**. Sur un résultat, **Ajouter** la place en fin de liste et **En suivant** juste après. La première démarre toute seule.
+1. **Choisir une chanson.** Saisissez un titre, un artiste ou un lien dans le champ du haut, puis **Rechercher**. Sur un résultat, **Ajouter** la place en fin de liste et **En suivant** juste après. La première démarre toute seule. Le lien d’une playlist publique Spotify, Apple Music ou YouTube l’ajoute en entier.
 2. **Demander depuis un téléphone.** Scannez le QR code en bas à droite et saisissez le PIN à quatre chiffres affiché dessous. Si un téléphone est bloqué, cliquez sur le QR code de l’ordinateur puis sur **Débloquer**. Sinon, un clic l’affiche en grand quelques secondes.
-3. **Chanter.** Activez **Micro**, puis choisissez **Original**, **Guide** ou **Karaoké**. Réglez **Tonalité** et **Tempo** avec − et +.
+3. **Chanter.** Activez **Micro**, puis choisissez **Original**, **Guide** ou **Karaoké**. Réglez **Tonalité** et **Tempo** avec − et +. Micro allumé, **Justesse** affiche ou masque votre justesse et votre score.
 4. **Ordre.** **Reprendre** repart du début, **Passer** passe à la suivante. Dans **À suivre**, faites glisser le bouton en grille pour changer l’ordre, ou supprimez des chansons.
 5. **Paroles.** Dans **Paroles**, décalez-les avec **Calage des paroles**, collez les vôtres ou touchez les lignes pour répartir le duo. **Sous-titres** les affiche ou les masque ; si elles sont fausses, changez **Langue des paroles** ou **Version des paroles**.
-6. **Son.** Dans **Son**, choisissez le micro et le casque, puis réglez volume, écho et réverbération.
+6. **Son.** Dans **Son**, choisissez le micro et le casque, puis réglez volume, écho et réverbération. **Métronome** s’allume et s’éteint à tout moment ; dans **Son**, réglez le BPM ou appuyez sur **Tapez le rythme** avec la chanson.
 7. **Jeux.** Cliquez sur **Jeux**, choisissez **Devine la chanson** ou **Devine la note**, puis **Commencer**. Les téléphones rejoignent avec le même QR code ; **Quitter le jeu** revient au chant.
 8. **Ambiance.** **Ambiance** et **Applaudir** pour la fête, **Plein écran** pour voir en grand.
-9. **Réglages.** **Réglages** contient la langue, la qualité vidéo, les messages défilants et les couleurs. **Ouvrir le dossier** ouvre le dossier de vos chansons et images.
+9. **Réglages.** **Réglages** contient la langue, la qualité vidéo, les messages défilants et les couleurs. **Ouvrir le dossier** ouvre le dossier de vos chansons et images. Quand une nouvelle version sort, **Passer à** apparaît en haut : un clic la télécharge et l’installe. Sinon, **Rechercher une mise à jour** dans **Réglages**. Sur macOS, glissez enfin KTV dans Applications.
 
 ## Votre dossier
 
@@ -164,6 +168,8 @@ docker compose logs
 - Des chœurs et une forte réverbération peuvent rester.
 - L’application dépend de la mise en page de YouTube, qui peut changer.
 - Les versions instrumentales n’ont pas de voix : pas d’aperçu de la mélodie, de décompte ni de calage automatique.
+- Les playlists doivent être publiques. Spotify donne au plus les 100 premiers titres, et ceux sans vidéo sont passés.
+- Le score est une estimation tirée de la voix séparée, pour le plaisir.
 
 Fonctionnement et développement : [version anglaise](../README.md#how-it-works).
 

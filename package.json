@@ -1,7 +1,7 @@
 {
   "name": "ktv",
   "productName": "KTV",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "description": "Turn YouTube videos and your own songs into a karaoke room",
   "main": "src/main/main.js",

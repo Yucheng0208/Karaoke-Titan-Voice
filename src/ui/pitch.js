@@ -16,6 +16,19 @@ function judge(sung, reference) {
   return { diff, verdict: Math.abs(diff) <= tolerance ? 'good' : diff > 0 ? 'high' : 'low' };
 }
 
+// How well the notes of the original were met, 0 to 100. A frame counts when the
+// original sings; being up to a semitone off earns half. The melody is estimated
+// and singers breathe, so 85% of the frames already make full marks.
+class Score {
+  constructor() { this.frames = 0; this.points = 0; }
+  add(diff) { // null: silent while the original sings
+    this.frames++;
+    if (diff !== null) this.points += Math.abs(diff) <= 0.5 ? 1 : Math.abs(diff) <= 1 ? 0.5 : 0;
+  }
+  // Frames come 25 times a second; too few of them say nothing.
+  value(least = 75) { return this.frames < least ? null : Math.min(100, Math.round((100 * this.points) / this.frames / 0.85)); }
+}
+
 const pitchLane = {
   past: 4000,   // ms shown left of the "now" line
   future: 3500, // ms shown right of it; the AI hears about 3 s ahead
@@ -24,6 +37,9 @@ const pitchLane = {
   recent: [],
   middle: 60,
   timer: null,
+  live: null, // the microphone, while it is on
+  wanted: false,
+  score: new Score(),
 
   // Notes the original singer is about to sing; null after a jump in the song.
   hearAhead(notes) {
@@ -32,21 +48,30 @@ const pitchLane = {
     for (const n of notes || []) if (n.note !== null) this.references.push({ t: now + n.in * 1000, note: n.note });
   },
 
-  start({ analyser, ctx }) {
-    this.stop();
+  start(live) { this.live = live; this.update(); },
+  stop() { this.live = null; this.update(); },
+  want(on) { if (on !== this.wanted) { this.wanted = on; this.update(); } },
+
+  // The score of the song that just ended, or null when too little was sung.
+  finish() {
+    const value = this.score.value(250);
+    this.score = new Score();
+    return value;
+  },
+
+  update() {
+    clearInterval(this.timer);
+    this.points = [];
+    this.recent = [];
+    const on = Boolean(this.live && this.wanted);
+    document.getElementById('pitch').hidden = !on;
+    if (!on) return;
+    const { analyser, ctx } = this.live;
     const samples = new Float32Array(analyser.fftSize);
-    document.getElementById('pitch').hidden = false;
     this.timer = setInterval(() => {
       analyser.getFloatTimeDomainData(samples);
       this.step(detectPitch(samples, ctx.sampleRate));
     }, 40);
-  },
-
-  stop() {
-    clearInterval(this.timer);
-    this.points = [];
-    this.recent = [];
-    document.getElementById('pitch').hidden = true;
   },
 
   step(raw) {
@@ -62,6 +87,8 @@ const pitchLane = {
     const reference = !nearby.length ? null : sung === null ? nearby.at(-1) : nearby.reduce((a, b) => (off(b) < off(a) ? b : a));
     const result = sung === null ? null : judge(sung, reference);
     this.points.push({ t: now, y: result && (reference === null ? sung : reference + result.diff), verdict: result?.verdict });
+    if (reference !== null && state.current && state.playback.paused === false) this.score.add(result && result.diff);
+    document.getElementById('score').textContent = this.score.value() ?? '–';
     while (this.points[0].t < now - this.past) this.points.shift();
 
     if (result) {
@@ -110,4 +137,4 @@ const pitchLane = {
   },
 };
 
-if (typeof module !== 'undefined') module.exports = { judge, noteName };
+if (typeof module !== 'undefined') module.exports = { judge, noteName, Score };

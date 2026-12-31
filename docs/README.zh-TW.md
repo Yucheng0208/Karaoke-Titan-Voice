@@ -29,7 +29,7 @@
 
 ---
 
-YouTube 上想唱什麼就點什麼，自己的歌也能丟進來，AI 當場請原唱下台，麥克風交給你。支援 macOS、Windows、Linux。這是自製專案，供教學使用，也是結合網頁影音、即時音訊處理與 AI 人聲分離的開源範例。YouTube 的歌直接在程式裡播放，不會下載。
+YouTube 上想唱什麼就點什麼，自己的歌也能丟進來，AI 當場請原唱下台，麥克風交給你。Spotify、Apple Music、YouTube 上養好的歌單也別浪費，連結一貼，整張直接上場。支援 macOS、Windows、Linux。這是自製專案，供教學使用，也是結合網頁影音、即時音訊處理與 AI 人聲分離的開源範例。YouTube 的歌直接在程式裡播放，不會下載。
 
 <table>
 <tr>
@@ -49,15 +49,19 @@ YouTube 上想唱什麼就點什麼，自己的歌也能丟進來，AI 當場請
 <table>
 <tr>
 <td width="50%" valign="top"><img src="images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>想唱就點</b><br>在程式裡直接搜，你自己的檔案站 C 位，官方 MV 緊接在後。有連結？貼上就唱。</td>
+<td width="50%" valign="top"><img src="images/icons/list-ul.svg" width="24" height="24" alt=""> <b>歌單整張搬過來</b><br>貼上 Spotify、Apple Music 或 YouTube 的公開播放清單，整張自動排進待唱，手機也能貼。Spotify 和 Apple Music 的歌會自動配上 YouTube 影片，官方 MV 優先。現場有人點歌會排在清單前面，貼錯了按 <b>復原</b> 就好。</td>
+</tr>
+<tr>
 <td width="50%" valign="top"><img src="images/icons/mobile-screen.svg" width="24" height="24" alt=""> <b>人人都有遙控器</b><br>掃 QR Code、輸入四位數 PIN，坐著就能點歌、排歌、切歌。沒有共用 Wi-Fi，連同一支手機的熱點也行。還能丟彈幕、放音效、把手機當麥克風。PIN 錯十次就罰坐 15 分鐘，除非電腦端放人。</td>
-</tr>
-<tr>
 <td width="50%" valign="top"><img src="images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>原唱請下台</b><br>AI 即時抽掉人聲。原唱帶路、小聲導唱、全伴唱，比例隨你拉。</td>
-<td width="50%" valign="top"><img src="images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>歌詞跟得上你</b><br>歌詞來自 LRCLIB，自動對準歌聲，邊唱邊填色。繁體、簡體、原文、羅馬拼音隨你換，也能換版本；貼上純文字，時間自動配好。不想看就按 <b>字幕</b> 關掉。</td>
 </tr>
 <tr>
+<td width="50%" valign="top"><img src="images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>歌詞跟得上你</b><br>歌詞來自 LRCLIB，自動對準歌聲，邊唱邊填色。繁體、簡體、原文、羅馬拼音隨你換，也能換版本；貼上純文字，時間自動配好。不想看就按 <b>字幕</b> 關掉。</td>
 <td width="50%" valign="top"><img src="images/icons/user-group.svg" width="24" height="24" alt=""> <b>對唱神器</b><br>男生一色、女生一色、合唱再一色，誰該開口一眼就懂。</td>
+</tr>
+<tr>
 <td width="50%" valign="top"><img src="images/icons/music.svg" width="24" height="24" alt=""> <b>音準全攤開</b><br>你的音高和原唱旋律擺在一起，還提前約三秒預告，準不準騙不了人。</td>
+<td width="50%" valign="top"><img src="images/icons/star.svg" width="24" height="24" alt=""> <b>幾分？螢幕說了算</b><br>開了麥克風再按 <b>音準</b>，邊唱邊看分數，唱完還會公布成績。只想吼兩句？不開就沒人打分。</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="images/icons/sliders.svg" width="24" height="24" alt=""> <b>音場自己調</b><br>Key、速度、等化器、echo、reverb 全開放，麥克風和耳機各選各的。</td>
@@ -80,15 +84,15 @@ YouTube 上想唱什麼就點什麼，自己的歌也能丟進來，AI 當場請
 
 ## 操作步驟
 
-1. **點歌**：在最上面的欄位輸入歌名、歌手或連結，按 **搜尋**。在結果上按 **加入** 排到最後，按 **插播** 就下一首唱。第一首會自動開始。
+1. **點歌**：在最上面的欄位輸入歌名、歌手或連結，按 **搜尋**。在結果上按 **加入** 排到最後，按 **插播** 就下一首唱。第一首會自動開始。貼上 Spotify、Apple Music 或 YouTube 的公開播放清單連結，會把整張排進待唱。
 2. **手機點歌**：掃描右下角的 QR Code，輸入下方的四位數 PIN。手機被鎖住時，在電腦點一下 QR Code，再按 **解鎖**。平時點一下 QR Code 會放大幾秒鐘。
-3. **唱歌**：按 **麥克風** 開啟麥克風，再選 **原唱**、**導唱** 或 **伴唱**。**Key** 和 **速度** 用 − 和 + 調整。
+3. **唱歌**：按 **麥克風** 開啟麥克風，再選 **原唱**、**導唱** 或 **伴唱**。**Key** 和 **速度** 用 − 和 + 調整。開啟麥克風後，按 **音準** 可以顯示或隱藏音準和分數。
 4. **控制順序**：**重唱** 從頭唱，**切歌** 換下一首。在 **待唱** 裡拖曳九宮格按鈕可以調整順序，也可以刪除。
 5. **歌詞**：在 **歌詞** 用 **歌詞時間** 微調快慢，也可以貼上自己的歌詞，或點歌詞分配男、女、合唱。按 **字幕** 可以開關；歌詞不對時，用 **字幕語言** 和 **字幕來源** 換語言或換版本。
-6. **聲音**：在 **音效** 選擇麥克風和耳機，調整音量、echo 和 reverb。
+6. **聲音**：在 **音效** 選擇麥克風和耳機，調整音量、echo 和 reverb。按 **節拍器** 可以隨時開關，在 **音效** 裡調 BPM，或按 **跟著點拍** 對上歌曲。
 7. **遊戲**：按 **遊戲**，選 **猜歌** 或 **猜音符**，再按 **開始**。手機掃同一個 QR Code 就能加入，按 **離開遊戲** 回到唱歌。
 8. **氣氛**：**氣氛** 和 **掌聲** 炒熱場子，**全螢幕** 放大畫面。
-9. **設定**：**設定** 裡有語言、影像品質、跑馬燈和配色。按 **打開資料夾** 可以放自己的歌和圖片。
+9. **設定**：**設定** 裡有語言、影像品質、跑馬燈和配色。按 **打開資料夾** 可以放自己的歌和圖片。有新版時上方會出現 **更新到** 按鈕，按一下就下載安裝；也可以在 **設定** 按 **檢查更新**。macOS 最後要自己把 KTV 拖進「應用程式」。
 
 ## 你的資料夾
 
@@ -164,6 +168,8 @@ docker compose logs
 - 和聲與很重的人聲殘響可能去不乾淨。
 - 依賴 YouTube 網頁的結構，對方改版時可能失效。
 - 純伴奏版沒有人聲，因此沒有旋律預覽、倒數和自動對齊歌詞。
+- 播放清單必須是公開的。Spotify 最多讀到前 100 首，找不到對應影片的歌會自動跳過。
+- 分數是依照分離出來的人聲估算的，好玩就好。
 
 技術說明與開發方式請看[英文版](../README.md#how-it-works)。
 
