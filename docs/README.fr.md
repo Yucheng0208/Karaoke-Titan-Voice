@@ -68,7 +68,7 @@ Choisissez n’importe quel titre sur YouTube, ou apportez les vôtres, et laiss
 <td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>Une pause ? On joue</b><br>Devinez la chanson par langue, époque ou artiste : cinq choix, trois aides. Ou devinez la note. Téléphones et ordinateur s’affrontent en même temps.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Que la fête commence</b><br>Feux d’artifice, cymbales, tambourin, applaudissements qui défilent, vidéos d’attente, messages, plein écran et vos couleurs.</td>
+<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Que la fête commence</b><br>22 effets, des feux d’artifice à la boule disco en passant par les bisous, applaudissements qui défilent, vidéos d’attente, messages, plein écran et vos couleurs.</td>
 <td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>Vieux clips, nouvel éclat</b><br>Choisissez la qualité ; les vidéos floues sont rattrapées autant que possible.</td>
 </tr>
 </table>

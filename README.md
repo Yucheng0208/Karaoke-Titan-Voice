@@ -73,7 +73,7 @@ Pick any song on YouTube, or drop in your own, and let AI take the singer out. T
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/images/icons/gamepad.svg" width="24" height="24" alt=""> <b>Game on</b><br>Name that tune by language, decade, singer or from your own files: five choices, three kinds of help. Or guess the note. Phones and computer play together, and the fastest fingers score more.</td>
-<td width="50%" valign="top"><img src="docs/images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Bring the party</b><br>Fireworks, cymbals, tambourine, drifting applause, warm-up clips, scrolling messages, full screen, and colours to match your mood.</td>
+<td width="50%" valign="top"><img src="docs/images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Bring the party</b><br>22 effects, from fireworks and a disco ball to a wooden fish and a passing train, drifting applause, warm-up clips, scrolling messages, full screen, and colours to match your mood.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/images/icons/film.svg" width="24" height="24" alt=""> <b>Old video, fresh look</b><br>Choose the quality, and let the app sharpen and clean up low-quality clips.</td>
@@ -224,8 +224,9 @@ npm run dist                   # builds the installers for the system it runs on
 
 The sounds are CC0 recordings: cheering from Freesound (138114 by snakebarney, 149465
 by Clagnut, 221567 and 221568 by AlaskaRobotics), the rest from the npm packages
-`game-sound-effects` (OpenGameArt) and `@fastmotion/sfx` (Wyzowl). The booing is synthesized;
-the drum, cymbals and tambourine are played with the FluidR3 GM soundfont (MIT, Frank Wen).
+`game-sound-effects` (OpenGameArt) and `@fastmotion/sfx` (Wyzowl). The booing, steam horn, train, wind, thunder, bubbles, till,
+kiss and like are synthesized; the drum, cymbals, tambourine, disco beat and part of the wooden
+fish are played with the FluidR3 GM soundfont (MIT, Frank Wen).
 
 Third-party components: Electron, ONNX Runtime and Spleeter (MIT), Font Awesome Free (icons
 CC BY 4.0, fonts SIL OFL 1.1, code MIT), qrcode, pngjs, selfsigned and ws

@@ -68,7 +68,7 @@ Elige cualquier canción de YouTube, o trae las tuyas, y deja que la IA baje al 
 <td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>¿Sin voz? A jugar</b><br>Adivina la canción por idioma, época o cantante: cinco opciones y tres ayudas. O adivina la nota. Móviles y ordenador compiten a la vez.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Que empiece la fiesta</b><br>Fuegos artificiales, platillos, pandereta, aplausos que cruzan la pantalla, vídeos de espera, mensajes, pantalla completa y tus colores.</td>
+<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Que empiece la fiesta</b><br>22 efectos, de los fuegos artificiales a la bola disco y los besos, aplausos que cruzan la pantalla, vídeos de espera, mensajes, pantalla completa y tus colores.</td>
 <td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>Vídeos viejos, cara nueva</b><br>Elige la calidad y recupera en lo posible los vídeos borrosos.</td>
 </tr>
 </table>

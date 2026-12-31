@@ -68,7 +68,7 @@ YouTube 上想唱什么就点什么，自己的歌也能丢进来，AI 当场请
 <td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>唱累了来猜歌</b><br>选语言、年代或歌手，五选一抢答；卡住就用三选一、随机填字或求救。还有猜音符，手机电脑一起拼。</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>气氛组上线</b><br>烟花、敲钹、铃鼓、飘过的掌声、暖场视频、跑马灯、全屏，配色也能换成你的风格。</td>
+<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>气氛组上线</b><br>22 种特效，从烟花、Disco 球、飞吻到木鱼都有，再加上飘过的掌声、暖场视频、跑马灯、全屏，配色也能换成你的风格。</td>
 <td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>老 MV 也能打</b><br>画质自己选，太糊的视频尽量救回来。</td>
 </tr>
 </table>

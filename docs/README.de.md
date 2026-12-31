@@ -68,7 +68,7 @@ Such dir einen Song auf YouTube aus oder bring deine eigenen mit, und die KI sch
 <td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>Heiser? Dann spielen</b><br>Song erraten nach Sprache, Jahrzehnt oder Interpret: fünf Antworten, drei Hilfen. Oder den Ton erraten. Handys und Computer treten gleichzeitig an.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Partymodus an</b><br>Feuerwerk, Becken, Tamburin, vorbeiziehender Applaus, Pausenvideos, Laufschrift, Vollbild und deine Farben.</td>
+<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Partymodus an</b><br>22 Effekte vom Feuerwerk über die Discokugel bis zum Luftkuss, vorbeiziehender Applaus, Pausenvideos, Laufschrift, Vollbild und deine Farben.</td>
 <td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>Alte Clips, frischer Look</b><br>Qualität wählen, und unscharfe Videos werden so gut es geht aufgefrischt.</td>
 </tr>
 </table>

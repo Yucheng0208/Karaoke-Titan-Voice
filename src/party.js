@@ -20,6 +20,7 @@
   const arc = (g, x, y, r, a, b, width, color) => { g.beginPath(); g.arc(x, y, r, a, b); Object.assign(g, { lineWidth: width, strokeStyle: color, lineCap: 'round' }); g.stroke(); };
 
   const HEART = 'M0 .42C-.62 .02-.5-.4-.22-.4-.08-.4 0-.3 0-.2 0-.3 .08-.4 .22-.4 .5-.4 .62 .02 0 .42Z';
+  const HEART_SMALL = 'M0 .1C-.15 .005-.12-.095-.053-.095-.02-.095 0-.072 0-.048 0-.072 .02-.095 .053-.095 .12-.095 .15 .005 0 .1Z';
   const DRUM_HITS = [0.04, 0.46]; // seconds, as in the recording
   const SHAPES = {
     heart(g, t, color = '#ff4d7d') {
@@ -95,6 +96,62 @@
       dot(g, 0.07, -0.26, 0.13, '#fff3dc'); dot(g, 0.1, -0.29, 0.022, '#222');
       shape(g, `M.17-.3L.34-${0.26 + crow * 0.06}L.18-.24Z`, '#ffb52e'); shape(g, `M.17-.24L.3-${0.21 - crow * 0.07}L.15-.19Z`, '#e08a1e'); oval(g, 0.17, -0.12, 0.035, 0.06, 0, '#e5384f');
       g.restore();
+    },
+    woodfish(g, t = 0) { // lacquered, with a slit for a mouth and a mallet that strikes at 0.04
+      const near = Math.max(0, 1 - Math.abs(t - 0.04) / 0.16);
+      shape(g, 'M-.5 .36C-.56 .5 .56 .5 .5 .36 .4 .28-.4 .28-.5 .36Z', '#d99a1f'); shape(g, 'M-.42 .36C-.4 .42 .4 .42 .42 .36Z', '#ffd98a');
+      arc(g, -0.3, -0.24, 0.13, 1.9, 6.1, 0.09, '#7d1420'); arc(g, -0.3, -0.24, 0.13, 1.9, 6.1, 0.045, '#ffc83d'); // the handle, a curled tail
+      shape(g, 'M-.46 .12C-.46-.16-.24-.33 .04-.31 .32-.29 .48-.1 .46 .13 .44 .32 .24 .39 0 .39-.26 .39-.46 .33-.46 .12Z', '#7d1420');
+      shape(g, 'M-.42 .11C-.42-.13-.22-.29 .04-.27 .29-.25 .44-.09 .42 .12 .4 .29 .22 .35 0 .35-.24 .35-.42 .3-.42 .11Z', '#d3283a');
+      for (const [x, y] of [[-0.2, -0.07], [-0.06, -0.12], [-0.13, 0.03], [-0.27, 0.04]]) arc(g, x, y, 0.075, -1.2, 1.2, 0.022, '#ffc83d');
+      dot(g, 0.2, -0.1, 0.075, '#ffc83d'); dot(g, 0.2, -0.1, 0.05, '#ffffff'); dot(g, 0.215, -0.095, 0.028, '#2b0a10');
+      line(g, 0.065, '#2b0a10', [-0.08, 0.19], [0.18, 0.17], [0.43, 0.1]); dot(g, -0.08, 0.19, 0.055, '#2b0a10');
+      oval(g, 0.02, -0.21, 0.13, 0.03, 0.03, '#ffffff66');
+      g.save(); g.translate(0.62, -0.66); g.rotate(0.3 - 0.55 * near); line(g, 0.045, '#a5672f', [0, 0], [-0.4, 0.3]); oval(g, -0.42, 0.32, 0.12, 0.085, -0.64, '#ffe2a8'); g.restore();
+    },
+    train(g, t = 0) { // a steam engine and two coaches, heading right
+      for (let i = 0; i < 9; i++) { const p = (t * 1.1 + i / 9) % 1; g.save(); g.globalAlpha *= 0.8 * (1 - p); dot(g, 0.86 - p * 1.3, -0.5 - p * 0.45, 0.07 + p * 0.16, '#ffffff'); g.restore(); }
+      for (const [x, c] of [[-1.9, '#3b8bd0'], [-0.95, '#e09a2f']]) {
+        g.fillStyle = '#2b2140'; g.fillRect(x - 0.05, 0.2, 1, 0.05); g.beginPath(); g.roundRect(x, -0.3, 0.86, 0.5, 0.05); g.fillStyle = c; g.fill();
+        g.fillStyle = '#fff3dc'; for (let k = 0; k < 3; k++) g.fillRect(x + 0.08 + k * 0.26, -0.2, 0.18, 0.18);
+        for (const k of [0.18, 0.68]) SHAPES.wheel(g, x + k, 0.27, 0.11, t);
+      }
+      shape(g, 'M.02-.42H.4V.2H.02Z', '#b3202c'); shape(g, 'M-.03-.48H.45V-.41H-.03Z', '#2b2140'); shape(g, 'M.1-.32H.32V-.1H.1Z', '#bfe6ff');
+      shape(g, 'M.4-.18H.98C1.06-.18 1.06 .2 .98 .2H.4Z', '#d92f45'); shape(g, 'M.56-.18H.61V.2H.56ZM.76-.18H.81V.2H.76Z', '#ffd23f');
+      shape(g, 'M.8-.18L.76-.44H.96L.92-.18Z', '#2b2140'); arc(g, 0.6, -0.18, 0.08, Math.PI, TAU, 0.05, '#ffd23f'); dot(g, 1.03, -0.05, 0.055, '#fff6c8');
+      shape(g, 'M0 .18H1.06L1.2 .36H1V.26H0Z', '#2b2140');
+      for (const x of [0.2, 0.52, 0.82]) SHAPES.wheel(g, x, 0.25, 0.135, t);
+      const a = t * 10; line(g, 0.04, '#d8d8e4', ...[0.2, 0.52, 0.82].map((x) => [x + Math.cos(a) * 0.07, 0.25 + Math.sin(a) * 0.07]));
+    },
+    wheel(g, x, y, r, t) {
+      dot(g, x, y, r, '#2b2140'); dot(g, x, y, r * 0.75, '#8d8fa8'); dot(g, x, y, r * 0.55, '#3a3052');
+      for (let i = 0; i < 3; i++) { const a = t * 10 + (i / 3) * Math.PI, c = Math.cos(a) * r * 0.7, s = Math.sin(a) * r * 0.7; line(g, r * 0.14, '#8d8fa8', [x - c, y - s], [x + c, y + s]); }
+    },
+    lips(g, t = 0, color = '#e5264f') { // the mark of a kiss
+      shape(g, 'M-.5 0C-.36-.12-.24-.31-.12-.31-.05-.31-.03-.25 0-.25 .03-.25 .05-.31 .12-.31 .24-.31 .36-.12 .5 0 .3-.04 .14-.05 0-.02-.14-.05-.3-.04-.5 0Z', color);
+      shape(g, 'M-.47 .045C-.3 .02-.12 .015 0 .045 .12 .015 .3 .02 .47 .045 .34 .23 .18 .32 0 .32-.18 .32-.34 .23-.47 .045Z', color);
+      for (const x of [-0.27, -0.16, -0.06, 0.05, 0.15, 0.26]) { line(g, 0.014, '#ffffff66', [x * 0.95, -0.1], [x * 0.8, -0.2]); line(g, 0.014, '#ffffff66', [x * 0.95, 0.1], [x * 0.8, 0.24 - Math.abs(x) * 0.25]); }
+    },
+    bill(g, t, color = '#4fae6a') {
+      g.beginPath(); g.roundRect(-0.5, -0.24, 1, 0.48, 0.04); g.fillStyle = '#e9ffe9'; g.fill();
+      g.beginPath(); g.roundRect(-0.46, -0.2, 0.92, 0.4, 0.03); g.fillStyle = color; g.fill();
+      dot(g, 0, 0, 0.15, '#e9ffe9'); shape(g, HEART_SMALL, color); for (const x of [-0.34, 0.34]) dot(g, x, 0, 0.05, '#e9ffe9');
+    },
+    ship(g, t = 0) { // a steamer, letting off steam
+      for (let i = 0; i < 7; i++) {
+        const s = (t * 0.75 + i / 7) % 1;
+        if (t * 0.75 + i / 7 < 1) continue;
+        g.save(); g.globalAlpha *= 0.85 * (1 - s); dot(g, 0.02 - s * 0.35, -0.42 - s * 0.55, 0.06 + s * 0.13, '#ffffff'); g.restore();
+      }
+      shape(g, 'M-.1-.4H.14V-.1H-.1Z', '#e5384f'); shape(g, 'M-.1-.36H.14V-.28H-.1Z', '#ffffff'); shape(g, 'M-.12-.44H.16V-.38H-.12Z', '#2b2140');
+      shape(g, 'M-.34-.14H.34V.1H-.34Z', '#fff3dc'); shape(g, 'M-.38-.16H.38V-.11H-.38Z', '#d9801a');
+      for (let i = 0; i < 4; i++) { dot(g, -0.24 + i * 0.16, 0, 0.05, '#2b6ea8'); dot(g, -0.255 + i * 0.16, -0.015, 0.018, '#ffffffcc'); }
+      shape(g, 'M-.56 .08H.6L.44 .38H-.42Z', '#28406e'); shape(g, 'M-.56 .08H.6L.565 .145H-.53Z', '#ffffff'); shape(g, 'M-.455 .3H.485L.44 .38H-.42Z', '#d92f45');
+    },
+    thumb(g, t = 0, color = '#3b8bff') { // thumbs up on a round badge
+      dot(g, 0, 0, 0.5, '#ffffff'); dot(g, 0, 0, 0.45, color);
+      const d = 'M-.09-.03C-.02-.08 .02-.17 .03-.27 .04-.35 .16-.33 .16-.21 .16-.15 .14-.1 .12-.05H.24C.31-.05 .33 .03 .28 .07 .32 .11 .3 .17 .26 .18 .28 .23 .25 .28 .2 .28 .2 .32 .17 .34 .12 .34H.02C-.03 .34-.06 .31-.09 .29Z';
+      shape(g, d, '#ffffff'); g.beginPath(); g.roundRect(-0.27, -0.04, 0.14, 0.36, 0.03); g.fillStyle = '#ffffff'; g.fill();
     },
     stick(g, t, color = '#3bd6c6') { // light stick, glowing
       g.save(); g.shadowColor = color; g.shadowBlur = 24; line(g, 0.12, color, [0, 0.05], [0, -0.42]); g.restore();
@@ -190,6 +247,110 @@
     }),
     crickets: (W) => [{ life: 4, draw(g, t) { const x = -8 + (W + 16) * (t / 4); draw(g, 'weed', x, 88 - Math.abs(Math.sin(t * 4)) * 9, 12, t * 7); } }],
     rooster: (W) => [{ life: 2.4, draw(g, t) { const up = Math.min(1, t * 5, (2.4 - t) * 5); draw(g, 'rooster', W * 0.84, 114 - up * 32, 26, 0, t + 0.25); for (let i = 0; i < 3; i++) if (t > 0.3 + i * 0.3) { g.globalAlpha = fadeOut(t, 2.2, 0.8); draw(g, 'note', W * 0.84 + 13 + i * 5, 66 - i * 9 - t * 3, 7, Math.sin(t * 25 + i) * 0.5, t, BRIGHT[i]); } } }],
+    woodfish: (W) => [{ life: 1.1, draw(g, t) {
+      const seen = fadeOut(t, 1.1, 0.3), x = W / 2;
+      if (t > 0.04) for (let i = 0; i < 3; i++) { const s = t - 0.04 - i * 0.1; if (s > 0) { g.globalAlpha = seen * Math.max(0, 0.7 - s); arc(g, x, 82, 14 + s * 38, -2.6, -0.54, 0.6, '#ffd98a'); } }
+      g.globalAlpha = seen; draw(g, 'woodfish', x, 82, 24, 0, t);
+    } }],
+    whistle: (W) => [{ life: 3.4, draw(g, t) {
+      g.globalAlpha = Math.min(1, t * 6, fadeOut(t, 3.4, 0.5));
+      const x = W * 0.16 + t * W * 0.12;
+      draw(g, 'ship', x, 80 + Math.sin(t * 3) * 1.2, 30, Math.sin(t * 3 + 1) * 0.04, t);
+      for (let row = 0; row < 2; row++) { g.beginPath(); g.moveTo(-5, 105); for (let k = -5; k <= W + 5; k += 3) g.lineTo(k, 91 + row * 4 + Math.sin(k * 0.22 + t * (row ? -3 : 4)) * 1.3); g.lineTo(W + 5, 105); g.closePath(); g.fillStyle = row ? '#1f5f9ecc' : '#3b8bd0aa'; g.fill(); }
+    } }],
+    tornado: (W) => {
+      const bits = Array.from({ length: 34 }, () => ({ h: rand(0, 1), a: rand(0, TAU), v: rand(5, 9), c: pick(BRIGHT), s: rand(0.5, 1.3) }));
+      return [{ life: 3.8, draw(g, t) {
+        const seen = Math.min(1, t * 3, fadeOut(t, 3.8, 0.7)), x = W * (0.12 + 0.76 * (t / 3.8));
+        // Height 0 is the ground; the funnel sways more the higher it gets.
+        const at = (h) => [x + Math.sin(t * 2.6 + h * 3) * 7 * h, 97 - h * 80], wide = (h) => 2 + 22 * h ** 1.5;
+        const bit = (p, front) => { const h = (p.h + t * 0.25) % 1, a = p.a + t * p.v; if (Math.sin(a) > 0 !== front) return; const [cx, cy] = at(h); g.save(); g.globalAlpha = seen; g.translate(cx + Math.cos(a) * (wide(h) + 3), cy + Math.sin(a) * wide(h) * 0.22); g.rotate(a * 2); g.fillStyle = p.c; g.fillRect(-p.s, -p.s / 2, p.s * 2, p.s); g.restore(); };
+        for (const p of bits) bit(p, false);
+        for (let i = 0; i <= 26; i++) {
+          const h = i / 26, [cx, cy] = at(h), r = wide(h), turn = t * 9 + i * 0.7;
+          g.globalAlpha = seen * 0.5; oval(g, cx, cy, r, r * 0.22 + 0.8, 0, i % 2 ? '#8d93b8' : '#a9afd0');
+          g.globalAlpha = seen * 0.9; g.beginPath(); g.ellipse(cx, cy, r, r * 0.22 + 0.8, 0, turn, turn + 2.2); Object.assign(g, { lineWidth: 0.7, strokeStyle: '#eef0ff', lineCap: 'round' }); g.stroke();
+        }
+        g.globalAlpha = seen * 0.6; for (let i = 0; i < 6; i++) oval(g, x + Math.sin(t * 7 + i * 1.1) * 9, 97 - (i % 2) * 2, 4, 1.8, 0, '#b9a58a');
+        for (const p of bits) bit(p, true);
+      } }];
+    },
+    like: (W) => Array.from({ length: 13 }, (_, i) => {
+      const big = i === 0, x = big ? W / 2 : rand(5, W - 5), start = big ? 0 : rand(0.1, 1.1), size = big ? 28 : rand(6, 11), sway = rand(0, 6), c = big ? '#3b8bff' : pick(['#3b8bff', '#7a5cff', '#ff4d7d', '#ff9f45']);
+      return { life: big ? 1.7 : 4, draw(g, now) {
+        const t = now - start;
+        if (t < 0) return;
+        const pop = Math.min(1, t * 7) * (1 + 0.35 * Math.exp(-t * 7) * Math.sin(t * 28));
+        if (big) { g.globalAlpha = fadeOut(t, 1.7, 0.4); draw(g, 'thumb', x, 70, size * pop, -0.25 * Math.exp(-t * 4), t, c); } else { g.globalAlpha = fadeOut(t, 2.8, 0.9); draw(g, 'thumb', x + Math.sin(t * 2 + sway) * 3, 104 - t * 32, size, Math.sin(t * 2.4 + sway) * 0.2, t, c); }
+      } };
+    }),
+    train: (W) => [{ life: 4, draw(g, t) {
+      g.globalAlpha = Math.min(1, t * 5, fadeOut(t, 4, 0.3)); g.fillStyle = '#5b5470'; g.fillRect(0, 97.4, W, 0.9);
+      for (let x = 1; x < W; x += 5) { g.fillStyle = '#8a5a34'; g.fillRect(x, 98.3, 2.6, 1.4); }
+      g.globalAlpha = 1; draw(g, 'train', -34 + (W + 100) * (t / 4), 86 + Math.abs(Math.sin(t * 13)) * 0.4, 29, 0, t);
+    } }],
+    // Two soft flashes only: fast flicker can hurt people with epilepsy.
+    thunder: (W) => {
+      const bolts = [0, 0.75].map((start) => { const pts = [[rand(W * 0.2, W * 0.8), 17]]; while (pts.at(-1)[1] < 92) pts.push([pts.at(-1)[0] + rand(-8, 8), pts.at(-1)[1] + rand(6, 12)]); const k = 3, twig = [pts[k]]; for (let i = 0; i < 3; i++) twig.push([twig.at(-1)[0] + rand(3, 8), twig.at(-1)[1] + rand(4, 8)]); return { start, pts, twig }; });
+      const puffs = Array.from({ length: 16 }, (_, i) => ({ x: (i / 15) * W, y: rand(1, 11), r: rand(9, 15) }));
+      return [{ life: 3, draw(g, t) {
+        const seen = Math.min(1, t * 8, fadeOut(t, 3, 0.8));
+        for (const { start } of bolts) if (t > start) { g.globalAlpha = 0.3 * Math.max(0, 1 - (t - start) / 0.35); g.fillStyle = '#dfe6ff'; g.fillRect(0, 0, W, 100); }
+        for (const { start, pts, twig } of bolts) if (t > start && t < start + 0.6) { g.globalAlpha = 1 - (t - start) / 0.6; for (const [w, c] of [[3.4, '#8fa6ff66'], [1.3, '#ffffff']]) { line(g, w, c, ...pts); line(g, w * 0.6, c, ...twig); } }
+        for (const [d, c] of [[0, '#4a4f6e'], [-3, '#6d7396']]) for (const p of puffs) { g.globalAlpha = seen; oval(g, p.x + Math.sin(t + p.r) * 1.5, p.y + d, p.r, p.r * 0.72, 0, c); }
+      } }];
+    },
+    kiss: (W) => Array.from({ length: 15 }, (_, i) => {
+      const mark = i < 5, start = mark ? i * 0.3 : rand(0, 1.4), x = mark ? W * (0.15 + 0.175 * i) + rand(-4, 4) : rand(4, W - 4), y = rand(22, 74), size = mark ? rand(17, 25) : rand(5, 8), turn = rand(-0.5, 0.5), sway = rand(0, 6), c = pick(['#e5264f', '#ff3d77', '#c9184a']);
+      return { life: 4, draw(g, now) {
+        const t = now - start;
+        if (t < 0) return;
+        if (mark) { g.globalAlpha = Math.min(0.92, fadeOut(now, 3.6, 0.8)); draw(g, 'lips', x, y, size * (1 + 0.7 * Math.exp(-t * 14)), turn, t, c); } else { g.globalAlpha = fadeOut(t, 2.6, 0.8); draw(g, 'heart', x + Math.sin(t * 2 + sway) * 3, 104 - t * 33, size, Math.sin(t * 2 + sway) * 0.2, t, c); }
+      } };
+    }),
+    disco: (W) => {
+      const spots = Array.from({ length: 70 }, () => ({ a: rand(0, TAU), y: rand(4, 98), v: rand(0.35, 0.6), r: rand(1.2, 3), c: pick(BRIGHT) }));
+      return [{ life: 5, draw(g, t) {
+        const seen = Math.min(1, t * 2.5, fadeOut(t, 5, 0.7)), x = W / 2, y = 24 - 48 * (1 - Math.min(1, t / 0.55)) ** 2 - 45 * Math.max(0, t - 4.4) / 0.6, R = 13;
+        g.save(); g.globalCompositeOperation = 'lighter';
+        for (let i = 0; i < 6; i++) {
+          const a = Math.PI / 2 + Math.sin(t * 0.9 + i * 1.05) * 1.35, len = 130, c = BRIGHT[i], beam = g.createLinearGradient(x, y, x + Math.cos(a) * len, y + Math.sin(a) * len);
+          beam.addColorStop(0, `${c}55`); beam.addColorStop(1, `${c}00`); g.globalAlpha = seen; g.fillStyle = beam;
+          g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a - 0.07) * len, y + Math.sin(a - 0.07) * len); g.lineTo(x + Math.cos(a + 0.07) * len, y + Math.sin(a + 0.07) * len); g.fill();
+        }
+        for (const s of spots) { const a = s.a + t * s.v, depth = Math.cos(a); if (depth < 0) continue; g.globalAlpha = seen * depth * 0.75; oval(g, W / 2 + Math.sin(a) * W * 0.55, s.y, s.r * (0.4 + depth * 0.6), s.r, 0, s.c); }
+        g.restore();
+        g.globalAlpha = seen; line(g, 0.5, '#c9cbe0', [x, -30], [x, y - R]); dot(g, x, y, R, '#4a4d70');
+        for (let row = 0; row < 9; row++) {
+          const lat = ((row + 0.5) / 9 - 0.5) * Math.PI, ry = Math.sin(lat) * R, rr = Math.cos(lat) * R, n = Math.max(6, Math.round(24 * Math.cos(lat)));
+          for (let k = 0; k < n; k++) {
+            const a = (k / n) * TAU + t * 0.9, z = Math.cos(a);
+            if (z < 0.08) continue;
+            const shine = Math.sin(k * 7.3 + row * 3.1 + Math.floor(t * 4) * (1 + (k % 3))) * 0.5 + 0.5, w = (TAU / n) * rr * z * 0.84, h = (Math.PI / 9) * R * Math.cos(lat) * 0.5 + 1.2;
+            g.fillStyle = shine > 0.9 ? '#ffffff' : shine > 0.72 ? BRIGHT[(k + row) % 6] : `hsl(232 26% ${36 + shine * 38}%)`;
+            g.fillRect(x + Math.sin(a) * rr - w / 2, y + ry - h / 2, w, h);
+          }
+        }
+        const glow = 2.5 + Math.sin(t * 5); for (const [dx, dy] of [[-5, -6], [6, 3]]) { line(g, 0.35, '#ffffff', [x + dx - glow, y + dy], [x + dx + glow, y + dy]); line(g, 0.35, '#ffffff', [x + dx, y + dy - glow], [x + dx, y + dy + glow]); }
+      } }];
+    },
+    money: (W) => Array.from({ length: 34 }, () => {
+      const x = rand(0, W), start = rand(0, 1.7), v = rand(34, 52), size = rand(11, 16), sway = rand(0, 6), spin = rand(2, 4.5), c = pick(['#4fae6a', '#3f9b6a', '#5cb85c']);
+      return { life: 4.8, draw(g, now) { const t = now - start; if (t < 0) return; g.globalAlpha = fadeOut(now, 4.8, 0.5); g.translate(x + Math.sin(t * 1.9 + sway) * 7, -10 + t * v); g.rotate(Math.sin(t * 1.9 + sway) * 0.6); g.scale(1, Math.cos(t * spin + sway) || 0.01); draw(g, 'bill', 0, 0, size, 0, t, c); } };
+    }),
+    bubbles: (W) => Array.from({ length: 32 }, () => {
+      const x = rand(2, W - 2), start = rand(0, 1.8), r = rand(2, 6.5), v = rand(18, 34), sway = rand(0, 6), pop = rand(1.7, 3.3), tint = rand(0, 360);
+      return { life: 5.2, draw(g, now) {
+        const t = now - start;
+        if (t < 0 || t > pop + 0.18) return;
+        const at = Math.min(t, pop), cx = x + Math.sin(at * 1.6 + sway) * 4, cy = 104 - at * v;
+        if (t > pop) { g.globalAlpha = 1 - (t - pop) / 0.18; for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU, d = r * (1 + (t - pop) * 4); dot(g, cx + Math.cos(a) * d, cy + Math.sin(a) * d, 0.35, '#ffffff'); } return; }
+        const film = g.createRadialGradient(cx - r * 0.3, cy - r * 0.3, r * 0.2, cx, cy, r);
+        film.addColorStop(0, '#ffffff10'); film.addColorStop(0.75, `hsla(${tint},90%,75%,.18)`); film.addColorStop(1, `hsla(${tint + 70},90%,75%,.75)`);
+        oval(g, cx, cy, r * (1 + 0.04 * Math.sin(t * 9)), r * (1 - 0.04 * Math.sin(t * 9)), 0, film);
+        oval(g, cx - r * 0.38, cy - r * 0.45, r * 0.24, r * 0.13, -0.7, '#ffffffdd'); dot(g, cx + r * 0.42, cy + r * 0.45, r * 0.07, '#ffffffaa');
+      } };
+    }),
     applause: (W) => Array.from({ length: 9 }, (_, i) => {
       const y = 9 + ((i * 29) % 52), size = rand(6, 9), v = rand(0.8, 1.15), start = i * 0.28;
       return { life: 7, draw(g, now) { const t = now - start; if (t > 0) draw(g, 'clap', W + 8 - t * v * (W + 16) / 4.4, y, size, Math.sin(t * 3 + i) * 0.12, t + i); } };

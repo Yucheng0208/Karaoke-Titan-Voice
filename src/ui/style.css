@@ -42,7 +42,8 @@ main { min-height: 0; display: flex; }
 #presets button[aria-pressed=true] { border-color: var(--text); }
 #settings small { color: var(--dim); overflow-wrap: anywhere; } #folderPath { user-select: text; }
 #playing { color: var(--dim); text-align: right; }
-#fx { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } #fx button { padding: 14px 8px; } #fx b { display: block; font-size: 30px; }
+#fx { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } #fx button { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; align-content: center; gap: 8px; min-height: 84px; padding: 10px 4px; font-size: 13px; line-height: 1.2; text-align: center; overflow-wrap: anywhere; white-space: normal; } #fx i { margin: 0; font-size: 26px; }
+#fx .kinds { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding-bottom: 6px; } #fx .kinds button { gap: 5px; min-height: 58px; padding: 6px 2px; font-size: 12px; } #fx .kinds i { font-size: 18px; }
 #fx { grid-auto-rows: 1fr; } #duet p { color: var(--dim); } #parts { list-style: none; padding: 8px 0; }
 #parts button { display: flex; gap: 10px; width: 100%; padding: 5px 8px; background: none; text-align: left; white-space: normal; }
 #parts button:hover { background: var(--raised); } #parts b { flex: 0 0 auto; min-width: 2.2em; font-size: 12px; }

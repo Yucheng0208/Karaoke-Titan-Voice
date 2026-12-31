@@ -68,7 +68,7 @@ YouTube 노래든 내 파일이든 고르면 바로 시작. 원곡 가수의 목
 <td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>목이 쉬면 게임 타임</b><br>언어, 시대, 가수를 골라 다섯 개 중 하나 맞히기. 막히면 도움 세 가지. 음 맞히기도 있고 휴대폰과 컴퓨터가 함께 겨룹니다.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>분위기 담당</b><br>불꽃놀이, 심벌즈, 탬버린, 흘러가는 박수, 대기 영상, 흐르는 메시지, 전체 화면, 그리고 내 맘대로 색상.</td>
+<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>분위기 담당</b><br>불꽃놀이, 디스코 볼, 뽀뽀부터 목탁까지 효과 22가지에 흘러가는 박수, 대기 영상, 흐르는 메시지, 전체 화면, 그리고 내 맘대로 색상.</td>
 <td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>옛날 MV도 다시 선명하게</b><br>화질을 고르고, 흐린 영상은 최대한 살려 냅니다.</td>
 </tr>
 </table>

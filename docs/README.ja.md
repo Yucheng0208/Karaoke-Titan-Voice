@@ -68,7 +68,7 @@ YouTube の曲も手持ちの曲も、選んだらすぐ歌える。ボーカル
 <td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>歌い疲れたらゲーム</b><br>言語、年代、歌手を選んで 5 択の曲当て。困ったら 3 つのヘルプ。音当てもあり、スマホとパソコンで同時に勝負。</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>盛り上げ担当</b><br>花火、シンバル、タンバリン、流れる拍手、待ち時間の映像、流れる文字、全画面。色も好きに変えられます。</td>
+<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>盛り上げ担当</b><br>花火、ミラーボール、投げキッスから木魚まで 22 種類の演出。さらに、流れる拍手、待ち時間の映像、流れる文字、全画面。色も好きに変えられます。</td>
 <td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>昔の MV もきれいに</b><br>画質を選べて、粗い映像はできるだけ補正します。</td>
 </tr>
 </table>

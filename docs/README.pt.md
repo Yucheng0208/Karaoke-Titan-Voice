@@ -68,7 +68,7 @@ Escolha qualquer música do YouTube, ou traga as suas, e deixe a IA tirar o cant
 <td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>Cansou a voz? Bora jogar</b><br>Adivinhe a música por idioma, época ou cantor: cinco opções e três ajudas. Ou adivinhe a nota. Celulares e computador disputam ao mesmo tempo.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Modo festa ligado</b><br>Fogos, pratos, pandeiro, aplausos cruzando a tela, vídeos de espera, mensagens, tela cheia e as suas cores.</td>
+<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Modo festa ligado</b><br>22 efeitos, dos fogos ao globo disco e aos beijos, aplausos cruzando a tela, vídeos de espera, mensagens, tela cheia e as suas cores.</td>
 <td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>Clipe antigo, cara nova</b><br>Escolha a qualidade, e os vídeos borrados são recuperados na medida do possível.</td>
 </tr>
 </table>

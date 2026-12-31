@@ -68,7 +68,7 @@ Chọn bất kỳ bài nào trên YouTube, hoặc mang nhạc của bạn vào, 
 <td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>Mỏi giọng thì chơi game</b><br>Đoán bài hát theo ngôn ngữ, thập niên hay ca sĩ: năm đáp án, ba kiểu trợ giúp. Hoặc đoán nốt nhạc. Điện thoại và máy tính cùng thi đấu.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Bật chế độ tiệc</b><br>Pháo hoa, chũm chọe, trống lắc, những bàn tay vỗ bay ngang màn hình, video chờ, chữ chạy, toàn màn hình và màu sắc của riêng bạn.</td>
+<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Bật chế độ tiệc</b><br>22 hiệu ứng, từ pháo hoa, quả cầu disco đến nụ hôn gió, những bàn tay vỗ bay ngang màn hình, video chờ, chữ chạy, toàn màn hình và màu sắc của riêng bạn.</td>
 <td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>MV cũ, diện mạo mới</b><br>Tự chọn chất lượng, video mờ được cứu lại hết mức có thể.</td>
 </tr>
 </table>

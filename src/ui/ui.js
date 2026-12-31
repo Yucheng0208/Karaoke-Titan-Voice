@@ -38,12 +38,7 @@ function renderText() {
   document.querySelector('[data-set=language]').replaceChildren(
     make('option', t('followSystem'), { value: 'auto' }),
     ...Object.entries(i18n.LANGUAGES).map(([value, name]) => make('option', name, { value })));
-  $('fx').replaceChildren(...Object.entries(EFFECTS).map(([name, { icon }]) => {
-    const b = make('button', t(`fx${name[0].toUpperCase()}${name.slice(1)}`));
-    b.prepend(make('i', '', { className: `fa-solid ${icon}` }));
-    b.addEventListener('click', () => ktv.command('effect', name));
-    return b;
-  }));
+  effectButtons($('fx'), t, (name) => ktv.command('effect', name));
   const [intro, points] = about[state.language];
   $('about').replaceChildren(make('h2', t('appName')), make('p', intro),
     ...points.flatMap(([title, text]) => [make('h3', title), make('p', text)]));

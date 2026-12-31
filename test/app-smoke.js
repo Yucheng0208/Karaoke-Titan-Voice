@@ -210,7 +210,9 @@ app.whenReady().then(async () => {
   await click('[data-panel=effects]');
   assert.strictEqual((await fetch(`${state().qr.url}/api/say`, { method: 'POST', headers: { 'x-ktv': '1', 'x-pin': state().qr.pin }, body: JSON.stringify({ by: '小明', text: '生日快樂，天天開心' }) })).status, 200);
   await wait(2500);
-  await click('#fx button:nth-child(8)');
+  assert.strictEqual(await ui("document.querySelectorAll('#fx [data-of]:not([hidden])').length"), 5); // one kind at a time
+  await click('#fx [data-tab=show]');
+  await click('#fx [data-fx=fireworks]');
   await until('effect sound', () => ui('cheer.sounds.fireworks?.currentTime > 0.2'), 3000);
   await wait(700);
   await shot('effects.png');
