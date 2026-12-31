@@ -40,8 +40,11 @@ function renderText() {
     ...Object.entries(i18n.LANGUAGES).map(([value, name]) => make('option', name, { value })));
   effectButtons($('fx'), t, (name) => ktv.command('effect', name));
   const [intro, points] = about[state.language];
-  $('about').replaceChildren(make('h2', t('appName')), make('p', intro),
-    ...points.flatMap(([title, text], i) => [make('h3', `${i + 1}. ${title}`), make('p', text)]));
+  for (const el of all('.terms')) {
+    el.replaceChildren(make('h2', t('appName')), make('p', intro),
+      ...points.flatMap(([title, text], i) => [make('h3', `${i + 1}. ${title}`), make('p', text)]));
+  }
+  for (const el of [$('vocal'), document.querySelector('.steps')]) el.title = t('soundNotice');
 }
 
 function renderQueue(queue) {
@@ -220,7 +223,8 @@ function statusText({ current, playback, notice, settings: s }) {
   if (!current) return '';
   if (playback.paused === undefined || playback.ad) return `${t('preparing')}…`;
   if (playback.effects === 'unavailable') return t('noEffects');
-  if (s.vocalRemoval > 0 && s.channel === 'stereo') return t(playback.ai ? 'aiOn' : 'basicOn');
+  const removing = s.vocalRemoval > 0 && s.channel === 'stereo';
+  if (removing || s.channel !== 'stereo' || s.key || s.tempo !== 1) return [removing && t(playback.ai ? 'aiOn' : 'basicOn'), t('rightsOnly')].filter(Boolean).join(' · ');
   return '';
 }
 
@@ -238,6 +242,12 @@ function render() {
   }
   const language = changed('language', state.language);
   if (language) renderText();
+  const ask = s.terms !== about.version;
+  if (changed('ask', ask)) {
+    $('terms').hidden = !ask;
+    for (const el of all('header, main, footer')) el.inert = ask;
+    if (ask) $('agree').focus();
+  }
   document.body.classList.toggle('theater', state.theater);
   document.body.style.setProperty('--size', s.textSize);
   $('playing').textContent = playback.height ? t('playingNow', { height: playback.height }) : '';
@@ -491,7 +501,7 @@ $('lyricsSave').addEventListener('click', () => ktv.command('lyrics', { text: $(
 $('marqueeText').addEventListener('input', (e) => ktv.command('marquee', e.target.value));
 $('splash').addEventListener('click', () => $('splash').remove());
 $('splash').addEventListener('animationend', (e) => { if (e.animationName === 'leave') $('splash').remove(); });
-$('splash').querySelector('b').textContent = t('appName');
+for (const el of $('splash').querySelectorAll('[data-t]')) el.textContent = t(el.dataset.t);
 
 async function listDevices() {
   const devices = await navigator.mediaDevices.enumerateDevices();

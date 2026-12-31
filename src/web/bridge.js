@@ -26,7 +26,7 @@
     document.getElementById('game').before(frame);
   }
   // The folder is on the server, so there is nothing here to open it with.
-  document.head.insertAdjacentHTML('beforeend', '<style>[data-do=folder] { display: none !important; }</style>');
+  document.head.insertAdjacentHTML('beforeend', '<style>[data-do=folder], [data-do=decline] { display: none !important; }</style>');
 
   // Used by frame.js, the page inside.
   window.stageBridge = { send, sound: (block) => { if (socket.readyState === 1) socket.send(packing.pack(block)); }, moved: () => moved() };

@@ -15,7 +15,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ktv-smoke-'));
 app.setPath('userData', tmp);
 app.setPath('videos', tmp);
 fs.mkdirSync(path.join(tmp, 'KTV'));
-fs.writeFileSync(path.join(tmp, 'KTV', 'marquee.txt'), '\uFEFF歡迎光臨\r\n\r\n今晚八折\n');
+fs.writeFileSync(path.join(tmp, 'KTV', 'marquee.txt'), '\uFEFF歡迎光臨\r\n\r\n今晚盡情唱\n');
 process.env.KTV_TEST_UPDATE = '1';
 const installer = Buffer.from('new version');
 const ktv = require('../src/main/main.js');
@@ -113,12 +113,23 @@ app.whenReady().then(async () => {
   await wait(2200);
   assert.strictEqual(win.getTitle(), '歌神上聲');
   assert.strictEqual(state().settings.lyricsLayout, 'sides');
+  // Before the terms are accepted nothing plays, not even from a phone.
+  assert.ok(await ui("document.querySelector('main').inert && !document.getElementById('terms').hidden"), 'terms are shown');
   await until('QR code', () => state().qr);
+  await until('splash gone', () => ui("document.getElementById('splash') === null"));
+  await shot('terms.png');
+  await ui("ktv.command('toggle')");
+  const refused = await fetch(`${state().qr.url}/api/add`, { method: 'POST', headers: { 'x-ktv': '1', 'x-pin': state().qr.pin }, body: JSON.stringify({ id: 'bbbbbbbbbbb', title: 'x' }) });
+  assert.ok(!refused.ok, 'phones wait too');
+  await wait(300);
+  assert.deepStrictEqual([state().playlist.current, state().playlist.queue.length], [null, 1]);
+  await click('#agree');
+  await until('terms accepted', () => ui("document.getElementById('terms').hidden && !document.querySelector('main').inert"));
   await shot('idle.png');
   assert.strictEqual(state().playlist.current, null);
   const running = () => ui("document.getElementById('marquee').textContent");
   const lines = new Set(); // they take turns
-  if (!process.env.KTV_GAME) await until('both lines', async () => lines.add(await running()).has('歡迎光臨') && lines.has('今晚八折'), 30000);
+  if (!process.env.KTV_GAME) await until('both lines', async () => lines.add(await running()).has('歡迎光臨') && lines.has('今晚盡情唱'), 30000);
   if (process.env.KTV_NO_AI) {
     // Files dropped into the folder show up by themselves.
     execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'mandelbrot=s=640x360', '-frames:v', '1', path.join(tmp, 'KTV', 'warm.png')]);

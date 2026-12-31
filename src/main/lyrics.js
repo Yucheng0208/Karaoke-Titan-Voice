@@ -1,4 +1,7 @@
 'use strict';
+const { version, homepage } = require('../../package.json');
+// LRCLIB asks every client to say what it is.
+const WHO = { headers: { 'user-agent': `KTV/${version} (${homepage})` } };
 const OpenCC = require('opencc-js');
 const { textLanguage } = require('../i18n.js');
 // Time-synced lyrics from LRCLIB (https://lrclib.net), an open lyrics database.
@@ -152,7 +155,7 @@ const script = (language) => language.slice(0, 2);
 async function findLyrics(title, channel, duration, fetch) {
   const found = await Promise.all(lyricQueries(title, channel).map(async (query) => {
     try {
-      const ask = () => fetch(`https://lrclib.net/api/search?q=${encodeURIComponent(query)}`);
+      const ask = () => fetch(`https://lrclib.net/api/search?q=${encodeURIComponent(query)}`, WHO);
       let res = await ask();
       if (!res.ok) { // busy now and then
         await new Promise((r) => setTimeout(r, 1000));
@@ -229,4 +232,4 @@ function timeText(text, versions) {
   return rows.map((r) => (r.key ? clock(r.time) : '') + r.raw).join('\n');
 }
 
-module.exports = { songKey: key, parseLrc, setPart, writeLrc, anchorLine, lyricQueries, rankLyrics, findLyrics, languagesOf, versionsFor, inScript, sameTiming, timeText };
+module.exports = { WHO, songKey: key, parseLrc, setPart, writeLrc, anchorLine, lyricQueries, rankLyrics, findLyrics, languagesOf, versionsFor, inScript, sameTiming, timeText };

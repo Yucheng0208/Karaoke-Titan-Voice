@@ -1,7 +1,7 @@
 {
   "name": "ktv",
   "productName": "KTV",
-  "version": "0.7.2",
+  "version": "0.7.3",
   "private": true,
   "description": "Turn YouTube videos and your own songs into a karaoke room",
   "main": "src/main/main.js",
@@ -10,7 +10,7 @@
     "start": "npm run models && electron .",
     "test": "node --test test/*.test.js",
     "test:app": "electron test/app-smoke.js --no-sandbox --disable-audio-output",
-    "dist": "npm run models && node scripts/localize.js && electron-builder --publish never",
+    "dist": "node node_modules/electron/install.js && npm run models && node scripts/localize.js && electron-builder --publish never",
     "web": "npm run models && node src/web/server.js",
     "test:web": "node test/web-smoke.js"
   },
@@ -78,6 +78,18 @@
         "filter": [
           "*.onnx"
         ]
+      },
+      {
+        "from": "licenses",
+        "to": "licenses"
+      },
+      {
+        "from": "LICENSE",
+        "to": "licenses/LICENSE.txt"
+      },
+      {
+        "from": "node_modules/electron/dist/LICENSES.chromium.html",
+        "to": "licenses/LICENSES.chromium.html"
       }
     ],
     "win": {

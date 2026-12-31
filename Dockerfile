@@ -14,6 +14,8 @@ ENV NODE_ENV=production KTV_DATA=/data
 COPY --from=build /app/node_modules node_modules
 COPY --from=build /app/models models
 COPY package.json ./
+COPY LICENSE ./
+COPY licenses licenses
 COPY src src
 RUN mkdir -p /data/KTV /data/state && chown -R node:node /data
 USER node

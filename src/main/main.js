@@ -21,6 +21,7 @@ const { EFFECTS } = require('../effects.js');
 const { Aligner } = require('./align.js');
 const { qrImage } = require('./qr.js');
 const { PRESETS, isColor } = require('../theme.js');
+require('../about.js');
 
 const SRC = path.join(__dirname, '..');
 const APPLAUSE_MS = 6000;
@@ -30,7 +31,7 @@ const DEFAULTS = {
   micVolume: 1, micBass: 0, micTreble: 0, echo: 0.25, echoTime: 0.24, reverb: 0.35,
   input: '', output: '', language: 'auto', autoApplause: true, showLyrics: true, lyricsLanguage: 'auto',
   nextLine: true, lyricsLayout: 'sides', textSize: 1, quality: 'auto', enhance: true, showPitch: false,
-  metronome: false, metronomeBpm: 100, metronomeBeats: 4, metronomeVolume: 0.6, autoUpdate: true,
+  metronome: false, metronomeBpm: 100, metronomeBeats: 4, metronomeVolume: 0.6, autoUpdate: true, terms: 0,
   accent: PRESETS[0][0], background: PRESETS[0][1],
 };
 const RANGES = {
@@ -119,6 +120,7 @@ function applySettings(patch) {
   for (const [name, [min, max]] of Object.entries(RANGES)) {
     if (Number.isFinite(patch[name])) settings[name] = Math.min(max, Math.max(min, patch[name]));
   }
+  if (Number.isInteger(patch.terms)) settings.terms = patch.terms;
   if (['stereo', 'left', 'right'].includes(patch.channel)) settings.channel = patch.channel;
   for (const name of ['autoApplause', 'showLyrics', 'nextLine', 'enhance', 'showPitch', 'metronome', 'autoUpdate']) if (typeof patch[name] === 'boolean') settings[name] = patch[name];
   if (['1', '2', '3', '4', '6'].includes(String(patch.metronomeBeats))) settings.metronomeBeats = Number(patch.metronomeBeats);
@@ -211,7 +213,7 @@ async function loadLyrics(song, duration) {
   const mine = lyrics;
   if (ownLyrics[songKey(song)]?.text || beside) chooseLyrics(song); // no need to wait for these
   const [versions, tracks] = await Promise.all([
-    findLyrics(song.title, song.channel, duration, (url) => session.defaultSession.fetch(url)),
+    findLyrics(song.title, song.channel, duration, (...a) => session.defaultSession.fetch(...a)),
     captionTracks(song),
   ]);
   if (playlist.current !== song || lyrics?.uid !== mine.uid) return;
@@ -429,7 +431,7 @@ function prepareNext() {
 
 // --- The guessing games: a mode apart from singing. The queue waits meanwhile. ---
 
-const gameTools = () => ({ dir: folderPath(), search: searchSongs, fetch: (url) => session.defaultSession.fetch(url) });
+const gameTools = () => ({ dir: folderPath(), search: searchSongs, fetch: (...a) => session.defaultSession.fetch(...a) });
 const gameHost = {
   prepare: (question) => (question.notes ? Promise.resolve({}) : prepareSong(question.song, gameTools())),
   play(question) {
@@ -512,7 +514,11 @@ const NOT_IN_GAME = ['submit', 'panel', 'queue', 'jump', 'next', 'toggle', 'repl
 
 const stageCommand = (name, value) => stage.webContents.send('stage:command', name, value);
 
+// Nothing else works until the terms are accepted, on phones either.
+const agreed = () => settings.terms === about.version;
 const commands = {
+  agree() { settings.terms = about.version; },
+  decline() { if (process.versions.electron) app.quit(); },
   async submit(text) {
     text = String(text || '').trim();
     const list = parsePlaylist(text);
@@ -698,6 +704,7 @@ const phoneApi = {
     return game.view(player);
   },
   add({ id, file, title, channel, by, link, first }) {
+    if (!agreed()) return false;
     const name = String(by || '').trim().slice(0, 30);
     const list = link && parsePlaylist(link);
     if (list) {
@@ -743,7 +750,7 @@ const phoneApi = {
     });
   },
   command(name, value) {
-    if (!PHONE_COMMANDS.includes(name) || (game && NOT_IN_GAME.includes(name))) return false;
+    if (!agreed() || !PHONE_COMMANDS.includes(name) || (game && NOT_IN_GAME.includes(name))) return false;
     commands[name](value);
     publish();
     return true;
@@ -870,7 +877,7 @@ ipcMain.on('ui:slot', (e, r) => {
   layout();
 });
 ipcMain.on('ui:command', (e, name, value) => {
-  if (e.sender !== win?.webContents || !Object.hasOwn(commands, name) || (game && NOT_IN_GAME.includes(name))) return;
+  if (e.sender !== win?.webContents || !Object.hasOwn(commands, name) || (!agreed() && !['agree', 'decline'].includes(name)) || (game && NOT_IN_GAME.includes(name))) return;
   commands[name](value);
   publish();
 });

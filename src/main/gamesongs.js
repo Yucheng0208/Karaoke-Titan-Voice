@@ -2,7 +2,7 @@
 // Finds the songs for the guessing game: which ones, their video and their lyrics.
 const { catalog, everySong } = require('./catalog.js');
 const { findSongs, songLyrics } = require('./library.js');
-const { findLyrics } = require('./lyrics.js');
+const { WHO, findLyrics } = require('./lyrics.js');
 const { plain, pickClip } = require('./game.js');
 
 // The song's name inside a video title: 【晴天】, or "Singer - Song (Official Video)".
@@ -22,7 +22,7 @@ async function bySinger(singer, { dir, search, fetch }) {
   const own = findSongs(dir, singer).map((s) => ({ title: ownTitle(s, singer), singer, file: s.file }));
   const known = everySong().filter((s) => is(s.singer));
   const [lyrics, videos] = await Promise.all([
-    fetch(`https://lrclib.net/api/search?q=${encodeURIComponent(singer)}`).then((r) => (r.ok ? r.json() : [])).catch(() => []),
+    fetch(`https://lrclib.net/api/search?q=${encodeURIComponent(singer)}`, WHO).then((r) => (r.ok ? r.json() : [])).catch(() => []),
     search(`${singer} official mv`).then((r) => r.songs).catch(() => []),
   ]);
   const listed = (Array.isArray(lyrics) ? lyrics : []).filter((s) => is(s?.artistName) && s.trackName && !s.instrumental && !NOT_ORIGINAL.test(s.trackName))

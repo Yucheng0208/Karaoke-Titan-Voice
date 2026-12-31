@@ -75,13 +75,23 @@ test('the address is the real network first, then one shared by this computer', 
   assert.deepStrictEqual(lanAddresses({ en0: at('169.254.1.1') }), []);
 });
 
+test('the licence of every package that is delivered comes along', () => {
+  const read = (name) => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
+  const notices = read('licenses/THIRD-PARTY-NOTICES.txt');
+  for (const [name, { dev, version }] of Object.entries(JSON.parse(read('package-lock.json')).packages)) {
+    const short = name.replace(/.*node_modules\//, '');
+    if (name && !dev) assert.ok(notices.includes(short.startsWith('onnxruntime') ? short : `${short} ${version}`), `${short} ${version} is not in licenses/THIRD-PARTY-NOTICES.txt`);
+  }
+  assert.match(require('../src/main/lyrics.js').WHO.headers['user-agent'], /^KTV\/\d+\.\d+\.\d+ \(https:/);
+});
+
 test('every text exists in ten languages, and the system language is matched', () => {
   require('../src/about.js');
   assert.strictEqual(Object.keys(LANGUAGES).length, 10);
   for (const [key, row] of Object.entries(TEXT)) assert.ok(row.length === 10 && row.every(Boolean), key);
   for (const code of Object.keys(LANGUAGES)) {
     const [purpose, points] = globalThis.about[code];
-    assert.strictEqual(points.length, 21, code);
+    assert.strictEqual(points.length, 22, code);
     // The README says the same as the app.
     const readme = fs.readFileSync(path.join(__dirname, '..', code === 'en' ? 'README.md' : `docs/README.${code}.md`), 'utf8');
     for (const text of [purpose, ...points.flat()]) assert.ok(text && readme.includes(text), `${code}: ${text}`);

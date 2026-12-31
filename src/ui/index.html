@@ -10,7 +10,20 @@
   <link rel="stylesheet" href="../game.css">
 </head>
 <body>
-  <div id="splash"><i></i><i></i><img src="logo.png" alt=""><b data-t="appName"></b></div>
+  <div id="splash"><i></i><i></i><img src="logo.png" alt=""><b data-t="appName"></b><p data-t="termsPrivate"></p><p data-t="soundNotice"></p></div>
+
+  <section id="terms" role="dialog" aria-modal="true" aria-labelledby="termsTitle" hidden>
+    <div class="card">
+      <h1 id="termsTitle" data-t="termsTitle"></h1>
+      <ul>
+        <li><i class="fa-solid fa-house"></i><span data-t="termsPrivate"></span></li>
+        <li><i class="fa-solid fa-sliders"></i><span data-t="soundNotice"></span></li>
+        <li><i class="fa-solid fa-scale-balanced"></i><span data-t="termsOwn"></span></li>
+      </ul>
+      <div class="terms" tabindex="0"></div>
+      <div class="row"><button data-do="decline" data-t="decline"></button><button id="agree" class="primary" data-do="agree" data-t="agree"></button></div>
+    </div>
+  </section>
 
   <header>
     <form id="find">
@@ -31,6 +44,7 @@
     </section>
 
     <section id="sound" class="panel" hidden>
+      <p class="note"><i class="fa-solid fa-circle-info"></i> <span data-t="soundNotice"></span></p>
       <h2 data-t="music"></h2>
       <label><span data-t="volume"></span><input type="range" data-set="volume" min="0" max="1.5" step="0.01"></label>
       <label><span data-t="vocals"></span><input type="range" data-set="vocals" min="0" max="1" step="0.01"></label>
@@ -122,7 +136,7 @@
       <h3><i class="fa-solid fa-mobile-screen"></i> <span data-t="route2"></span></h3><p data-t="route2How"></p>
     </section>
 
-    <section id="about" class="panel" hidden></section>
+    <section id="about" class="panel terms" hidden></section>
 
     <section id="slot">
       <div id="warm"></div>
