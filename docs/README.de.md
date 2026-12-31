@@ -21,7 +21,7 @@ Macht aus YouTube-Videos und eigenen Songs einen Karaoke-Raum, unter macOS, Wind
 
 ## Installation
 
-1. Von der Releases-Seite laden: dmg für macOS (`arm64` für Apple silicon, `x64` für Intel), `setup.exe` für Windows, `AppImage` oder `deb` für Linux.
+1. Von der [Releases](https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest)-Seite laden: dmg für macOS (`arm64` für Apple silicon, `x64` für Intel), `setup.exe` für Windows, `AppImage` oder `deb` für Linux.
 2. macOS blockiert den ersten Start: unter Systemeinstellungen > Datenschutz & Sicherheit > Dennoch öffnen erlauben. Unter Windows bei SmartScreen Weitere Informationen > Trotzdem ausführen wählen.
 3. Mikrofon und lokales Netzwerk erlauben (für die Handys nötig).
 4. Kopfhörer benutzen, sonst nimmt das Mikrofon die Musik auf.
@@ -32,7 +32,7 @@ Macht aus YouTube-Videos und eigenen Songs einen Karaoke-Raum, unter macOS, Wind
 2. **Vom Handy wünschen.** Den QR-Code unten rechts scannen und die vierstellige PIN darunter eingeben. Ist ein Handy gesperrt, am Computer auf den QR-Code klicken und **Entsperren** drücken. Sonst zeigt ein Klick den Code einige Sekunden lang groß.
 3. **Singen.** **Mikrofon** einschalten, dann **Original**, **Begleitstimme** oder **Karaoke** wählen. **Tonart** und **Tempo** mit − und + ändern.
 4. **Reihenfolge.** **Neustart** beginnt von vorn, **Weiter** springt zum nächsten Song. Unter **Warteliste** die Rastertaste ziehen, um umzusortieren, oder Songs löschen.
-5. **Text.** Unter **Songtext** mit **Timing des Textes** verschieben, eigenen Text einfügen oder Zeilen antippen, um sie im Duett aufzuteilen.
+5. **Text.** Unter **Songtext** mit **Timing des Textes** verschieben, eigenen Text einfügen oder Zeilen antippen, um sie im Duett aufzuteilen. **Untertitel** blendet ihn ein und aus; passt er nicht, **Sprache des Songtexts** oder **Version des Songtexts** ändern.
 6. **Klang.** Unter **Klang** Mikrofon und Kopfhörer wählen sowie Lautstärke, Echo und Hall einstellen.
 7. **Spiele.** **Spiele** drücken, **Song erraten** oder **Ton erraten** wählen, dann **Starten**. Handys machen über denselben QR-Code mit; **Spiel verlassen** führt zurück zum Singen.
 8. **Stimmung.** **Stimmung** und **Applaus** für die Party, **Vollbild** für das große Bild.

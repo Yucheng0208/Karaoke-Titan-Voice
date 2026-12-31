@@ -12,7 +12,7 @@ vocal separation. YouTube songs stream inside the app; nothing is downloaded.
 
 - **Songs**: search inside the app with official music videos first, or paste a link. Links to other sites open as a page, with the same effects where the site allows it.
 - **Your own songs**: put MP3, MP4, M4A, WAV, FLAC and other files in the `Songs` folder of the KTV folder. They come first in searches, and a `.lrc` file of the same name holds the lyrics.
-- **Phone requests**: scan the QR code, or type the address, then the four-digit PIN on the screen, to search, queue, reorder and skip. Without a shared Wi-Fi, connect the computer and the phones to one phone's hotspot. Ten wrong PINs lock a phone for 15 minutes unless the host unlocks it. Guests can also send greetings that float over the picture.
+- **Phone requests**: scan the QR code, or type the address, then the four-digit PIN on the screen, to search, queue, reorder and skip. Without a shared Wi-Fi, connect the computer and the phones to one phone's hotspot. Ten wrong PINs lock a phone for 15 minutes unless the host unlocks it. Guests can also send greetings that float over the picture and set off effects.
 - **AI vocal removal** in real time, with original, guide and karaoke modes or any amount in between
 - **Lyrics** from [LRCLIB](https://lrclib.net), lined up automatically with the singing; choose the language (Traditional or Simplified Chinese, original or romanized) and the version, paste your own (plain text is timed automatically), or turn them off with **Captions**
 - **Intonation**: your note against the original melody, with a "now" line and about three seconds of preview
@@ -21,13 +21,13 @@ vocal separation. YouTube songs stream inside the app; nothing is downloaded.
 - **Duets**: male, female and joint lines in their own colours, filled from left to right as they are sung. Marks such as `男：` or `(Female)` in the lyrics are read, and you can set them by tapping lines
 - **Phones as microphones**: sing through a phone's browser on the same Wi-Fi
 - **Games**, apart from singing: guess the song (by language and decade, by singer, or from your own files; five choices, with three kinds of help) and guess the note. Phones and the computer play at the same time, and faster answers score more
-- **Show**: party effects, full screen, warm-up videos or pictures, applause, scrolling messages, custom colours. Put your own media and `marquee.txt` (one message per line) in the `KTV` folder of your videos folder (`~/Movies/KTV` on macOS), and advertisements to show while a song is prepared in its `Ads` folder
+- **Show**: party effects, full screen, warm-up videos or pictures, applause, scrolling messages, custom colours.
 - **Picture**: choice of quality, and repair of low-quality video (sharpening, less noise and fewer blocks)
 - **Ten languages**, following the system language
 
 ## Install
 
-1. Download from the repository's Releases page:
+1. Download from the [Releases](https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest) page:
    - macOS: the dmg, `arm64` for Apple silicon, `x64` for Intel. Drag KTV to Applications.
    - Windows 10 or later (64-bit): `setup.exe`.
    - Linux (64-bit): the `AppImage`, or the `deb` for Debian and Ubuntu.
@@ -43,11 +43,22 @@ Use headphones, or the microphone will pick up the music.
 2. **Request from a phone.** Scan the QR code at the bottom right and type the four-digit PIN below it. If a phone gets locked, click the QR code on the computer and press **Unlock**. Otherwise a click on the code shows it large for a few seconds.
 3. **Sing.** Press **Microphone**, then choose **Original**, **Guide** or **Karaoke**. Change **Key** and **Speed** with − and +.
 4. **Run the queue.** **Restart** starts the song again and **Skip** skips it. Under **Up next**, drag the grid button to reorder songs, or delete them.
-5. **Lyrics.** Under **Lyrics**, shift them with **Lyrics timing**, paste your own, or tap lines to give them to the duet parts.
+5. **Lyrics.** Under **Lyrics**, shift them with **Lyrics timing**, paste your own, or tap lines to give them to the duet parts. The **Captions** button turns them on and off; **Lyrics language** and **Lyrics version** choose another script, language or source when the words are wrong.
 6. **Sound.** Under **Sound**, choose the microphone and the headphones, and set volume, echo and reverb.
 7. **Games.** Press **Games**, choose **Guess the song** or **Guess the note**, then **Start**. Phones join with the same QR code; **Leave game** goes back to singing.
 8. **Mood.** **Effects** and **Applause** for the party, **Full screen** for the big picture.
 9. **Settings.** **Settings** holds the language, video quality, scrolling messages and colours. **Open folder** there opens the folder for your own songs and pictures.
+
+## Your folder
+
+`KTV` in the videos folder (`~/Movies/KTV` on macOS):
+
+| | |
+|---|---|
+| `Songs` | your own songs: MP3, MP4, M4A, WAV, FLAC and others; a `.lrc` file of the same name holds the lyrics |
+| `Ads` | pictures or videos shown while a song is prepared |
+| `marquee.txt` | scrolling messages, one per line |
+| other pictures or videos | shown while nobody sings |
 
 ## In a browser, with Docker
 

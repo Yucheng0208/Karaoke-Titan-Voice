@@ -21,7 +21,7 @@ Biến video YouTube và bài hát của bạn thành phòng karaoke trên macOS
 
 ## Cài đặt
 
-1. Tải từ trang Releases: dmg cho macOS (`arm64` cho Apple silicon, `x64` cho Intel), `setup.exe` cho Windows, `AppImage` hoặc `deb` cho Linux.
+1. Tải từ trang [Releases](https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest): dmg cho macOS (`arm64` cho Apple silicon, `x64` cho Intel), `setup.exe` cho Windows, `AppImage` hoặc `deb` cho Linux.
 2. macOS chặn lần mở đầu tiên: cho phép trong Cài đặt hệ thống > Quyền riêng tư & Bảo mật > Vẫn mở. Trên Windows, nếu SmartScreen hiện ra, chọn More info > Run anyway.
 3. Cho phép micro và mạng nội bộ khi được hỏi (điện thoại cần mạng này).
 4. Hãy dùng tai nghe, nếu không micro sẽ thu cả nhạc.
@@ -32,7 +32,7 @@ Biến video YouTube và bài hát của bạn thành phòng karaoke trên macOS
 2. **Chọn bài bằng điện thoại.** Quét mã QR ở góc dưới bên phải và nhập mã PIN bốn số bên dưới. Nếu điện thoại bị khóa, bấm vào mã QR trên máy tính rồi bấm **Mở khóa**. Bình thường, bấm vào mã sẽ phóng to vài giây.
 3. **Hát.** Bật **Micro**, rồi chọn **Bản gốc**, **Hát mẫu** hoặc **Karaoke**. Đổi **Tông** và **Tốc độ** bằng − và +.
 4. **Thứ tự.** **Hát lại** hát lại từ đầu, **Qua bài** chuyển bài. Trong **Chờ hát**, kéo nút hình lưới để đổi thứ tự, hoặc xóa bài.
-5. **Lời.** Trong **Lời bài hát**, chỉnh bằng **Căn thời gian lời**, dán lời của bạn, hoặc chạm vào từng dòng để chia phần song ca.
+5. **Lời.** Trong **Lời bài hát**, chỉnh bằng **Căn thời gian lời**, dán lời của bạn, hoặc chạm vào từng dòng để chia phần song ca. **Phụ đề** để bật tắt; nếu lời sai, đổi **Ngôn ngữ lời** hoặc **Phiên bản lời**.
 6. **Âm thanh.** Trong **Âm thanh**, chọn micro và tai nghe, chỉnh âm lượng, echo và reverb.
 7. **Trò chơi.** Bấm **Trò chơi**, chọn **Đoán bài hát** hoặc **Đoán nốt nhạc**, rồi **Bắt đầu**. Điện thoại tham gia bằng cùng mã QR; **Thoát trò chơi** để quay lại hát.
 8. **Không khí.** **Hiệu ứng** và **Vỗ tay** để khuấy động, **Toàn màn hình** để xem lớn.

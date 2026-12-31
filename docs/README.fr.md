@@ -21,7 +21,7 @@ Transforme les vidéos YouTube et vos propres chansons en salle de karaoké, sou
 
 ## Installation
 
-1. Téléchargez depuis la page Releases : dmg pour macOS (`arm64` pour Apple silicon, `x64` pour Intel), `setup.exe` pour Windows, `AppImage` ou `deb` pour Linux.
+1. Téléchargez depuis la page [Releases](https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest) : dmg pour macOS (`arm64` pour Apple silicon, `x64` pour Intel), `setup.exe` pour Windows, `AppImage` ou `deb` pour Linux.
 2. macOS bloque la première ouverture : autorisez-la dans Réglages Système > Confidentialité et sécurité > Ouvrir quand même. Sous Windows, si SmartScreen apparaît, choisissez Informations complémentaires > Exécuter quand même.
 3. Autorisez le micro et le réseau local (nécessaire pour les téléphones).
 4. Utilisez un casque, sinon le micro capte la musique.
@@ -32,7 +32,7 @@ Transforme les vidéos YouTube et vos propres chansons en salle de karaoké, sou
 2. **Demander depuis un téléphone.** Scannez le QR code en bas à droite et saisissez le PIN à quatre chiffres affiché dessous. Si un téléphone est bloqué, cliquez sur le QR code de l’ordinateur puis sur **Débloquer**. Sinon, un clic l’affiche en grand quelques secondes.
 3. **Chanter.** Activez **Micro**, puis choisissez **Original**, **Guide** ou **Karaoké**. Réglez **Tonalité** et **Tempo** avec − et +.
 4. **Ordre.** **Reprendre** repart du début, **Passer** passe à la suivante. Dans **À suivre**, faites glisser le bouton en grille pour changer l’ordre, ou supprimez des chansons.
-5. **Paroles.** Dans **Paroles**, décalez-les avec **Calage des paroles**, collez les vôtres ou touchez les lignes pour répartir le duo.
+5. **Paroles.** Dans **Paroles**, décalez-les avec **Calage des paroles**, collez les vôtres ou touchez les lignes pour répartir le duo. **Sous-titres** les affiche ou les masque ; si elles sont fausses, changez **Langue des paroles** ou **Version des paroles**.
 6. **Son.** Dans **Son**, choisissez le micro et le casque, puis réglez volume, écho et réverbération.
 7. **Jeux.** Cliquez sur **Jeux**, choisissez **Devine la chanson** ou **Devine la note**, puis **Commencer**. Les téléphones rejoignent avec le même QR code ; **Quitter le jeu** revient au chant.
 8. **Ambiance.** **Ambiance** et **Applaudir** pour la fête, **Plein écran** pour voir en grand.

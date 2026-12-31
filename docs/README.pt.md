@@ -21,7 +21,7 @@ Transforma vídeos do YouTube e as suas próprias músicas em uma sala de karaok
 
 ## Instalação
 
-1. Baixe na página Releases: dmg para macOS (`arm64` para Apple silicon, `x64` para Intel), `setup.exe` para Windows, `AppImage` ou `deb` para Linux.
+1. Baixe na página [Releases](https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest): dmg para macOS (`arm64` para Apple silicon, `x64` para Intel), `setup.exe` para Windows, `AppImage` ou `deb` para Linux.
 2. O macOS bloqueia a primeira abertura: permita em Ajustes do Sistema > Privacidade e Segurança > Abrir Mesmo Assim. No Windows, se o SmartScreen aparecer, escolha Mais informações > Executar assim mesmo.
 3. Permita o microfone e a rede local quando solicitado (necessária para os celulares).
 4. Use fones, ou o microfone vai captar a música.
@@ -32,7 +32,7 @@ Transforma vídeos do YouTube e as suas próprias músicas em uma sala de karaok
 2. **Pedir pelo celular.** Escaneie o QR code no canto inferior direito e digite o PIN de quatro dígitos abaixo dele. Se um celular for bloqueado, clique no QR code do computador e em **Desbloquear**. Fora isso, um clique mostra o código grande por alguns segundos.
 3. **Cantar.** Ative **Microfone** e escolha **Original**, **Guia** ou **Karaokê**. Mude **Tom** e **Velocidade** com − e +.
 4. **Ordem.** **Recomeçar** volta ao início e **Pular** passa para a próxima. Em **Na fila**, arraste o botão de grade para reordenar, ou remova músicas.
-5. **Letra.** Em **Letra**, ajuste com **Tempo da letra**, cole a sua ou toque nas linhas para dividir o dueto.
+5. **Letra.** Em **Letra**, ajuste com **Tempo da letra**, cole a sua ou toque nas linhas para dividir o dueto. **Legendas** mostra ou esconde a letra; se estiver errada, mude **Idioma da letra** ou **Versão da letra**.
 6. **Som.** Em **Som**, escolha o microfone e os fones e ajuste volume, eco e reverberação.
 7. **Jogos.** Clique em **Jogos**, escolha **Adivinhe a música** ou **Adivinhe a nota** e depois **Começar**. Os celulares entram pelo mesmo QR code; **Sair do jogo** volta às músicas.
 8. **Clima.** **Efeitos** e **Aplausos** para animar, **Tela cheia** para ver em tamanho grande.

@@ -21,7 +21,7 @@ Convierte los vídeos de YouTube y tus propias canciones en una sala de karaoke,
 
 ## Instalación
 
-1. Descarga desde la página Releases: dmg para macOS (`arm64` para Apple silicon, `x64` para Intel), `setup.exe` para Windows, `AppImage` o `deb` para Linux.
+1. Descarga desde la página [Releases](https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest): dmg para macOS (`arm64` para Apple silicon, `x64` para Intel), `setup.exe` para Windows, `AppImage` o `deb` para Linux.
 2. macOS bloquea la primera apertura: permítela en Ajustes del Sistema > Privacidad y seguridad > Abrir igualmente. En Windows, si aparece SmartScreen, elige Más información > Ejecutar de todas formas.
 3. Permite el micrófono y la red local cuando se pida (necesaria para los móviles).
 4. Usa auriculares para que el micrófono no recoja la música.
@@ -32,7 +32,7 @@ Convierte los vídeos de YouTube y tus propias canciones en una sala de karaoke,
 2. **Pedir desde el móvil.** Escanea el código QR de abajo a la derecha y escribe el PIN de cuatro cifras que aparece debajo. Si un móvil se bloquea, haz clic en el código QR del ordenador y pulsa **Desbloquear**. Si no, un clic lo muestra en grande unos segundos.
 3. **Cantar.** Pulsa **Micrófono** y elige **Original**, **Guía** o **Karaoke**. Cambia **Tono** y **Velocidad** con − y +.
 4. **Orden.** **Repetir** vuelve al principio y **Siguiente** pasa de canción. En **En cola**, arrastra el botón de cuadrícula para reordenar, o elimina canciones.
-5. **Letra.** En **Letra**, ajústala con **Sincronía de la letra**, pega la tuya o toca las líneas para repartir el dúo.
+5. **Letra.** En **Letra**, ajústala con **Sincronía de la letra**, pega la tuya o toca las líneas para repartir el dúo. **Subtítulos** la muestra u oculta; si no es la correcta, cambia **Idioma de la letra** o **Versión de la letra**.
 6. **Sonido.** En **Sonido**, elige micrófono y auriculares y ajusta volumen, eco y reverberación.
 7. **Juegos.** Pulsa **Juegos**, elige **Adivina la canción** o **Adivina la nota** y luego **Empezar**. Los móviles entran con el mismo código QR; **Salir del juego** vuelve a las canciones.
 8. **Ambiente.** **Ambiente** y **Aplausos** para animar, **Pantalla completa** para verlo en grande.
