@@ -49,8 +49,8 @@ async function gameSongs({ language, era, singer }, tools) {
 
 const seconds = (clock) => String(clock || '').split(':').reduce((sum, n) => sum * 60 + Number(n), 0) || 0;
 
-// What to play for a song, from where, with the line sung just before it.
-async function prepareSong(song, { dir, search, fetch }) {
+// What to play for a song, from where, with the line sung just before it (and after it: `both`).
+async function prepareSong(song, { dir, search, fetch }, both = false) {
   let { id, file } = song, text = song.lyrics || '', length = 0;
   if (file) text ||= songLyrics(dir, file);
   else {
@@ -62,8 +62,9 @@ async function prepareSong(song, { dir, search, fetch }) {
     length = seconds(best?.duration);
     text ||= (await findLyrics(`${song.singer} ${song.title}`, '', length, fetch))[0]?.text || '';
   }
-  const clip = pickClip(text, song.title);
-  return { play: id ? { id } : { file }, start: clip?.start ?? null, hint: clip?.hint || '' };
+  const clip = pickClip(text, song.title, { both });
+  if (both && !clip) return null; // the lyrics are the question
+  return { play: id ? { id } : { file }, start: clip?.start ?? null, hint: clip?.hint || '', ...(both && { after: clip.after }) };
 }
 
 module.exports = { gameSongs, prepareSong, songName };

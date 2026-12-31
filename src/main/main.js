@@ -13,9 +13,9 @@ const { startRemote } = require('./remote.js');
 const { LANGUAGES, pickLanguage, translate, textLanguage } = require('../i18n.js');
 const { findLyrics, parseLrc, setPart, writeLrc, anchorLine, languagesOf, versionsFor, inScript, timeText } = require('./lyrics.js');
 const { findSongs, isSong, songLyrics, songsFolder, pageUrl, songPage } = require('./library.js');
-const { Game, songQuestions, noteQuestions } = require('./game.js');
+const { Game, songQuestions, noteQuestions, plain } = require('./game.js');
 const { gameSongs, prepareSong } = require('./gamesongs.js');
-const { choices } = require('./catalog.js');
+const { catalog, choices } = require('./catalog.js');
 const { serveAd, serveFile, prepareFolder, readFolder, writeMarquee } = require('./folder.js');
 const { EFFECTS } = require('../effects.js');
 const { Aligner } = require('./align.js');
@@ -432,8 +432,9 @@ function prepareNext() {
 // --- The guessing games: a mode apart from singing. The queue waits meanwhile. ---
 
 const gameTools = () => ({ dir: folderPath(), search: searchSongs, fetch: (...a) => session.defaultSession.fetch(...a) });
+let recentSongs = []; // titles that were asked, so that the next games bring others
 const gameHost = {
-  prepare: (question) => (question.notes ? Promise.resolve({}) : prepareSong(question.song, gameTools())),
+  prepare: (question) => (question.notes ? Promise.resolve({}) : prepareSong(question.song, gameTools(), question.both)),
   play(question) {
     if (question.notes) {
       setTimeout(() => {
@@ -443,6 +444,7 @@ const gameHost = {
       }, 1500);
       return;
     }
+    recentSongs = [...recentSongs, plain(question.song.title)].slice(-100);
     gameSong = { uid: `game-${game.turn}-${game.round}`, ...question.play, start: question.start };
     playback = {};
     showOnStage(gameSong);
@@ -476,10 +478,11 @@ function leaveGame() {
   playback = {};
 }
 
+const MAX_ROUNDS = 50;
 let gameChoice = null;
 async function startGame(pick) {
   if (!game || gameBusy) return;
-  const rounds = [5, 10, 15].includes(pick?.rounds) ? pick.rounds : 5, mine = game;
+  const rounds = Number.isInteger(pick?.rounds) ? Math.min(MAX_ROUNDS, Math.max(1, pick.rounds)) : 5, mine = game;
   gameChoice = pick;
   if (pick?.kind === 'note') return mine.start('note', noteQuestions(pick.tune === true, rounds), rounds);
   gameBusy = true;
@@ -488,8 +491,10 @@ async function startGame(pick) {
   const songs = await gameSongs(pick || {}, gameTools()).catch(() => []);
   gameBusy = false;
   if (game !== mine) return undefined;
-  const questions = songQuestions(songs);
-  if (questions.length) return mine.start('song', questions, rounds);
+  const extra = pick?.singer || pick?.language === 'own' ? [] : catalog(pick?.language);
+  const both = pick?.kind === 'lyrics';
+  const questions = songQuestions(songs, { rounds, extra, recent: recentSongs }).map((q) => ({ ...q, both }));
+  if (questions.length) return mine.start(both ? 'lyrics' : 'song', questions, rounds);
   mine.stop();
   mine.error = 'gameFew';
   return publish();

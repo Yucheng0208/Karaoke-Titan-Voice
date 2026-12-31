@@ -14,16 +14,27 @@ function shuffle(list, random = Math.random) {
   return out;
 }
 
-// One question per song, each with four other songs, by different singers if possible.
-function songQuestions(pool, random) {
+// One question per song, each with four other songs. The wrong ones are mostly songs that
+// are not asked (from `extra` too), seldom the same twice, so that nobody can strike them
+// off as the game goes on. Songs that were played lately (`recent`, titles) come last.
+function songQuestions(pool, { rounds = 5, extra = [], recent = [], random = Math.random } = {}) {
   const seen = new Set();
-  const songs = pool.filter((s) => { const key = plain(s.title); if (!key || seen.has(key)) return false; seen.add(key); return true; });
+  const fresh = (s) => { const key = plain(s.title); if (!key || seen.has(key)) return false; seen.add(key); return true; };
+  const songs = pool.filter(fresh);
   if (songs.length < 5) return [];
-  return shuffle(songs, random).map((song) => {
-    const singers = new Set([plain(song.singer || '')]);
-    const others = shuffle(songs.filter((s) => s !== song), random);
-    const fresh = others.filter((s) => { const key = plain(s.singer || ''); if (singers.has(key)) return false; singers.add(key); return true; });
-    const wrong = [...new Set([...fresh, ...others])].slice(0, 4);
+  const last = (s) => recent.lastIndexOf(plain(s.title)); // -1: not lately
+  const order = shuffle(songs, random).sort((a, b) => last(a) - last(b));
+  const cost = new Map([...order.map((s, i) => [s, i < rounds ? 4 : 0]), ...extra.filter(fresh).map((s) => [s, 1])]);
+  return order.map((song) => {
+    const singers = new Set([plain(song.singer || '')]), wrong = [];
+    while (wrong.length < 4) {
+      const price = (s) => cost.get(s) + (singers.has(plain(s.singer || '')) ? 8 : 0);
+      const others = shuffle([...cost.keys()].filter((s) => s !== song && !wrong.includes(s)), random);
+      const pick = others.reduce((a, b) => (price(b) < price(a) ? b : a));
+      wrong.push(pick);
+      singers.add(plain(pick.singer || ''));
+      cost.set(pick, cost.get(pick) + 1);
+    }
     const options = shuffle([song, ...wrong], random);
     return { song, answer: options.indexOf(song), options: options.map(({ title, singer }) => ({ title, detail: singer || '' })) };
   });
@@ -53,15 +64,16 @@ function noteQuestions(tune, count, random = Math.random) {
   });
 }
 
-// Where to start playing, and the line before it as a hint that does not give the title away.
-function pickClip(text, title, random = Math.random) {
+// Where to start playing, with the lines before and after as hints that do not give the title away.
+function pickClip(text, title, { both = false, random = Math.random } = {}) {
   const lines = parseLrc(text).filter((l) => l.text), name = plain(title);
-  const good = lines.map((line, i) => ({ start: line.time, hint: lines[i - 1]?.text, gap: line.time - lines[i - 1]?.time }))
+  const tells = (line) => Boolean(line && plain(line.text)) && !plain(line.text).includes(name);
+  const good = lines.map((line, i) => ({ line, before: lines[i - 1], after: lines[i + 1] }))
     .slice(Math.max(1, Math.floor(lines.length * 0.15)), Math.ceil(lines.length * 0.7))
-    .filter((c) => c.gap < 15 && plain(c.hint) && !plain(c.hint).includes(name));
+    .filter(({ line, before, after }) => line.time - before.time < 15 && tells(before) && (!both || (tells(after) && after.time - line.time < 15)));
   if (!good.length) return null;
-  const { start, hint } = good[Math.floor(random() * good.length)];
-  return { start, hint };
+  const { line, before, after } = good[Math.floor(random() * good.length)];
+  return { start: line.time, hint: before.text, ...(both && { after: after.text }) };
 }
 
 // Some of the characters of a title (of a single one only that it is one), or one note of a tune.
@@ -217,7 +229,7 @@ class Game {
       left: this.phase === 'listening' ? Math.max(0, this.answerMs - (Date.now() - this.began)) : 0, total: this.answerMs,
       players: this.present().length, answered: all.filter((p) => p.choice !== null).length,
       ...(playing && {
-        options: q.options, hint: q.hint || '', helps: this.helps(),
+        options: q.options, hint: q.hint || '', after: q.after || '', helps: this.helps(),
         me: { choice: me.choice, score: me.score, gained: this.phase === 'reveal' ? me.gained : 0, used: me.used, off: me.off, letters: me.letters },
       }),
       ...(playing && (me.asked || this.phase === 'reveal') && { votes: q.options.map((_, i) => all.filter((p) => p !== me && p.choice === i).length) }),

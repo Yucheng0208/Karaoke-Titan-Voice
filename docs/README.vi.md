@@ -90,7 +90,7 @@ Chọn bất kỳ bài nào trên YouTube, hoặc mang nhạc của bạn vào, 
 4. **Thứ tự.** **Hát lại** hát lại từ đầu, **Qua bài** chuyển bài. Trong **Chờ hát**, kéo nút hình lưới để đổi thứ tự, hoặc xóa bài.
 5. **Lời.** Trong **Lời bài hát**, chỉnh bằng **Căn thời gian lời**, dán lời của bạn, hoặc chạm vào từng dòng để chia phần song ca. **Phụ đề** để bật tắt; nếu lời sai, đổi **Ngôn ngữ lời** hoặc **Phiên bản lời**. Nếu một câu sai nhịp hoặc sai chữ, mở **Sửa lời bài hát** rồi vừa nghe vừa bấm: chỉ câu đó và các câu sau dời đi, và ứng dụng sẽ nhớ cho lần sau.
 6. **Âm thanh.** Trong **Âm thanh**, chọn micro và tai nghe, chỉnh âm lượng, echo và reverb. **Máy đếm nhịp** bật tắt lúc nào cũng được; trong **Âm thanh**, chỉnh BPM hoặc bấm **Gõ theo nhịp** cùng bài hát.
-7. **Trò chơi.** Bấm **Trò chơi**, chọn **Đoán bài hát** hoặc **Đoán nốt nhạc**, rồi **Bắt đầu**. Điện thoại tham gia bằng cùng mã QR; **Thoát trò chơi** để quay lại hát.
+7. **Trò chơi.** Bấm **Trò chơi**, chọn **Đoán bài hát** hoặc **Đoán nốt nhạc**, rồi **Bắt đầu**. Điện thoại tham gia bằng cùng mã QR; **Thoát trò chơi** để quay lại hát. **Đoán qua lời hát** cho xem câu trước và câu sau đoạn đang phát. Bạn có thể tự nhập số câu hỏi, từ 1 đến 50.
 8. **Không khí.** **Hiệu ứng** và **Vỗ tay** để khuấy động, **Toàn màn hình** để xem lớn.
 9. **Cài đặt.** **Cài đặt** có ngôn ngữ, chất lượng video, chữ chạy và màu sắc. **Mở thư mục** mở thư mục cho bài hát và hình ảnh của bạn. Khi có bản mới, nút **Cập nhật lên** hiện ở phía trên, bấm để tải và cài. Cũng có thể bấm **Kiểm tra cập nhật** trong **Cài đặt**. Trên macOS, cuối cùng hãy kéo KTV vào Ứng dụng.
 

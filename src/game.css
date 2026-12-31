@@ -13,6 +13,7 @@
 .g-hint { padding: clamp(10px, 2cqh, 24px) 16px; border-radius: 16px; background: var(--panel); }
 .g-hint small { display: block; color: var(--dim); font-size: clamp(13px, 1.8cqmin, 18px); }
 .g-hint p { font-size: clamp(20px, 4.4cqmin, 46px); font-weight: 700; line-height: 1.3; text-wrap: balance; }
+.g-gap { display: flex; justify-content: center; gap: 14px; margin: clamp(4px, 1cqh, 12px) 0; color: var(--accent-text); font-size: clamp(16px, 3cqmin, 30px); }
 .g-letters { font-size: clamp(22px, 4.4cqmin, 42px); font-weight: 700; letter-spacing: .12em; color: var(--accent-text); }
 .g-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(7px, 1.4cqh, 14px); }
 .g-options button { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: clamp(52px, 9cqh, 92px); padding: 8px 14px; border-radius: 14px; white-space: normal; text-align: left; background: var(--raised); color: var(--text); font-size: clamp(16px, 2.6cqmin, 26px); font-weight: 400; }
@@ -50,3 +51,4 @@
   .g-top { font-size: 13px; } .g-seconds { font-size: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { .g-wait i { animation: none; } }
+.g-group #gameRounds { flex: none; width: 110px; min-height: 46px; margin: 0; text-align: center; }

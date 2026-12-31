@@ -43,7 +43,13 @@
         if (view.kind === 'note') parts.push(make('h2', '', t(view.options.length === 7 ? 'whichNote' : 'whichTune')));
         else {
           const hint = make('div', 'g-hint');
-          if (view.hint) hint.append(make('small', '', t('lineBefore')), make('p', '', view.hint)); else hint.append(make('p', '', t('noHint')));
+          if (view.hint) hint.append(make('small', '', t('lineBefore')), make('p', '', view.hint));
+          if (view.after) {
+            const gap = make('div', 'g-gap');
+            gap.append(icon('fa-music'), icon('fa-question'), icon('fa-music'));
+            hint.append(gap, make('small', '', t('lineAfter')), make('p', '', view.after));
+          }
+          if (!view.hint) hint.append(make('p', '', t('noHint')));
           parts.push(hint);
         }
         this.letters = make('p', 'g-letters');

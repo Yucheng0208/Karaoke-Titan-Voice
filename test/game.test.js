@@ -22,6 +22,24 @@ test('song questions have five different titles, by different singers when possi
   assert.deepStrictEqual(songQuestions(one.slice(0, 4)), []);
 });
 
+test('wrong answers are mostly songs that are not asked, and seldom the same', () => {
+  for (let i = 0; i < 20; i++) {
+    const asked = songQuestions(catalog('zh', '90'), { rounds: 5, extra: catalog('zh') }).slice(0, 5);
+    const answers = new Set(asked.map((q) => q.song.title)), times = {};
+    for (const q of asked) for (const [n, o] of q.options.entries()) if (n !== q.answer) { assert.ok(!answers.has(o.title)); times[o.title] = (times[o.title] || 0) + 1; }
+    assert.ok(Math.max(...Object.values(times)) <= 3, JSON.stringify(times));
+    const long = songQuestions(catalog('zh', '90'), { rounds: 50, extra: catalog('zh') });
+    assert.ok(long.every((q) => new Set(q.options.map((o) => o.title)).size === 5));
+  }
+});
+
+test('songs of the last games come last', () => {
+  const { plain } = require('../src/main/game.js');
+  const recent = catalog('zh', '90').slice(0, 6).map((s) => plain(s.title));
+  const order = songQuestions(catalog('zh', '90'), { recent }).map((q) => plain(q.song.title));
+  assert.deepStrictEqual(order.slice(-6), recent, 'the one asked longest ago is first of these');
+});
+
 test('note questions offer the right answer once', () => {
   for (const q of noteQuestions(false, 50)) { assert.strictEqual(q.options.length, 7); assert.strictEqual(q.answer, q.notes[0]); }
   for (const q of noteQuestions(true, 50)) {
@@ -38,6 +56,11 @@ test('hints are the line before, and never the title', () => {
     assert.strictEqual(clip.start, Number(clip.hint.match(/\d+/)[0]) * 2 + 12);
   }
   assert.strictEqual(pickClip('', 'x'), null);
+  const plainText = Array.from({ length: 20 }, (_, i) => `[00:${String(i * 2 + 10)}.00]第${i}句`).join('\n');
+  for (let i = 0; i < 40; i++) {
+    const { start, hint, after } = pickClip(plainText, '晴天', { both: true }), n = (start - 10) / 2;
+    assert.deepStrictEqual([hint, after], [`第${n - 1}句`, `第${n + 1}句`]);
+  }
   const open = someLetters({ options: [{ title: 'As It Was' }], answer: 0 });
   assert.strictEqual(open.length, 9);
   assert.ok(open.includes('○') && /[A-Za-z]/.test(open));

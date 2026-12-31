@@ -17,8 +17,8 @@ function gameSetup(game) {
     box.append(make('h3', label), row);
     return box;
   };
-  const parts = [make('h2', t('game')), group(t('gameKind'), 'kind', [['song', t('guessSong'), 'fa-headphones'], ['note', t('guessNote'), 'fa-music']])];
-  if (gamePick.kind === 'song') {
+  const parts = [make('h2', t('game')), group(t('gameKind'), 'kind', [['song', t('guessSong'), 'fa-headphones'], ['lyrics', t('guessLyrics'), 'fa-align-center'], ['note', t('guessNote'), 'fa-music']])];
+  if (gamePick.kind !== 'note') {
     const singer = make('input', '', { type: 'text', id: 'gameSinger', value: gamePick.singer, placeholder: t('gameSinger'), maxLength: 60 });
     singer.setAttribute('aria-label', t('gameSinger'));
     singer.addEventListener('input', () => { gamePick.singer = singer.value; });
@@ -30,7 +30,17 @@ function gameSetup(game) {
     box.append(make('h3', t('gameOr')), singer);
     parts.push(box);
   } else parts.push(group(t('gameLevel'), 'tune', [[false, t('oneNote')], [true, t('shortTune')]]));
-  parts.push(group(t('gameLength'), 'rounds', [5, 10, 15].map((n) => [n, String(n)])));
+  const length = group(t('gameLength'), 'rounds', [5, 10, 15, 20].map((n) => [n, String(n)]));
+  const own = make('input', '', { type: 'number', id: 'gameRounds', min: 1, max: 50, placeholder: '1–50', value: [5, 10, 15, 20].includes(gamePick.rounds) ? '' : gamePick.rounds });
+  own.setAttribute('aria-label', `${t('gameLength')} 1–50`);
+  own.addEventListener('input', () => {
+    gamePick.rounds = Math.min(50, Math.max(1, Math.round(Number(own.value)) || 5));
+    for (const b of length.querySelectorAll('button')) b.setAttribute('aria-pressed', !own.value && b.textContent === '5');
+  });
+  own.addEventListener('change', () => { if (own.value) own.value = gamePick.rounds; });
+  own.addEventListener('keydown', (e) => { if (e.key === 'Enter') startGame(); });
+  length.lastElementChild.append(own);
+  parts.push(length);
   const start = make('button', t('gameStart'), { className: 'primary g-start', id: 'gameStart', disabled: game.busy });
   start.prepend(make('i', '', { className: 'fa-solid fa-play' }), ' ');
   start.addEventListener('click', startGame);
@@ -39,7 +49,7 @@ function gameSetup(game) {
   parts.push(start, make('p', game.busy ? '…' : game.error ? t(game.error) : '', { className: 'g-result bad', role: 'status' }), make('p', t('gameJoin')), people);
   return parts;
 }
-function startGame() { ktv.command('gameStart', { ...gamePick, singer: gamePick.kind === 'song' ? gamePick.singer.trim() : '' }); }
+function startGame() { ktv.command('gameStart', { ...gamePick, singer: gamePick.kind !== 'note' ? gamePick.singer.trim() : '' }); }
 
 function showGame() {
   const { game } = state;
@@ -49,11 +59,12 @@ function showGame() {
   if (game.phase === 'setup') {
     const key = JSON.stringify([game.names, game.busy, game.error, state.language]);
     if (gameView.shown === key) return;
-    const typing = document.activeElement?.id === 'gameSinger';
+    const typing = document.activeElement?.closest('#gameSinger, #gameRounds')?.id;
     gameView.bar = null;
     $('gamePage').dataset.phase = 'setup';
     $('gamePage').replaceChildren(...gameSetup(game));
-    if (typing) { $('gameSinger').focus(); $('gameSinger').setSelectionRange(99, 99); }
+    $(typing)?.focus();
+    if (typing === 'gameSinger') $(typing)?.setSelectionRange(99, 99);
     gameView.shown = key;
     return;
   }

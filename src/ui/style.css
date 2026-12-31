@@ -16,7 +16,7 @@ button.primary, .seg button.on, button[aria-pressed=true] { background: var(--go
 :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
 input[type=range] { width: 100%; min-width: 0; accent-color: var(--gold); }
 input[type=checkbox] { accent-color: var(--gold); width: 17px; height: 17px; }
-input[type=text], input[type=search], select, textarea { width: 100%; min-width: 0; padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); user-select: text; }
+input[type=text], input[type=search], input[type=number], select, textarea { width: 100%; min-width: 0; padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); user-select: text; }
 input[type=color] { width: 100%; height: 32px; padding: 2px; border: 1px solid var(--line); border-radius: 8px; background: none; }
 textarea { resize: vertical; }
 

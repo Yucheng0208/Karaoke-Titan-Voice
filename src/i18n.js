@@ -51,6 +51,8 @@
     gameLeave: ['離開遊戲', '离开游戏', 'Leave game', 'ゲーム終了', '게임 나가기', 'Salir del juego', 'Quitter le jeu', 'Spiel verlassen', 'Sair do jogo', 'Thoát trò chơi'],
     gameKind: ['玩什麼', '玩什么', 'Which game', 'ゲームの種類', '게임 종류', 'Qué juego', 'Quel jeu', 'Welches Spiel', 'Qual jogo', 'Chọn trò chơi'],
     guessSong: ['猜歌', '猜歌', 'Guess the song', '曲当て', '노래 맞히기', 'Adivina la canción', 'Devine la chanson', 'Song erraten', 'Adivinhe a música', 'Đoán bài hát'],
+    guessLyrics: ['看歌詞猜歌', '看歌词猜歌', 'Guess from the lyrics', '歌詞で曲当て', '가사 보고 맞히기', 'Adivina por la letra', 'Devine par les paroles', 'Am Text erraten', 'Adivinhe pela letra', 'Đoán qua lời hát'],
+    lineAfter: ['下一句歌詞', '下一句歌词', 'The line after', 'ひとつ後の歌詞', '바로 뒤 가사', 'La frase siguiente', 'La phrase d’après', 'Die Zeile danach', 'O verso seguinte', 'Câu hát tiếp theo'],
     guessNote: ['猜音符', '猜音符', 'Guess the note', '音当て', '음 맞히기', 'Adivina la nota', 'Devine la note', 'Ton erraten', 'Adivinhe a nota', 'Đoán nốt nhạc'],
     gameSinger: ['輸入歌手名字', '输入歌手名字', 'Type a singer', '歌手名を入力', '가수 이름 입력', 'Escribe un cantante', 'Nom d’un artiste', 'Interpret eingeben', 'Digite um cantor', 'Nhập tên ca sĩ'],
     gameOr: ['或是只猜某位歌手的歌', '或是只猜某位歌手的歌', 'Or only songs by one singer', 'または歌手をしぼる', '또는 한 가수의 노래만', 'O solo canciones de un cantante', 'Ou un seul artiste', 'Oder nur Songs eines Interpreten', 'Ou só músicas de um cantor', 'Hoặc chỉ bài của một ca sĩ'],

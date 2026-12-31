@@ -181,6 +181,22 @@ app.whenReady().then(async () => {
     await until('back to singing', () => !state().game);
     await click('#gameToggle');
     await until('game again', () => state().game);
+    // From the lyrics, with a number of questions of one's own.
+    await press('看歌詞猜歌');
+    await press('我的歌曲');
+    await ui("Object.assign(document.getElementById('gameRounds'), { value: 3 }).dispatchEvent(new Event('input', { bubbles: true }))");
+    await shot('game-lyrics-setup.png');
+    await click('#gameStart');
+    await until('lyrics question heard', async () => (await guest()).phase === 'listening', 25000);
+    const lines = await guest();
+    assert.deepStrictEqual([lines.kind, lines.rounds], ['lyrics', 3]);
+    assert.strictEqual(Number(lines.after.match(/\d+/)[0]) - Number(lines.hint.match(/\d+/)[0]), 2, 'the line in between is what plays');
+    await wait(300);
+    await shot('game-lyrics.png');
+    await click('#gameToggle');
+    await until('left', () => !state().game);
+    await click('#gameToggle');
+    await until('game once more', () => state().game);
     await press('猜音符');
     await click('#gameStart');
     await until('notes', async () => (await guest()).phase === 'listening', 5000);
