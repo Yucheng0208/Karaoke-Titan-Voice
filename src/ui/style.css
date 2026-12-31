@@ -118,14 +118,14 @@ footer { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 
 #title { font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #status { color: var(--dim); font-size: 13px; }
 .seek { display: flex; align-items: center; gap: 10px; color: var(--dim); font-variant-numeric: tabular-nums; }
-.buttons { display: flex; justify-content: space-between; gap: 6px; }
+.buttons { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .buttons > button, .buttons .seg button { display: grid; justify-items: center; align-content: center; gap: 5px; min-width: 0; padding: 7px 5px; font-size: clamp(10.5px, .92vw, 12px); line-height: 1.15; }
 .buttons > button, .buttons .seg button { flex: 1 1 auto; height: 58px; } /* as wide as the words need, all of one height */
 .buttons i { font-size: 19px; margin: 0; }
 .buttons span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
-.seg { display: flex; gap: 6px; border-radius: 8px; background: var(--raised); flex: 3 1 auto; min-width: 0; }
+.seg { display: flex; gap: 6px; height: 58px; border-radius: 8px; background: var(--raised); flex: 3 1 auto; min-width: 0; }
 .seg button { background: none; }
-.steps { display: grid; gap: 4px; flex: 0 0 172px; }
+.steps { display: grid; grid-template-rows: 27px 27px; gap: 4px; flex: 0 0 172px; }
 .step { display: grid; grid-template-columns: 1fr 30px 44px 30px; align-items: center; gap: 4px; }
 .step button { padding: 0; height: 27px; }
 .step output { text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; }
