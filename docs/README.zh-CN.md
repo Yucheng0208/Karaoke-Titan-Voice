@@ -2,7 +2,7 @@
 
 <h1 align="center">麦霸天下（KTV）</h1>
 
-<p align="center"><b>把 YouTube 和你的歌，变成你家的 KTV</b></p>
+<p align="center"><b>沙发一坐，你家就是包厢</b></p>
 
 <p align="center">
   <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/download.svg" height="34" alt="Download"></a>
@@ -29,7 +29,7 @@
 
 ---
 
-把 YouTube 视频和你自己的歌变成一间 KTV，支持 macOS、Windows、Linux。这是自制项目，供教学使用，也是结合网页影音、实时音频处理与 AI 人声分离的开源示例。YouTube 的歌直接在程序里播放，不会下载。
+YouTube 上想唱什么就点什么，自己的歌也能丢进来，AI 当场请原唱下台，话筒交给你。支持 macOS、Windows、Linux。这是自制项目，供教学使用，也是结合网页影音、实时音频处理与 AI 人声分离的开源范例。YouTube 的歌直接在程序里播放，不会下载。
 
 <table>
 <tr>
@@ -48,24 +48,24 @@
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>点歌</b><br>在程序里搜索。你自己的文件排最上面，接着是官方 MV，再来是其他；也可以粘贴链接。</td>
-<td width="50%" valign="top"><img src="images/icons/mobile-screen.svg" width="24" height="24" alt=""> <b>手机点歌</b><br>扫描二维码，输入画面上的四位 PIN，就能搜索、排队、调整顺序和切歌。没有共用 Wi-Fi 时，让电脑和手机连同一部手机的热点。输错十次会锁定 15 分钟，电脑端可以解锁。手机还能发弹幕、放音效、当麦克风。</td>
+<td width="50%" valign="top"><img src="images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>想唱就点</b><br>在程序里直接搜，你自己的文件站 C 位，官方 MV 紧随其后。有链接？粘贴就唱。</td>
+<td width="50%" valign="top"><img src="images/icons/mobile-screen.svg" width="24" height="24" alt=""> <b>人手一个遥控器</b><br>扫二维码、输入四位 PIN，躺着就能点歌、排歌、切歌。没有共用 Wi-Fi，连同一部手机的热点也行。还能发弹幕、放音效、把手机当麦克风。PIN 错十次就冷静 15 分钟，除非电脑端放人。</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>AI 实时去人声</b><br>原唱、导唱、伴唱，或介于中间的任何比例。</td>
-<td width="50%" valign="top"><img src="images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>歌词</b><br>来自 LRCLIB，自动对齐歌声，从左到右填色；可以选语言（繁体、简体、原文或罗马拼音）和来源，自己粘贴（纯文字会自动配上时间）或微调时间，按 <b>字幕</b> 就能开关。</td>
+<td width="50%" valign="top"><img src="images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>原唱请下台</b><br>AI 实时抽掉人声。原唱带路、小声导唱、纯伴奏，比例随你拉。</td>
+<td width="50%" valign="top"><img src="images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>歌词跟得上你</b><br>歌词来自 LRCLIB，自动对准歌声，边唱边填色。繁体、简体、原文、罗马拼音随你换，也能换版本；粘贴纯文字，时间自动配好。不想看就按 <b>字幕</b> 关掉。</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/user-group.svg" width="24" height="24" alt=""> <b>对唱</b><br>男、女、合唱用不同颜色。</td>
-<td width="50%" valign="top"><img src="images/icons/music.svg" width="24" height="24" alt=""> <b>音准</b><br>你的音高和原唱对照，有当前位置的线和约三秒预览。</td>
+<td width="50%" valign="top"><img src="images/icons/user-group.svg" width="24" height="24" alt=""> <b>对唱神器</b><br>男生一色、女生一色、合唱再一色，谁该开口一眼就懂。</td>
+<td width="50%" valign="top"><img src="images/icons/music.svg" width="24" height="24" alt=""> <b>音准全摊开</b><br>你的音高和原唱旋律摆在一起，还提前约三秒预告，准不准骗不了人。</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/sliders.svg" width="24" height="24" alt=""> <b>声音</b><br>升降 key、速度、均衡器、echo、reverb，可分别选择麦克风和耳机。</td>
-<td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>游戏</b><br>猜歌（按语言、年代或歌手，五选一，有三选一、随机填字、求救）和猜音符，手机和电脑一起玩。</td>
+<td width="50%" valign="top"><img src="images/icons/sliders.svg" width="24" height="24" alt=""> <b>音场自己调</b><br>音调、速度、均衡器、回声、混响全开放，麦克风和耳机各选各的。</td>
+<td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>唱累了来猜歌</b><br>选语言、年代或歌手，五选一抢答；卡住就用三选一、随机填字或求救。还有猜音符，手机电脑一起拼。</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>气氛</b><br>特效、音效、全屏、暖场、掌声、跑马灯、自定义配色。</td>
-<td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>画面</b><br>可选画质，并修复低画质视频。</td>
+<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>气氛组上线</b><br>烟花、敲钹、铃鼓、飘过的掌声、暖场视频、跑马灯、全屏，配色也能换成你的风格。</td>
+<td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>老 MV 也能打</b><br>画质自己选，太糊的视频尽量救回来。</td>
 </tr>
 </table>
 

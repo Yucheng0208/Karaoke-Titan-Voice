@@ -2,7 +2,7 @@
 
 <h1 align="center">Singsationell (KTV)</h1>
 
-<p align="center"><b>Aus YouTube und deinen Songs wird ein Karaokeraum</b></p>
+<p align="center"><b>Dein Sofa ist ab jetzt die beste Karaokebar</b></p>
 
 <p align="center">
   <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/download.svg" height="34" alt="Download"></a>
@@ -29,7 +29,7 @@
 
 ---
 
-Macht aus YouTube-Videos und eigenen Songs einen Karaoke-Raum, unter macOS, Windows und Linux. Ein selbst gebautes Projekt für den Unterricht und ein Open-Source-Beispiel, das Webvideo, Echtzeit-Audio und KI-Stimmtrennung verbindet. YouTube-Songs laufen in der App; nichts wird heruntergeladen.
+Such dir einen Song auf YouTube aus oder bring deine eigenen mit, und die KI schickt den Sänger in die Pause. Das Mikro gehört dir. Für macOS, Windows und Linux. Ein selbst gebautes Projekt für den Unterricht und ein Open-Source-Beispiel, das Webvideo, Echtzeit-Audio und KI-Stimmtrennung verbindet. YouTube-Songs laufen in der App; nichts wird heruntergeladen.
 
 <table>
 <tr>
@@ -48,24 +48,24 @@ Macht aus YouTube-Videos und eigenen Songs einen Karaoke-Raum, unter macOS, Wind
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>Songs</b><br>Suche in der App. Zuerst eigene Dateien, dann offizielle Videos, dann der Rest. Auch Links lassen sich einfügen.</td>
-<td width="50%" valign="top"><img src="images/icons/mobile-screen.svg" width="24" height="24" alt=""> <b>Wünsche vom Handy</b><br>QR-Code scannen und die vierstellige PIN eingeben, um zu suchen, einzureihen, zu sortieren und zu überspringen. Ohne gemeinsames WLAN Computer und Handys mit dem Hotspot eines Handys verbinden. Zehn falsche PINs sperren ein Handy für 15 Minuten; am Computer lässt es sich entsperren. Handys senden auch Grüße, starten Effekte, dienen als Mikrofon.</td>
+<td width="50%" valign="top"><img src="images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>Dein Song, sofort</b><br>Direkt in der App suchen: eigene Dateien in der ersten Reihe, offizielle Videos gleich dahinter. Link dabei? Einfügen und lossingen.</td>
+<td width="50%" valign="top"><img src="images/icons/mobile-screen.svg" width="24" height="24" alt=""> <b>Jedes Handy eine Fernbedienung</b><br>QR-Code scannen, vierstellige PIN eintippen und vom Sofa aus wünschen, sortieren, überspringen. Kein gemeinsames WLAN? Der Hotspot eines Handys reicht. Grüße und Effekte gehen auch, und als Mikrofon taugt es ebenfalls. Zehn falsche PINs heißen 15 Minuten Pause, außer der Computer lässt Gnade walten.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>KI entfernt die Stimme</b><br>In Echtzeit: Original, Führung, Karaoke oder jede Stufe dazwischen.</td>
-<td width="50%" valign="top"><img src="images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>Liedtexte</b><br>Von LRCLIB, automatisch an den Gesang angepasst und von links nach rechts gefüllt; Sprache und Version sind wählbar, eigene Texte (auch ohne Zeiten) und Verschieben möglich, <b>Untertitel</b> schaltet sie ein und aus.</td>
+<td width="50%" valign="top"><img src="images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>Jetzt singst du</b><br>Die KI nimmt die Stimme in Echtzeit heraus: Original, Führung, Karaoke oder alles dazwischen.</td>
+<td width="50%" valign="top"><img src="images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>Text, der mitkommt</b><br>Songtexte von LRCLIB passen sich dem Gesang an und füllen sich beim Singen mit Farbe. Sprache, Schrift oder Version wechseln, oder einfach Text einfügen: Die Zeiten kommen von allein. Auswendig gelernt? Mit <b>Untertitel</b> ausschalten.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/user-group.svg" width="24" height="24" alt=""> <b>Duette</b><br>Eigene Farben für Mann, Frau und beide.</td>
-<td width="50%" valign="top"><img src="images/icons/music.svg" width="24" height="24" alt=""> <b>Tonhöhe</b><br>Dein Ton neben der Originalmelodie, mit etwa drei Sekunden Vorschau.</td>
+<td width="50%" valign="top"><img src="images/icons/user-group.svg" width="24" height="24" alt=""> <b>Duette ohne Chaos</b><br>Eine Farbe für ihn, eine für sie, eine für beide: Jeder weiß, wann er dran ist.</td>
+<td width="50%" valign="top"><img src="images/icons/music.svg" width="24" height="24" alt=""> <b>Schief? Sieht man</b><br>Dein Ton neben der Originalmelodie, mit rund drei Sekunden Vorschau.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/sliders.svg" width="24" height="24" alt=""> <b>Klang</b><br>Tonart, Tempo, Equalizer, Echo und Hall; Mikrofon und Kopfhörer wählbar.</td>
-<td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>Spiele</b><br>Song erraten (nach Sprache, Jahrzehnt oder Interpret, fünf Antworten und drei Hilfen) und Ton erraten, mit Handys und Computer zugleich.</td>
+<td width="50%" valign="top"><img src="images/icons/sliders.svg" width="24" height="24" alt=""> <b>Dein Sound</b><br>Tonart, Tempo, Equalizer, Echo und Hall. Mikrofon und Kopfhörer getrennt wählbar.</td>
+<td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>Heiser? Dann spielen</b><br>Song erraten nach Sprache, Jahrzehnt oder Interpret: fünf Antworten, drei Hilfen. Oder den Ton erraten. Handys und Computer treten gleichzeitig an.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Stimmung</b><br>Effekte, Klänge, Vollbild, Pausenbilder, Applaus, Laufschrift und Farben.</td>
-<td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>Bild</b><br>Wählbare Qualität und Verbesserung schwacher Videos.</td>
+<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Partymodus an</b><br>Feuerwerk, Becken, Tamburin, vorbeiziehender Applaus, Pausenvideos, Laufschrift, Vollbild und deine Farben.</td>
+<td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>Alte Clips, frischer Look</b><br>Qualität wählen, und unscharfe Videos werden so gut es geht aufgefrischt.</td>
 </tr>
 </table>
 

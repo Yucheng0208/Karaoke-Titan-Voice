@@ -2,7 +2,7 @@
 
 <h1 align="center">노래방구석 (KTV)</h1>
 
-<p align="center"><b>YouTube와 내 노래를 그대로 노래방으로</b></p>
+<p align="center"><b>소파에 앉는 순간, 우리 집이 노래방</b></p>
 
 <p align="center">
   <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/download.svg" height="34" alt="Download"></a>
@@ -29,7 +29,7 @@
 
 ---
 
-YouTube 영상과 내 노래로 노래방을 만드는 앱입니다. macOS, Windows, Linux를 지원합니다. 교육용으로 직접 만든 프로젝트이며, 웹 영상, 실시간 오디오 처리, AI 보컬 분리를 결합한 오픈 소스 예제입니다. YouTube 노래는 앱 안에서 재생되며 다운로드하지 않습니다.
+YouTube 노래든 내 파일이든 고르면 바로 시작. 원곡 가수의 목소리는 AI가 즉석에서 빼 주니 마이크는 당신 차지입니다. macOS, Windows, Linux 지원. 교육용으로 직접 만든 프로젝트이며, 웹 영상과 실시간 오디오, AI 보컬 분리를 결합한 오픈 소스 예제입니다. YouTube 노래는 앱 안에서 재생되며 내려받지 않습니다.
 
 <table>
 <tr>
@@ -48,24 +48,24 @@ YouTube 영상과 내 노래로 노래방을 만드는 앱입니다. macOS, Wind
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>선곡</b><br>앱 안에서 검색합니다. 내 파일, 공식 MV, 나머지 순서로 나오며 링크도 붙여넣을 수 있습니다.</td>
-<td width="50%" valign="top"><img src="images/icons/mobile-screen.svg" width="24" height="24" alt=""> <b>휴대폰 예약</b><br>QR 코드를 스캔하고 화면의 네 자리 PIN을 입력하면 검색, 예약, 순서 변경, 넘기기를 할 수 있습니다. 같은 Wi-Fi가 없으면 컴퓨터와 휴대폰을 한 휴대폰의 핫스팟에 연결하세요. 열 번 틀리면 15분 동안 잠기며 컴퓨터에서 풀 수 있습니다. 메시지, 효과음, 마이크로도 쓸 수 있습니다.</td>
+<td width="50%" valign="top"><img src="images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>부르고 싶으면 바로</b><br>앱 안에서 바로 검색. 내 파일이 맨 앞줄, 그다음이 공식 MV. 링크는 붙여넣으면 끝.</td>
+<td width="50%" valign="top"><img src="images/icons/mobile-screen.svg" width="24" height="24" alt=""> <b>모두의 휴대폰이 리모컨</b><br>QR 코드를 찍고 네 자리 PIN만 넣으면 앉은 자리에서 예약, 순서 변경, 넘기기까지. 같은 Wi-Fi가 없으면 휴대폰 한 대의 핫스팟이면 됩니다. 메시지와 효과음도 날리고 마이크로도 씁니다. PIN을 열 번 틀리면 15분 휴식, 컴퓨터에서 풀어 줄 수 있습니다.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>AI 실시간 보컬 제거</b><br>원곡, 가이드, 반주, 그 사이의 모든 비율.</td>
-<td width="50%" valign="top"><img src="images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>가사</b><br>LRCLIB에서 가져와 노래에 자동으로 맞추고 왼쪽에서 오른쪽으로 채웁니다. 언어와 버전을 고르고, 직접 붙여넣거나(시간 정보가 없어도 됨) 시간을 조정하고, <b>자막</b>으로 켜고 끌 수 있습니다.</td>
+<td width="50%" valign="top"><img src="images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>원곡 가수, 잠시 퇴장</b><br>AI가 실시간으로 목소리를 뺍니다. 원곡, 가이드, 반주, 그 사이 어디든 마음대로.</td>
+<td width="50%" valign="top"><img src="images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>가사가 알아서 따라온다</b><br>LRCLIB 가사가 노래에 자동으로 맞고 부르는 대로 색이 찹니다. 언어, 로마자, 다른 버전으로 바꿀 수 있고, 텍스트만 붙여넣어도 시간이 저절로 맞습니다. 필요 없으면 <b>자막</b>으로 끄세요.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/user-group.svg" width="24" height="24" alt=""> <b>듀엣</b><br>남, 여, 합창을 색으로 구분합니다.</td>
-<td width="50%" valign="top"><img src="images/icons/music.svg" width="24" height="24" alt=""> <b>음정</b><br>내 음과 원곡을 비교하며 현재 위치 선과 약 3초 미리보기를 보여 줍니다.</td>
+<td width="50%" valign="top"><img src="images/icons/user-group.svg" width="24" height="24" alt=""> <b>듀엣은 색으로</b><br>남자, 여자, 함께. 색만 보면 누구 차례인지 압니다.</td>
+<td width="50%" valign="top"><img src="images/icons/music.svg" width="24" height="24" alt=""> <b>음정, 숨길 수 없다</b><br>내 음과 원곡 멜로디를 나란히, 약 3초 앞까지 미리 보여 줍니다.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/sliders.svg" width="24" height="24" alt=""> <b>소리</b><br>키, 속도, 이퀄라이저, 에코, 리버브. 마이크와 헤드폰을 따로 고를 수 있습니다.</td>
-<td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>게임</b><br>노래 맞히기(언어, 연대, 가수별 5지선다와 도움 세 가지)와 음 맞히기를 휴대폰과 컴퓨터로 함께 합니다.</td>
+<td width="50%" valign="top"><img src="images/icons/sliders.svg" width="24" height="24" alt=""> <b>사운드는 내 취향대로</b><br>키, 속도, 이퀄라이저, 에코, 리버브. 마이크와 헤드폰도 따로 고릅니다.</td>
+<td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>목이 쉬면 게임 타임</b><br>언어, 시대, 가수를 골라 다섯 개 중 하나 맞히기. 막히면 도움 세 가지. 음 맞히기도 있고 휴대폰과 컴퓨터가 함께 겨룹니다.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>분위기</b><br>효과, 효과음, 전체 화면, 대기 영상, 박수, 흐르는 메시지, 색상.</td>
-<td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>화면</b><br>화질 선택과 저화질 영상 보정.</td>
+<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>분위기 담당</b><br>불꽃놀이, 심벌즈, 탬버린, 흘러가는 박수, 대기 영상, 흐르는 메시지, 전체 화면, 그리고 내 맘대로 색상.</td>
+<td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>옛날 MV도 다시 선명하게</b><br>화질을 고르고, 흐린 영상은 최대한 살려 냅니다.</td>
 </tr>
 </table>
 

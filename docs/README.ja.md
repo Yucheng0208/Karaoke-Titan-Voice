@@ -2,7 +2,7 @@
 
 <h1 align="center">歌らオケ（KTV）</h1>
 
-<p align="center"><b>YouTube も手持ちの曲も、そのままカラオケルームに</b></p>
+<p align="center"><b>ソファに座れば、そこがもうカラオケルーム</b></p>
 
 <p align="center">
   <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/download.svg" height="34" alt="Download"></a>
@@ -29,7 +29,7 @@
 
 ---
 
-YouTube の動画と手持ちの曲でカラオケルームを作るアプリです。macOS、Windows、Linux に対応。教育用の自作プロジェクトで、ウェブ動画、リアルタイム音声処理、AI ボーカル分離を組み合わせたオープンソースの例でもあります。YouTube の曲はアプリ内で再生し、ダウンロードはしません。
+YouTube の曲も手持ちの曲も、選んだらすぐ歌える。ボーカルは AI がその場で消すから、マイクはあなたのもの。macOS、Windows、Linux 対応。教育用の自作プロジェクトで、Web 動画、リアルタイム音声処理、AI ボーカル分離を組み合わせたオープンソースの実例です。YouTube の曲はアプリ内で再生し、ダウンロードはしません。
 
 <table>
 <tr>
@@ -48,24 +48,24 @@ YouTube の動画と手持ちの曲でカラオケルームを作るアプリで
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>選曲</b><br>アプリ内で検索。自分のファイル、公式 MV、その他の順に表示します。リンクの貼り付けもできます。</td>
-<td width="50%" valign="top"><img src="images/icons/mobile-screen.svg" width="24" height="24" alt=""> <b>スマホで予約</b><br>QR コードを読み取り、画面の 4 桁の PIN を入力すると、検索、予約、並べ替え、スキップができます。共通の Wi-Fi がないときは、パソコンとスマホを同じスマホのテザリングにつなぎます。10 回間違えると 15 分ロックされ、パソコン側で解除できます。メッセージ送信、効果音、マイクとしても使えます。</td>
+<td width="50%" valign="top"><img src="images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>歌いたい曲を、今すぐ</b><br>アプリ内でそのまま検索。自分のファイルが最前列、次に公式 MV。リンクは貼るだけ。</td>
+<td width="50%" valign="top"><img src="images/icons/mobile-screen.svg" width="24" height="24" alt=""> <b>全員のスマホがリモコン</b><br>QR コードを読んで 4 桁の PIN を入れたら、予約も並べ替えもスキップも座ったまま。共通の Wi-Fi がなければ、1 台のテザリングで OK。メッセージや効果音を飛ばし、マイクにもなります。PIN を 10 回間違えると 15 分お休み（パソコン側で解除可）。</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>AI ボーカル除去</b><br>原曲、ガイド、カラオケ、その中間も自由に選べます。</td>
-<td width="50%" valign="top"><img src="images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>歌詞</b><br>LRCLIB から取得し、歌声に自動で合わせ、左から右へ色が変わります。言語とバージョンを選べ、貼り付け（時間なしでも可）や時間調整もでき、<b>字幕</b> で表示を切り替えます。</td>
+<td width="50%" valign="top"><img src="images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>本家ボーカル、退場</b><br>AI がリアルタイムで歌声を抜き取ります。原曲、ガイド、カラオケ、その中間も自由自在。</td>
+<td width="50%" valign="top"><img src="images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>歌詞がついてくる</b><br>LRCLIB の歌詞が歌声に自動でぴったり、歌うそばから色づきます。言語やローマ字、別バージョンに切り替え可。テキストを貼るだけでもタイミングは自動。いらないときは <b>字幕</b> でオフ。</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/user-group.svg" width="24" height="24" alt=""> <b>デュエット</b><br>男性、女性、合唱を色分けします。</td>
-<td width="50%" valign="top"><img src="images/icons/music.svg" width="24" height="24" alt=""> <b>音程</b><br>自分の音程と原曲を比べ、現在位置の線と約 3 秒の先読みを表示します。</td>
+<td width="50%" valign="top"><img src="images/icons/user-group.svg" width="24" height="24" alt=""> <b>デュエットは色で決まる</b><br>男性、女性、いっしょに。色を見れば自分の番がすぐわかる。</td>
+<td width="50%" valign="top"><img src="images/icons/music.svg" width="24" height="24" alt=""> <b>音程、丸見え</b><br>自分の音と原曲のメロディーを並べて表示。約 3 秒先まで見えるから構えられます。</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/sliders.svg" width="24" height="24" alt=""> <b>サウンド</b><br>キー、速度、イコライザー、エコー、リバーブ。マイクとヘッドホンを別々に選べます。</td>
-<td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>ゲーム</b><br>曲当て（言語、年代、歌手から 5 択。三択にする、文字を見る、みんなに聞く）と音当て。スマホとパソコンで一緒に遊べます。</td>
+<td width="50%" valign="top"><img src="images/icons/sliders.svg" width="24" height="24" alt=""> <b>音は好みで追い込む</b><br>キー、テンポ、イコライザー、エコー、リバーブ。マイクとヘッドホンは別々に選べます。</td>
+<td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>歌い疲れたらゲーム</b><br>言語、年代、歌手を選んで 5 択の曲当て。困ったら 3 つのヘルプ。音当てもあり、スマホとパソコンで同時に勝負。</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>演出</b><br>エフェクト、効果音、全画面、待機映像、拍手、流れるメッセージ、配色。</td>
-<td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>映像</b><br>画質の選択と低画質動画の補正。</td>
+<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>盛り上げ担当</b><br>花火、シンバル、タンバリン、流れる拍手、待ち時間の映像、流れる文字、全画面。色も好きに変えられます。</td>
+<td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>昔の MV もきれいに</b><br>画質を選べて、粗い映像はできるだけ補正します。</td>
 </tr>
 </table>
 

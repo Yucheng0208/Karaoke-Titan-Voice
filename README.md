@@ -2,7 +2,7 @@
 
 <h1 align="center">Singcerely (KTV)</h1>
 
-<p align="center"><b>Turn YouTube videos and your own songs into a karaoke room</b></p>
+<p align="center"><b>Your sofa just became the best karaoke room in town</b></p>
 
 <p align="center">
   <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="docs/images/badges/download.svg" height="34" alt="Download"></a>
@@ -29,9 +29,7 @@
 
 ---
 
-An app for macOS, Windows and Linux that turns YouTube videos and your own songs into a karaoke room. It is a self-made project for
-teaching and as an open-source example of combining web video, real-time audio and AI
-vocal separation. YouTube songs stream inside the app; nothing is downloaded.
+Pick any song on YouTube, or drop in your own, and let AI take the singer out. The mic is yours. Runs on macOS, Windows and Linux. A self-made project for teaching, and an open-source example of web video, real-time audio and AI vocal separation working together. YouTube songs stream inside the app; nothing is downloaded.
 
 <table>
 <tr>
@@ -50,32 +48,32 @@ vocal separation. YouTube songs stream inside the app; nothing is downloaded.
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>Songs</b><br>Search inside the app with official music videos first, or paste a link. Links to other sites open as a page, with the same effects where the site allows it.</td>
-<td width="50%" valign="top"><img src="docs/images/icons/folder-open.svg" width="24" height="24" alt=""> <b>Your own songs</b><br>Put MP3, MP4, M4A, WAV, FLAC and other files in the <code>Songs</code> folder of the KTV folder. They come first in searches, and a <code>.lrc</code> file of the same name holds the lyrics.</td>
+<td width="50%" valign="top"><img src="docs/images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>Any song, right now</b><br>Search inside the app and the official video comes first. Got a link? Paste it. Other sites open as a page, with the same effects where the site allows it.</td>
+<td width="50%" valign="top"><img src="docs/images/icons/folder-open.svg" width="24" height="24" alt=""> <b>Your files, front row</b><br>Drop MP3, MP4, M4A, WAV, FLAC and more into the <code>Songs</code> folder and they top every search. A <code>.lrc</code> file of the same name brings the lyrics.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/images/icons/mobile-screen.svg" width="24" height="24" alt=""> <b>Phone requests</b><br>Scan the QR code, or type the address, then the four-digit PIN on the screen, to search, queue, reorder and skip. Without a shared Wi-Fi, connect the computer and the phones to one phone's hotspot. Ten wrong PINs lock a phone for 15 minutes unless the host unlocks it. Guests can also send greetings that float over the picture and set off effects.</td>
-<td width="50%" valign="top"><img src="docs/images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>AI vocal removal</b><br>In real time, with original, guide and karaoke modes or any amount in between</td>
+<td width="50%" valign="top"><img src="docs/images/icons/mobile-screen.svg" width="24" height="24" alt=""> <b>Every phone is a remote</b><br>Scan the QR code, type the four-digit PIN, and queue, reorder or skip from the sofa. No shared Wi-Fi? One phone's hotspot does it. Fire off effects and greetings too. Ten wrong PINs and a phone sits out for 15 minutes, unless the host unlocks it.</td>
+<td width="50%" valign="top"><img src="docs/images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>Singer, step aside</b><br>AI pulls the vocal out in real time. Go original, guided or full karaoke, or stop anywhere in between.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>Lyrics</b><br>From <a href="https://lrclib.net">LRCLIB</a>, lined up automatically with the singing; choose the language (Traditional or Simplified Chinese, original or romanized) and the version, paste your own (plain text is timed automatically), or turn them off with <b>Captions</b></td>
-<td width="50%" valign="top"><img src="docs/images/icons/music.svg" width="24" height="24" alt=""> <b>Intonation</b><br>Your note against the original melody, with a "now" line and about three seconds of preview</td>
+<td width="50%" valign="top"><img src="docs/images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>Lyrics that keep up</b><br>Words from <a href="https://lrclib.net">LRCLIB</a> line themselves up with the singing. Switch between Traditional and Simplified Chinese, original and romanized, pick another version, or paste your own: plain text gets its timing by itself. Hit <b>Captions</b> to go without.</td>
+<td width="50%" valign="top"><img src="docs/images/icons/music.svg" width="24" height="24" alt=""> <b>Nail every note</b><br>Your pitch against the original melody, with a "now" line and about three seconds of warning.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/images/icons/hourglass-start.svg" width="24" height="24" alt=""> <b>Countdown dots</b><br>Before the singing starts</td>
-<td width="50%" valign="top"><img src="docs/images/icons/sliders.svg" width="24" height="24" alt=""> <b>Sound</b><br>Key, speed, equalizer, microphone tone, echo and reverb, and a choice of microphone and headphones</td>
+<td width="50%" valign="top"><img src="docs/images/icons/hourglass-start.svg" width="24" height="24" alt=""> <b>Three, two, one</b><br>Countdown dots tell you exactly when to come in.</td>
+<td width="50%" valign="top"><img src="docs/images/icons/sliders.svg" width="24" height="24" alt=""> <b>Your room, your sound</b><br>Key, speed, EQ, mic tone, echo and reverb. Choose your own mic and headphones.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/images/icons/user-group.svg" width="24" height="24" alt=""> <b>Duets</b><br>Male, female and joint lines in their own colours, filled from left to right as they are sung. Marks such as <code>男：</code> or <code>(Female)</code> in the lyrics are read, and you can set them by tapping lines</td>
-<td width="50%" valign="top"><img src="docs/images/icons/microphone.svg" width="24" height="24" alt=""> <b>Phones as microphones</b><br>Sing through a phone's browser on the same Wi-Fi</td>
+<td width="50%" valign="top"><img src="docs/images/icons/user-group.svg" width="24" height="24" alt=""> <b>Made for duets</b><br>His, hers and together, each in its own colour, filling up as you sing. Marks such as <code>男：</code> or <code>(Female)</code> are read, or tap a line to set it.</td>
+<td width="50%" valign="top"><img src="docs/images/icons/microphone.svg" width="24" height="24" alt=""> <b>No mic? No problem</b><br>Sing straight into your phone's browser on the same Wi-Fi.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/images/icons/gamepad.svg" width="24" height="24" alt=""> <b>Games</b><br>Apart from singing: guess the song (by language and decade, by singer, or from your own files; five choices, with three kinds of help) and guess the note. Phones and the computer play at the same time, and faster answers score more</td>
-<td width="50%" valign="top"><img src="docs/images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Show</b><br>Party effects, full screen, warm-up videos or pictures, applause, scrolling messages, custom colours.</td>
+<td width="50%" valign="top"><img src="docs/images/icons/gamepad.svg" width="24" height="24" alt=""> <b>Game on</b><br>Name that tune by language, decade, singer or from your own files: five choices, three kinds of help. Or guess the note. Phones and computer play together, and the fastest fingers score more.</td>
+<td width="50%" valign="top"><img src="docs/images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Bring the party</b><br>Fireworks, cymbals, tambourine, drifting applause, warm-up clips, scrolling messages, full screen, and colours to match your mood.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/images/icons/film.svg" width="24" height="24" alt=""> <b>Picture</b><br>Choice of quality, and repair of low-quality video (sharpening, less noise and fewer blocks)</td>
-<td width="50%" valign="top"><img src="docs/images/icons/language.svg" width="24" height="24" alt=""> <b>Ten languages</b><br>Following the system language</td>
+<td width="50%" valign="top"><img src="docs/images/icons/film.svg" width="24" height="24" alt=""> <b>Old video, fresh look</b><br>Choose the quality, and let the app sharpen and clean up low-quality clips.</td>
+<td width="50%" valign="top"><img src="docs/images/icons/language.svg" width="24" height="24" alt=""> <b>Speaks ten languages</b><br>It follows your system language, with a pun for a name in every one.</td>
 </tr>
 </table>
 

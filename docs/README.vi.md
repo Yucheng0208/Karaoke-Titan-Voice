@@ -2,7 +2,7 @@
 
 <h1 align="center">Hay Hát (KTV)</h1>
 
-<p align="center"><b>Biến YouTube và nhạc của bạn thành phòng karaoke</b></p>
+<p align="center"><b>Ngồi xuống sofa, nhà bạn thành phòng karaoke</b></p>
 
 <p align="center">
   <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/download.svg" height="34" alt="Download"></a>
@@ -29,7 +29,7 @@
 
 ---
 
-Biến video YouTube và bài hát của bạn thành phòng karaoke trên macOS, Windows và Linux. Đây là dự án tự làm phục vụ giảng dạy, đồng thời là ví dụ mã nguồn mở kết hợp video trên web, xử lý âm thanh thời gian thực và tách giọng bằng AI. Bài hát YouTube phát ngay trong ứng dụng; không tải gì về.
+Chọn bất kỳ bài nào trên YouTube, hoặc mang nhạc của bạn vào, rồi để AI mời ca sĩ gốc xuống sân khấu. Micro là của bạn. Chạy trên macOS, Windows và Linux. Đây là dự án tự làm phục vụ giảng dạy, đồng thời là ví dụ mã nguồn mở kết hợp video web, âm thanh thời gian thực và tách giọng bằng AI. Bài hát YouTube phát ngay trong ứng dụng; không tải xuống gì cả.
 
 <table>
 <tr>
@@ -48,24 +48,24 @@ Biến video YouTube và bài hát của bạn thành phòng karaoke trên macOS
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>Chọn bài</b><br>Tìm ngay trong ứng dụng. Tệp của bạn đứng đầu, rồi đến MV chính thức, sau đó là phần còn lại. Cũng có thể dán liên kết.</td>
-<td width="50%" valign="top"><img src="images/icons/mobile-screen.svg" width="24" height="24" alt=""> <b>Chọn bài bằng điện thoại</b><br>Quét mã QR và nhập mã PIN bốn số để tìm, thêm, sắp xếp và chuyển bài. Nếu không có Wi-Fi chung, hãy kết nối máy tính và điện thoại vào điểm phát của một điện thoại. Nhập sai mười lần sẽ bị khóa 15 phút; máy tính có thể mở khóa. Điện thoại còn gửi lời chúc, phát hiệu ứng và làm micro.</td>
+<td width="50%" valign="top"><img src="images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>Thích là hát ngay</b><br>Tìm ngay trong ứng dụng: tệp của bạn ngồi hàng đầu, MV chính thức theo sát phía sau. Có liên kết? Dán vào là hát.</td>
+<td width="50%" valign="top"><img src="images/icons/mobile-screen.svg" width="24" height="24" alt=""> <b>Điện thoại nào cũng là điều khiển</b><br>Quét mã QR, nhập PIN bốn số, rồi ngồi yên mà chọn, sắp xếp, chuyển bài. Không chung Wi-Fi? Dùng điểm phát của một điện thoại là đủ. Còn gửi lời chúc, phát hiệu ứng và làm micro. Nhập sai mười lần thì nghỉ 15 phút, trừ khi máy tính mở khóa.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>AI tách giọng</b><br>Theo thời gian thực: bản gốc, hát mẫu, karaoke hoặc bất kỳ mức nào ở giữa.</td>
-<td width="50%" valign="top"><img src="images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>Lời bài hát</b><br>Từ LRCLIB, tự khớp với giọng hát và tô màu từ trái sang phải; chọn ngôn ngữ và phiên bản, tự dán (không cần mốc thời gian), chỉnh thời gian hoặc bật tắt bằng <b>Phụ đề</b>.</td>
+<td width="50%" valign="top"><img src="images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>Giờ bạn là ca sĩ</b><br>AI tách giọng hát ngay lúc phát: bản gốc, hát dẫn, karaoke, hay bất cứ mức nào ở giữa.</td>
+<td width="50%" valign="top"><img src="images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>Lời chạy theo bạn</b><br>Lời từ LRCLIB tự khớp với giọng hát và lên màu theo từng câu. Đổi ngôn ngữ, kiểu chữ hay phiên bản tùy ý; chỉ dán chữ thôi thì thời gian cũng tự khớp. Thuộc lòng rồi? Tắt bằng <b>Phụ đề</b>.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/user-group.svg" width="24" height="24" alt=""> <b>Song ca</b><br>Màu riêng cho nam, nữ và cả hai.</td>
-<td width="50%" valign="top"><img src="images/icons/music.svg" width="24" height="24" alt=""> <b>Cao độ</b><br>Nốt của bạn so với giai điệu gốc, xem trước khoảng ba giây.</td>
+<td width="50%" valign="top"><img src="images/icons/user-group.svg" width="24" height="24" alt=""> <b>Song ca không lạc nhịp</b><br>Nam một màu, nữ một màu, hát chung một màu: nhìn là biết đến lượt ai.</td>
+<td width="50%" valign="top"><img src="images/icons/music.svg" width="24" height="24" alt=""> <b>Cao độ hiện rõ mồn một</b><br>Nốt của bạn cạnh giai điệu gốc, báo trước khoảng ba giây.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/sliders.svg" width="24" height="24" alt=""> <b>Âm thanh</b><br>Tông, tốc độ, bộ cân bằng, echo, reverb; chọn riêng micro và tai nghe.</td>
-<td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>Trò chơi</b><br>Đoán bài hát (theo ngôn ngữ, thời kỳ hoặc ca sĩ, năm đáp án và ba trợ giúp) và đoán nốt nhạc, chơi cùng lúc trên điện thoại và máy tính.</td>
+<td width="50%" valign="top"><img src="images/icons/sliders.svg" width="24" height="24" alt=""> <b>Âm thanh theo gu của bạn</b><br>Tông, tốc độ, equalizer, echo và reverb. Micro và tai nghe chọn riêng.</td>
+<td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>Mỏi giọng thì chơi game</b><br>Đoán bài hát theo ngôn ngữ, thập niên hay ca sĩ: năm đáp án, ba kiểu trợ giúp. Hoặc đoán nốt nhạc. Điện thoại và máy tính cùng thi đấu.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Không khí</b><br>Hiệu ứng, âm thanh, toàn màn hình, hình chờ, vỗ tay, chữ chạy và màu sắc.</td>
-<td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>Hình ảnh</b><br>Chọn chất lượng và cải thiện video kém nét.</td>
+<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Bật chế độ tiệc</b><br>Pháo hoa, chũm chọe, trống lắc, những bàn tay vỗ bay ngang màn hình, video chờ, chữ chạy, toàn màn hình và màu sắc của riêng bạn.</td>
+<td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>MV cũ, diện mạo mới</b><br>Tự chọn chất lượng, video mờ được cứu lại hết mức có thể.</td>
 </tr>
 </table>
 

@@ -2,7 +2,7 @@
 
 <h1 align="center">EnChanté (KTV)</h1>
 
-<p align="center"><b>YouTube et vos chansons, version karaoké</b></p>
+<p align="center"><b>Votre canapé vient de devenir un karaoké</b></p>
 
 <p align="center">
   <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/download.svg" height="34" alt="Download"></a>
@@ -29,7 +29,7 @@
 
 ---
 
-Transforme les vidéos YouTube et vos propres chansons en salle de karaoké, sous macOS, Windows et Linux. C’est un projet personnel destiné à l’enseignement et un exemple open source mêlant vidéo web, audio en temps réel et séparation de la voix par IA. Les chansons YouTube sont lues dans l’application ; rien n’est téléchargé.
+Choisissez n’importe quel titre sur YouTube, ou apportez les vôtres, et laissez l’IA faire sortir le chanteur de scène. Le micro est à vous. Pour macOS, Windows et Linux. C’est un projet personnel destiné à l’enseignement et un exemple open source mêlant vidéo web, audio en temps réel et séparation de la voix par IA. Les chansons YouTube sont lues dans l’application ; rien n’est téléchargé.
 
 <table>
 <tr>
@@ -48,24 +48,24 @@ Transforme les vidéos YouTube et vos propres chansons en salle de karaoké, sou
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>Chansons</b><br>Recherche dans l’application. Vos fichiers d’abord, puis les clips officiels, puis le reste. Vous pouvez aussi coller un lien.</td>
-<td width="50%" valign="top"><img src="images/icons/mobile-screen.svg" width="24" height="24" alt=""> <b>Demandes par téléphone</b><br>Scannez le QR code et saisissez le code PIN à quatre chiffres pour chercher, ajouter, réordonner et passer des chansons. Sans Wi-Fi commun, connectez l’ordinateur et les téléphones au partage de connexion d’un téléphone. Dix codes erronés bloquent le téléphone 15 minutes ; l’ordinateur peut le débloquer. Le téléphone envoie aussi des messages, lance des effets et sert de micro.</td>
+<td width="50%" valign="top"><img src="images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>Votre chanson, tout de suite</b><br>Cherchez dans l’application : vos fichiers au premier rang, les clips officiels juste derrière. Un lien ? Collez-le et chantez.</td>
+<td width="50%" valign="top"><img src="images/icons/mobile-screen.svg" width="24" height="24" alt=""> <b>Chaque téléphone est une télécommande</b><br>Scannez le QR code, tapez le PIN à quatre chiffres, puis ajoutez, réordonnez ou passez sans quitter le canapé. Pas de Wi-Fi commun ? Le partage de connexion d’un téléphone suffit. Il envoie aussi messages et effets, et sert de micro. Dix PIN ratés : 15 minutes sur la touche, sauf grâce de l’ordinateur.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>Suppression de la voix par IA</b><br>En temps réel : original, guide, karaoké ou tout réglage intermédiaire.</td>
-<td width="50%" valign="top"><img src="images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>Paroles</b><br>De LRCLIB, calées automatiquement sur la voix et colorées de gauche à droite ; langue et version au choix ; vous pouvez coller les vôtres (même sans minutage), les décaler ou les couper avec <b>Sous-titres</b>.</td>
+<td width="50%" valign="top"><img src="images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>La vedette, c’est vous</b><br>L’IA retire la voix en temps réel : original, guide, karaoké, ou tout réglage entre les deux.</td>
+<td width="50%" valign="top"><img src="images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>Des paroles qui suivent</b><br>Les paroles de LRCLIB se calent seules sur la voix et se colorent au fil du chant. Changez de langue, d’alphabet ou de version, ou collez un simple texte : le minutage se fait tout seul. Vous les connaissez par cœur ? Coupez-les avec <b>Sous-titres</b>.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/user-group.svg" width="24" height="24" alt=""> <b>Duos</b><br>Des couleurs pour homme, femme et ensemble.</td>
-<td width="50%" valign="top"><img src="images/icons/music.svg" width="24" height="24" alt=""> <b>Justesse</b><br>Votre note face à la mélodie originale, avec environ trois secondes d’avance.</td>
+<td width="50%" valign="top"><img src="images/icons/user-group.svg" width="24" height="24" alt=""> <b>Duos sans fausse entrée</b><br>Une couleur pour lui, une pour elle, une pour les deux : chacun sait quand chanter.</td>
+<td width="50%" valign="top"><img src="images/icons/music.svg" width="24" height="24" alt=""> <b>La justesse, sans pitié</b><br>Votre note face à la mélodie originale, avec environ trois secondes d’avance.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/sliders.svg" width="24" height="24" alt=""> <b>Son</b><br>Tonalité, vitesse, égaliseur, écho et réverbération ; micro et casque au choix.</td>
-<td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>Jeux</b><br>Devine la chanson (par langue, époque ou artiste, cinq choix et trois aides) et devine la note, sur téléphones et ordinateur ensemble.</td>
+<td width="50%" valign="top"><img src="images/icons/sliders.svg" width="24" height="24" alt=""> <b>Un son à votre goût</b><br>Tonalité, vitesse, égaliseur, écho et réverbération. Micro et casque se choisissent séparément.</td>
+<td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>Une pause ? On joue</b><br>Devinez la chanson par langue, époque ou artiste : cinq choix, trois aides. Ou devinez la note. Téléphones et ordinateur s’affrontent en même temps.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Ambiance</b><br>Effets, sons, plein écran, images d’attente, applaudissements, messages et couleurs.</td>
-<td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>Image</b><br>Qualité au choix et amélioration des vidéos de basse qualité.</td>
+<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Que la fête commence</b><br>Feux d’artifice, cymbales, tambourin, applaudissements qui défilent, vidéos d’attente, messages, plein écran et vos couleurs.</td>
+<td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>Vieux clips, nouvel éclat</b><br>Choisissez la qualité ; les vidéos floues sont rattrapées autant que possible.</td>
 </tr>
 </table>
 

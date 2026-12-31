@@ -2,7 +2,7 @@
 
 <h1 align="center">Cantástico (KTV)</h1>
 
-<p align="center"><b>YouTube e as suas músicas viram karaokê</b></p>
+<p align="center"><b>Seu sofá acaba de virar karaokê</b></p>
 
 <p align="center">
   <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/download.svg" height="34" alt="Download"></a>
@@ -29,7 +29,7 @@
 
 ---
 
-Transforma vídeos do YouTube e as suas próprias músicas em uma sala de karaokê, no macOS, Windows e Linux. É um projeto próprio para ensino e um exemplo de código aberto que une vídeo da web, áudio em tempo real e separação de voz com IA. As músicas do YouTube tocam dentro do aplicativo; nada é baixado.
+Escolha qualquer música do YouTube, ou traga as suas, e deixe a IA tirar o cantor do palco. O microfone é seu. Para macOS, Windows e Linux. É um projeto próprio para ensino e um exemplo de código aberto que une vídeo da web, áudio em tempo real e separação de voz com IA. As músicas do YouTube tocam dentro do aplicativo; nada é baixado.
 
 <table>
 <tr>
@@ -48,24 +48,24 @@ Transforma vídeos do YouTube e as suas próprias músicas em uma sala de karaok
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>Músicas</b><br>Busque no aplicativo. Primeiro os seus arquivos, depois os clipes oficiais e então o resto. Também dá para colar um link.</td>
-<td width="50%" valign="top"><img src="images/icons/mobile-screen.svg" width="24" height="24" alt=""> <b>Pedidos pelo celular</b><br>Escaneie o QR code e digite o PIN de quatro dígitos para buscar, adicionar, ordenar e pular músicas. Sem Wi-Fi em comum, conecte o computador e os celulares ao ponto de acesso de um celular. Dez PINs errados bloqueiam o celular por 15 minutos; o computador pode desbloquear. O celular também envia mensagens, dispara efeitos e serve de microfone.</td>
+<td width="50%" valign="top"><img src="images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>A música que quiser, na hora</b><br>Busque dentro do aplicativo: seus arquivos na primeira fila, clipes oficiais logo atrás. Tem um link? Cole e cante.</td>
+<td width="50%" valign="top"><img src="images/icons/mobile-screen.svg" width="24" height="24" alt=""> <b>Todo celular é controle remoto</b><br>Escaneie o QR code, digite o PIN de quatro dígitos e peça, organize ou pule músicas sem sair do sofá. Sem Wi-Fi em comum? O ponto de acesso de um celular resolve. Também manda recados e efeitos, e vira microfone. Errou o PIN dez vezes? 15 minutos no banco, a não ser que o computador libere.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>Remoção de voz com IA</b><br>Em tempo real: original, guia, karaokê ou qualquer ponto entre eles.</td>
-<td width="50%" valign="top"><img src="images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>Letras</b><br>Do LRCLIB, alinhadas automaticamente à voz e preenchidas da esquerda para a direita; escolha o idioma e a versão, cole as suas (mesmo sem tempos), ajuste o tempo ou desligue em <b>Legendas</b>.</td>
+<td width="50%" valign="top"><img src="images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>Agora o cantor é você</b><br>A IA tira a voz em tempo real: original, guia, karaokê ou qualquer ponto no meio.</td>
+<td width="50%" valign="top"><img src="images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>Letra que acompanha</b><br>A letra do LRCLIB se alinha sozinha à voz e ganha cor enquanto você canta. Troque de idioma, alfabeto ou versão, ou cole só o texto: o tempo se ajusta sozinho. Já sabe de cor? Desligue em <b>Legendas</b>.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/user-group.svg" width="24" height="24" alt=""> <b>Duetos</b><br>Cores para homem, mulher e ambos.</td>
-<td width="50%" valign="top"><img src="images/icons/music.svg" width="24" height="24" alt=""> <b>Afinação</b><br>A sua nota ao lado da melodia original, com cerca de três segundos de antecedência.</td>
+<td width="50%" valign="top"><img src="images/icons/user-group.svg" width="24" height="24" alt=""> <b>Dueto sem confusão</b><br>Uma cor para ele, uma para ela e outra para os dois: todo mundo sabe a sua vez.</td>
+<td width="50%" valign="top"><img src="images/icons/music.svg" width="24" height="24" alt=""> <b>Afinação sem segredo</b><br>Sua nota ao lado da melodia original, com cerca de três segundos de antecedência.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/sliders.svg" width="24" height="24" alt=""> <b>Som</b><br>Tom, velocidade, equalizador, eco e reverberação; microfone e fones à escolha.</td>
-<td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>Jogos</b><br>Adivinhe a música (por idioma, época ou cantor, cinco opções e três ajudas) e adivinhe a nota, com celulares e computador juntos.</td>
+<td width="50%" valign="top"><img src="images/icons/sliders.svg" width="24" height="24" alt=""> <b>Som do seu jeito</b><br>Tom, velocidade, equalizador, eco e reverb. Microfone e fones escolhidos separadamente.</td>
+<td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>Cansou a voz? Bora jogar</b><br>Adivinhe a música por idioma, época ou cantor: cinco opções e três ajudas. Ou adivinhe a nota. Celulares e computador disputam ao mesmo tempo.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Clima</b><br>Efeitos, sons, tela cheia, imagens de espera, aplausos, mensagens e cores.</td>
-<td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>Imagem</b><br>Qualidade à escolha e melhoria de vídeos ruins.</td>
+<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Modo festa ligado</b><br>Fogos, pratos, pandeiro, aplausos cruzando a tela, vídeos de espera, mensagens, tela cheia e as suas cores.</td>
+<td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>Clipe antigo, cara nova</b><br>Escolha a qualidade, e os vídeos borrados são recuperados na medida do possível.</td>
 </tr>
 </table>
 

@@ -2,7 +2,7 @@
 
 <h1 align="center">Encantados (KTV)</h1>
 
-<p align="center"><b>YouTube y tus canciones, convertidos en karaoke</b></p>
+<p align="center"><b>Tu sofá acaba de convertirse en karaoke</b></p>
 
 <p align="center">
   <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/download.svg" height="34" alt="Download"></a>
@@ -29,7 +29,7 @@
 
 ---
 
-Convierte los vídeos de YouTube y tus propias canciones en una sala de karaoke, en macOS, Windows y Linux. Es un proyecto propio para la enseñanza y un ejemplo de código abierto que combina vídeo web, audio en tiempo real y separación de voz con IA. Las canciones de YouTube se reproducen dentro de la aplicación; no se descarga nada.
+Elige cualquier canción de YouTube, o trae las tuyas, y deja que la IA baje al cantante del escenario. El micro es tuyo. Para macOS, Windows y Linux. Es un proyecto propio para la enseñanza y un ejemplo de código abierto que combina vídeo web, audio en tiempo real y separación de voz con IA. Las canciones de YouTube se reproducen dentro de la aplicación; no se descarga nada.
 
 <table>
 <tr>
@@ -48,24 +48,24 @@ Convierte los vídeos de YouTube y tus propias canciones en una sala de karaoke,
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>Canciones</b><br>Busca dentro de la aplicación. Primero salen tus archivos, luego los vídeos oficiales y después el resto. También puedes pegar un enlace.</td>
-<td width="50%" valign="top"><img src="images/icons/mobile-screen.svg" width="24" height="24" alt=""> <b>Peticiones desde el móvil</b><br>Escanea el código QR y escribe el PIN de cuatro cifras para buscar, añadir, ordenar y saltar canciones. Sin una Wi-Fi común, conecta el ordenador y los móviles al punto de acceso de un teléfono. Diez PIN erróneos bloquean el móvil 15 minutos; se puede desbloquear desde el ordenador. El móvil también envía saludos, lanza efectos y sirve de micrófono.</td>
+<td width="50%" valign="top"><img src="images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>La canción que quieras, ya</b><br>Busca dentro de la aplicación: tus archivos en primera fila y los vídeos oficiales justo detrás. ¿Tienes un enlace? Pégalo y a cantar.</td>
+<td width="50%" valign="top"><img src="images/icons/mobile-screen.svg" width="24" height="24" alt=""> <b>Cada móvil, un mando</b><br>Escanea el QR, escribe el PIN de cuatro cifras y añade, ordena o salta canciones sin levantarte. ¿Sin Wi-Fi común? Basta el punto de acceso de un móvil. También lanza saludos y efectos, y hace de micrófono. Con diez PIN fallidos, 15 minutos de banquillo, salvo indulto desde el ordenador.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>Voz eliminada con IA</b><br>En tiempo real: original, guía, karaoke o cualquier punto intermedio.</td>
-<td width="50%" valign="top"><img src="images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>Letras</b><br>De LRCLIB, ajustadas automáticamente a la voz y coloreadas de izquierda a derecha; elige idioma y versión, pega las tuyas (también sin tiempos), muévelas o apágalas con <b>Subtítulos</b>.</td>
+<td width="50%" valign="top"><img src="images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>El cantante eres tú</b><br>La IA quita la voz en tiempo real: original, guía, karaoke o cualquier punto intermedio.</td>
+<td width="50%" valign="top"><img src="images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>Letra que te sigue</b><br>La letra de LRCLIB se ajusta sola a la voz y se colorea mientras cantas. Cambia de idioma, alfabeto o versión, o pega solo el texto: los tiempos se ponen solos. ¿De memoria? Apágala con <b>Subtítulos</b>.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/user-group.svg" width="24" height="24" alt=""> <b>Duetos</b><br>Colores para hombre, mujer y ambos.</td>
-<td width="50%" valign="top"><img src="images/icons/music.svg" width="24" height="24" alt=""> <b>Afinación</b><br>Tu nota frente a la melodía original, con unos tres segundos de adelanto.</td>
+<td width="50%" valign="top"><img src="images/icons/user-group.svg" width="24" height="24" alt=""> <b>Duetos sin líos</b><br>Un color para él, otro para ella y otro para los dos: siempre sabes a quién le toca.</td>
+<td width="50%" valign="top"><img src="images/icons/music.svg" width="24" height="24" alt=""> <b>La afinación no miente</b><br>Tu nota junto a la melodía original, con unos tres segundos de adelanto.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/sliders.svg" width="24" height="24" alt=""> <b>Sonido</b><br>Tono, velocidad, ecualizador, eco y reverberación; micrófono y auriculares a elegir.</td>
-<td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>Juegos</b><br>Adivina la canción (por idioma, época o cantante, cinco opciones y tres ayudas) y adivina la nota, con móviles y ordenador a la vez.</td>
+<td width="50%" valign="top"><img src="images/icons/sliders.svg" width="24" height="24" alt=""> <b>Suena a tu manera</b><br>Tono, velocidad, ecualizador, eco y reverberación. El micro y los auriculares, los que tú digas.</td>
+<td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>¿Sin voz? A jugar</b><br>Adivina la canción por idioma, época o cantante: cinco opciones y tres ayudas. O adivina la nota. Móviles y ordenador compiten a la vez.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Ambiente</b><br>Efectos, sonidos, pantalla completa, imágenes de espera, aplausos, mensajes y colores.</td>
-<td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>Imagen</b><br>Calidad a elegir y mejora de vídeos de baja calidad.</td>
+<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Que empiece la fiesta</b><br>Fuegos artificiales, platillos, pandereta, aplausos que cruzan la pantalla, vídeos de espera, mensajes, pantalla completa y tus colores.</td>
+<td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>Vídeos viejos, cara nueva</b><br>Elige la calidad y recupera en lo posible los vídeos borrosos.</td>
 </tr>
 </table>
 
