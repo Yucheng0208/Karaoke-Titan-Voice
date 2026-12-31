@@ -162,6 +162,8 @@ const overlay = {
     this.message = make('div', `position:absolute;inset:0;background:#000;font:700 7cqh ${FONT};`, layer);
     this.ads = make('div', 'position:absolute;inset:0;', this.message);
     this.preparing = make('div', '', this.message);
+    this.letters = make('div', '', this.preparing);
+    this.coming = make('div', '', this.preparing);
     this.caption = make('div', `position:absolute;left:8%;right:8%;bottom:7%;text-align:center;white-space:pre-line;font:600 calc(5cqh * var(--size))/1.35 ${FONT};text-shadow:0 0 6px #000,0 2px 4px #000;`, layer);
     this.lyrics = make('div', `position:absolute;left:5%;right:5%;bottom:5%;display:grid;font:700 calc(7cqh * var(--size))/1.4 ${FONT};paint-order:stroke;-webkit-text-stroke:.17em #000;white-space:pre;`, layer);
     // Each row is the words twice: plain, and coloured on top, uncovered from the left.
@@ -174,12 +176,21 @@ const overlay = {
     this.banner = make('div', `position:absolute;left:0;right:0;top:12%;text-align:center;font:800 7cqh ${FONT};text-shadow:0 0 8px #000,0 2px 6px #000;display:none;`, layer);
     this.name = make('div', `position:absolute;left:8%;right:8%;top:22%;text-align:center;text-wrap:balance;font:800 8cqh/1.3 ${FONT};`, layer);
     this.party = new Party(make('canvas', 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;', layer));
+    // The way in for everyone, large enough to scan from the sofa.
+    this.invite = make('div', `position:absolute;left:0;right:0;top:36%;display:none;justify-items:center;gap:2cqh;font:700 4.6cqh/1.3 ${FONT};text-align:center;white-space:pre-line;`, layer);
+    this.inviteQr = make('canvas', 'height:38cqh;padding:1.6cqh;border-radius:2cqh;background:#fff;box-shadow:0 0 8cqh #0009;', this.invite);
+    this.inviteText = make('div', 'padding:0 6cqw;text-wrap:balance;', this.invite);
     // The QR code, bottom right: while a song is prepared and when nobody sings.
     this.card = make('div', `position:absolute;right:2.5cqh;bottom:2.5cqh;display:none;align-items:center;gap:2cqh;max-width:70cqw;padding:1.6cqh;border-radius:2cqh;background:#000b;font:600 3.2cqh/1.35 ${FONT};`, layer);
     this.qr = make('canvas', 'width:24cqh;border-radius:1cqh;flex:none;', this.card);
     const beside = make('div', 'display:grid;gap:.6cqh;', this.card);
     this.scan = make('div', 'max-width:34cqh;text-wrap:balance;', beside);
     this.pin = make('div', 'font-size:5cqh;font-variant-numeric:tabular-nums;', beside);
+    // The same code in the middle of the song for a few seconds, when it is clicked.
+    this.big = make('div', `position:absolute;inset:0;display:none;place-content:center;justify-items:center;gap:2.4cqh;background:#000a;font:700 5cqh/1.3 ${FONT};text-align:center;`, layer);
+    this.bigQr = make('canvas', 'height:60cqh;padding:2cqh;border-radius:2.4cqh;background:#fff;', this.big);
+    this.bigText = make('div', '', this.big);
+    this.big.addEventListener('click', () => ipcRenderer.send('stage:enlarge'));
     if (!isEmbed) {
       this.picture = new DelayedPicture(this.canvas);
       this.sharpener = new Sharpener(this.sharp);
@@ -231,11 +242,12 @@ const overlay = {
     }
     const preparing = !showing && (isEmbed ? !youtubeMedia.failed : effects !== 'unavailable');
     this.prepare(preparing, showing && soundOnly);
+    const ads = preparing && settings.ads.length > 0;
     this.layer.style.setProperty('--size', settings.textSize);
     this.layer.style.cursor = settings.hideCursor ? 'none' : 'default';
 
     while (this.captions.length > 1 && this.captions[1].at <= when) this.captions.shift();
-    this.caption.textContent = showing && this.captions[0]?.at <= when ? this.captions[0].text : '';
+    this.caption.textContent = showing && settings.captions && this.captions[0]?.at <= when ? this.captions[0].text : '';
 
     const words = showing && settings.lyrics?.lines.length ? settings.lyrics : null;
     this.lyrics.style.display = words ? 'grid' : 'none';
@@ -248,8 +260,8 @@ const overlay = {
     if (resting) this.lyrics.style.display = 'none';
     // The bar below shows the code too, except while full screen hides it.
     const alone = settings.hideCursor;
-    this.card.style.display = settings.qr && (resting || (preparing && alone)) ? 'flex' : 'none';
-    this.qr.style.display = this.pin.style.display = alone ? 'block' : 'none';
+    this.card.style.display = settings.qr && (resting || ads) ? 'flex' : 'none';
+    this.qr.style.display = this.pin.style.display = alone || ads ? 'block' : 'none';
     this.pin.textContent = `PIN ${settings.pin}`;
     this.scan.textContent = resting ? settings.text.scanHere : settings.text.scan;
 
@@ -265,18 +277,28 @@ const overlay = {
     this.message.style.display = on ? 'block' : 'none';
     const ads = on ? settings.ads : [];
     this.party.wait(lights || (on && !ads.length) ? settings.accent : null, lights);
-    const key = on ? JSON.stringify([settings.text.preparing, ads]) : '';
+    const { text, qr } = settings;
+    this.invite.style.display = on && !ads.length && qr ? 'grid' : 'none';
+    this.inviteText.textContent = `${text.scanInvite}\nPIN ${settings.pin}`;
+    // "Getting the song ready" and "Up next: ..." take turns.
+    const turnOf = text.comingUp ? Math.floor(performance.now() / 3500) % 2 : 0;
+    this.letters.style.display = turnOf ? 'none' : 'block';
+    this.coming.style.display = turnOf ? 'block' : 'none';
+    this.coming.textContent = text.comingUp;
+    this.coming.lang = settings.titleLanguage;
+    const key = on ? JSON.stringify([text.preparing, ads, Boolean(qr)]) : '';
     if (key === this.prepared) return;
     this.prepared = key;
     clearTimeout(this.adTimer);
     this.ads.replaceChildren();
-    this.preparing.replaceChildren();
+    this.letters.replaceChildren();
     if (!on) return;
     this.preparing.style.cssText = ads.length
-      ? 'position:absolute;left:2.5cqh;top:2.5cqh;padding:1cqh 2.2cqh;border-radius:9cqh;background:#000b;font-size:3.4cqh;'
-      : 'position:absolute;left:0;right:0;top:32%;text-align:center;white-space:pre;';
-    [...settings.text.preparing].forEach((letter, i) => {
-      const el = make('span', 'display:inline-block;white-space:pre;', this.preparing);
+      ? 'position:absolute;left:2.5cqh;top:2.5cqh;padding:1cqh 2.2cqh;border-radius:4cqh;background:#000b;font-size:3.4cqh;max-width:80cqw;'
+      : `position:absolute;left:5%;right:5%;top:${qr ? 4 : 30}%;height:28cqh;display:grid;align-content:center;text-align:center;line-height:1.25;`;
+    this.coming.style.cssText += ads.length ? ';display:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;' : ';display:none;text-wrap:balance;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;';
+    [...text.preparing].forEach((letter, i) => {
+      const el = make('span', 'display:inline-block;white-space:pre;', this.letters);
       el.textContent = letter;
       el.animate([{ transform: 'none' }, { transform: 'translateY(-.32em) rotate(-5deg)', offset: 0.2 }, { transform: 'none', offset: 0.4 }, { transform: 'none' }], { duration: 1500, delay: i * 90, iterations: Infinity });
     });
@@ -366,9 +388,21 @@ const overlay = {
     // Drawn from bytes, since the page's own rules may refuse data: images.
     const bytes = Uint8Array.from(atob(url.split(',')[1]), (c) => c.charCodeAt(0));
     createImageBitmap(new Blob([bytes], { type: 'image/png' })).then((image) => {
-      Object.assign(this.qr, { width: image.width, height: image.height });
-      this.qr.getContext('2d').drawImage(image, 0, 0);
+      for (const canvas of [this.qr, this.inviteQr, this.bigQr]) {
+        Object.assign(canvas, { width: image.width, height: image.height });
+        canvas.getContext('2d').drawImage(image, 0, 0);
+      }
     });
+  },
+
+  // The QR code, large, until it shrinks by itself.
+  enlarge(ms) {
+    if (!settings.qr) return;
+    clearTimeout(this.bigTimer);
+    this.bigText.textContent = `${settings.text.scan}  PIN ${settings.pin}`;
+    this.big.style.display = ms ? 'grid' : 'none';
+    this.bigQr.animate([{ transform: 'translate(40cqw, 40cqh) scale(.2)' }, { transform: 'none' }], { duration: 250, easing: 'ease-out' });
+    this.bigTimer = setTimeout(() => { this.big.style.display = 'none'; }, ms);
   },
 
   // A few clapping hands and the host's line drift across, small enough to sing under.
@@ -376,7 +410,8 @@ const overlay = {
     this.party.play('applause');
     const el = make('div', `position:absolute;left:100%;top:5%;white-space:nowrap;font:700 5cqh ${FONT};text-shadow:0 0 6px #000,0 2px 4px #000;`, this.layer);
     el.textContent = text;
-    el.animate([{ transform: 'none' }, { transform: 'translateX(calc(-100cqw - 100%))' }], { duration: 6000 }).finished.finally(() => el.remove());
+    el.animate([{ transform: 'none' }, { transform: 'translateX(calc(-100cqw - 100%))' }], { duration: 6000 });
+    setTimeout(() => el.remove(), 6000);
   },
 
   // Greetings from the phones float over the upper half, clear of the lyrics.
@@ -384,7 +419,8 @@ const overlay = {
     this.lane = ((this.lane ?? -1) + 1) % 5;
     const el = make('div', `position:absolute;left:100%;top:${6 + this.lane * 9}%;white-space:nowrap;font:600 4.6cqh ${FONT};text-shadow:0 0 6px #000,0 2px 4px #000;`, this.layer);
     el.textContent = text;
-    el.animate([{ transform: 'none' }, { transform: 'translateX(calc(-100cqw - 100%))' }], { duration: 9000 }).finished.finally(() => el.remove());
+    el.animate([{ transform: 'none' }, { transform: 'translateX(calc(-100cqw - 100%))' }], { duration: 9000 });
+    setTimeout(() => el.remove(), 9000);
   },
 
   show(text) {
@@ -593,7 +629,7 @@ ipcRenderer.on('stage:command', (_e, name, value) => {
   if (name === 'effect') { if (settings && overlay.layer) overlay.effect(value); return; }
   if (name === 'say') { if (settings && overlay.layer) overlay.say(value); return; }
   if (name === 'cheer') { if (settings && overlay.layer) overlay.cheer(value); return; }
-  if (name === 'captions') { document.querySelector('.ytp-subtitles-button')?.click(); return; }
+  if (name === 'enlarge') { if (settings && overlay.layer) overlay.enlarge(value); return; }
   const el = media || document.querySelector('#movie_player video, video, audio');
   if (!el) return;
   if (name === 'toggle') {

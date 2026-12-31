@@ -12,9 +12,9 @@ vocal separation. YouTube songs stream inside the app; nothing is downloaded.
 
 - **Songs**: search inside the app with official music videos first, or paste a link. Links to other sites open as a page, with the same effects where the site allows it.
 - **Your own songs**: put MP3, MP4, M4A, WAV, FLAC and other files in the `Songs` folder of the KTV folder. They come first in searches, and a `.lrc` file of the same name holds the lyrics.
-- **Phone requests**: scan the QR code, or type the address, then the four-digit PIN on the screen, to search, queue, reorder and skip. Without a shared Wi-Fi, connect the computer and the phones to one phone's hotspot. Ten wrong PINs lock a phone for 15 minutes unless the host unlocks it. Guests can also send greetings that float over the picture, and watch the same music video on their phone in step with the computer.
+- **Phone requests**: scan the QR code, or type the address, then the four-digit PIN on the screen, to search, queue, reorder and skip. Without a shared Wi-Fi, connect the computer and the phones to one phone's hotspot. Ten wrong PINs lock a phone for 15 minutes unless the host unlocks it. Guests can also send greetings that float over the picture.
 - **AI vocal removal** in real time, with original, guide and karaoke modes or any amount in between
-- **Lyrics** from [LRCLIB](https://lrclib.net), lined up automatically with the singing; you can paste your own or shift them
+- **Lyrics** from [LRCLIB](https://lrclib.net), lined up automatically with the singing; choose the language (Traditional or Simplified Chinese, original or romanized) and the version, paste your own (plain text is timed automatically), or turn them off with **Captions**
 - **Intonation**: your note against the original melody, with a "now" line and about three seconds of preview
 - **Countdown dots** before the singing starts
 - **Sound**: key, speed, equalizer, microphone tone, echo and reverb, and a choice of microphone and headphones
@@ -40,7 +40,7 @@ Use headphones, or the microphone will pick up the music.
 ## How to use
 
 1. **Choose a song.** Type a title, a singer or a link in the box at the top and press **Search**. On a result, press **Add** to put it last in the queue or **Play next** to sing it next. The first song starts by itself.
-2. **Request from a phone.** Scan the QR code at the bottom right and type the four-digit PIN below it. If a phone gets locked, click the QR code on the computer and press **Unlock**.
+2. **Request from a phone.** Scan the QR code at the bottom right and type the four-digit PIN below it. If a phone gets locked, click the QR code on the computer and press **Unlock**. Otherwise a click on the code shows it large for a few seconds.
 3. **Sing.** Press **Microphone**, then choose **Original**, **Guide** or **Karaoke**. Change **Key** and **Speed** with − and +.
 4. **Run the queue.** **Restart** starts the song again and **Skip** skips it. Under **Up next**, drag the grid button to reorder songs, or delete them.
 5. **Lyrics.** Under **Lyrics**, shift them with **Lyrics timing**, paste your own, or tap lines to give them to the duet parts.
@@ -151,12 +151,14 @@ KKBOX, LRCLIB or any record company. You are responsible for copyright, for the 
 sites you use, and for all consequences of misuse. Provided as is, without warranty. The full
 text is on the app's About page.
 
-The sounds are CC0 recordings: applause and cheering from Freesound (138114 by snakebarney, 149465
+The sounds are CC0 recordings: cheering from Freesound (138114 by snakebarney, 149465
 by Clagnut, 221567 and 221568 by AlaskaRobotics), the rest from the npm packages
-`game-sound-effects` (OpenGameArt) and `@fastmotion/sfx` (Wyzowl). The booing is synthesized.
+`game-sound-effects` (OpenGameArt) and `@fastmotion/sfx` (Wyzowl). The booing is synthesized;
+the drum, cymbals and tambourine are played with the FluidR3 GM soundfont (MIT, Frank Wen).
 
 Third-party components: Electron, ONNX Runtime and Spleeter (MIT), Font Awesome Free (icons
-CC BY 4.0, fonts SIL OFL 1.1, code MIT), qrcode, pngjs, selfsigned and ws (MIT).
+CC BY 4.0, fonts SIL OFL 1.1, code MIT), qrcode, pngjs, selfsigned and ws
+(MIT), opencc-js (MIT and Apache-2.0).
 
 ## License
 

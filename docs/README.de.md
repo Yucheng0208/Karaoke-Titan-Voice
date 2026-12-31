@@ -9,9 +9,9 @@ Macht aus YouTube-Videos und eigenen Songs einen Karaoke-Raum, unter macOS, Wind
 ## Funktionen
 
 - **Songs**: Suche in der App. Zuerst eigene Dateien, dann offizielle Videos, dann der Rest. Auch Links lassen sich einfügen.
-- **Wünsche vom Handy**: QR-Code scannen und die vierstellige PIN eingeben, um zu suchen, einzureihen, zu sortieren und zu überspringen. Ohne gemeinsames WLAN Computer und Handys mit dem Hotspot eines Handys verbinden. Zehn falsche PINs sperren ein Handy für 15 Minuten; am Computer lässt es sich entsperren. Handys senden auch Grüße, starten Effekte, zeigen das Video synchron und dienen als Mikrofon.
+- **Wünsche vom Handy**: QR-Code scannen und die vierstellige PIN eingeben, um zu suchen, einzureihen, zu sortieren und zu überspringen. Ohne gemeinsames WLAN Computer und Handys mit dem Hotspot eines Handys verbinden. Zehn falsche PINs sperren ein Handy für 15 Minuten; am Computer lässt es sich entsperren. Handys senden auch Grüße, starten Effekte, dienen als Mikrofon.
 - **KI entfernt die Stimme** in Echtzeit: Original, Führung, Karaoke oder jede Stufe dazwischen.
-- **Liedtexte** von LRCLIB, automatisch an den Gesang angepasst und von links nach rechts gefüllt; eigene Texte und Verschieben sind möglich.
+- **Liedtexte** von LRCLIB, automatisch an den Gesang angepasst und von links nach rechts gefüllt; Sprache und Version sind wählbar, eigene Texte (auch ohne Zeiten) und Verschieben möglich, **Untertitel** schaltet sie ein und aus.
 - **Duette**: eigene Farben für Mann, Frau und beide.
 - **Tonhöhe**: dein Ton neben der Originalmelodie, mit etwa drei Sekunden Vorschau.
 - **Klang**: Tonart, Tempo, Equalizer, Echo und Hall; Mikrofon und Kopfhörer wählbar.
@@ -29,7 +29,7 @@ Macht aus YouTube-Videos und eigenen Songs einen Karaoke-Raum, unter macOS, Wind
 ## Bedienung
 
 1. **Song wählen.** Titel, Interpret oder Link oben eingeben und **Suchen** drücken. Bei einem Treffer setzt **Hinzufügen** den Song ans Ende, **Als Nächstes** direkt als nächsten. Der erste Song startet von selbst.
-2. **Vom Handy wünschen.** Den QR-Code unten rechts scannen und die vierstellige PIN darunter eingeben. Ist ein Handy gesperrt, am Computer auf den QR-Code klicken und **Entsperren** drücken.
+2. **Vom Handy wünschen.** Den QR-Code unten rechts scannen und die vierstellige PIN darunter eingeben. Ist ein Handy gesperrt, am Computer auf den QR-Code klicken und **Entsperren** drücken. Sonst zeigt ein Klick den Code einige Sekunden lang groß.
 3. **Singen.** **Mikrofon** einschalten, dann **Original**, **Begleitstimme** oder **Karaoke** wählen. **Tonart** und **Tempo** mit − und + ändern.
 4. **Reihenfolge.** **Neustart** beginnt von vorn, **Weiter** springt zum nächsten Song. Unter **Warteliste** die Rastertaste ziehen, um umzusortieren, oder Songs löschen.
 5. **Text.** Unter **Songtext** mit **Timing des Textes** verschieben, eigenen Text einfügen oder Zeilen antippen, um sie im Duett aufzuteilen.

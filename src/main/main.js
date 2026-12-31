@@ -9,7 +9,7 @@ const { isVideoId, parseVideoId, parseWebUrl, watchUrl, searchUrl, isYouTubeUrl,
 const { Playlist } = require('./playlist.js');
 const { startRemote } = require('./remote.js');
 const { LANGUAGES, pickLanguage, translate, textLanguage } = require('../i18n.js');
-const { findLyrics, parseLrc, setPart } = require('./lyrics.js');
+const { findLyrics, parseLrc, setPart, languagesOf, versionsFor, inScript, timeText } = require('./lyrics.js');
 const { findSongs, isSong, songLyrics, songsFolder, pageUrl, songPage } = require('./library.js');
 const { Game, songQuestions, noteQuestions } = require('./game.js');
 const { gameSongs, prepareSong } = require('./gamesongs.js');
@@ -22,10 +22,11 @@ const { PRESETS, isColor } = require('../theme.js');
 
 const SRC = path.join(__dirname, '..');
 const APPLAUSE_MS = 6000;
+const ENLARGED_MS = 10000;
 const DEFAULTS = {
   vocalRemoval: 1, channel: 'stereo', key: 0, tempo: 1, volume: 1, bass: 0, mid: 0, treble: 0,
   micVolume: 1, micBass: 0, micTreble: 0, echo: 0.25, echoTime: 0.24, reverb: 0.35,
-  input: '', output: '', language: 'auto', autoApplause: true, showLyrics: true,
+  input: '', output: '', language: 'auto', autoApplause: true, showLyrics: true, lyricsLanguage: 'auto',
   nextLine: true, lyricsLayout: 'center', textSize: 1, quality: 'auto', enhance: true,
   accent: PRESETS[0][0], background: PRESETS[0][1],
 };
@@ -55,6 +56,7 @@ let queueWasOpen = false; // restored on leaving full screen
 let slot = { x: 0, y: 0, width: 0, height: 0 };
 let playback = {};
 let notice = '';
+let enlargedUntil = 0; // when the large QR code goes away
 let results = null;   // { query, songs, busy, error }
 let applause = null;  // { title } while the room claps between songs
 let applauseTimer = null;
@@ -112,6 +114,7 @@ function applySettings(patch) {
   if (['stereo', 'left', 'right'].includes(patch.channel)) settings.channel = patch.channel;
   for (const name of ['autoApplause', 'showLyrics', 'nextLine', 'enhance']) if (typeof patch[name] === 'boolean') settings[name] = patch[name];
   if (['center', 'sides'].includes(patch.lyricsLayout)) settings.lyricsLayout = patch.lyricsLayout;
+  if (patch.lyricsLanguage === 'auto' || patch.lyricsLanguage === 'latin' || Object.hasOwn(LANGUAGES, patch.lyricsLanguage)) settings.lyricsLanguage = patch.lyricsLanguage;
   if (Object.hasOwn(QUALITIES, patch.quality)) settings.quality = String(patch.quality);
   if (patch.language === 'auto' || Object.hasOwn(LANGUAGES, patch.language)) settings.language = patch.language;
   for (const name of ['accent', 'background']) if (isColor(patch[name])) settings[name] = patch[name];
@@ -122,7 +125,8 @@ function publish() {
   if (!win || win.isDestroyed()) return;
   win.webContents.send('state', {
     current: playlist.current, queue: playlist.queue, playback, panel, showQueue, theater, controls, notice, results, applause, qr,
-    lyrics: lyrics && { lines: lyrics.lines.map(({ text, row, part }) => ({ text, row, part })), text: lyrics.text, offset: lyrics.offset, busy: lyrics.busy },
+    lyrics: lyrics && { lines: lyrics.lines.map(({ text, row, part }) => ({ text, row, part })), text: lyrics.text, offset: lyrics.offset, busy: lyrics.busy,
+      languages: languagesOf(lyrics.versions), versions: lyrics.versions.map(({ name, artist, duration }) => ({ name, artist, duration })), version: lyrics.version, tracks: lyrics.tracks, track: lyrics.track },
     language: language(),
     lockedPhones: remote?.locked() || [],
     game: game && { ...game.view('host'), choices, busy: gameBusy, names: game.ranking().filter((p) => !p.host).map((p) => p.name) },
@@ -140,31 +144,92 @@ function layout() {
 
 function sendStageSettings() {
   stage.webContents.send('stage:command', 'settings', {
-    ...settings, ...(gameSong && { vocalRemoval: 0, key: 0, tempo: 1, channel: 'stereo' }), uid: onStage()?.uid, lyrics: !gameSong && settings.showLyrics && lyrics ? { lines: lyrics.lines, offset: lyrics.offset, language: textLanguage(lyrics.text) || language() } : null,
-    text: { preparing: t('preparing'), scan: t('scan'), scanHere: t('scanHere') }, ads: folder.ads.map((f) => `ktv://app/ads/${encodeURIComponent(f)}`), adTurn, qr: qr?.image, pin: qr?.pin, hideCursor: !controls,
+    ...settings, ...(gameSong && { vocalRemoval: 0, key: 0, tempo: 1, channel: 'stereo' }), uid: onStage()?.uid, captions: !gameSong && settings.showLyrics && Boolean(lyrics?.track), lyrics: !gameSong && settings.showLyrics && lyrics ? { lines: lyrics.lines, offset: lyrics.offset, language: textLanguage(lyrics.text) || language() } : null,
+    titleLanguage: textLanguage(playlist.current?.title || ''),
+    text: { preparing: t('preparing'), comingUp: !gameSong && playlist.current?.title ? t('comingUp', { title: playlist.current.title }) : '', scan: t('scan'), scanHere: t('scanHere'), scanInvite: t('scanInvite') }, ads: folder.ads.map((f) => `ktv://app/ads/${encodeURIComponent(f)}`), adTurn, qr: qr?.image, pin: qr?.pin, hideCursor: !controls,
   });
 }
 
 const songKey = (song) => song.id || song.file || song.url;
 
-function setLyrics(song, text, offset, { busy = false, slack = null } = {}) {
+// What the singer wants to read, for lyrics that come in several languages.
+const lyricsLanguage = () => settings.lyricsLanguage;
+// Chinese in the script that was asked for, or else the one the app speaks.
+const readable = (text) => inScript(text, lyricsLanguage() === 'auto' ? language() : lyricsLanguage());
+
+function setLyrics(song, text, { offset = 0, slack = 0, ...rest } = {}) {
   const lines = parseLrc(text);
   // An offset the user chose is final; otherwise it is worked out while listening.
   const auto = !Number.isFinite(ownLyrics[songKey(song)]?.offset);
-  lyrics = { uid: song.uid, text, offset, busy, lines, aligner: auto && lines.length ? new Aligner(lines, slack) : null };
+  const aligner = auto && lines.length ? new Aligner(lines, slack) : null;
+  const heard = lyrics?.heard || [];
+  if (aligner) {
+    for (const h of heard) aligner.hear(...h);
+    offset = aligner.offset(offset);
+  }
+  lyrics = { versions: [], tracks: [], ...lyrics, busy: false, version: null, track: null, ...rest, uid: song.uid, text, offset, lines, aligner, heard };
+  setCaptions();
   sendStageSettings();
   publish();
 }
 
+// Shows what the user chose for this song, or else the best that was found.
+function chooseLyrics(song) {
+  const own = ownLyrics[songKey(song)], { versions, tracks, beside } = lyrics;
+  const offset = own?.offset || 0;
+  const use = (v) => setLyrics(song, readable(v.text), { offset, slack: v.duration ? playback.duration - v.duration : 0, version: versions.indexOf(v) });
+  if (own?.text) {
+    const chosen = versions.find((v) => v.text === own.text);
+    if (chosen) return use(chosen);
+    if (!parseLrc(own.text).length) own.text = timeText(own.text, versions) || own.text;
+    return setLyrics(song, own.text, { offset });
+  }
+  const track = own?.track && tracks.find((c) => c.id === own.track);
+  if (track) return setLyrics(song, '', { track: track.id });
+  if (beside) return setLyrics(song, beside, { offset });
+  const wanted = versionsFor(versions, lyricsLanguage(), song.title)[0] || versionsFor(versions, 'auto', song.title)[0];
+  if (wanted) return use(wanted);
+  // Captions that a person wrote; those that YouTube guesses are only used when chosen.
+  const written = tracks.filter((c) => !c.guessed);
+  const like = (code) => written.find((c) => c.code.split('-')[0] === String(code).split('-')[0]);
+  return setLyrics(song, '', { track: (like(lyricsLanguage()) || like(textLanguage(song.title)) || like(language()) || written[0])?.id || null });
+}
+
 // Runs once the song's real title and length are known.
 async function loadLyrics(song, duration) {
-  const own = ownLyrics[songKey(song)];
-  if (own?.text) return setLyrics(song, own.text, own.offset || 0);
   const beside = song.file && songLyrics(folderPath(), song.file);
-  if (beside) return setLyrics(song, beside, own?.offset || 0, { slack: 0 });
-  setLyrics(song, '', own?.offset || 0, { busy: true });
-  const found = await findLyrics(song.title, song.channel, duration, (url) => session.defaultSession.fetch(url));
-  if (playlist.current === song && lyrics?.busy) setLyrics(song, found.text, lyrics.offset, { slack: found.duration ? duration - found.duration : null });
+  setLyrics(song, '', { busy: true, beside });
+  const mine = lyrics;
+  if (ownLyrics[songKey(song)]?.text || beside) chooseLyrics(song); // no need to wait for these
+  const [versions, tracks] = await Promise.all([
+    findLyrics(song.title, song.channel, duration, (url) => session.defaultSession.fetch(url)),
+    captionTracks(song),
+  ]);
+  if (playlist.current !== song || lyrics?.uid !== mine.uid) return;
+  Object.assign(lyrics, { versions, tracks });
+  chooseLyrics(song);
+}
+
+// The captions that a YouTube video comes with.
+async function captionTracks(song) {
+  if (!song.id) return [];
+  try {
+    const list = await stage.webContents.executeJavaScript(`(document.getElementById('movie_player')?.getPlayerResponse?.()?.captions?.playerCaptionsTracklistRenderer?.captionTracks || [])
+      .map((c) => ({ code: String(c.languageCode), name: String(c.name?.simpleText || c.name?.runs?.[0]?.text || c.languageCode), guessed: c.kind === 'asr' }))`);
+    return (Array.isArray(list) ? list : []).slice(0, 60).map((c) => ({ ...c, id: `${c.code}${c.guessed ? '.guessed' : ''}` }));
+  } catch { return []; }
+}
+
+// Turns YouTube's own captions on, in the chosen language, or off.
+function setCaptions() {
+  if (!playlist.current?.id) return;
+  const track = settings.showLyrics && !gameSong && lyrics?.tracks.find((c) => c.id === lyrics.track);
+  const wanted = track ? JSON.stringify({ languageCode: track.code, ...(track.guessed && { kind: 'asr' }) }) : '';
+  stage.webContents.executeJavaScript(`{
+    const p = document.getElementById('movie_player');
+    if (${Boolean(track)}) { p?.loadModule?.('captions'); p?.setOption?.('captions', 'track', ${wanted || null}); }
+    else { p?.setOption?.('captions', 'track', {}); p?.unloadModule?.('captions'); }
+  } 0`).catch(() => {});
 }
 
 // In full screen the video has the screen to itself until someone reaches for the mouse.
@@ -365,6 +430,14 @@ const commands = {
   settings(patch) {
     applySettings(patch || {});
     if (patch?.quality) setQuality();
+    const song = playlist.current;
+    if (song && lyrics && 'lyricsLanguage' in (patch || {})) {
+      // A choice made for this song alone gives way, but not words that the user typed.
+      const own = ownLyrics[songKey(song)];
+      if (own && (own.track || lyrics.versions.some((v) => v.text === own.text))) delete ownLyrics[songKey(song)];
+      chooseLyrics(song);
+    }
+    if (typeof patch?.showLyrics === 'boolean') setCaptions();
     win.setTitle(t('appName'));
     sendStageSettings();
   },
@@ -382,7 +455,7 @@ const commands = {
   },
   replay() { stageCommand('seek', 0); },
   seek(seconds) { if (Number.isFinite(seconds)) stageCommand('seek', seconds); },
-  captions() { stageCommand('captions'); },
+  captions() { commands.settings({ showLyrics: !settings.showLyrics }); },
   cheer() {
     win.webContents.send('cheer');
     stageCommand('cheer', { text: t('applauseBanner') });
@@ -390,7 +463,14 @@ const commands = {
   effect(name) {
     if (!Object.hasOwn(EFFECTS, name)) return;
     win.webContents.send('effect', name);
-    stageCommand('effect', { name, text: EFFECTS[name].says ? t('fxEncore') : '' });
+    stageCommand('effect', { name, text: EFFECTS[name].shout ? t(EFFECTS[name].shout) : '' });
+  },
+  // The QR code in the middle of the screen for a few seconds; again to put it away.
+  enlarge() {
+    enlargedUntil = Date.now() < enlargedUntil ? 0 : Date.now() + ENLARGED_MS;
+    const ms = Math.max(0, enlargedUntil - Date.now());
+    win.webContents.send('enlarge', ms);
+    stageCommand('enlarge', ms);
   },
   theater() { setTheater(!theater); },
   folder() {
@@ -401,12 +481,25 @@ const commands = {
     const song = playlist.current;
     if (!song || !lyrics) return;
     if (patch?.mark) patch = { text: setPart(lyrics.text, patch.mark.row, patch.mark.part) };
-    if (typeof patch?.text === 'string') { lyrics.text = patch.text.slice(0, 20000); lyrics.busy = false; }
-    if (Number.isFinite(patch?.shift)) lyrics.offset = Math.round((lyrics.offset + patch.shift) * 10) / 10;
     const own = ownLyrics[songKey(song)] ||= {};
-    if (typeof patch?.text === 'string') own.text = lyrics.text;
-    if (Number.isFinite(patch?.shift)) own.offset = lyrics.offset;
-    setLyrics(song, lyrics.text, lyrics.offset);
+    if (Number.isFinite(patch?.shift)) {
+      own.offset = Math.round((lyrics.offset + patch.shift) * 10) / 10;
+      Object.assign(lyrics, { offset: own.offset, aligner: null });
+      sendStageSettings();
+    }
+    if (typeof patch?.text === 'string') {
+      own.text = patch.text.trim() ? patch.text.slice(0, 20000) : '';
+      delete own.track;
+      chooseLyrics(song);
+    }
+    // Another version: the times that suited the last one mean nothing here.
+    const version = lyrics.versions[patch?.version], track = lyrics.tracks.find((c) => c.id === patch?.track);
+    if (version || track || patch?.version === 'auto') {
+      delete ownLyrics[songKey(song)];
+      if (version) ownLyrics[songKey(song)] = { text: version.text };
+      if (track) ownLyrics[songKey(song)] = { track: track.id };
+      chooseLyrics(song);
+    }
   },
   kkbox() {
     if (playlist.current) shell.openExternal(`https://www.kkbox.com/tw/tc/search?q=${encodeURIComponent(playlist.current.title)}`);
@@ -441,8 +534,6 @@ const phoneApi = {
     queue: playlist.queue.map(({ uid, id, title, by }) => ({ uid, id, title, by })),
     game: Boolean(game),
     paused: playback.paused !== false,
-    // For phones that show the same video: what is on the screen right now.
-    video: playlist.current?.id && playback.duration && !playback.ad && !applause ? { id: playlist.current.id, time: playback.time, tempo: settings.tempo } : null,
     theme: { accent: settings.accent, background: settings.background },
   }),
   search: searchSongs,
@@ -625,10 +716,15 @@ ipcMain.on('stage:ahead', (e, data) => {
   if (!fromStage(e) || gameSong) return;
   win.webContents.send('ahead', data?.notes || null);
   if (!data || !lyrics?.aligner || data.uid !== lyrics.uid) return;
-  for (const n of data.notes) lyrics.aligner.hear(n.time, (2048 / 44100) * settings.tempo, n.singing);
+  for (const n of data.notes) {
+    const h = [n.time, (2048 / 44100) * settings.tempo, n.singing];
+    lyrics.aligner.hear(...h);
+    if (lyrics.heard.length < 40000) lyrics.heard.push(h);
+  }
   const offset = lyrics.aligner.offset(lyrics.offset);
   if (offset !== lyrics.offset) { lyrics.offset = offset; sendStageSettings(); publish(); }
 });
+ipcMain.on('stage:enlarge', (e) => { if (fromStage(e)) commands.enlarge(); });
 ipcMain.on('stage:skip-ad', (e, p) => {
   if (!fromStage(e) || !Number.isFinite(p.x) || !Number.isFinite(p.y)) return;
   const at = { x: Math.round(p.x), y: Math.round(p.y), button: 'left', clickCount: 1 };

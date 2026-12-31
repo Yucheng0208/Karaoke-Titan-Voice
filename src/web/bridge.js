@@ -85,6 +85,7 @@
     onAnnounce: listen('announce'),
     onGameNotes: listen('game-notes'),
     onCheer: listen('cheer'),
+    onEnlarge: listen('enlarge'),
     onSay: listen('say'),
     onEffect: listen('effect'),
     onPhoneMic: (fn) => listen('phone-mic')(async (id, offer) => send('ui:phone-mic', id, await fn(offer).catch(() => null))),

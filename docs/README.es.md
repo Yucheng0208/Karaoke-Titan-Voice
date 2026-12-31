@@ -9,9 +9,9 @@ Convierte los vídeos de YouTube y tus propias canciones en una sala de karaoke,
 ## Funciones
 
 - **Canciones**: busca dentro de la aplicación. Primero salen tus archivos, luego los vídeos oficiales y después el resto. También puedes pegar un enlace.
-- **Peticiones desde el móvil**: escanea el código QR y escribe el PIN de cuatro cifras para buscar, añadir, ordenar y saltar canciones. Sin una Wi-Fi común, conecta el ordenador y los móviles al punto de acceso de un teléfono. Diez PIN erróneos bloquean el móvil 15 minutos; se puede desbloquear desde el ordenador. El móvil también envía saludos, lanza efectos, muestra el vídeo sincronizado y sirve de micrófono.
+- **Peticiones desde el móvil**: escanea el código QR y escribe el PIN de cuatro cifras para buscar, añadir, ordenar y saltar canciones. Sin una Wi-Fi común, conecta el ordenador y los móviles al punto de acceso de un teléfono. Diez PIN erróneos bloquean el móvil 15 minutos; se puede desbloquear desde el ordenador. El móvil también envía saludos, lanza efectos y sirve de micrófono.
 - **Voz eliminada con IA** en tiempo real: original, guía, karaoke o cualquier punto intermedio.
-- **Letras** de LRCLIB, ajustadas automáticamente a la voz y coloreadas de izquierda a derecha; puedes pegar las tuyas o moverlas.
+- **Letras** de LRCLIB, ajustadas automáticamente a la voz y coloreadas de izquierda a derecha; elige idioma y versión, pega las tuyas (también sin tiempos), muévelas o apágalas con **Subtítulos**.
 - **Duetos**: colores para hombre, mujer y ambos.
 - **Afinación**: tu nota frente a la melodía original, con unos tres segundos de adelanto.
 - **Sonido**: tono, velocidad, ecualizador, eco y reverberación; micrófono y auriculares a elegir.
@@ -29,7 +29,7 @@ Convierte los vídeos de YouTube y tus propias canciones en una sala de karaoke,
 ## Cómo se usa
 
 1. **Elegir una canción.** Escribe un título, un artista o un enlace en la barra de arriba y pulsa **Buscar**. En un resultado, **Añadir** la pone al final de la cola y **Poner después** la deja para la siguiente. La primera empieza sola.
-2. **Pedir desde el móvil.** Escanea el código QR de abajo a la derecha y escribe el PIN de cuatro cifras que aparece debajo. Si un móvil se bloquea, haz clic en el código QR del ordenador y pulsa **Desbloquear**.
+2. **Pedir desde el móvil.** Escanea el código QR de abajo a la derecha y escribe el PIN de cuatro cifras que aparece debajo. Si un móvil se bloquea, haz clic en el código QR del ordenador y pulsa **Desbloquear**. Si no, un clic lo muestra en grande unos segundos.
 3. **Cantar.** Pulsa **Micrófono** y elige **Original**, **Guía** o **Karaoke**. Cambia **Tono** y **Velocidad** con − y +.
 4. **Orden.** **Repetir** vuelve al principio y **Siguiente** pasa de canción. En **En cola**, arrastra el botón de cuadrícula para reordenar, o elimina canciones.
 5. **Letra.** En **Letra**, ajústala con **Sincronía de la letra**, pega la tuya o toca las líneas para repartir el dúo.

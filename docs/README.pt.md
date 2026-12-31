@@ -9,9 +9,9 @@ Transforma vídeos do YouTube e as suas próprias músicas em uma sala de karaok
 ## Recursos
 
 - **Músicas**: busque no aplicativo. Primeiro os seus arquivos, depois os clipes oficiais e então o resto. Também dá para colar um link.
-- **Pedidos pelo celular**: escaneie o QR code e digite o PIN de quatro dígitos para buscar, adicionar, ordenar e pular músicas. Sem Wi-Fi em comum, conecte o computador e os celulares ao ponto de acesso de um celular. Dez PINs errados bloqueiam o celular por 15 minutos; o computador pode desbloquear. O celular também envia mensagens, dispara efeitos, mostra o clipe em sincronia e serve de microfone.
+- **Pedidos pelo celular**: escaneie o QR code e digite o PIN de quatro dígitos para buscar, adicionar, ordenar e pular músicas. Sem Wi-Fi em comum, conecte o computador e os celulares ao ponto de acesso de um celular. Dez PINs errados bloqueiam o celular por 15 minutos; o computador pode desbloquear. O celular também envia mensagens, dispara efeitos e serve de microfone.
 - **Remoção de voz com IA** em tempo real: original, guia, karaokê ou qualquer ponto entre eles.
-- **Letras** do LRCLIB, alinhadas automaticamente à voz e preenchidas da esquerda para a direita; você pode colar as suas ou ajustar o tempo.
+- **Letras** do LRCLIB, alinhadas automaticamente à voz e preenchidas da esquerda para a direita; escolha o idioma e a versão, cole as suas (mesmo sem tempos), ajuste o tempo ou desligue em **Legendas**.
 - **Duetos**: cores para homem, mulher e ambos.
 - **Afinação**: a sua nota ao lado da melodia original, com cerca de três segundos de antecedência.
 - **Som**: tom, velocidade, equalizador, eco e reverberação; microfone e fones à escolha.
@@ -29,7 +29,7 @@ Transforma vídeos do YouTube e as suas próprias músicas em uma sala de karaok
 ## Como usar
 
 1. **Escolher uma música.** Digite um título, artista ou link no campo do topo e clique em **Buscar**. Em um resultado, **Adicionar** coloca no fim da fila e **Tocar depois** deixa para a próxima. A primeira começa sozinha.
-2. **Pedir pelo celular.** Escaneie o QR code no canto inferior direito e digite o PIN de quatro dígitos abaixo dele. Se um celular for bloqueado, clique no QR code do computador e em **Desbloquear**.
+2. **Pedir pelo celular.** Escaneie o QR code no canto inferior direito e digite o PIN de quatro dígitos abaixo dele. Se um celular for bloqueado, clique no QR code do computador e em **Desbloquear**. Fora isso, um clique mostra o código grande por alguns segundos.
 3. **Cantar.** Ative **Microfone** e escolha **Original**, **Guia** ou **Karaokê**. Mude **Tom** e **Velocidade** com − e +.
 4. **Ordem.** **Recomeçar** volta ao início e **Pular** passa para a próxima. Em **Na fila**, arraste o botão de grade para reordenar, ou remova músicas.
 5. **Letra.** Em **Letra**, ajuste com **Tempo da letra**, cole a sua ou toque nas linhas para dividir o dueto.

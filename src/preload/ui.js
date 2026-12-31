@@ -14,6 +14,7 @@ contextBridge.exposeInMainWorld('ktv', {
   onAnnounce: listen('announce'),
   onGameNotes: listen('game-notes'),
   onCheer: listen('cheer'),
+  onEnlarge: (fn) => ipcRenderer.on('enlarge', (_e, ms) => fn(ms)),
   onSay: (fn) => ipcRenderer.on('say', (_e, text) => fn(text)),
   onEffect: listen('effect'),
   onPhoneMic: (fn) => ipcRenderer.on('phone-mic', async (_e, id, offer) => {

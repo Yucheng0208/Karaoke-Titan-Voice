@@ -100,6 +100,24 @@ function renderResults(results) {
   }));
 }
 
+// The languages and the versions that this song's lyrics come in.
+function listVersions(l, wanted) {
+  const fill = (el, options, value) => {
+    el.replaceChildren(...options.map(([v, text]) => make('option', text, { value: v })));
+    el.value = value;
+  };
+  const name = (code) => (code === 'latin' ? t('latinLetters') : i18n.LANGUAGES[code] || code);
+  const languages = [...new Set([...(l?.languages || []), ...(wanted === 'auto' ? [] : [wanted])])];
+  fill($('lyricsLanguage'), [['auto', t('automatic')], ...languages.map((code) => [code, name(code)])], wanted);
+  const versions = (l?.versions || []).map((v, i) => [`v${i}`, `${v.name} - ${v.artist}${v.duration ? ` (${clock(v.duration)})` : ''}`]);
+  const tracks = (l?.tracks || []).map((c) => [`t${c.id}`, `YouTube: ${c.name}`]);
+  const pasted = l && l.text && l.version === null;
+  const none = l && !l.text && !l.track;
+  fill($('lyricsVersion'), [...(pasted ? [['own', t('lyricsOwn')]] : none ? [['none', '-']] : []), ['auto', t('automatic')], ...versions, ...tracks],
+    pasted ? 'own' : none || !l ? (none ? 'none' : 'auto') : l.track ? `t${l.track}` : `v${l.version}`);
+  $('lyricsVersion').disabled = !l || !(versions.length + tracks.length);
+}
+
 // Lyric lines with who sings them; a click moves on to the next singer.
 const PARTS = { m: ['male', '#4aa8ff'], f: ['female', '#ff7ab8'], b: ['both', '#ffd23f'] };
 function renderParts(lines) {
@@ -162,7 +180,8 @@ function render() {
   $('toggle').disabled = !current && queue.length === 0;
   $('theater').firstChild.className = `fa-solid ${state.theater ? 'fa-compress' : 'fa-expand'}`;
   $('theater').lastChild.textContent = t(state.theater ? 'exitFullScreen' : 'fullScreen');
-  for (const el of all('[data-do=replay], [data-do=captions], [data-do=kkbox], #seek')) el.disabled = !current;
+  for (const el of all('[data-do=replay], [data-do=kkbox], #seek')) el.disabled = !current;
+  document.querySelector('[data-do=captions]').setAttribute('aria-pressed', s.showLyrics);
   document.querySelector('[data-do=next]').disabled = !current && !state.applause;
   $('duration').textContent = clock(playback.duration);
   if (!seeking) {
@@ -216,7 +235,10 @@ function render() {
   if (changed('lyrics', state.lyrics) || language) {
     const l = state.lyrics;
     $('lyricsOffset').textContent = l ? `${l.offset > 0 ? '+' : ''}${l.offset.toFixed(1)}` : '';
-    $('lyricsNote').hidden = !l || l.busy || Boolean(l.text);
+    const untimed = Boolean(l?.text) && !l.lines.length;
+    $('lyricsNote').hidden = !l || l.busy || Boolean(l.lines.length || l.track);
+    $('lyricsNote').textContent = t(untimed ? 'lyricsUntimed' : 'lyricsNone');
+    listVersions(l, s.lyricsLanguage);
     renderParts(l?.lines || []);
     if (document.activeElement !== $('lyricsText')) $('lyricsText').value = l?.text || '';
   }
@@ -285,8 +307,10 @@ const marquee = {
     const span = $('marquee').firstElementChild;
     span.textContent = text;
     const from = $('marquee').clientWidth, to = -span.offsetWidth;
-    span.animate([{ transform: `translateX(${from}px)` }, { transform: `translateX(${to}px)` }], { duration: ((from - to) / 130) * 1000 })
-      .finished.finally(() => { this.running = false; this.run(); });
+    const duration = ((from - to) / 130) * 1000;
+    span.animate([{ transform: `translateX(${from}px)` }, { transform: `translateX(${to}px)` }], { duration, fill: 'forwards' });
+    // Not the animation's own promise: it was seen to go missing now and then.
+    setTimeout(() => { this.running = false; this.run(); }, duration);
   },
 };
 ktv.onAnnounce((text) => { marquee.announcements.push(text); marquee.run(); });
@@ -296,20 +320,30 @@ ktv.onAnnounce((text) => { marquee.announcements.push(text); marquee.run(); });
 const loudness = () => ({ output: state.settings.output, volume: Math.max(0.3, state.settings.volume) });
 // The song's page draws the effects itself; it covers this canvas.
 const party = new Party($('party'));
-const clapNow = () => { party.play('applause'); cheer.sound('applause', loudness()); cheer.say(t('applauseBanner'), state.language); };
-ktv.onCheer(clapNow);
+const clapNow = () => party.play('applause');
+ktv.onCheer(() => { clapNow(); if (!state.current && !state.applause) drift(t('applauseBanner')); });
+let bigTimer = null;
+ktv.onEnlarge((ms) => {
+  clearTimeout(bigTimer);
+  $('bigQr').hidden = !ms || !state.qr;
+  bigTimer = setTimeout(() => { $('bigQr').hidden = true; }, ms);
+});
+$('bigQr').addEventListener('click', () => ktv.command('enlarge'));
+$('scan').addEventListener('click', () => (state.lockedPhones.length ? ktv.command('panel', 'scan') : ktv.command('enlarge')));
 let lane = 0;
-ktv.onSay((text) => {
+ktv.onSay(drift);
+function drift(text) {
   const el = make('p', text, { className: 'said' });
   el.style.top = `${6 + (lane++ % 5) * 9}%`;
   $('slot').append(el);
-  el.animate([{ transform: 'none' }, { transform: `translateX(-${$('slot').clientWidth + el.offsetWidth}px)` }], { duration: 9000 }).finished.finally(() => el.remove());
-});
+  el.animate([{ transform: 'none' }, { transform: `translateX(-${$('slot').clientWidth + el.offsetWidth}px)` }], { duration: 9000 });
+  setTimeout(() => el.remove(), 9000);
+}
 ktv.onEffect((name) => {
-  const { sound, says } = EFFECTS[name];
+  const { sound, shout } = EFFECTS[name];
   if (!state.current) party.play(name);
   if (sound) cheer.sound(sound, loudness());
-  if (says) cheer.say(t('fxEncore'), state.language);
+  if (shout && !state.current) drift(t(shout));
 });
 ktv.onState((next) => { state = next; render(); marquee.run(); });
 ktv.onAhead((notes) => pitchLane.hearAhead(notes));
@@ -344,6 +378,12 @@ $('seek').addEventListener('input', (e) => { seeking = true; $('time').textConte
 $('seek').addEventListener('change', (e) => { seeking = false; ktv.command('seek', Number(e.target.value)); });
 $('lyricsEarlier').addEventListener('click', () => ktv.command('lyrics', { shift: -0.5 }));
 $('lyricsLater').addEventListener('click', () => ktv.command('lyrics', { shift: 0.5 }));
+$('lyricsLanguage').addEventListener('change', (e) => settings({ lyricsLanguage: e.target.value }));
+$('lyricsVersion').addEventListener('change', ({ target: { value } }) => {
+  if (value === 'auto') ktv.command('lyrics', { version: 'auto' });
+  else if (value[0] === 'v') ktv.command('lyrics', { version: Number(value.slice(1)) });
+  else if (value[0] === 't') ktv.command('lyrics', { track: value.slice(1) });
+});
 $('lyricsSave').addEventListener('click', () => ktv.command('lyrics', { text: $('lyricsText').value }));
 $('marqueeText').addEventListener('input', (e) => ktv.command('marquee', e.target.value));
 $('splash').addEventListener('click', () => $('splash').remove());

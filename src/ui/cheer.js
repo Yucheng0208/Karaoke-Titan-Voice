@@ -1,5 +1,5 @@
 'use strict';
-// Recorded sounds (see README for their sources) plus the host's voice.
+// Recorded sounds (see README for their sources).
 const cheer = {
   sounds: {},
 
@@ -10,15 +10,4 @@ const cheer = {
     el.currentTime = 0;
     el.play().catch((e) => console.error('Sound:', e));
   },
-
-  say(text, language) {
-    speechSynthesis.cancel();
-    const voice = speechSynthesis.getVoices().find((v) => v.lang.replace('_', '-').startsWith(language));
-    if (!voice) return;
-    const line = new SpeechSynthesisUtterance(text);
-    line.voice = voice;
-    line.lang = voice.lang;
-    speechSynthesis.speak(line);
-  },
 };
-speechSynthesis.getVoices(); // starts loading the list

@@ -71,7 +71,6 @@ nav > * { width: 100%; }
 @keyframes pop { from { opacity: 0; transform: translateY(24px); } }
 #message { color: var(--accent-text, var(--gold)); min-height: 24px; }
 @media (max-width: 360px) { nav div button { font-size: 11.5px; padding: 0 2px; } nav div { gap: 5px; } }
-#watch { position: sticky; top: max(8px, env(safe-area-inset-top)); z-index: 4; margin-top: 10px; width: 100%; max-width: 640px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; background: #000; box-shadow: 0 6px 24px #000a; } #watch iframe, #watch div { width: 100%; height: 100%; border: 0; pointer-events: none; }
 @media (max-width: 310px) { nav div button { font-size: 10px; padding: 0; letter-spacing: -.02em; } nav div { gap: 3px; } .actions button { padding: 0 7px; } #fx { gap: 5px; padding: 8px; } #lockedOut time { zoom: .85; } }
 /* Tablets, open foldables and phones held sideways: the queue gets its own side. */
 @media (min-width: 700px), (orientation: landscape) and (min-width: 540px) {
@@ -95,7 +94,6 @@ nav > * { width: 100%; }
   #fx { width: min(520px, calc(100vw - 24px)); grid-template-columns: repeat(5, 1fr); } #fx button { min-height: 70px; }
   #splash img { width: 96px; height: 96px; border-radius: 24px; }
   #pinForm { gap: 10px; padding: 10px; } #pinForm p, #pinForm label { max-width: 90vw; } #pin { height: 60px; }
-  #watch { width: auto; max-width: 100%; height: min(58dvh, 260px); justify-self: center; }
   #lockedOut { grid-auto-flow: column; align-items: center; gap: 36px; }
 }
 @media (orientation: landscape) and (max-height: 500px) and (max-width: 720px) { li img { width: 62px; height: 36px; } li > div:not(.actions) { flex-basis: calc(100% - 76px); } nav p { display: none; } nav div button { grid-auto-flow: row; gap: 1px; font-size: 11px; } }
@@ -107,8 +105,7 @@ nav > * { width: 100%; }
 <div id="game" class="g-box" hidden><div id="gamePage" class="g-page"></div><button id="gameClose"></button></div>
 <div id="top"><input id="name" maxlength="30" autocomplete="nickname">
 <form id="find"><input id="query" type="search" enterkeyhint="search"><button class="gold" id="go"></button></form></div>
-<div id="extras"><button id="mic" hidden></button><button id="sayOpen" aria-expanded="false" aria-controls="sayForm"></button><button id="watchOpen" aria-expanded="false" aria-controls="watch"></button><button id="gameOpen" hidden></button></div>
-<div id="watch" hidden><div></div></div>
+<div id="extras"><button id="mic" hidden></button><button id="sayOpen" aria-expanded="false" aria-controls="sayForm"></button><button id="gameOpen" hidden></button></div>
 <form id="sayForm" hidden><input id="say" maxlength="40" autocomplete="off" enterkeyhint="send"><button class="gold"></button></form>
 <div id="micHelp" hidden><p></p><button class="gold"></button></div>
 <p id="message" role="status"></p>
@@ -283,14 +280,12 @@ function grip(title) {
 }
 async function refresh() {
   let s;
-  const asked = performance.now();
   try { s = await call('state'); } catch { if (pin) say(t('offline')); $('pin').value = ''; return; }
   if (!pin) { // let in from the computer
     pin = sessionStorage.pin = '0000';
     $('pinForm').hidden = true;
   }
   gameOn(s.game);
-  follow(s, asked);
   delete s.video; // changes all the time
   if (order.dragging || JSON.stringify(s) === shown) return;
   queued = s.queue;
@@ -370,58 +365,6 @@ $('gameOpen').append(symbol('fa-gamepad'), ` ${t('game')}`);
 $('gameClose').append(symbol('fa-arrow-left'));
 $('gameClose').setAttribute('aria-label', t('songs'));
 for (const [id, away] of [['gameOpen', false], ['gameClose', true]]) $(id).addEventListener('click', () => { gameAway = away; showGame(); });
-
-// --- The same video on this phone, silent, kept in step with the computer.
-let player = null, playing = null, target = null;
-async function openWatch() {
-  $('watch').hidden = false;
-  $('watchOpen').setAttribute('aria-expanded', true);
-  if (window.YT?.Player) return;
-  await new Promise((done, fail) => {
-    window.onYouTubeIframeAPIReady = done;
-    const script = document.createElement('script');
-    script.src = 'https://www.youtube.com/iframe_api';
-    script.onerror = fail;
-    document.head.append(script);
-  });
-}
-function closeWatch() {
-  $('watch').hidden = true;
-  $('watchOpen').setAttribute('aria-expanded', false);
-  player?.destroy();
-  player = playing = null;
-  $('watch').replaceChildren(document.createElement('div'));
-}
-// Where the computer is now: half of the round trip has passed since it answered.
-const position = () => target.time + (target.paused ? 0 : ((performance.now() - target.at) / 1000) * target.tempo);
-function follow({ video, paused }, asked) {
-  if ($('watch').hidden || !window.YT?.Player) return;
-  if (!video) { player?.pauseVideo?.(); return; }
-  target = { ...video, paused, at: (asked + performance.now()) / 2 };
-  if (!player) {
-    playing = video.id;
-    player = new YT.Player($('watch').firstElementChild, {
-      videoId: video.id, host: 'https://www.youtube.com',
-      playerVars: { autoplay: 1, mute: 1, controls: 0, disablekb: 1, playsinline: 1, rel: 0, start: Math.floor(position()) },
-      events: { onReady: () => { player.mute(); keepUp(); }, onError: () => { closeWatch(); say(t('watchFailed')); } },
-    });
-  } else if (playing !== video.id) {
-    playing = video.id;
-    player.loadVideoById?.({ videoId: video.id, startSeconds: position() });
-  } else keepUp();
-}
-function keepUp() {
-  if (!player?.getCurrentTime) return; // still loading
-  if (target.paused) { player.pauseVideo(); return; }
-  if (player.getPlayerState() !== YT.PlayerState.PLAYING) player.playVideo();
-  player.setPlaybackRate?.(target.tempo);
-  if (Math.abs(player.getCurrentTime() - position()) > 0.6) player.seekTo(position() + 0.15, true);
-}
-$('watchOpen').append(symbol('fa-tv'), ` ${t('watch')}`);
-$('watchOpen').addEventListener('click', () => {
-  if (!$('watch').hidden) return closeWatch();
-  return openWatch().then(refresh, () => { closeWatch(); say(t('watchFailed')); });
-});
 
 // --- This phone as a microphone. Browsers require https for it, so the first
 // tap moves to the secure address of the same page.

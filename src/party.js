@@ -20,6 +20,7 @@
   const arc = (g, x, y, r, a, b, width, color) => { g.beginPath(); g.arc(x, y, r, a, b); Object.assign(g, { lineWidth: width, strokeStyle: color, lineCap: 'round' }); g.stroke(); };
 
   const HEART = 'M0 .42C-.62 .02-.5-.4-.22-.4-.08-.4 0-.3 0-.2 0-.3 .08-.4 .22-.4 .5-.4 .62 .02 0 .42Z';
+  const DRUM_HITS = [0.04, 0.46]; // seconds, as in the recording
   const SHAPES = {
     heart(g, t, color = '#ff4d7d') {
       shape(g, HEART, color);
@@ -40,11 +41,29 @@
       if (open < 0.22) for (const a of [-2.1, -1.57, -1.04]) line(g, 0.04, '#ffd23f', [Math.cos(a) * 0.48, Math.sin(a) * 0.48], [Math.cos(a) * 0.62, Math.sin(a) * 0.62]);
     },
     drum(g, t = 0) {
-      const hit = (phase) => Math.abs(Math.sin(t * 22 + phase));
+      const lift = Math.min(1, ...DRUM_HITS.map((at) => Math.abs(t - at) / 0.17));
       shape(g, 'M-.36-.08V.28C-.36 .45 .36 .45 .36 .28V-.08Z', '#d92f45');
       for (let i = -2; i < 2; i++) line(g, 0.025, '#ffd98a', [i * 0.17, 0.02], [i * 0.17 + 0.09, 0.34], [i * 0.17 + 0.17, 0.02]);
       oval(g, 0, -0.06, 0.38, 0.13, 0, '#ffd23f'); oval(g, 0, -0.08, 0.34, 0.1, 0, '#fff6e5');
-      for (const s of [-1, 1]) { const y = -0.1 - 0.2 * hit(s); line(g, 0.045, '#a5672f', [s * 0.46, y - 0.28], [s * 0.1, y]); dot(g, s * 0.1, y, 0.045, '#c98546'); }
+      for (const s of [-1, 1]) { const y = -0.1 - 0.22 * lift; line(g, 0.045, '#a5672f', [s * 0.46, y - 0.28], [s * 0.1, y]); dot(g, s * 0.1, y, 0.045, '#c98546'); }
+    },
+    cymbals(g, t = 0) { // a pair, clashing at 0
+      const apart = Math.min(0.5, 0.06 + t * 0.6), shake = Math.sin(t * 55) * 0.03 * Math.max(0, 1 - t);
+      for (const s of [-1, 1]) {
+        g.save(); g.translate(s * apart, 0); g.rotate(s * (0.12 + apart * 0.5) + shake);
+        line(g, 0.07, '#7a2f2f', [s * 0.1, 0], [s * 0.26, 0.05]);
+        oval(g, 0, 0, 0.13, 0.46, 0, '#b97a12'); oval(g, -s * 0.02, 0, 0.11, 0.44, 0, '#ffd23f');
+        for (const r of [0.8, 0.55]) { g.beginPath(); g.ellipse(-s * 0.02, 0, 0.11 * r, 0.44 * r, 0, 0, TAU); Object.assign(g, { lineWidth: 0.012, strokeStyle: '#d99a1f' }); g.stroke(); }
+        oval(g, s * 0.05, 0, 0.06, 0.12, 0, '#e8ad27'); g.restore();
+      }
+    },
+    tambourine(g) {
+      arc(g, 0, 0, 0.38, 0, TAU, 0.13, '#8a4a22'); arc(g, 0, 0, 0.38, 0, TAU, 0.09, '#d9823a');
+      oval(g, 0, 0, 0.32, 0.32, 0, '#fff3dc'); oval(g, -0.08, -0.1, 0.14, 0.09, -0.6, '#ffffff');
+      for (let i = 0; i < 8; i++) {
+        g.save(); g.rotate((i / 8) * TAU); g.translate(0.38, 0);
+        oval(g, 0, -0.022, 0.03, 0.085, 0, '#b97a12'); oval(g, 0.03, 0.012, 0.028, 0.08, 0, '#ffd23f'); g.restore();
+      }
     },
     horn(g, t = 0) {
       const push = 1 + 0.06 * Math.sin(t * 30);
@@ -145,7 +164,20 @@
         g.strokeText('HA', 0, 0); g.fillText('HA', 0, 0);
       } };
     }),
-    drum: (W) => [{ life: 2.3, draw(g, t) { g.globalAlpha = Math.min(t * 6, 1, fadeOut(t, 2.3, 0.3)); draw(g, 'drum', W / 2, 82, 22, 0, t < 1.65 ? t : 0); if (t > 1.62) { const r = (t - 1.62) * 60; g.globalAlpha *= 0.6; arc(g, W / 2, 80, 8 + r, 0, TAU, 0.7, '#ffd23f'); } } }],
+    drum: (W) => [{ life: 1.3, draw(g, t) {
+      const seen = fadeOut(t, 1.3, 0.35);
+      g.globalAlpha = seen; draw(g, 'drum', W / 2, 82, 24, 0, t);
+      for (const at of DRUM_HITS) if (t > at) { g.globalAlpha = seen * Math.max(0, 0.8 - (t - at) * 2); arc(g, W / 2, 80, 9 + (t - at) * 55, 0, TAU, 0.8, '#ffd23f'); }
+    } }],
+    cymbal: (W) => [{ life: 1.9, draw(g, t) {
+      g.globalAlpha = fadeOut(t, 1.9, 0.5); draw(g, 'cymbals', W / 2, 74, 34, 0, t);
+      for (let i = 0; i < 14; i++) { const a = (i / 14) * TAU, r = 7 + t * 45; g.globalAlpha = Math.max(0, 1 - t * 1.6); line(g, 0.8, i % 2 ? '#ffd23f' : '#ffffff', [W / 2 + Math.cos(a) * r, 74 + Math.sin(a) * r], [W / 2 + Math.cos(a) * (r + 6), 74 + Math.sin(a) * (r + 6)]); }
+    } }],
+    tambourine: (W) => [-1, 0, 1].map((s) => ({ life: 1.7, draw(g, t) {
+      const shake = t < 1.05 ? Math.sin((t / 0.16) * Math.PI) : 0;
+      g.globalAlpha = Math.min(1, t * 10, fadeOut(t, 1.7, 0.4)); draw(g, 'tambourine', W / 2 + s * 30, 78 - Math.abs(shake) * 4, 20, shake * 0.35 + s * 0.2, t);
+      if (shake) for (const side of [-1, 1]) arc(g, W / 2 + s * 30, 78, 13 + Math.abs(shake) * 2, side > 0 ? -0.4 : Math.PI - 0.4, side > 0 ? 0.4 : Math.PI + 0.4, 0.6, '#ffffffaa');
+    } })),
     horn: (W) => [-1, 1].map((s) => ({ life: 1.3, draw(g, t) { g.globalAlpha = fadeOut(t, 1.3, 0.3); const x = W / 2 - s * (W / 2 + 8 - Math.min(1, t * 7) * 19); g.translate(x, 74); g.scale(s, 1); draw(g, 'horn', 0, 0, 20, -0.25, t); } })),
     boo: (W) => Array.from({ length: 7 }, (_, i) => {
       const start = i * 0.22, from = i % 2 ? -8 : W + 8, x = rand(W * 0.15, W * 0.85), y = rand(14, 58);
@@ -229,7 +261,8 @@
       g.restore();
       for (let i = 0; i < 7 && !this.quiet; i++) {
         const hop = Math.abs(Math.sin(t * 3.4 + i * 0.55));
-        draw(g, 'note', W / 2 + (i - 3) * 9, 70 - hop * 9, 8 + hop, Math.sin(t * 3.4 + i * 0.55) * 0.2, t, colors[i % 4]);
+        // To the left and right of the QR code.
+        draw(g, 'note', i < 4 ? 8 + i * 9 : W - 8 - (6 - i) * 9, 84 - hop * 9, 8 + hop, Math.sin(t * 3.4 + i * 0.55) * 0.2, t, colors[i % 4]);
       }
     }
   }

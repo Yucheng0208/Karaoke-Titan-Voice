@@ -116,6 +116,7 @@ footer { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 
 .pin { font-weight: 700; font-variant-numeric: tabular-nums; } #scanPanel .pin { font-size: 26px; }
 .now, .buttons { grid-column: 1; min-width: 0; }
 #locked ul { list-style: none; padding: 0; } #locked li span { flex: 1 1 100%; } #locked li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+#bigQr { position: absolute; inset: 0; z-index: 3; width: 100%; display: grid; place-content: center; justify-items: center; gap: 14px; border-radius: 0; background: #000a; color: #fff; font-size: 28px; } #bigQr[hidden] { display: none; } #bigQr img { display: block; height: min(52vh, 60vw); padding: 14px; border-radius: 16px; background: #fff; }
 #scan.alert { outline: 3px solid var(--high); outline-offset: 3px; border-radius: 8px; }
 #scanPanel h3 { margin-top: 18px; font-size: 16px; } #otherQr img { width: 60%; border-radius: 8px; }
 #scanPanel .qr img { width: 100%; } #address { margin: 14px 0 4px; font-size: 22px; font-weight: 600; user-select: text; }

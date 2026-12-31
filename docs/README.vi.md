@@ -9,9 +9,9 @@ Biến video YouTube và bài hát của bạn thành phòng karaoke trên macOS
 ## Tính năng
 
 - **Chọn bài**: tìm ngay trong ứng dụng. Tệp của bạn đứng đầu, rồi đến MV chính thức, sau đó là phần còn lại. Cũng có thể dán liên kết.
-- **Chọn bài bằng điện thoại**: quét mã QR và nhập mã PIN bốn số để tìm, thêm, sắp xếp và chuyển bài. Nếu không có Wi-Fi chung, hãy kết nối máy tính và điện thoại vào điểm phát của một điện thoại. Nhập sai mười lần sẽ bị khóa 15 phút; máy tính có thể mở khóa. Điện thoại còn gửi lời chúc, phát hiệu ứng, xem MV đồng bộ và làm micro.
+- **Chọn bài bằng điện thoại**: quét mã QR và nhập mã PIN bốn số để tìm, thêm, sắp xếp và chuyển bài. Nếu không có Wi-Fi chung, hãy kết nối máy tính và điện thoại vào điểm phát của một điện thoại. Nhập sai mười lần sẽ bị khóa 15 phút; máy tính có thể mở khóa. Điện thoại còn gửi lời chúc, phát hiệu ứng và làm micro.
 - **AI tách giọng** theo thời gian thực: bản gốc, hát mẫu, karaoke hoặc bất kỳ mức nào ở giữa.
-- **Lời bài hát** từ LRCLIB, tự khớp với giọng hát và tô màu từ trái sang phải; có thể tự dán hoặc chỉnh thời gian.
+- **Lời bài hát** từ LRCLIB, tự khớp với giọng hát và tô màu từ trái sang phải; chọn ngôn ngữ và phiên bản, tự dán (không cần mốc thời gian), chỉnh thời gian hoặc bật tắt bằng **Phụ đề**.
 - **Song ca**: màu riêng cho nam, nữ và cả hai.
 - **Cao độ**: nốt của bạn so với giai điệu gốc, xem trước khoảng ba giây.
 - **Âm thanh**: tông, tốc độ, bộ cân bằng, echo, reverb; chọn riêng micro và tai nghe.
@@ -29,7 +29,7 @@ Biến video YouTube và bài hát của bạn thành phòng karaoke trên macOS
 ## Cách sử dụng
 
 1. **Chọn bài.** Nhập tên bài, ca sĩ hoặc liên kết vào ô trên cùng rồi bấm **Tìm**. Ở kết quả, bấm **Thêm** để thêm vào cuối, hoặc **Ưu tiên** để hát ngay sau đó. Bài đầu tiên tự bắt đầu.
-2. **Chọn bài bằng điện thoại.** Quét mã QR ở góc dưới bên phải và nhập mã PIN bốn số bên dưới. Nếu điện thoại bị khóa, bấm vào mã QR trên máy tính rồi bấm **Mở khóa**.
+2. **Chọn bài bằng điện thoại.** Quét mã QR ở góc dưới bên phải và nhập mã PIN bốn số bên dưới. Nếu điện thoại bị khóa, bấm vào mã QR trên máy tính rồi bấm **Mở khóa**. Bình thường, bấm vào mã sẽ phóng to vài giây.
 3. **Hát.** Bật **Micro**, rồi chọn **Bản gốc**, **Hát mẫu** hoặc **Karaoke**. Đổi **Tông** và **Tốc độ** bằng − và +.
 4. **Thứ tự.** **Hát lại** hát lại từ đầu, **Qua bài** chuyển bài. Trong **Chờ hát**, kéo nút hình lưới để đổi thứ tự, hoặc xóa bài.
 5. **Lời.** Trong **Lời bài hát**, chỉnh bằng **Căn thời gian lời**, dán lời của bạn, hoặc chạm vào từng dòng để chia phần song ca.

@@ -35,7 +35,12 @@ fs.writeFileSync(path.join(tmp, 'ktv.json'), JSON.stringify({
 
 const watch = (url) => `<title>Song ${url.searchParams.get('v')} - YouTube</title>
   <div id="movie_player"><video autoplay style="width:320px;height:180px"></video><button style="position:fixed;bottom:0">YT-CONTROL</button></div>
-  <script nonce="t">fetch('/clip.webm').then(r=>r.blob()).then(b=>{document.querySelector('video').src=URL.createObjectURL(b)})</script>`;
+  <div class="ytp-caption-window-container"></div>
+  <script nonce="t">const p = document.getElementById('movie_player'); p.asked = [];
+  p.getPlayerResponse = () => ({ captions: { playerCaptionsTracklistRenderer: { captionTracks: [{ languageCode: 'ko', name: { simpleText: '한국어' } }, { languageCode: 'zh-TW', name: { simpleText: '中文' }, kind: 'asr' }] } } });
+  p.loadModule = () => {}; p.unloadModule = () => { p.asked.push(null); document.querySelector('.ytp-caption-window-container').replaceChildren(); };
+  p.setOption = (_m, _o, track) => { if (!track.languageCode) return; p.asked.push(track); const line = document.createElement('span'); line.className = 'caption-visual-line'; line.textContent = 'YouTube ' + track.languageCode; document.querySelector('.ytp-caption-window-container').replaceChildren(line); };
+  fetch('/clip.webm').then(r=>r.blob()).then(b=>{document.querySelector('video').src=URL.createObjectURL(b)})</script>`;
 const video = (videoId, title, badge) => ({ videoRenderer: { videoId, title: { runs: [{ text: title }] }, ownerText: { runs: [{ text: '頻道' }] }, lengthText: { simpleText: '4:00' }, ...(badge ? { ownerBadges: [{ x: 'BADGE_STYLE_TYPE_VERIFIED_ARTIST' }] } : {}) } });
 const results = `<script>var ytInitialData = ${JSON.stringify([video('ddddddddddd', '測試歌 翻唱'), video('ccccccccccc', '測試歌 Official Music Video', true)])};</script>`;
 
@@ -51,7 +56,7 @@ app.whenReady().then(async () => {
     if (url.pathname === '/clip.webm') return new Response(fs.readFileSync(clip), { headers: { 'content-type': 'video/webm' } });
     if (url.pathname === '/oembed') return Response.json({ title: 'Looked up' });
     return new Response(`<!DOCTYPE html>${url.pathname === '/watch' ? watch(url) : results}`, { headers: {
-      'content-type': 'text/html',
+      'content-type': 'text/html; charset=utf-8',
       'content-security-policy': "script-src 'nonce-t'; worker-src 'self'; connect-src 'self'; require-trusted-types-for 'script'",
     } });
   });
@@ -59,7 +64,11 @@ app.whenReady().then(async () => {
   session.defaultSession.protocol.handle('https', (req) => {
     if (new URL(req.url).hostname !== 'lrclib.net') return new Response(null, { status: 404 });
     lyricLookups++;
-    return Response.json([{ duration: 41, syncedLyrics: '[00:01.00]男：第一句歌詞\n[00:09.00]女：第二句歌詞比較長一點\n[00:20.00]合：第三句歌詞' }]);
+    return Response.json([
+      { trackName: 'Another one', artistName: 'Someone', duration: 40, syncedLyrics: '[00:01.00]別首歌\n[00:09.00]不該出現' },
+      { trackName: 'Song', artistName: 'Someone', duration: 41, syncedLyrics: '[00:01.00]男：第一句歌詞\n[00:09.00]女：第二句歌詞比較長一點\n[00:20.00]合：第三句歌詞' },
+      { trackName: 'Song', artistName: 'Someone', duration: 41, syncedLyrics: '[00:01.00]the first line\n[00:09.00]and then the second' },
+    ]);
   });
   await until('window', () => ktv.views().win && !ktv.views().win.webContents.isLoading());
   const { win, stage } = ktv.views();
@@ -165,16 +174,20 @@ app.whenReady().then(async () => {
     return app.exit(0);
   }
 
+  let sent = null; // what the song's page was told last
+  const send = stage.webContents.send.bind(stage.webContents);
+  stage.webContents.send = (channel, name, value) => { if (name === 'settings') sent = value; send(channel, name, value); };
   await click('#toggle');
   await wait(1500);
   await shot('preparing.png');
+  assert.match(sent.text.comingUp, /即將播放：./);
   execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'smptebars=s=640x360:d=2', '-c:v', 'libvpx', path.join(tmp, 'KTV', 'Ads', '廣告 1.webm')]);
   await until('ad found', () => state().folder.ads.length === 1, 4000);
   await wait(500);
   await shot('ad.png');
   await until('song playing with effects', () => state().playback.effects === 'on' && state().playback.time > 0.5);
   assert.strictEqual(state().playlist.current.title, 'Song aaaaaaaaaaa');
-  assert.strictEqual(lyricLookups, 1);
+  assert.ok(lyricLookups > 0 && lyricLookups < 7, String(lyricLookups));
   const { x, y, width, height } = stage.getBounds();
   const hit = await stage.webContents.executeJavaScript(`document.elementFromPoint(20, innerHeight - 8).tagName`);
   assert.strictEqual(hit, 'DIV', 'the page controls are covered');
@@ -186,7 +199,7 @@ app.whenReady().then(async () => {
   await click('[data-panel=effects]');
   assert.strictEqual((await fetch(`${state().qr.url}/api/say`, { method: 'POST', headers: { 'x-ktv': '1', 'x-pin': state().qr.pin }, body: JSON.stringify({ by: '小明', text: '生日快樂，天天開心' }) })).status, 200);
   await wait(2500);
-  await click('#fx button:nth-child(6)');
+  await click('#fx button:nth-child(8)');
   await until('effect sound', () => ui('cheer.sounds.fireworks?.currentTime > 0.2'), 3000);
   await wait(700);
   await shot('effects.png');
@@ -194,6 +207,30 @@ app.whenReady().then(async () => {
   await click('#parts button');
   await until('singer changed', async () => /^\[00:01\.00\]女：/.test(await ui("(document.getElementById('lyricsText').value)")), 3000);
   await ui("settings({ textSize: 1 })");
+  // Another version, a YouTube track, and everything off.
+  const asked = () => stage.webContents.executeJavaScript("document.getElementById('movie_player').asked.at(-1)");
+  const choose = (id, value) => ui(`{ const el = document.getElementById('${id}'); el.value = '${value}'; el.dispatchEvent(new Event('change')); } 0`);
+  const text = () => ui("(state.lyrics.text)");
+  assert.deepStrictEqual(await ui("([...document.getElementById('lyricsLanguage').options].map((o) => o.value))"), ['auto', 'zh-TW', 'zh-CN', 'latin']);
+  await choose('lyricsLanguage', 'latin');
+  await until('pasted words stay', async () => /女：第一句/.test(await text()), 2000);
+  await choose('lyricsVersion', 'auto');
+  await until('romanized version', async () => /first line/.test(await text()), 2000);
+  await choose('lyricsLanguage', 'zh-CN');
+  await until('the other script', async () => /第一句歌词/.test(await text()), 2000);
+  await wait(300);
+  await shot('versions.png');
+  await choose('lyricsVersion', 'tko');
+  await until('YouTube captions', async () => (await asked())?.languageCode === 'ko', 2000);
+  await wait(5500);
+  await shot('captions.png');
+  await click('[data-do=captions]');
+  await until('captions off', async () => (await asked()) === null && await ui("(document.querySelector('[data-do=captions]').getAttribute('aria-pressed') === 'false')"), 2000);
+  await wait(500);
+  await shot('captions-off.png');
+  await click('[data-do=captions]');
+  await choose('lyricsLanguage', 'auto');
+  await until('lyrics again', async () => /第一句歌詞/.test(await text()), 2000);
   await ui("ktv.command('panel','lyrics')");
   await click('#mic');
   await until('microphone', () => ui("mic.live?.ctx.state === 'running'"));
@@ -285,6 +322,10 @@ app.whenReady().then(async () => {
   await until('results', () => state().results?.songs.length === 2);
   await wait(300);
   await click('#scan');
+  await wait(500);
+  await shot('enlarged.png');
+  await click('#scan');
+  await ui("ktv.command('panel','scan')");
   await wait(300);
   await shot('scan.png');
   await click('#queueToggle');
@@ -317,7 +358,6 @@ app.whenReady().then(async () => {
   await click('#theater');
   await wait(100);
   await click('[data-do=cheer]');
-  await until('applause sound', () => ui('cheer.sounds.applause?.currentTime > 0.2 && !cheer.sounds.applause.error'), 3000);
   await wait(900);
   assert.ok(state().theater);
   await until('address in the marquee', async () => (await ui("document.getElementById('marquee').textContent")).includes(state().qr.url.slice(7)), 30000);

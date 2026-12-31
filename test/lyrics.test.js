@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
-const { parseLrc, setPart, lyricQueries, pickLyrics, findLyrics } = require('../src/main/lyrics.js');
+const { parseLrc, setPart, lyricQueries, rankLyrics, findLyrics, languagesOf, versionsFor, inScript, timeText } = require('../src/main/lyrics.js');
 const { Aligner } = require('../src/main/align.js');
 
 test('parses LRC, including repeated tags', () => {
@@ -15,18 +15,46 @@ test('finds the song name inside a video title', () => {
   assert.ok(lyricQueries('Adele - Hello (Official Music Video)', 'AdeleVEVO').includes('Adele Hello'));
 });
 
-test('picks synced lyrics closest in length', async () => {
-  const found = [{ duration: 200, syncedLyrics: 'a' }, { duration: 268, syncedLyrics: 'b' }, { duration: 270, syncedLyrics: null }];
-  assert.strictEqual(pickLyrics(found, 270).text, 'b');
-  assert.strictEqual(pickLyrics([found[0]], 400).text, '');
-  const both = [{ duration: 200, syncedLyrics: '[00:01]yoru ni' }, { duration: 215, syncedLyrics: '[00:01]夜に駆ける' }];
-  assert.match(pickLyrics(both, 200, 'ja').text, /夜/);
-  assert.match(pickLyrics(both, 200, 'ko').text, /yoru/);
-  const calls = [];
-  const { text, duration } = await findLyrics('A【歌】', 'B', 200, async (url) => { calls.push(url); return { ok: true, json: async () => (calls.length > 1 ? found : []) }; });
-  assert.strictEqual(text, 'a');
-  assert.strictEqual(duration, 200);
-  assert.strictEqual(calls.length, 2);
+// Made-up lyrics: `n` lines, one every three seconds from `from`.
+const song = (words, from = 10) => words.map((w, i) => `[00:${String(from + i * 3).padStart(2, '0')}.00]${w}`).join('\n');
+const WORDS = ['我們一起唱歌', '燈光慢慢亮起', '麥克風傳過來', '大家都站起來'];
+const entry = (trackName, artistName, duration, syncedLyrics) => ({ trackName, artistName, duration, syncedLyrics });
+
+test('takes the song that the title names, not one of the same length', async () => {
+  const right = entry('測試之歌', '小明', 200, song(WORDS)), wrong = entry('別的歌', '小明', 260, song(['完全不同', '另外一首']));
+  const about = { title: '小明 Ming【測試之歌 Test】Official MV', channel: '小明', duration: 261 };
+  assert.deepStrictEqual(rankLyrics([wrong, right], about).map((v) => v.name), ['測試之歌']);
+  assert.deepStrictEqual(rankLyrics([wrong], about), []);
+  assert.deepStrictEqual(rankLyrics([{ trackName: '測試之歌' }, null, entry('測試之歌', '小明', 200, null)], about), []);
+  // Filed in the other script, and a live version only when nothing better is there.
+  const live = entry('测试之歌 (Live)', '小明', 261, song(WORDS, 20).replace('傳', '传').replace('19', '18')), simple = entry('测试之歌', '小明', 0, song(['我们一起唱歌', '灯光慢慢亮起'], 13));
+  assert.strictEqual(rankLyrics([live, right], about)[0].name, '測試之歌');
+  assert.strictEqual(rankLyrics([simple], about).length, 1);
+  let calls = 0;
+  const found = await findLyrics(about.title, about.channel, 261, async () => { calls++; if (calls === 1) throw new Error('offline'); return { ok: true, json: async () => [right] }; });
+  assert.strictEqual(found.length, 1);
+  assert.ok(calls > 1);
+});
+
+test('lyrics can be read in another language or script', () => {
+  const versions = rankLyrics([entry('夜の歌', 'A', 100, song(['夜の歌を歌う', 'きれいな声'])), entry('夜の歌', 'A', 100, song(['yoru no uta', 'kirei na koe'], 11))], { title: 'A - 夜の歌', duration: 100 });
+  assert.deepStrictEqual(languagesOf(versions).sort(), ['ja', 'latin']);
+  assert.match(versionsFor(versions, 'auto', '夜の歌')[0].text, /夜/);
+  assert.match(versionsFor(versions, 'latin', '夜の歌')[0].text, /yoru/);
+  assert.deepStrictEqual(versionsFor(versions, 'ko', '夜の歌'), []);
+  assert.deepStrictEqual(languagesOf([{ language: 'zh-CN' }]), ['zh-TW', 'zh-CN']);
+  assert.strictEqual(inScript('灯光慢慢亮起，我们唱歌', 'zh-TW'), '燈光慢慢亮起，我們唱歌');
+  assert.strictEqual(inScript('燈光慢慢亮起，我們唱歌', 'zh-CN'), '灯光慢慢亮起，我们唱歌');
+  assert.strictEqual(inScript('夜の歌を歌う', 'zh-CN'), '夜の歌を歌う');
+});
+
+test('plain words get their times from a timed version', () => {
+  const plain = '我们一起唱歌\n灯光，慢慢亮起\n\n多出来的一句\n麦克风传过来\n大家都站起来';
+  const lines = parseLrc(timeText(plain, [{ text: song(WORDS) }]));
+  assert.deepStrictEqual(lines.map((l) => l.text), plain.split('\n').filter(Boolean));
+  assert.deepStrictEqual(lines.map((l) => l.time), [10, 13, 14.5, 16, 19]);
+  assert.strictEqual(timeText('hello there\ngeneral words', [{ text: song(WORDS) }]), null);
+  assert.strictEqual(timeText(plain, []), null);
 });
 
 test('aligns lyrics to a longer intro and leaves a good fit alone', () => {
@@ -61,6 +89,17 @@ test('lyrics follow a video that has talking added in the middle', () => {
     if (t < middle) assert.ok(Math.abs(offset) <= 0.5, `at ${t}: ${offset}`);
   }
   assert.ok(Math.abs(offset - added) <= 0.5, String(offset));
+});
+
+test('a wrong length of the listed song does not mislead', () => {
+  const lines = [], sung = [];
+  for (let i = 0, t = 12; i < 24; i++) { const long = 1.6 + ((i * 7) % 5) * 0.5; lines.push({ time: t, text: '字'.repeat(Math.round(long / 0.3)) }); sung.push([t, t + long]); t += long + 0.6 + (i % 6 === 5 ? 6 : 0); }
+  for (const slack of [-15, 0, 15]) {
+    const a = new Aligner(lines, slack);
+    let offset = 0;
+    for (let t = 0; t < sung.at(-1)[1]; t += 0.05) { a.hear(t, 0.05, sung.some(([x, y]) => t - 12 >= x && t - 12 < y)); offset = a.offset(offset); }
+    assert.ok(Math.abs(offset - 12) <= 0.5, `${slack}: ${offset}`);
+  }
 });
 
 test('duet marks hold until the next one and can be changed', () => {

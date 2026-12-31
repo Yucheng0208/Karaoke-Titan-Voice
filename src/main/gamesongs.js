@@ -60,7 +60,7 @@ async function prepareSong(song, { dir, search, fetch }) {
     id ||= best?.id;
     if (!id) return null;
     length = seconds(best?.duration);
-    text ||= (await findLyrics(`${song.singer} ${song.title}`, '', length, fetch)).text;
+    text ||= (await findLyrics(`${song.singer} ${song.title}`, '', length, fetch))[0]?.text || '';
   }
   const clip = pickClip(text, song.title);
   return { play: id ? { id } : { file }, start: clip?.start ?? null, hint: clip?.hint || '' };

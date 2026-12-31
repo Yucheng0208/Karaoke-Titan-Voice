@@ -1,4 +1,5 @@
 'use strict';
+const OpenCC = require('opencc-js');
 const { textLanguage } = require('../i18n.js');
 // Time-synced lyrics from LRCLIB (https://lrclib.net), an open lyrics database.
 
@@ -52,46 +53,158 @@ const NOISE = /official|music\s*video|lyrics?|video|audio|\bm\/?v\b|\bhd\b|\b4k\
 const tidy = (s) => s.replace(NOISE, ' ').replace(/[[\]【】「」『』《》〈〉()（）|｜\-–—_~*/\\:：.,!！]+/g, ' ').replace(/\s+/g, ' ').trim();
 const cjk = (s) => (s.match(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]+/g) || []).join(' ');
 
-// Search phrases to try, most specific first.
+// Search phrases to try, most specific first. The database wants every word of
+// a phrase to match, so the artist's other names and the label must stay out.
 function lyricQueries(title, channel = '') {
   const artist = tidy(channel.replace(/ - Topic$|VEVO$/i, ''));
   const quoted = [...title.matchAll(/[【「『《〈]([^】」』》〉]+)[】」』》〉]/g)].map((m) => tidy(m[1])).filter(Boolean);
   const whole = tidy(title);
   const queries = [];
-  for (const q of quoted) queries.push(`${cjk(q) || q} ${cjk(artist) || artist}`);
+  const before = tidy(title.split(/[【「『《〈]/)[0]);
+  for (const q of quoted) for (const who of [before, artist]) if (who) queries.push(`${cjk(q) || q} ${(cjk(who) || who).split(' ')[0]}`);
   queries.push(whole, cjk(whole));
   if (artist && !whole.includes(artist)) queries.push(`${whole} ${artist}`);
-  queries.push(...quoted.map((q) => cjk(q) || q));
-  return [...new Set(queries.map((q) => q.trim()).filter((q) => q.length > 1))].slice(0, 5);
+  // "Artist - Song": the song alone finds what is filed under another spelling of the artist.
+  const after = title.split(/\s[-–—|｜]\s/)[1];
+  queries.push(...[...quoted, ...(after ? [tidy(after)] : [])].map((q) => cjk(q) || q));
+  return [...new Set(queries.map((q) => q.trim()).filter((q) => q.length > 1))].slice(0, 6);
 }
 
-// The words and the length of the song they were timed for.
-// A same-named song of a very different length is more likely the wrong one.
-// Closest in length, in the title's own language when there is a choice (many
-// Japanese and Korean songs are also listed romanized or translated).
-function pickLyrics(found, duration, language = '') {
-  const usable = found.filter((s) => s && typeof s.syncedLyrics === 'string' && s.syncedLyrics);
-  const off = (s) => Math.abs((Number(s.duration) || 0) - duration);
-  const close = usable.filter((s) => off(s) < 90).sort((a, b) => off(a) - off(b));
-  const script = (lang) => lang.slice(0, 2);
-  const same = language && close.find((s) => script(textLanguage(s.syncedLyrics)) === script(language));
-  const best = same || close[0];
-  return { text: best?.syncedLyrics || '', duration: Number(best?.duration) || 0 };
+// Chinese in the other script. The dictionaries take a moment to load.
+const converters = {};
+const convert = (text, to) => (converters[to] ||= to === 'zh-TW' ? OpenCC.Converter({ from: 'cn', to: 'tw' }) : OpenCC.Converter({ from: 'tw', to: 'cn' }))(text);
+const isChinese = (language) => language.startsWith('zh');
+
+// Only letters and characters, the same for both Chinese scripts.
+const key = (s) => convert(String(s || '').normalize('NFKC').toLowerCase(), 'zh-CN').replace(/[^\p{L}\p{N}]+/gu, '');
+const unbracketed = (s) => String(s || '').replace(/[(（[【].*?[)）\]】]/g, ' ');
+const OTHER = /live|remix|karaoke|instrumental|\binst\b|cover|acoustic|sped up|slowed|伴奏|現場|现场|演唱會|演唱会|鋼琴|钢琴|翻唱/gi;
+
+// The same words at the same times, give or take one shift for all of them.
+function sameTiming(a, b) {
+  const times = new Map(b.lines.filter((l) => l.text).map((l) => [key(l.text), l.time]).reverse());
+  const words = a.lines.filter((l) => l.text), seen = new Set();
+  const gaps = words.filter((l) => !seen.has(key(l.text)) && seen.add(key(l.text)) && times.has(key(l.text))).map((l) => l.time - times.get(key(l.text))).sort((x, y) => x - y);
+  if (gaps.length < seen.size * 0.6) return false;
+  const middle = gaps[gaps.length >> 1];
+  return gaps.filter((g) => Math.abs(g - middle) < 0.7).length >= gaps.length * 0.8;
 }
 
+// The versions of this very song among what was found, best first. A song that
+// only has the right length, or is by the same singer, is not good enough.
+function rankLyrics(found, { title, channel = '', duration = 0 }) {
+  const whole = key(title), about = key(`${title} ${channel}`), other = new Set((title.match(OTHER) || []).map((w) => w.toLowerCase()));
+  const versions = new Map();
+  for (const s of found) {
+    if (!s || typeof s.syncedLyrics !== 'string' || versions.has(s.syncedLyrics)) continue;
+    const lines = parseLrc(s.syncedLyrics), words = lines.filter((l) => l.text);
+    // Some lists hold note names in place of words.
+    if (words.length < 2 || (s.syncedLyrics.match(/[\u3105-\u3129]/g) || []).length > 30) continue;
+    const singers = String(s.artistName || '').split(/[,/、&;()（）]|\s+(?:feat|ft)\.?\s+/i).flatMap((x) => [x, cjk(x)]).map(key).filter(Boolean);
+    let name = key(unbracketed(s.trackName)) || key(s.trackName);
+    for (const who of singers) if (name.length > who.length) name = name.replace(who, '');
+    const by = singers.some((who) => about.includes(who));
+    // Entered the wrong way round now and then.
+    const swapped = !by && singers.some((who) => whole.includes(who)) && about.includes(name);
+    if (!name || !(whole.includes(name) || swapped)) continue;
+    if (!by && !swapped && name.length < 3 && whole !== name) continue; // a short word is in many titles
+    const length = Number(s.duration) || 0, off = Math.abs(length - duration);
+    const unlike = (`${s.trackName} ${s.albumName}`.match(OTHER) || []).filter((w) => !other.has(w.toLowerCase())).length;
+    const real = length > words.at(-1).time; // otherwise the length is not this song's
+    versions.set(s.syncedLyrics, {
+      text: s.syncedLyrics, lines, name: String(s.trackName), artist: String(s.artistName || ''), duration: real ? length : 0, language: textLanguage(s.syncedLyrics),
+      score: (by ? 3 : 0) + Math.min(1, name.length / whole.length) - Math.min(2, unlike) * 1.5 - (real ? Math.min(1, off / 60) : 0.7),
+    });
+  }
+  const list = [...versions.values()].sort((a, b) => b.score - a.score).slice(0, 25);
+  // What several people entered alike is likelier right than what one did.
+  for (const v of list) v.alike = list.filter((w) => w !== v && sameTiming(v, w)).length;
+  list.sort((a, b) => b.score + Math.min(5, b.alike) * 0.2 - a.score - Math.min(5, a.alike) * 0.2);
+  const kept = [];
+  for (const v of list) if (!kept.some((k) => script(k.language) === script(v.language) && sameTiming(v, k))) kept.push(v);
+  return kept.slice(0, 8).map(({ lines, score, alike, ...v }) => v);
+}
+const script = (language) => language.slice(0, 2);
+
+// Every version of a song's lyrics that turns up.
 async function findLyrics(title, channel, duration, fetch) {
-  for (const query of lyricQueries(title, channel)) {
+  const found = await Promise.all(lyricQueries(title, channel).map(async (query) => {
     try {
-      const res = await fetch(`https://lrclib.net/api/search?q=${encodeURIComponent(query)}`);
-      if (!res.ok) continue;
-      const best = pickLyrics(await res.json(), duration, textLanguage(title));
-      if (best.text) return best;
+      const ask = () => fetch(`https://lrclib.net/api/search?q=${encodeURIComponent(query)}`);
+      let res = await ask();
+      if (!res.ok) { // busy now and then
+        await new Promise((r) => setTimeout(r, 1000));
+        res = await ask();
+      }
+      const songs = res.ok ? await res.json() : [];
+      return Array.isArray(songs) ? songs : [];
     } catch (e) {
       console.error('Lyrics lookup failed:', e.message);
-      break;
+      return [];
     }
-  }
-  return { text: '', duration: 0 };
+  }));
+  return rankLyrics(found.flat(), { title, channel, duration });
 }
 
-module.exports = { parseLrc, setPart, lyricQueries, pickLyrics, findLyrics };
+// The languages a song's lyrics can be shown in. Chinese comes in both scripts.
+const languagesOf = (versions) => [...new Set(versions.flatMap((v) => (isChinese(v.language) ? ['zh-TW', 'zh-CN'] : [v.language || 'latin'])))];
+const inLanguage = (version, wanted) => (isChinese(wanted) ? isChinese(version.language) : (version.language || 'latin') === wanted);
+
+// The versions to use, best first: in the wanted language, or else in the
+// title's own (many Japanese and Korean songs are also listed romanized).
+function versionsFor(versions, wanted, title) {
+  if (wanted !== 'auto') return versions.filter((v) => inLanguage(v, wanted));
+  const own = textLanguage(title), same = own && versions.filter((v) => script(v.language) === script(own));
+  return same && same.length ? [...same, ...versions.filter((v) => !same.includes(v))] : versions;
+}
+
+// Chinese lyrics in the script that was asked for.
+const inScript = (text, wanted) => (isChinese(wanted) && isChinese(textLanguage(text)) ? convert(text, wanted) : text);
+
+// Gives words without times (copied from another site, say) the times of the
+// versions found: the longest run of characters that both have in common.
+function timeText(text, versions) {
+  const rows = text.split(/\r?\n/).map((raw) => ({ raw: raw.trim(), key: key(raw.replace(MARK, '')) }));
+  const words = rows.map((r) => r.key).join('').slice(0, 4000);
+  let best = null;
+  for (const { text: timed } of versions.slice(0, 4)) {
+    const lines = parseLrc(timed).filter((l) => l.text), chars = [], when = [];
+    lines.forEach((l, i) => {
+      const k = key(l.text), length = Math.min((lines[i + 1]?.time ?? Infinity) - l.time, k.length * 0.3 + 0.5);
+      [...k].forEach((c, n) => { if (chars.length < 4000) { chars.push(c); when.push(l.time + (length * n) / k.length); } });
+    });
+    const width = chars.length + 1, common = new Uint16Array((words.length + 1) * width);
+    for (let i = words.length - 1; i >= 0; i--) {
+      for (let j = chars.length - 1; j >= 0; j--) {
+        common[i * width + j] = words[i] === chars[j] ? common[(i + 1) * width + j + 1] + 1 : Math.max(common[(i + 1) * width + j], common[i * width + j + 1]);
+      }
+    }
+    if (common[0] <= (best?.common ?? 0)) continue;
+    const at = new Array(words.length);
+    for (let i = 0, j = 0; i < words.length && j < chars.length;) {
+      if (words[i] === chars[j]) at[i++] = when[j++];
+      else if (common[(i + 1) * width + j] >= common[i * width + j + 1]) i++;
+      else j++;
+    }
+    best = { common: common[0], at };
+  }
+  if (!best || best.common < words.length * 0.5) return null;
+  let from = 0;
+  for (const row of rows) {
+    const mine = best.at.slice(from, from + row.key.length), first = mine.findIndex((t) => t !== undefined);
+    if (first >= 0 && mine.filter((t) => t !== undefined).length >= row.key.length * 0.5) row.time = Math.max(0, mine[first] - first * 0.25);
+    from += row.key.length;
+  }
+  // Lines that the timed version lacks go evenly between their neighbours.
+  const sung = rows.filter((r) => r.key);
+  sung.forEach((row, i) => {
+    if (row.time !== undefined) return;
+    const next = sung.findIndex((r, n) => n > i && r.time !== undefined), before = sung[i - 1]?.time;
+    if (next < 0) row.time = (before ?? 0) + 4;
+    else row.time = before === undefined ? Math.max(0, sung[next].time - 4 * (next - i)) : before + (sung[next].time - before) / (next - i + 1);
+  });
+  const clock = (t) => `[${String(Math.floor(t / 60)).padStart(2, '0')}:${(t % 60).toFixed(2).padStart(5, '0')}]`;
+  return rows.map((r) => (r.key ? clock(r.time) : '') + r.raw).join('\n');
+}
+
+module.exports = { parseLrc, setPart, lyricQueries, rankLyrics, findLyrics, languagesOf, versionsFor, inScript, sameTiming, timeText };

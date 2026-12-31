@@ -9,9 +9,9 @@ Transforme les vidéos YouTube et vos propres chansons en salle de karaoké, sou
 ## Fonctions
 
 - **Chansons** : recherche dans l’application. Vos fichiers d’abord, puis les clips officiels, puis le reste. Vous pouvez aussi coller un lien.
-- **Demandes par téléphone** : scannez le QR code et saisissez le code PIN à quatre chiffres pour chercher, ajouter, réordonner et passer des chansons. Sans Wi-Fi commun, connectez l’ordinateur et les téléphones au partage de connexion d’un téléphone. Dix codes erronés bloquent le téléphone 15 minutes ; l’ordinateur peut le débloquer. Le téléphone envoie aussi des messages, lance des effets, affiche le clip synchronisé et sert de micro.
+- **Demandes par téléphone** : scannez le QR code et saisissez le code PIN à quatre chiffres pour chercher, ajouter, réordonner et passer des chansons. Sans Wi-Fi commun, connectez l’ordinateur et les téléphones au partage de connexion d’un téléphone. Dix codes erronés bloquent le téléphone 15 minutes ; l’ordinateur peut le débloquer. Le téléphone envoie aussi des messages, lance des effets et sert de micro.
 - **Suppression de la voix par IA** en temps réel : original, guide, karaoké ou tout réglage intermédiaire.
-- **Paroles** de LRCLIB, calées automatiquement sur la voix et colorées de gauche à droite ; vous pouvez coller les vôtres ou les décaler.
+- **Paroles** de LRCLIB, calées automatiquement sur la voix et colorées de gauche à droite ; langue et version au choix ; vous pouvez coller les vôtres (même sans minutage), les décaler ou les couper avec **Sous-titres**.
 - **Duos** : des couleurs pour homme, femme et ensemble.
 - **Justesse** : votre note face à la mélodie originale, avec environ trois secondes d’avance.
 - **Son** : tonalité, vitesse, égaliseur, écho et réverbération ; micro et casque au choix.
@@ -29,7 +29,7 @@ Transforme les vidéos YouTube et vos propres chansons en salle de karaoké, sou
 ## Mode d’emploi
 
 1. **Choisir une chanson.** Saisissez un titre, un artiste ou un lien dans le champ du haut, puis **Rechercher**. Sur un résultat, **Ajouter** la place en fin de liste et **En suivant** juste après. La première démarre toute seule.
-2. **Demander depuis un téléphone.** Scannez le QR code en bas à droite et saisissez le PIN à quatre chiffres affiché dessous. Si un téléphone est bloqué, cliquez sur le QR code de l’ordinateur puis sur **Débloquer**.
+2. **Demander depuis un téléphone.** Scannez le QR code en bas à droite et saisissez le PIN à quatre chiffres affiché dessous. Si un téléphone est bloqué, cliquez sur le QR code de l’ordinateur puis sur **Débloquer**. Sinon, un clic l’affiche en grand quelques secondes.
 3. **Chanter.** Activez **Micro**, puis choisissez **Original**, **Guide** ou **Karaoké**. Réglez **Tonalité** et **Tempo** avec − et +.
 4. **Ordre.** **Reprendre** repart du début, **Passer** passe à la suivante. Dans **À suivre**, faites glisser le bouton en grille pour changer l’ordre, ou supprimez des chansons.
 5. **Paroles.** Dans **Paroles**, décalez-les avec **Calage des paroles**, collez les vôtres ou touchez les lignes pour répartir le duo.
