@@ -143,6 +143,78 @@ function renderParts(lines) {
   }));
 }
 
+// Correcting the lyrics: tap along, and each line starts when it is sung.
+const fixer = {
+  aim: -1, pinned: false, uid: null,
+  render(l, language) {
+    const lines = l?.lines || [];
+    $('fix').hidden = !lines.length;
+    if (!lines.length) return;
+    if (this.uid !== state.current?.uid) Object.assign(this, { uid: state.current?.uid, aim: -1, pinned: false });
+    $('fixUndo').disabled = !l.fixes;
+    const key = JSON.stringify([l.text, l.offset, language]);
+    if (key === this.key || $('fixLines').querySelector('input')) return;
+    this.key = key;
+    $('fixLines').replaceChildren(...lines.flatMap(({ text, time }, i) => {
+      if (!text) return [];
+      const li = make('li'), at = Math.max(0, time + l.offset);
+      const play = make('button', clock(at), { title: t('playFrom') }), words = make('button', text, { lang: i18n.textLanguage(l.text) }), edit = make('button', '', { title: t('editLine') });
+      li.dataset.line = i;
+      edit.setAttribute('aria-label', t('editLine'));
+      edit.append(make('i', '', { className: 'fa-solid fa-pen' }));
+      play.addEventListener('click', () => { this.pin(i); ktv.command('seek', Math.max(0, at - 3)); });
+      words.addEventListener('click', () => this.pin(i));
+      edit.addEventListener('click', () => this.edit(li, i, text));
+      li.append(play, words, edit);
+      return li;
+    }));
+    this.shown = null;
+  },
+  pin(i) { Object.assign(this, { aim: i, pinned: true }); this.follow(); },
+  edit(li, i, text) {
+    const input = make('input', '', { type: 'text', value: text, maxLength: 300 });
+    const done = (save) => {
+      if (!input.isConnected) return;
+      li.replaceChildren(); // the next render writes the list anew
+      this.key = null;
+      if (save && input.value !== text) ktv.command('lyrics', { edit: { line: i, text: input.value } });
+      else { this.render(state.lyrics, state.language); this.follow(); }
+    };
+    input.addEventListener('keydown', (e) => { if (e.isComposing) return; if (e.key === 'Enter') done(true); if (e.key === 'Escape') { e.stopPropagation(); done(false); } });
+    input.addEventListener('blur', () => done(true));
+    li.replaceChildren(input);
+    input.focus();
+  },
+  // Marks the line being sung and the one that a tap would start.
+  follow() {
+    if ($('fixer').hidden || !state.lyrics?.lines.length) return;
+    const { lines, offset } = state.lyrics, sung = lines.findLastIndex((l) => l.text && l.time + offset <= state.playback.time);
+    if (!this.pinned) this.aim = Math.max(this.aim, sung, lines.findIndex((l) => l.text));
+    if (this.shown === `${sung}|${this.aim}`) return;
+    this.shown = `${sung}|${this.aim}`;
+    const list = $('fixLines');
+    for (const li of list.children) { li.classList.toggle('sung', Number(li.dataset.line) === sung); li.classList.toggle('aim', Number(li.dataset.line) === this.aim); }
+    const el = list.querySelector('.aim');
+    if (el && !list.matches(':hover') && !list.querySelector('input')) list.scrollTop = el.offsetTop - list.clientHeight / 3;
+  },
+  tap() {
+    const { lines } = state.lyrics || { lines: [] };
+    if (!lines[this.aim]) return;
+    ktv.command('lyrics', { now: this.aim });
+    const next = lines.findIndex((l, i) => i > this.aim && l.text);
+    Object.assign(this, { aim: next < 0 ? this.aim : next, pinned: false });
+  },
+};
+$('fixOpen').addEventListener('click', () => {
+  const open = $('fixer').hidden;
+  $('fixer').hidden = !open;
+  $('fixOpen').setAttribute('aria-expanded', open);
+  Object.assign(fixer, { aim: -1, pinned: false, shown: null });
+  fixer.follow();
+});
+$('fixNow').addEventListener('click', () => fixer.tap());
+$('fixUndo').addEventListener('click', () => { Object.assign(fixer, { aim: -1, pinned: false }); ktv.command('lyrics', { undo: true }); });
+
 function statusText({ current, playback, notice, settings: s }) {
   if (notice) return t(notice);
   if (!current) return '';
@@ -251,8 +323,10 @@ function render() {
     $('lyricsNote').textContent = t(untimed ? 'lyricsUntimed' : 'lyricsNone');
     listVersions(l, s.lyricsLanguage);
     renderParts(l?.lines || []);
+    fixer.render(l, state.language);
     if (document.activeElement !== $('lyricsText')) $('lyricsText').value = l?.text || '';
   }
+  fixer.follow();
   for (const id of ['lyricsEarlier', 'lyricsLater', 'lyricsSave']) $(id).disabled = !state.lyrics;
 
   $('gameToggle').firstChild.className = `fa-solid ${state.game ? 'fa-right-from-bracket' : 'fa-gamepad'}`;
@@ -343,8 +417,8 @@ ktv.onAnnounce((text) => { marquee.announcements.push(text); marquee.run(); });
 const loudness = () => ({ output: state.settings.output, volume: Math.max(0.3, state.settings.volume) });
 // The song's page draws the effects itself; it covers this canvas.
 const party = new Party($('party'));
-const clapNow = () => party.play('applause');
-ktv.onCheer(() => { clapNow(); if (!state.current && !state.applause) drift(t('applauseBanner')); });
+const clapNow = () => { party.play('applause'); cheer.sound('cheer', loudness()); };
+ktv.onCheer(clapNow); // the host's line is only for the end of a song
 let bigTimer = null;
 ktv.onEnlarge((ms) => {
   clearTimeout(bigTimer);

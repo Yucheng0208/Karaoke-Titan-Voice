@@ -33,6 +33,8 @@
   const tell = (type) => window.dispatchEvent(new CustomEvent('youtube', { detail: type }));
   const fail = () => { media.failed = true; tell('failed'); };
   window.onYouTubeIframeAPIReady = () => {
+    // A cached player can be ready before the page that it goes into.
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', window.onYouTubeIframeAPIReady, { once: true }); return; }
     const player = new YT.Player('player', {
       videoId: id, width: '100%', height: '100%',
       playerVars: { autoplay: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3, playsinline: 1, origin: location.origin },

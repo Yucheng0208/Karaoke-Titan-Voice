@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
-const { parseLrc, setPart, lyricQueries, rankLyrics, findLyrics, languagesOf, versionsFor, inScript, timeText } = require('../src/main/lyrics.js');
+const { parseLrc, setPart, writeLrc, anchorLine, lyricQueries, rankLyrics, findLyrics, languagesOf, versionsFor, inScript, timeText } = require('../src/main/lyrics.js');
 const { Aligner } = require('../src/main/align.js');
 
 test('parses LRC, including repeated tags', () => {
@@ -142,4 +142,15 @@ test('the language of a song is told from its own words', () => {
   for (const [text, want] of [['YOASOBI「夜に駆ける」', 'ja'], ['아이유 밤편지', 'ko'], ['周杰倫 晴天 還沒', 'zh-TW'], ['邓紫棋 光年之外 听见', 'zh-CN'], ['月亮代表我的心', 'zh-TW'], ['Hello', '']]) {
     assert.strictEqual(textLanguage(text), want, text);
   }
+});
+
+test('a line can be started by hand, and only what follows moves', () => {
+  const text = '[00:01.00]男：一\n[00:05.00][00:20.00]<00:05.00>二<00:06.00>二\n[00:10.00]女：三';
+  const lines = parseLrc(text);
+  assert.deepStrictEqual(parseLrc(writeLrc(lines)).map(({ time, text: words, part }) => [time, words, part]), lines.map(({ time, text: words, part }) => [time, words, part]));
+  const moved = parseLrc(writeLrc(anchorLine(lines, 1, 7.5)));
+  assert.deepStrictEqual(moved.map((l) => l.time), [1, 7.5, 12.5, 22.5]);
+  assert.deepStrictEqual(moved[1].words, [[7.5, 0], [8.5, 1]]);
+  // Pulled ahead of the line before it, which then has to make room.
+  assert.deepStrictEqual(anchorLine(lines, 2, 3).map((l) => Math.round(l.time * 100) / 100), [1, 2.9, 3, 13]);
 });

@@ -11,7 +11,7 @@ const updates = require('./update.js');
 const { parsePlaylist, readPlaylist, pickVideo } = require('./playlists.js');
 const { startRemote } = require('./remote.js');
 const { LANGUAGES, pickLanguage, translate, textLanguage } = require('../i18n.js');
-const { findLyrics, parseLrc, setPart, languagesOf, versionsFor, inScript, timeText } = require('./lyrics.js');
+const { findLyrics, parseLrc, setPart, writeLrc, anchorLine, languagesOf, versionsFor, inScript, timeText } = require('./lyrics.js');
 const { findSongs, isSong, songLyrics, songsFolder, pageUrl, songPage } = require('./library.js');
 const { Game, songQuestions, noteQuestions } = require('./game.js');
 const { gameSongs, prepareSong } = require('./gamesongs.js');
@@ -29,7 +29,7 @@ const DEFAULTS = {
   vocalRemoval: 1, channel: 'stereo', key: 0, tempo: 1, volume: 1, bass: 0, mid: 0, treble: 0,
   micVolume: 1, micBass: 0, micTreble: 0, echo: 0.25, echoTime: 0.24, reverb: 0.35,
   input: '', output: '', language: 'auto', autoApplause: true, showLyrics: true, lyricsLanguage: 'auto',
-  nextLine: true, lyricsLayout: 'center', textSize: 1, quality: 'auto', enhance: true, showPitch: false,
+  nextLine: true, lyricsLayout: 'sides', textSize: 1, quality: 'auto', enhance: true, showPitch: false,
   metronome: false, metronomeBpm: 100, metronomeBeats: 4, metronomeVolume: 0.6, autoUpdate: true,
   accent: PRESETS[0][0], background: PRESETS[0][1],
 };
@@ -67,6 +67,7 @@ let applauseTimer = null;
 let saveTimer = null;
 let qr = null;        // { url, image }
 let lyrics = null;    // { uid, text, lines, offset } for the current song
+let heardAt = 0;      // when the time in `playback` was right
 let ownLyrics = {};   // song id or url -> { text, offset } entered or adjusted by the user
 
 let game = null;          // the guessing game, a mode of its own
@@ -87,6 +88,8 @@ function load() {
   try { data = JSON.parse(fs.readFileSync(storePath(), 'utf8')); } catch { /* first run */ }
   playlist = new Playlist(data.queue);
   settings = { ...DEFAULTS };
+  // Before 0.7.1 the centre was the default, and was saved without being chosen.
+  if (!data.version && data.settings) delete data.settings.lyricsLayout;
   applySettings(data.settings || {});
   try { prepareFolder(folderPath(), String(data.settings?.marquee || '')); } catch (e) { console.error('Could not create the folder:', e.message); }
   folder = readFolder(folderPath());
@@ -108,7 +111,7 @@ function save() {
   clearTimeout(saveTimer);
   saveTimer = null;
   try {
-    fs.writeFileSync(storePath(), JSON.stringify({ queue: playlist.save(), settings, lyrics: ownLyrics }));
+    fs.writeFileSync(storePath(), JSON.stringify({ version: 1, queue: playlist.save(), settings, lyrics: ownLyrics }));
   } catch (e) { console.error('Could not save state:', e.message); }
 }
 
@@ -131,7 +134,7 @@ function publish() {
   if (!win || win.isDestroyed()) return;
   win.webContents.send('state', {
     current: playlist.current, queue: playlist.queue, playback, panel, showQueue, theater, controls, notice, results, applause, qr,
-    lyrics: lyrics && { lines: lyrics.lines.map(({ text, row, part }) => ({ text, row, part })), text: lyrics.text, offset: lyrics.offset, busy: lyrics.busy,
+    lyrics: lyrics && { lines: lyrics.lines.map(({ text, row, part, time }) => ({ text, row, part, time })), text: lyrics.text, offset: lyrics.offset, fixes: lyrics.fixes?.length || 0, busy: lyrics.busy,
       languages: languagesOf(lyrics.versions), versions: lyrics.versions.map(({ name, artist, duration }) => ({ name, artist, duration })), version: lyrics.version, tracks: lyrics.tracks, track: lyrics.track },
     language: language(),
     lockedPhones: remote?.locked() || [],
@@ -588,12 +591,12 @@ const commands = {
   captions() { commands.settings({ showLyrics: !settings.showLyrics }); },
   cheer() {
     win.webContents.send('cheer');
-    stageCommand('cheer', { text: t('applauseBanner') });
+    stageCommand('cheer');
   },
   effect(name) {
     if (!Object.hasOwn(EFFECTS, name)) return;
     win.webContents.send('effect', name);
-    stageCommand('effect', { name, text: EFFECTS[name].shout ? t(EFFECTS[name].shout) : '' });
+    stageCommand('effect', name);
   },
   // The QR code in the middle of the screen for a few seconds; again to put it away.
   enlarge() {
@@ -610,6 +613,27 @@ const commands = {
   lyrics(patch) {
     const song = playlist.current;
     if (!song || !lyrics) return;
+    if (patch?.undo) {
+      const before = lyrics.fixes?.pop();
+      if (!before) return;
+      ownLyrics[songKey(song)] = before.own;
+      chooseLyrics(song);
+      return;
+    }
+    // Corrections: a line starts now, or has other words.
+    const { lines } = lyrics, fix = lines[patch?.now] || lines[patch?.edit?.line];
+    if (fix) {
+      (lyrics.fixes ||= []).push({ own: { ...ownLyrics[songKey(song)] } });
+      lyrics.fixes = lyrics.fixes.slice(-100);
+      if (patch.edit) patch = { text: writeLrc(lines.map((l) => (l === fix ? { ...l, text: String(patch.edit.text).replace(/[\[\]<>\r\n]+/g, ' ').trim().slice(0, 300), words: undefined } : l))) };
+      else {
+        // The finger is a little later than the ear.
+        const now = playback.time + (playback.paused ? 0 : ((Date.now() - heardAt) / 1000 - 0.2) * settings.tempo);
+        const inPlace = lines.map((l) => ({ ...l, time: l.time + lyrics.offset, ...(l.words && { words: l.words.map(([t, at]) => [t + lyrics.offset, at]) }) }));
+        (ownLyrics[songKey(song)] ||= {}).offset = 0;
+        patch = { text: writeLrc(anchorLine(inPlace, lines.indexOf(fix), Math.max(0, now))) };
+      }
+    }
     if (patch?.mark) patch = { text: setPart(lyrics.text, patch.mark.row, patch.mark.part) };
     const own = ownLyrics[songKey(song)] ||= {};
     if (Number.isFinite(patch?.shift)) {
@@ -618,7 +642,7 @@ const commands = {
       sendStageSettings();
     }
     if (typeof patch?.text === 'string') {
-      own.text = patch.text.trim() ? patch.text.slice(0, 20000) : '';
+      own.text = patch.text.trim() ? patch.text.slice(0, 40000) : '';
       delete own.track;
       chooseLyrics(song);
     }
@@ -772,7 +796,8 @@ function createWindow() {
   win.contentView.addChildView(stage);
   stage.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   stage.webContents.on('will-navigate', (e) => {
-    const allowed = onStage()?.url ? e.url.startsWith('https://') : isYouTubeUrl(e.url);
+    const allowed = onStage()?.url ? e.url.startsWith('https://')
+      : playingYouTube() ? parseVideoId(e.url) === onStage()?.id || /^https:\/\/consent\.youtube\.com\//.test(e.url) : isYouTubeUrl(e.url);
     if (!allowed) e.preventDefault();
   });
   stage.webContents.on('did-fail-load', (_e, code, _text, _url, isMainFrame) => {
@@ -791,6 +816,10 @@ function createWindow() {
       touched = Date.now();
     });
   }
+  // YouTube has keyboard shortcuts of its own, which nobody should press by accident.
+  const playingYouTube = () => /^https:\/\/www\.youtube\.com\/watch/.test(stage.webContents.getURL());
+  stage.webContents.on('before-input-event', (e) => { if (playingYouTube()) e.preventDefault(); });
+  stage.webContents.on('focus', () => { if (playingYouTube()) win.webContents.focus(); });
   win.on('leave-full-screen', () => { if (theater) setTheater(false); });
   const watching = setInterval(updateControls, 150);
   win.on('closed', () => { clearInterval(watching); stage.webContents.close(); win = null; });
@@ -880,6 +909,7 @@ ipcMain.on('stage:status', (e, s) => {
   if (id && s.pageId !== id) return;
   if (s.ended || (id && s.id !== id)) return finishSong(); // or YouTube autoplay moved on by itself
   playback = { time: s.time, duration: s.duration, paused: s.paused, ad: s.ad, effects: s.effects, ai: s.ai, height: s.height };
+  heardAt = Date.now();
   if (!s.ad && s.duration && qualityFor !== s.uid) { qualityFor = s.uid; setQuality(); }
   notice = s.failed ? 'unplayable' : '';
   // Lists hold videos that are gone or may not be shown; go on to the next song.

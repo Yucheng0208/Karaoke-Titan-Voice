@@ -3,7 +3,7 @@
 // through the karaoke processor, which plays DELAY seconds late so the AI can
 // work ahead; the picture is held back by the same amount and drawn on an
 // overlay that also hides the page's own controls.
-const { ipcRenderer } = require('electron');
+const { ipcRenderer, webFrame } = require('electron');
 
 const DELAY = 4.5;        // must match KtvEngine
 const RATE = 44100;       // the separation model's sample rate
@@ -102,6 +102,13 @@ class DelayedPicture {
     return true;
   }
 
+  // The video as it is now.
+  copy(video) {
+    if (this.canvas.width !== video.videoWidth) this.canvas.width = video.videoWidth;
+    if (this.canvas.height !== video.videoHeight) this.canvas.height = video.videoHeight;
+    this.g.drawImage(video, 0, 0);
+  }
+
   // Encode again at the size now wanted.
   restart() { this.source = ''; }
 
@@ -173,7 +180,6 @@ const overlay = {
     });
     this.dots = make('div', 'position:absolute;left:8%;bottom:24%;display:flex;gap:2.4cqh;', layer);
     for (let i = 0; i < 3; i++) make('i', 'width:6cqh;height:6cqh;border-radius:50%;border:.6cqh solid #fff;box-shadow:0 0 12px #000;', this.dots);
-    this.banner = make('div', `position:absolute;left:0;right:0;top:12%;text-align:center;font:800 7cqh ${FONT};text-shadow:0 0 8px #000,0 2px 6px #000;display:none;`, layer);
     this.name = make('div', `position:absolute;left:8%;right:8%;top:22%;text-align:center;text-wrap:balance;font:800 8cqh/1.3 ${FONT};`, layer);
     this.party = new Party(make('canvas', 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;', layer));
     // The way in for everyone, large enough to scan from the sofa.
@@ -217,16 +223,20 @@ const overlay = {
       this.host.style.display = r.width ? 'block' : 'none';
       if (r.width) Object.assign(this.host.style, { inset: 'auto', left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, pointerEvents: 'none' });
     } else {
-      // Clicks pass through only so that the ad's own skip button can be pressed.
-      this.host.style.pointerEvents = inAd ? 'none' : 'auto';
-      this.host.style.background = effects === 'unavailable' ? 'transparent' : '#000';
+      // Nobody sees or reaches YouTube's page; only skipping an ad opens it for a moment.
+      this.host.style.pointerEvents = skipping ? 'none' : 'auto';
+      this.host.style.background = effects === 'unavailable' && isOwn ? 'transparent' : '#000';
+      if (!this.host.isConnected) document.documentElement.append(this.host);
     }
     const when = audio ? audio.ctx.currentTime - DELAY : -1;
     // A song without a picture shows its name between moving lights.
     const soundOnly = isOwn && on && media.readyState > 0 && !media.videoWidth;
     this.begun ||= audio?.ctx.currentTime || 0;
-    const showing = isEmbed ? Boolean(media) : on && (soundOnly ? when >= this.begun : this.picture.draw(when));
-    const late = isEmbed ? 0 : DELAY * settings.tempo;
+    // Without the karaoke sound the picture is not held back either.
+    const live = isYouTube && !isEmbed && effects === 'unavailable' && !inAd && media instanceof HTMLVideoElement && media.readyState > 1 && media.videoWidth > 0;
+    if (live) this.picture.copy(media);
+    const showing = isEmbed ? Boolean(media) : live || on && (soundOnly ? when >= this.begun : this.picture.draw(when));
+    const late = isEmbed || live ? 0 : DELAY * settings.tempo;
     this.canvas.style.display = showing && !soundOnly && !isEmbed ? 'block' : 'none';
     this.name.style.display = showing && soundOnly ? 'block' : 'none';
     this.name.textContent = document.title;
@@ -235,12 +245,12 @@ const overlay = {
     if (this.sharp.style.display === 'block') this.pace = (this.pace || 16) * 0.95 + Math.min(300, now - this.lastFrame) * 0.05;
     this.lastFrame = now;
     if (this.pace > 60) this.tooSlow = true;
-    if (!showing || soundOnly || isEmbed || !settings.enhance || this.tooSlow) this.sharp.style.display = 'none';
+    if (!showing || soundOnly || isEmbed || live || !settings.enhance || this.tooSlow) this.sharp.style.display = 'none';
     else if (this.picture.fresh || this.sharp.style.display === 'none') {
       this.sharp.style.display = 'block'; // first, so that its size is known
       if (!this.sharpener.draw(this.canvas)) this.sharp.style.display = 'none';
     }
-    const preparing = !showing && (isEmbed ? !youtubeMedia.failed : effects !== 'unavailable');
+    const preparing = !showing && (isEmbed ? !youtubeMedia.failed : isYouTube || effects !== 'unavailable');
     this.prepare(preparing, showing && soundOnly);
     const ads = preparing && settings.ads.length > 0;
     this.layer.style.setProperty('--size', settings.textSize);
@@ -376,11 +386,6 @@ const overlay = {
     });
   },
 
-  effect({ name, text }) {
-    if (text) this.show(text);
-    this.party.play(name);
-  },
-
   drawQr(url) {
     if (url === this.qrShown) return;
     this.qrShown = url;
@@ -405,15 +410,6 @@ const overlay = {
     this.bigTimer = setTimeout(() => { this.big.style.display = 'none'; }, ms);
   },
 
-  // A few clapping hands and the host's line drift across, small enough to sing under.
-  cheer({ text }) {
-    this.party.play('applause');
-    const el = make('div', `position:absolute;left:100%;top:5%;white-space:nowrap;font:700 5cqh ${FONT};text-shadow:0 0 6px #000,0 2px 4px #000;`, this.layer);
-    el.textContent = text;
-    el.animate([{ transform: 'none' }, { transform: 'translateX(calc(-100cqw - 100%))' }], { duration: 6000 });
-    setTimeout(() => el.remove(), 6000);
-  },
-
   // Greetings from the phones float over the upper half, clear of the lyrics.
   say(text) {
     this.lane = ((this.lane ?? -1) + 1) % 5;
@@ -421,14 +417,6 @@ const overlay = {
     el.textContent = text;
     el.animate([{ transform: 'none' }, { transform: 'translateX(calc(-100cqw - 100%))' }], { duration: 9000 });
     setTimeout(() => el.remove(), 9000);
-  },
-
-  show(text) {
-    this.banner.style.display = 'block';
-    this.banner.textContent = text;
-    this.banner.animate([{ transform: 'translateY(-60cqh)' }, { transform: 'none' }], { duration: 350, easing: 'ease-out' });
-    clearTimeout(this.cheerTimer);
-    this.cheerTimer = setTimeout(() => { this.banner.style.display = 'none'; }, 5000);
   },
 
   flush() {
@@ -548,7 +536,25 @@ function watchAds() {
   if (!ad) return;
   const button = document.querySelector('.ytp-skip-ad-button, .ytp-ad-skip-button-modern, .ytp-ad-skip-button');
   const r = button?.getBoundingClientRect();
-  if (r?.width) ipcRenderer.send('stage:skip-ad', { x: r.left + r.width / 2, y: r.top + r.height / 2 });
+  if (!r?.width || skipping || performance.now() - skipped < 1000) return;
+  skipped = performance.now();
+  skipping = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  overlay.host.style.pointerEvents = 'none';
+  // Two frames later the page can be clicked.
+  requestAnimationFrame(() => requestAnimationFrame(() => ipcRenderer.send('stage:skip-ad', skipping)));
+  setTimeout(() => { skipping = null; }, 250);
+}
+let skipping = null; // where the ad's skip button is, while it is being pressed
+let skipped = -Infinity;
+if (isYouTube && isPlayer && !isEmbed) {
+  // Whatever else gets past the cover goes nowhere.
+  for (const type of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click', 'auxclick', 'dblclick', 'contextmenu']) {
+    window.addEventListener(type, (e) => {
+      if (e.target === overlay.host || (skipping && Math.hypot(e.clientX - skipping.x, e.clientY - skipping.y) < 3)) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }, true);
+  }
 }
 
 function watchCaptions() {
@@ -626,9 +632,9 @@ ipcRenderer.on('stage:command', (_e, name, value) => {
     if (overlay.qr) overlay.drawQr(settings.qr);
     return;
   }
-  if (name === 'effect') { if (settings && overlay.layer) overlay.effect(value); return; }
+  if (name === 'effect') { if (settings && overlay.layer) overlay.party.play(value); return; }
   if (name === 'say') { if (settings && overlay.layer) overlay.say(value); return; }
-  if (name === 'cheer') { if (settings && overlay.layer) overlay.cheer(value); return; }
+  if (name === 'cheer') { if (settings && overlay.layer) overlay.party.play('applause'); return; }
   if (name === 'enlarge') { if (settings && overlay.layer) overlay.enlarge(value); return; }
   const el = media || document.querySelector('#movie_player video, video, audio');
   if (!el) return;
@@ -643,10 +649,22 @@ ipcRenderer.on('stage:command', (_e, name, value) => {
 
 if (isPlayer) {
   const begin = () => {
-    overlay.build();
+    if (!overlay.host) overlay.build();
     if (!isEmbed) setInterval(() => { watchAds(); watchCaptions(); }, 100);
     setInterval(report, 500);
   };
+  if (isYouTube && !isEmbed) {
+    // Covered from the page's very first element on. Dialogs would lie on top.
+    webFrame.insertCSS('dialog, [popover] { display: none !important; }');
+    if (document.documentElement) overlay.build();
+    else {
+      new MutationObserver((_list, observer) => {
+        if (!document.documentElement) return;
+        observer.disconnect();
+        overlay.build();
+      }).observe(document, { childList: true });
+    }
+  }
   if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', begin); else begin();
 }
 ipcRenderer.send('stage:ready');

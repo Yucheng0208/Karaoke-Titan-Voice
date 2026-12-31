@@ -88,7 +88,7 @@ Chọn bất kỳ bài nào trên YouTube, hoặc mang nhạc của bạn vào, 
 2. **Chọn bài bằng điện thoại.** Quét mã QR ở góc dưới bên phải và nhập mã PIN bốn số bên dưới. Nếu điện thoại bị khóa, bấm vào mã QR trên máy tính rồi bấm **Mở khóa**. Bình thường, bấm vào mã sẽ phóng to vài giây.
 3. **Hát.** Bật **Micro**, rồi chọn **Bản gốc**, **Hát mẫu** hoặc **Karaoke**. Đổi **Tông** và **Tốc độ** bằng − và +. Khi micro đang bật, **Cao độ** hiện hoặc ẩn cao độ và điểm của bạn.
 4. **Thứ tự.** **Hát lại** hát lại từ đầu, **Qua bài** chuyển bài. Trong **Chờ hát**, kéo nút hình lưới để đổi thứ tự, hoặc xóa bài.
-5. **Lời.** Trong **Lời bài hát**, chỉnh bằng **Căn thời gian lời**, dán lời của bạn, hoặc chạm vào từng dòng để chia phần song ca. **Phụ đề** để bật tắt; nếu lời sai, đổi **Ngôn ngữ lời** hoặc **Phiên bản lời**.
+5. **Lời.** Trong **Lời bài hát**, chỉnh bằng **Căn thời gian lời**, dán lời của bạn, hoặc chạm vào từng dòng để chia phần song ca. **Phụ đề** để bật tắt; nếu lời sai, đổi **Ngôn ngữ lời** hoặc **Phiên bản lời**. Nếu một câu sai nhịp hoặc sai chữ, mở **Sửa lời bài hát** rồi vừa nghe vừa bấm: chỉ câu đó và các câu sau dời đi, và ứng dụng sẽ nhớ cho lần sau.
 6. **Âm thanh.** Trong **Âm thanh**, chọn micro và tai nghe, chỉnh âm lượng, echo và reverb. **Máy đếm nhịp** bật tắt lúc nào cũng được; trong **Âm thanh**, chỉnh BPM hoặc bấm **Gõ theo nhịp** cùng bài hát.
 7. **Trò chơi.** Bấm **Trò chơi**, chọn **Đoán bài hát** hoặc **Đoán nốt nhạc**, rồi **Bắt đầu**. Điện thoại tham gia bằng cùng mã QR; **Thoát trò chơi** để quay lại hát.
 8. **Không khí.** **Hiệu ứng** và **Vỗ tay** để khuấy động, **Toàn màn hình** để xem lớn.

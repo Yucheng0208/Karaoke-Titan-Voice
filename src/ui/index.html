@@ -66,6 +66,14 @@
       <label><span data-t="layout"></span><select data-set="lyricsLayout"><option value="center" data-t="centered"></option><option value="sides" data-t="sides"></option></select></label>
       <div class="step"><span data-t="lyricsTiming"></span><button id="lyricsEarlier">−</button><output id="lyricsOffset"></output><button id="lyricsLater">+</button></div>
       <p id="lyricsNote"></p>
+      <div id="fix" hidden>
+        <button id="fixOpen" aria-expanded="false" aria-controls="fixer"><i class="fa-solid fa-pen-to-square"></i><span data-t="fixLyrics"></span></button>
+        <div id="fixer" hidden>
+          <p data-t="fixHint"></p>
+          <ul id="fixLines"></ul>
+          <div class="row"><button class="primary" id="fixNow"><i class="fa-solid fa-hand-pointer"></i><span data-t="fixNow"></span></button><button id="fixUndo"><i class="fa-solid fa-rotate-left"></i><span data-t="undo"></span></button></div>
+        </div>
+      </div>
       <label class="wide"><span data-t="lyricsPaste"></span><textarea id="lyricsText" rows="12" spellcheck="false"></textarea></label>
       <div class="row"><button class="primary" id="lyricsSave" data-t="saveText"></button><button data-do="kkbox" data-t="openKkbox"></button></div>
       <div id="duet" hidden>

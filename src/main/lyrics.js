@@ -49,6 +49,28 @@ function setPart(text, row, part) {
   return rows.join('\n');
 }
 
+// Lines as LRC text again, one row each.
+function writeLrc(lines) {
+  const stamp = (time) => { const c = Math.max(0, Math.round(time * 100)); return `${String(Math.floor(c / 6000)).padStart(2, '0')}:${String(Math.floor(c / 100) % 60).padStart(2, '0')}.${String(c % 100).padStart(2, '0')}`; };
+  let part;
+  return lines.map((line) => {
+    const mark = line.text && line.part !== part && { m: '男：', f: '女：', b: '合：' }[line.part] || '';
+    if (mark) part = line.part;
+    let words = line.text, end = line.text.length;
+    for (const [time, at] of [...(line.words || [])].reverse()) if (at <= end) { words = `${words.slice(0, at)}<${stamp(time)}>${words.slice(at)}`; end = at; }
+    return `[${stamp(line.time)}]${mark}${words}`;
+  }).join('\n');
+}
+
+// Line `i` starts at `now`; the lines after it keep their distance to it, and
+// those before it stay, unless they would come later than it.
+function anchorLine(lines, i, now) {
+  const by = now - lines[i].time, moved = (l, d) => ({ ...l, time: l.time + d, ...(l.words && { words: l.words.map(([t, at]) => [t + d, at]) }) });
+  const result = lines.map((l, k) => (k < i ? l : moved(l, by)));
+  for (let k = i - 1; k >= 0 && result[k].time > result[k + 1].time - 0.1; k--) result[k] = moved(result[k], Math.max(0, result[k + 1].time - 0.1) - result[k].time);
+  return result;
+}
+
 const NOISE = /official|music\s*video|lyrics?|video|audio|\bm\/?v\b|\bhd\b|\b4k\b|ktv|karaoke|官方|完整版|高清|高音質|動態歌詞|动态歌词|歌詞版|歌词版|歌詞|歌词|字幕|伴奏|公式|공식|뮤직비디오/gi;
 const tidy = (s) => s.replace(NOISE, ' ').replace(/[[\]【】「」『』《》〈〉()（）|｜\-–—_~*/\\:：.,!！]+/g, ' ').replace(/\s+/g, ' ').trim();
 const cjk = (s) => (s.match(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]+/g) || []).join(' ');
@@ -207,4 +229,4 @@ function timeText(text, versions) {
   return rows.map((r) => (r.key ? clock(r.time) : '') + r.raw).join('\n');
 }
 
-module.exports = { songKey: key, parseLrc, setPart, lyricQueries, rankLyrics, findLyrics, languagesOf, versionsFor, inScript, sameTiming, timeText };
+module.exports = { songKey: key, parseLrc, setPart, writeLrc, anchorLine, lyricQueries, rankLyrics, findLyrics, languagesOf, versionsFor, inScript, sameTiming, timeText };

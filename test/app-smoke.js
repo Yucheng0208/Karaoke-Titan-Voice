@@ -32,7 +32,7 @@ app.commandLine.appendSwitch('use-fake-device-for-media-stream');
 app.commandLine.appendSwitch('use-file-for-fake-audio-capture', voice);
 // A queue left over from last time must be startable.
 fs.writeFileSync(path.join(tmp, 'ktv.json'), JSON.stringify({
-  queue: [{ id: 'aaaaaaaaaaa', title: 'Saved', channel: 'Someone' }], settings: { vocalRemoval: 0, language: 'zh-TW' },
+  queue: [{ id: 'aaaaaaaaaaa', title: 'Saved', channel: 'Someone' }], settings: { vocalRemoval: 0, language: 'zh-TW', lyricsLayout: 'center' }, // the layout as an old version left it
 }));
 
 const watch = (url) => `<title>Song ${url.searchParams.get('v')} - YouTube</title>
@@ -42,7 +42,8 @@ const watch = (url) => `<title>Song ${url.searchParams.get('v')} - YouTube</titl
   p.getPlayerResponse = () => ({ captions: { playerCaptionsTracklistRenderer: { captionTracks: [{ languageCode: 'ko', name: { simpleText: '한국어' } }, { languageCode: 'zh-TW', name: { simpleText: '中文' }, kind: 'asr' }] } } });
   p.loadModule = () => {}; p.unloadModule = () => { p.asked.push(null); document.querySelector('.ytp-caption-window-container').replaceChildren(); };
   p.setOption = (_m, _o, track) => { if (!track.languageCode) return; p.asked.push(track); const line = document.createElement('span'); line.className = 'caption-visual-line'; line.textContent = 'YouTube ' + track.languageCode; document.querySelector('.ytp-caption-window-container').replaceChildren(line); };
-  fetch('/clip.webm').then(r=>r.blob()).then(b=>{document.querySelector('video').src=URL.createObjectURL(b)})</script>`;
+  if (location.search.includes('eeeeeeeeeee')) document.querySelector('video').src = 'https://media.youtube.com/clip.webm'; // cannot go through the karaoke sound
+  else fetch('/clip.webm').then(r=>r.blob()).then(b=>{document.querySelector('video').src=URL.createObjectURL(b)})</script>`;
 const video = (videoId, title, badge) => ({ videoRenderer: { videoId, title: { runs: [{ text: title }] }, ownerText: { runs: [{ text: '頻道' }] }, lengthText: { simpleText: '4:00' }, ...(badge ? { ownerBadges: [{ x: 'BADGE_STYLE_TYPE_VERIFIED_ARTIST' }] } : {}) } });
 const results = `<script>var ytInitialData = ${JSON.stringify([video('ddddddddddd', '測試歌 翻唱'), video('ccccccccccc', '測試歌 Official Music Video', true)])};</script>`;
 
@@ -57,7 +58,17 @@ app.whenReady().then(async () => {
     const url = new URL(req.url);
     if (url.pathname === '/clip.webm') return new Response(fs.readFileSync(clip), { headers: { 'content-type': 'video/webm' } });
     if (url.pathname === '/oembed') return Response.json({ title: 'Looked up' });
-    return new Response(`<!DOCTYPE html>${url.pathname === '/watch' ? watch(url) : results}`, { headers: {
+    // As over a slow network: the page's first part comes well before the rest.
+    const page = url.pathname !== '/watch' ? results : new ReadableStream({ async start(c) {
+      const send = (text) => c.enqueue(new TextEncoder().encode(text));
+      send(`<!DOCTYPE html><html><body><a href="/watch?v=zzzzzzzzzzz" style="position:fixed;inset:0">YT-LINK</a>
+        <script nonce="t">window.reached = []; window.keys = 0; setTimeout(() => { window.early = document.elementFromPoint(20, innerHeight - 8).tagName; }, 400);
+        addEventListener('click', (e) => reached.push(e.target.id || e.target.tagName)); addEventListener('keydown', () => keys++);</script>${' '.repeat(2000)}`);
+      await wait(800);
+      send(watch(url));
+      c.close();
+    } });
+    return new Response(page, { headers: {
       'content-type': 'text/html; charset=utf-8',
       'content-security-policy': "script-src 'nonce-t'; worker-src 'self'; connect-src 'self'; require-trusted-types-for 'script'",
     } });
@@ -101,6 +112,7 @@ app.whenReady().then(async () => {
   await shot('splash.png');
   await wait(2200);
   assert.strictEqual(win.getTitle(), '歌神上聲');
+  assert.strictEqual(state().settings.lyricsLayout, 'sides');
   await until('QR code', () => state().qr);
   await shot('idle.png');
   assert.strictEqual(state().playlist.current, null);
@@ -202,6 +214,13 @@ app.whenReady().then(async () => {
   const { x, y, width, height } = stage.getBounds();
   const hit = await stage.webContents.executeJavaScript(`document.elementFromPoint(20, innerHeight - 8).tagName`);
   assert.strictEqual(hit, 'DIV', 'the page controls are covered');
+  const inPage = (code) => stage.webContents.executeJavaScript(code);
+  assert.strictEqual(await inPage('early'), 'DIV', 'covered while the page is still loading');
+  const press = (px, py) => { for (const type of ['mouseMove', 'mouseDown', 'mouseUp']) stage.webContents.sendInputEvent({ type, x: px, y: py, button: 'left', clickCount: 1 }); };
+  press(300, 200);
+  stage.webContents.sendInputEvent({ type: 'keyDown', keyCode: 'f' });
+  await wait(300);
+  assert.deepStrictEqual(await inPage('[reached.filter((r) => r !== "DIV"), keys]'), [[], 0], 'neither clicks nor keys reach YouTube');
   assert.ok(width > 600 && height > 300, `${x},${y} ${width}x${height}`);
 
   await until('fill', () => state().playback.time > 2.2);
@@ -404,8 +423,23 @@ app.whenReady().then(async () => {
   await until('second song', () => state().playback.time > 0.5);
   assert.strictEqual(state().playlist.current.id, 'ccccccccccc');
   assert.strictEqual(state().playlist.queue.length, 1, 'skip moves exactly one song');
+  const heights = await ui("[...new Set([...document.querySelectorAll('.buttons > button, .seg button')].filter((b) => b.offsetParent).map((b) => b.offsetHeight))]");
+  assert.strictEqual(heights.length, 1, `the buttons below are all of one height: ${heights}`);
+  const cut = await ui("[...document.querySelectorAll('.buttons > button span, .seg span')].filter((x) => x.offsetParent && x.scrollWidth > x.clientWidth).map((x) => x.textContent)");
+  assert.deepStrictEqual(cut, [], 'every label is readable');
+  // An advertisement: only its skip button is pressed, and only by the app.
+  await inPage(`{ const p = document.getElementById('movie_player'), b = document.createElement('button'); b.id = 'skip'; b.className = 'ytp-skip-ad-button'; b.style.cssText = 'position:fixed;right:20px;bottom:40px;width:90px;height:30px';
+    b.addEventListener('click', () => { p.classList.remove('ad-showing'); b.remove(); }); p.append(b); p.classList.add('ad-showing'); } 0`);
+  for (let i = 0; i < 12; i++) { press(300, 200); await wait(60); }
+  await until('the ad skipped', () => inPage("!document.querySelector('.ad-showing')"), 4000);
+  assert.deepStrictEqual(await inPage('[...new Set(reached)].filter((r) => r !== "DIV")'), ['skip'], 'clicks never reach the ad');
+  assert.ok(stage.webContents.getURL().includes('ccccccccccc'));
+  await until('the song again', () => state().playback.ad === false);
   await ui('ktv.command("seek", 39)');
+  await ui('cheer.sounds.cheer?.pause()');
   await until('applause when a song ends', () => state().applause, 12000);
+  assert.ok(await ui("document.getElementById('clap').checkVisibility()"), 'the host asks for applause');
+  await until('applause is heard', () => ui('cheer.sounds.cheer && !cheer.sounds.cheer.paused && cheer.sounds.cheer.currentTime > 0.2'), 3000);
   await wait(500);
   await shot('applause.png');
   await until('then the next song', () => state().playlist.current?.id === 'bbbbbbbbbbb' && state().playback.time > 0.5, 20000);
@@ -413,8 +447,12 @@ app.whenReady().then(async () => {
   screen.getCursorScreenPoint = () => cursor;
   await click('#theater');
   await wait(100);
+  await ui('cheer.sounds.cheer.pause()');
   await click('[data-do=cheer]');
+  await until('the applause button is heard', () => ui('cheer.sounds.cheer.currentTime > 0.2 && !cheer.sounds.cheer.paused'), 3000);
+  await ui("ktv.command('effect','encore')");
   await wait(900);
+  assert.strictEqual(await ui("document.querySelectorAll('.said').length + Number(document.getElementById('clap').checkVisibility())"), 0, 'no words over a song');
   assert.ok(state().theater);
   await until('address in the marquee', async () => (await ui("document.getElementById('marquee').textContent")).includes(state().qr.url.slice(7)), 60000);
   await wait(4000);
@@ -443,6 +481,33 @@ app.whenReady().then(async () => {
   assert.strictEqual(state().playback.duration, 30);
   assert.strictEqual(await ui("(state.lyrics.lines[0].text)"), '自己寫的第一句');
   await shot('own.png');
+  // Correcting the lyrics by tapping along.
+  await ui("ktv.command('panel','lyrics')");
+  await click('#fixOpen');
+  await wait(300);
+  await click('#fixLines li:nth-child(2) button:nth-child(2)');
+  await shot('fix.png');
+  const tapped = state().playback.time;
+  await click('#fixNow');
+  await until('the line moved', () => ui('state.lyrics.fixes === 1'), 3000);
+  const [first, second] = await ui('state.lyrics.lines.map((l) => l.time)');
+  assert.ok(first <= second - 0.1 && Math.abs(second - tapped) < 1.2 && await ui('state.lyrics.offset === 0'), `${first} ${second} ${tapped}`);
+  await ui("ktv.command('lyrics', { edit: { line: 1, text: '改過的[字]' } })");
+  await until('the words changed', () => ui("state.lyrics.lines[1].text === '改過的 字'"), 3000);
+  await click('#fixUndo');
+  await click('#fixUndo');
+  await until('undone', () => ui("state.lyrics.fixes === 0 && state.lyrics.lines[1].text === '第二句' && state.lyrics.lines[1].time === 20"), 3000);
+  await ui("ktv.command('panel','lyrics')");
+  // Even a video that the karaoke sound cannot reach shows the picture alone.
+  await submit('https://www.youtube.com/watch?v=eeeeeeeeeee');
+  await until('queued', () => state().playlist.queue.length);
+  await click('[data-do=next]');
+  await until('playing without effects', () => state().playlist.current?.id === 'eeeeeeeeeee' && state().playback.effects === 'unavailable' && state().playback.time > 1, 15000);
+  assert.strictEqual(await inPage('document.elementFromPoint(20, innerHeight - 8).tagName'), 'DIV');
+  const { width: sw, height: sh } = stage.getBounds(), picture = (await stage.webContents.capturePage()).resize({ width: sw, height: sh }).toBitmap();
+  const at = (px, py) => [...picture.subarray((py * sw + px) * 4, (py * sw + px) * 4 + 3)].some((v) => v > 60);
+  assert.ok([0.2, 0.35, 0.65, 0.8].filter((f) => at(Math.round(sw * f), Math.round(sh * 0.3))).length >= 3, 'the video fills the screen');
+  await shot('no-effects.png');
   console.log('app smoke test passed');
   app.exit(0);
 }).catch((e) => { console.error(e?.stack || e, JSON.stringify(ktv.state(), (k, v) => (k === 'qr' ? undefined : k === 'game' && v ? [v.phase, v.error, v.round] : v)).slice(0, 1500)); app.exit(1); });
