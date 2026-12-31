@@ -1,30 +1,70 @@
-[English](../README.md) | [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | **Deutsch** | [Português](README.pt.md) | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="images/banner.svg" width="100%" alt="Karaoke Titan Voice"></p>
 
-<p align="center"><img src="../src/ui/logo.png" width="180" alt="Singsationell"></p>
+<h1 align="center">Singsationell (KTV)</h1>
 
-# Singsationell (KTV)
+<p align="center"><b>Aus YouTube und deinen Songs wird ein Karaokeraum</b></p>
+
+<p align="center">
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/download.svg" height="34" alt="Download"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/platforms.svg" height="34" alt="macOS, Windows, Linux"></a>
+  <a href="#im-browser-mit-docker"><img src="images/badges/docker.svg" height="34" alt="Docker"></a>
+  <a href="../LICENSE"><img src="images/badges/license.svg" height="34" alt="GPL v3"></a>
+</p>
+
+<p align="center"><a href="#funktionen">Funktionen</a> · <a href="#installation">Installation</a> · <a href="#bedienung">Bedienung</a> · <a href="#im-browser-mit-docker">Im Browser, mit Docker</a> · <a href="#haftungsausschluss">Haftungsausschluss</a></p>
+
+<p align="center"><sub><a href="../README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <b>Deutsch</b> · <a href="README.pt.md">Português</a> · <a href="README.vi.md">Tiếng Việt</a></sub></p>
+
+---
 
 Macht aus YouTube-Videos und eigenen Songs einen Karaoke-Raum, unter macOS, Windows und Linux. Ein selbst gebautes Projekt für den Unterricht und ein Open-Source-Beispiel, das Webvideo, Echtzeit-Audio und KI-Stimmtrennung verbindet. YouTube-Songs laufen in der App; nichts wird heruntergeladen.
 
+<table>
+<tr>
+<td width="41%"><img src="images/preparing.png" alt="Warteschirm mit QR-Code"></td>
+<td width="41%"><img src="images/game.png" alt="Song erraten"></td>
+<td width="18%"><img src="images/phone.png" alt="Effekte vom Handy"></td>
+</tr>
+<tr>
+<td align="center"><sub>Warteschirm mit QR-Code</sub></td>
+<td align="center"><sub>Song erraten</sub></td>
+<td align="center"><sub>Effekte vom Handy</sub></td>
+</tr>
+</table>
+
 ## Funktionen
 
-- **Songs**: Suche in der App. Zuerst eigene Dateien, dann offizielle Videos, dann der Rest. Auch Links lassen sich einfügen.
-- **Wünsche vom Handy**: QR-Code scannen und die vierstellige PIN eingeben, um zu suchen, einzureihen, zu sortieren und zu überspringen. Ohne gemeinsames WLAN Computer und Handys mit dem Hotspot eines Handys verbinden. Zehn falsche PINs sperren ein Handy für 15 Minuten; am Computer lässt es sich entsperren. Handys senden auch Grüße, starten Effekte, dienen als Mikrofon.
-- **KI entfernt die Stimme** in Echtzeit: Original, Führung, Karaoke oder jede Stufe dazwischen.
-- **Liedtexte** von LRCLIB, automatisch an den Gesang angepasst und von links nach rechts gefüllt; Sprache und Version sind wählbar, eigene Texte (auch ohne Zeiten) und Verschieben möglich, **Untertitel** schaltet sie ein und aus.
-- **Duette**: eigene Farben für Mann, Frau und beide.
-- **Tonhöhe**: dein Ton neben der Originalmelodie, mit etwa drei Sekunden Vorschau.
-- **Klang**: Tonart, Tempo, Equalizer, Echo und Hall; Mikrofon und Kopfhörer wählbar.
-- **Spiele**: Song erraten (nach Sprache, Jahrzehnt oder Interpret, fünf Antworten und drei Hilfen) und Ton erraten, mit Handys und Computer zugleich.
-- **Stimmung**: Effekte, Klänge, Vollbild, Pausenbilder, Applaus, Laufschrift und Farben.
-- **Bild**: wählbare Qualität und Verbesserung schwacher Videos.
+<table>
+<tr>
+<td width="50%" valign="top"><img src="images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>Songs</b><br>Suche in der App. Zuerst eigene Dateien, dann offizielle Videos, dann der Rest. Auch Links lassen sich einfügen.</td>
+<td width="50%" valign="top"><img src="images/icons/mobile-screen.svg" width="24" height="24" alt=""> <b>Wünsche vom Handy</b><br>QR-Code scannen und die vierstellige PIN eingeben, um zu suchen, einzureihen, zu sortieren und zu überspringen. Ohne gemeinsames WLAN Computer und Handys mit dem Hotspot eines Handys verbinden. Zehn falsche PINs sperren ein Handy für 15 Minuten; am Computer lässt es sich entsperren. Handys senden auch Grüße, starten Effekte, dienen als Mikrofon.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>KI entfernt die Stimme</b><br>In Echtzeit: Original, Führung, Karaoke oder jede Stufe dazwischen.</td>
+<td width="50%" valign="top"><img src="images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>Liedtexte</b><br>Von LRCLIB, automatisch an den Gesang angepasst und von links nach rechts gefüllt; Sprache und Version sind wählbar, eigene Texte (auch ohne Zeiten) und Verschieben möglich, <b>Untertitel</b> schaltet sie ein und aus.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="images/icons/user-group.svg" width="24" height="24" alt=""> <b>Duette</b><br>Eigene Farben für Mann, Frau und beide.</td>
+<td width="50%" valign="top"><img src="images/icons/music.svg" width="24" height="24" alt=""> <b>Tonhöhe</b><br>Dein Ton neben der Originalmelodie, mit etwa drei Sekunden Vorschau.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="images/icons/sliders.svg" width="24" height="24" alt=""> <b>Klang</b><br>Tonart, Tempo, Equalizer, Echo und Hall; Mikrofon und Kopfhörer wählbar.</td>
+<td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>Spiele</b><br>Song erraten (nach Sprache, Jahrzehnt oder Interpret, fünf Antworten und drei Hilfen) und Ton erraten, mit Handys und Computer zugleich.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Stimmung</b><br>Effekte, Klänge, Vollbild, Pausenbilder, Applaus, Laufschrift und Farben.</td>
+<td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>Bild</b><br>Wählbare Qualität und Verbesserung schwacher Videos.</td>
+</tr>
+</table>
 
 ## Installation
 
 1. Von der [Releases](https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest)-Seite laden: dmg für macOS (`arm64` für Apple silicon, `x64` für Intel), `setup.exe` für Windows, `AppImage` oder `deb` für Linux.
 2. macOS blockiert den ersten Start: unter Systemeinstellungen > Datenschutz & Sicherheit > Dennoch öffnen erlauben. Unter Windows bei SmartScreen Weitere Informationen > Trotzdem ausführen wählen.
 3. Mikrofon und lokales Netzwerk erlauben (für die Handys nötig).
-4. Kopfhörer benutzen, sonst nimmt das Mikrofon die Musik auf.
+
+> [!TIP]
+> Kopfhörer benutzen, sonst nimmt das Mikrofon die Musik auf.
 
 ## Bedienung
 
@@ -117,7 +157,8 @@ Funktionsweise und Entwicklung: [englische Fassung](../README.md#how-it-works).
 
 ## Haftungsausschluss
 
-Nur für privates Lernen, Unterricht und Forschung. Die App steht in keiner Verbindung zu YouTube, Google, KKBOX, LRCLIB oder einer Plattenfirma. Für Urheberrecht, Nutzungsbedingungen der verwendeten Seiten und alle Folgen von Missbrauch bist du selbst verantwortlich. Bereitgestellt wie besehen, ohne Gewähr. Der vollständige Text steht auf der Info-Seite der App.
+> [!IMPORTANT]
+> Nur für privates Lernen, Unterricht und Forschung. Die App steht in keiner Verbindung zu YouTube, Google, KKBOX, LRCLIB oder einer Plattenfirma. Für Urheberrecht, Nutzungsbedingungen der verwendeten Seiten und alle Folgen von Missbrauch bist du selbst verantwortlich. Bereitgestellt wie besehen, ohne Gewähr. Der vollständige Text steht auf der Info-Seite der App.
 
 ## Lizenz
 

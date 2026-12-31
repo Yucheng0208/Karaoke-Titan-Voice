@@ -1,30 +1,70 @@
-[English](../README.md) | [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | **Français** | [Deutsch](README.de.md) | [Português](README.pt.md) | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="images/banner.svg" width="100%" alt="Karaoke Titan Voice"></p>
 
-<p align="center"><img src="../src/ui/logo.png" width="180" alt="EnChanté"></p>
+<h1 align="center">EnChanté (KTV)</h1>
 
-# EnChanté (KTV)
+<p align="center"><b>YouTube et vos chansons, version karaoké</b></p>
+
+<p align="center">
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/download.svg" height="34" alt="Download"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/platforms.svg" height="34" alt="macOS, Windows, Linux"></a>
+  <a href="#dans-le-navigateur-avec-docker"><img src="images/badges/docker.svg" height="34" alt="Docker"></a>
+  <a href="../LICENSE"><img src="images/badges/license.svg" height="34" alt="GPL v3"></a>
+</p>
+
+<p align="center"><a href="#fonctions">Fonctions</a> · <a href="#installation">Installation</a> · <a href="#mode-demploi">Mode d’emploi</a> · <a href="#dans-le-navigateur-avec-docker">Dans le navigateur, avec Docker</a> · <a href="#avertissement">Avertissement</a></p>
+
+<p align="center"><sub><a href="../README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <b>Français</b> · <a href="README.de.md">Deutsch</a> · <a href="README.pt.md">Português</a> · <a href="README.vi.md">Tiếng Việt</a></sub></p>
+
+---
 
 Transforme les vidéos YouTube et vos propres chansons en salle de karaoké, sous macOS, Windows et Linux. C’est un projet personnel destiné à l’enseignement et un exemple open source mêlant vidéo web, audio en temps réel et séparation de la voix par IA. Les chansons YouTube sont lues dans l’application ; rien n’est téléchargé.
 
+<table>
+<tr>
+<td width="41%"><img src="images/preparing.png" alt="Écran d’attente et QR code"></td>
+<td width="41%"><img src="images/game.png" alt="Devine la chanson"></td>
+<td width="18%"><img src="images/phone.png" alt="Effets depuis le téléphone"></td>
+</tr>
+<tr>
+<td align="center"><sub>Écran d’attente et QR code</sub></td>
+<td align="center"><sub>Devine la chanson</sub></td>
+<td align="center"><sub>Effets depuis le téléphone</sub></td>
+</tr>
+</table>
+
 ## Fonctions
 
-- **Chansons** : recherche dans l’application. Vos fichiers d’abord, puis les clips officiels, puis le reste. Vous pouvez aussi coller un lien.
-- **Demandes par téléphone** : scannez le QR code et saisissez le code PIN à quatre chiffres pour chercher, ajouter, réordonner et passer des chansons. Sans Wi-Fi commun, connectez l’ordinateur et les téléphones au partage de connexion d’un téléphone. Dix codes erronés bloquent le téléphone 15 minutes ; l’ordinateur peut le débloquer. Le téléphone envoie aussi des messages, lance des effets et sert de micro.
-- **Suppression de la voix par IA** en temps réel : original, guide, karaoké ou tout réglage intermédiaire.
-- **Paroles** de LRCLIB, calées automatiquement sur la voix et colorées de gauche à droite ; langue et version au choix ; vous pouvez coller les vôtres (même sans minutage), les décaler ou les couper avec **Sous-titres**.
-- **Duos** : des couleurs pour homme, femme et ensemble.
-- **Justesse** : votre note face à la mélodie originale, avec environ trois secondes d’avance.
-- **Son** : tonalité, vitesse, égaliseur, écho et réverbération ; micro et casque au choix.
-- **Jeux** : devine la chanson (par langue, époque ou artiste, cinq choix et trois aides) et devine la note, sur téléphones et ordinateur ensemble.
-- **Ambiance** : effets, sons, plein écran, images d’attente, applaudissements, messages et couleurs.
-- **Image** : qualité au choix et amélioration des vidéos de basse qualité.
+<table>
+<tr>
+<td width="50%" valign="top"><img src="images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>Chansons</b><br>Recherche dans l’application. Vos fichiers d’abord, puis les clips officiels, puis le reste. Vous pouvez aussi coller un lien.</td>
+<td width="50%" valign="top"><img src="images/icons/mobile-screen.svg" width="24" height="24" alt=""> <b>Demandes par téléphone</b><br>Scannez le QR code et saisissez le code PIN à quatre chiffres pour chercher, ajouter, réordonner et passer des chansons. Sans Wi-Fi commun, connectez l’ordinateur et les téléphones au partage de connexion d’un téléphone. Dix codes erronés bloquent le téléphone 15 minutes ; l’ordinateur peut le débloquer. Le téléphone envoie aussi des messages, lance des effets et sert de micro.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>Suppression de la voix par IA</b><br>En temps réel : original, guide, karaoké ou tout réglage intermédiaire.</td>
+<td width="50%" valign="top"><img src="images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>Paroles</b><br>De LRCLIB, calées automatiquement sur la voix et colorées de gauche à droite ; langue et version au choix ; vous pouvez coller les vôtres (même sans minutage), les décaler ou les couper avec <b>Sous-titres</b>.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="images/icons/user-group.svg" width="24" height="24" alt=""> <b>Duos</b><br>Des couleurs pour homme, femme et ensemble.</td>
+<td width="50%" valign="top"><img src="images/icons/music.svg" width="24" height="24" alt=""> <b>Justesse</b><br>Votre note face à la mélodie originale, avec environ trois secondes d’avance.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="images/icons/sliders.svg" width="24" height="24" alt=""> <b>Son</b><br>Tonalité, vitesse, égaliseur, écho et réverbération ; micro et casque au choix.</td>
+<td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>Jeux</b><br>Devine la chanson (par langue, époque ou artiste, cinq choix et trois aides) et devine la note, sur téléphones et ordinateur ensemble.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Ambiance</b><br>Effets, sons, plein écran, images d’attente, applaudissements, messages et couleurs.</td>
+<td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>Image</b><br>Qualité au choix et amélioration des vidéos de basse qualité.</td>
+</tr>
+</table>
 
 ## Installation
 
 1. Téléchargez depuis la page [Releases](https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest) : dmg pour macOS (`arm64` pour Apple silicon, `x64` pour Intel), `setup.exe` pour Windows, `AppImage` ou `deb` pour Linux.
 2. macOS bloque la première ouverture : autorisez-la dans Réglages Système > Confidentialité et sécurité > Ouvrir quand même. Sous Windows, si SmartScreen apparaît, choisissez Informations complémentaires > Exécuter quand même.
 3. Autorisez le micro et le réseau local (nécessaire pour les téléphones).
-4. Utilisez un casque, sinon le micro capte la musique.
+
+> [!TIP]
+> Utilisez un casque, sinon le micro capte la musique.
 
 ## Mode d’emploi
 
@@ -117,7 +157,8 @@ Fonctionnement et développement : [version anglaise](../README.md#how-it-works)
 
 ## Avertissement
 
-Réservé à l’étude personnelle, à l’enseignement et à la recherche. L’application n’est liée ni à YouTube, Google, KKBOX, LRCLIB, ni à une maison de disques. Vous êtes responsable des droits d’auteur, des conditions des sites utilisés et de toutes les conséquences d’un mauvais usage. Fournie en l’état, sans garantie. Le texte complet figure dans la page d’informations de l’application.
+> [!IMPORTANT]
+> Réservé à l’étude personnelle, à l’enseignement et à la recherche. L’application n’est liée ni à YouTube, Google, KKBOX, LRCLIB, ni à une maison de disques. Vous êtes responsable des droits d’auteur, des conditions des sites utilisés et de toutes les conséquences d’un mauvais usage. Fournie en l’état, sans garantie. Le texte complet figure dans la page d’informations de l’application.
 
 ## Licence
 

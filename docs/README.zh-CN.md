@@ -1,30 +1,70 @@
-[English](../README.md) | [繁體中文](README.zh-TW.md) | **简体中文** | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="images/banner.svg" width="100%" alt="Karaoke Titan Voice"></p>
 
-<p align="center"><img src="../src/ui/logo.png" width="180" alt="麦霸天下"></p>
+<h1 align="center">麦霸天下（KTV）</h1>
 
-# 麦霸天下（KTV）
+<p align="center"><b>把 YouTube 和你的歌，变成你家的 KTV</b></p>
+
+<p align="center">
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/download.svg" height="34" alt="Download"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/platforms.svg" height="34" alt="macOS, Windows, Linux"></a>
+  <a href="#用浏览器打开docker"><img src="images/badges/docker.svg" height="34" alt="Docker"></a>
+  <a href="../LICENSE"><img src="images/badges/license.svg" height="34" alt="GPL v3"></a>
+</p>
+
+<p align="center"><a href="#功能">功能</a> · <a href="#安装">安装</a> · <a href="#操作步骤">操作步骤</a> · <a href="#用浏览器打开docker">用浏览器打开（Docker）</a> · <a href="#免责声明">免责声明</a></p>
+
+<p align="center"><sub><a href="../README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> · <b>简体中文</b> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt.md">Português</a> · <a href="README.vi.md">Tiếng Việt</a></sub></p>
+
+---
 
 把 YouTube 视频和你自己的歌变成一间 KTV，支持 macOS、Windows、Linux。这是自制项目，供教学使用，也是结合网页影音、实时音频处理与 AI 人声分离的开源示例。YouTube 的歌直接在程序里播放，不会下载。
 
+<table>
+<tr>
+<td width="41%"><img src="images/preparing.png" alt="准备画面与扫码点歌"></td>
+<td width="41%"><img src="images/game.png" alt="猜歌游戏"></td>
+<td width="18%"><img src="images/phone.png" alt="手机放音效"></td>
+</tr>
+<tr>
+<td align="center"><sub>准备画面与扫码点歌</sub></td>
+<td align="center"><sub>猜歌游戏</sub></td>
+<td align="center"><sub>手机放音效</sub></td>
+</tr>
+</table>
+
 ## 功能
 
-- **点歌**：在程序里搜索。你自己的文件排最上面，接着是官方 MV，再来是其他；也可以粘贴链接。
-- **手机点歌**：扫描二维码，输入画面上的四位 PIN，就能搜索、排队、调整顺序和切歌。没有共用 Wi-Fi 时，让电脑和手机连同一部手机的热点。输错十次会锁定 15 分钟，电脑端可以解锁。手机还能发弹幕、放音效、当麦克风。
-- **AI 实时去人声**：原唱、导唱、伴唱，或介于中间的任何比例。
-- **歌词**：来自 LRCLIB，自动对齐歌声，从左到右填色；可以选语言（繁体、简体、原文或罗马拼音）和来源，自己粘贴（纯文字会自动配上时间）或微调时间，按 **字幕** 就能开关。
-- **对唱**：男、女、合唱用不同颜色。
-- **音准**：你的音高和原唱对照，有当前位置的线和约三秒预览。
-- **声音**：升降 key、速度、均衡器、echo、reverb，可分别选择麦克风和耳机。
-- **游戏**：猜歌（按语言、年代或歌手，五选一，有三选一、随机填字、求救）和猜音符，手机和电脑一起玩。
-- **气氛**：特效、音效、全屏、暖场、掌声、跑马灯、自定义配色。
-- **画面**：可选画质，并修复低画质视频。
+<table>
+<tr>
+<td width="50%" valign="top"><img src="images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>点歌</b><br>在程序里搜索。你自己的文件排最上面，接着是官方 MV，再来是其他；也可以粘贴链接。</td>
+<td width="50%" valign="top"><img src="images/icons/mobile-screen.svg" width="24" height="24" alt=""> <b>手机点歌</b><br>扫描二维码，输入画面上的四位 PIN，就能搜索、排队、调整顺序和切歌。没有共用 Wi-Fi 时，让电脑和手机连同一部手机的热点。输错十次会锁定 15 分钟，电脑端可以解锁。手机还能发弹幕、放音效、当麦克风。</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>AI 实时去人声</b><br>原唱、导唱、伴唱，或介于中间的任何比例。</td>
+<td width="50%" valign="top"><img src="images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>歌词</b><br>来自 LRCLIB，自动对齐歌声，从左到右填色；可以选语言（繁体、简体、原文或罗马拼音）和来源，自己粘贴（纯文字会自动配上时间）或微调时间，按 <b>字幕</b> 就能开关。</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="images/icons/user-group.svg" width="24" height="24" alt=""> <b>对唱</b><br>男、女、合唱用不同颜色。</td>
+<td width="50%" valign="top"><img src="images/icons/music.svg" width="24" height="24" alt=""> <b>音准</b><br>你的音高和原唱对照，有当前位置的线和约三秒预览。</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="images/icons/sliders.svg" width="24" height="24" alt=""> <b>声音</b><br>升降 key、速度、均衡器、echo、reverb，可分别选择麦克风和耳机。</td>
+<td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>游戏</b><br>猜歌（按语言、年代或歌手，五选一，有三选一、随机填字、求救）和猜音符，手机和电脑一起玩。</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>气氛</b><br>特效、音效、全屏、暖场、掌声、跑马灯、自定义配色。</td>
+<td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>画面</b><br>可选画质，并修复低画质视频。</td>
+</tr>
+</table>
 
 ## 安装
 
 1. 到本项目的 [Releases](https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest) 页面下载：macOS 用 dmg（Apple 芯片选 `arm64`，Intel 选 `x64`），Windows 用 `setup.exe`，Linux 用 `AppImage` 或 `deb`。
 2. macOS：第一次打开会被拦下，请到“系统设置 > 隐私与安全性”点“仍要打开”。Windows：SmartScreen 出现时点“更多信息 > 仍要运行”。
 3. 出现询问时，允许使用麦克风和局域网连接（手机点歌需要）。
-4. 请戴耳机唱，否则麦克风会收到音乐。
+
+> [!TIP]
+> 请戴耳机唱，否则麦克风会收到音乐。
 
 ## 操作步骤
 
@@ -117,7 +157,8 @@ docker compose logs
 
 ## 免责声明
 
-仅供个人学习、教学与研究。本软件与 YouTube、Google、KKBOX、LRCLIB 及任何唱片公司无关。著作权、所用网站的条款，以及不当使用的一切后果，由使用者自行负责。本软件按现状提供，不附任何保证。完整内容请看程序里的“关于”页面。
+> [!IMPORTANT]
+> 仅供个人学习、教学与研究。本软件与 YouTube、Google、KKBOX、LRCLIB 及任何唱片公司无关。著作权、所用网站的条款，以及不当使用的一切后果，由使用者自行负责。本软件按现状提供，不附任何保证。完整内容请看程序里的“关于”页面。
 
 ## 许可证
 

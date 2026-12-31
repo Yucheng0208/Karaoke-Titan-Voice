@@ -1,29 +1,71 @@
-**English** | [繁體中文](docs/README.zh-TW.md) | [简体中文](docs/README.zh-CN.md) | [日本語](docs/README.ja.md) | [한국어](docs/README.ko.md) | [Español](docs/README.es.md) | [Français](docs/README.fr.md) | [Deutsch](docs/README.de.md) | [Português](docs/README.pt.md) | [Tiếng Việt](docs/README.vi.md)
+<p align="center"><img src="docs/images/banner.svg" width="100%" alt="Karaoke Titan Voice"></p>
 
-<p align="center"><img src="src/ui/logo.png" width="180" alt="Singcerely"></p>
+<h1 align="center">Singcerely (KTV)</h1>
 
-# KTV
+<p align="center"><b>Turn YouTube videos and your own songs into a karaoke room</b></p>
+
+<p align="center">
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="docs/images/badges/download.svg" height="34" alt="Download"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="docs/images/badges/platforms.svg" height="34" alt="macOS, Windows, Linux"></a>
+  <a href="#in-a-browser-with-docker"><img src="docs/images/badges/docker.svg" height="34" alt="Docker"></a>
+  <a href="LICENSE"><img src="docs/images/badges/license.svg" height="34" alt="GPL v3"></a>
+</p>
+
+<p align="center"><a href="#features">Features</a> · <a href="#install">Install</a> · <a href="#how-to-use">How to use</a> · <a href="#in-a-browser-with-docker">In a browser, with Docker</a> · <a href="#disclaimer">Disclaimer</a></p>
+
+<p align="center"><sub><b>English</b> · <a href="docs/README.zh-TW.md">繁體中文</a> · <a href="docs/README.zh-CN.md">简体中文</a> · <a href="docs/README.ja.md">日本語</a> · <a href="docs/README.ko.md">한국어</a> · <a href="docs/README.es.md">Español</a> · <a href="docs/README.fr.md">Français</a> · <a href="docs/README.de.md">Deutsch</a> · <a href="docs/README.pt.md">Português</a> · <a href="docs/README.vi.md">Tiếng Việt</a></sub></p>
+
+---
 
 An app for macOS, Windows and Linux that turns YouTube videos and your own songs into a karaoke room. It is a self-made project for
 teaching and as an open-source example of combining web video, real-time audio and AI
 vocal separation. YouTube songs stream inside the app; nothing is downloaded.
 
+<table>
+<tr>
+<td width="41%"><img src="docs/images/preparing.png" alt="Up next, and how to join in"></td>
+<td width="41%"><img src="docs/images/game.png" alt="Guess the song"></td>
+<td width="18%"><img src="docs/images/phone.png" alt="Effects from a phone"></td>
+</tr>
+<tr>
+<td align="center"><sub>Up next, and how to join in</sub></td>
+<td align="center"><sub>Guess the song</sub></td>
+<td align="center"><sub>Effects from a phone</sub></td>
+</tr>
+</table>
+
 ## Features
 
-- **Songs**: search inside the app with official music videos first, or paste a link. Links to other sites open as a page, with the same effects where the site allows it.
-- **Your own songs**: put MP3, MP4, M4A, WAV, FLAC and other files in the `Songs` folder of the KTV folder. They come first in searches, and a `.lrc` file of the same name holds the lyrics.
-- **Phone requests**: scan the QR code, or type the address, then the four-digit PIN on the screen, to search, queue, reorder and skip. Without a shared Wi-Fi, connect the computer and the phones to one phone's hotspot. Ten wrong PINs lock a phone for 15 minutes unless the host unlocks it. Guests can also send greetings that float over the picture and set off effects.
-- **AI vocal removal** in real time, with original, guide and karaoke modes or any amount in between
-- **Lyrics** from [LRCLIB](https://lrclib.net), lined up automatically with the singing; choose the language (Traditional or Simplified Chinese, original or romanized) and the version, paste your own (plain text is timed automatically), or turn them off with **Captions**
-- **Intonation**: your note against the original melody, with a "now" line and about three seconds of preview
-- **Countdown dots** before the singing starts
-- **Sound**: key, speed, equalizer, microphone tone, echo and reverb, and a choice of microphone and headphones
-- **Duets**: male, female and joint lines in their own colours, filled from left to right as they are sung. Marks such as `男：` or `(Female)` in the lyrics are read, and you can set them by tapping lines
-- **Phones as microphones**: sing through a phone's browser on the same Wi-Fi
-- **Games**, apart from singing: guess the song (by language and decade, by singer, or from your own files; five choices, with three kinds of help) and guess the note. Phones and the computer play at the same time, and faster answers score more
-- **Show**: party effects, full screen, warm-up videos or pictures, applause, scrolling messages, custom colours.
-- **Picture**: choice of quality, and repair of low-quality video (sharpening, less noise and fewer blocks)
-- **Ten languages**, following the system language
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>Songs</b><br>Search inside the app with official music videos first, or paste a link. Links to other sites open as a page, with the same effects where the site allows it.</td>
+<td width="50%" valign="top"><img src="docs/images/icons/folder-open.svg" width="24" height="24" alt=""> <b>Your own songs</b><br>Put MP3, MP4, M4A, WAV, FLAC and other files in the <code>Songs</code> folder of the KTV folder. They come first in searches, and a <code>.lrc</code> file of the same name holds the lyrics.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/images/icons/mobile-screen.svg" width="24" height="24" alt=""> <b>Phone requests</b><br>Scan the QR code, or type the address, then the four-digit PIN on the screen, to search, queue, reorder and skip. Without a shared Wi-Fi, connect the computer and the phones to one phone's hotspot. Ten wrong PINs lock a phone for 15 minutes unless the host unlocks it. Guests can also send greetings that float over the picture and set off effects.</td>
+<td width="50%" valign="top"><img src="docs/images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>AI vocal removal</b><br>In real time, with original, guide and karaoke modes or any amount in between</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>Lyrics</b><br>From <a href="https://lrclib.net">LRCLIB</a>, lined up automatically with the singing; choose the language (Traditional or Simplified Chinese, original or romanized) and the version, paste your own (plain text is timed automatically), or turn them off with <b>Captions</b></td>
+<td width="50%" valign="top"><img src="docs/images/icons/music.svg" width="24" height="24" alt=""> <b>Intonation</b><br>Your note against the original melody, with a "now" line and about three seconds of preview</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/images/icons/hourglass-start.svg" width="24" height="24" alt=""> <b>Countdown dots</b><br>Before the singing starts</td>
+<td width="50%" valign="top"><img src="docs/images/icons/sliders.svg" width="24" height="24" alt=""> <b>Sound</b><br>Key, speed, equalizer, microphone tone, echo and reverb, and a choice of microphone and headphones</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/images/icons/user-group.svg" width="24" height="24" alt=""> <b>Duets</b><br>Male, female and joint lines in their own colours, filled from left to right as they are sung. Marks such as <code>男：</code> or <code>(Female)</code> in the lyrics are read, and you can set them by tapping lines</td>
+<td width="50%" valign="top"><img src="docs/images/icons/microphone.svg" width="24" height="24" alt=""> <b>Phones as microphones</b><br>Sing through a phone's browser on the same Wi-Fi</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/images/icons/gamepad.svg" width="24" height="24" alt=""> <b>Games</b><br>Apart from singing: guess the song (by language and decade, by singer, or from your own files; five choices, with three kinds of help) and guess the note. Phones and the computer play at the same time, and faster answers score more</td>
+<td width="50%" valign="top"><img src="docs/images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Show</b><br>Party effects, full screen, warm-up videos or pictures, applause, scrolling messages, custom colours.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/images/icons/film.svg" width="24" height="24" alt=""> <b>Picture</b><br>Choice of quality, and repair of low-quality video (sharpening, less noise and fewer blocks)</td>
+<td width="50%" valign="top"><img src="docs/images/icons/language.svg" width="24" height="24" alt=""> <b>Ten languages</b><br>Following the system language</td>
+</tr>
+</table>
 
 ## Install
 
@@ -35,7 +77,8 @@ vocal separation. YouTube songs stream inside the app; nothing is downloaded.
    System Settings > Privacy & Security > Open Anyway. On Windows, choose More info > Run anyway.
 3. Allow the microphone and incoming network connections (for phones) when asked.
 
-Use headphones, or the microphone will pick up the music.
+> [!TIP]
+> Use headphones, or the microphone will pick up the music.
 
 ## How to use
 
@@ -157,10 +200,11 @@ npm run dist                   # builds the installers for the system it runs on
 
 ## Disclaimer
 
-For personal study, teaching and research only. The app is not affiliated with YouTube, Google,
-KKBOX, LRCLIB or any record company. You are responsible for copyright, for the terms of the
-sites you use, and for all consequences of misuse. Provided as is, without warranty. The full
-text is on the app's About page.
+> [!IMPORTANT]
+> For personal study, teaching and research only. The app is not affiliated with YouTube, Google,
+> KKBOX, LRCLIB or any record company. You are responsible for copyright, for the terms of the
+> sites you use, and for all consequences of misuse. Provided as is, without warranty. The full
+> text is on the app's About page.
 
 The sounds are CC0 recordings: cheering from Freesound (138114 by snakebarney, 149465
 by Clagnut, 221567 and 221568 by AlaskaRobotics), the rest from the npm packages

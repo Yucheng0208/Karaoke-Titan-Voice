@@ -1,30 +1,70 @@
-[English](../README.md) | [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | **Tiếng Việt**
+<p align="center"><img src="images/banner.svg" width="100%" alt="Karaoke Titan Voice"></p>
 
-<p align="center"><img src="../src/ui/logo.png" width="180" alt="Hay Hát"></p>
+<h1 align="center">Hay Hát (KTV)</h1>
 
-# Hay Hát (KTV)
+<p align="center"><b>Biến YouTube và nhạc của bạn thành phòng karaoke</b></p>
+
+<p align="center">
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/download.svg" height="34" alt="Download"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/platforms.svg" height="34" alt="macOS, Windows, Linux"></a>
+  <a href="#dùng-trên-trình-duyệt-với-docker"><img src="images/badges/docker.svg" height="34" alt="Docker"></a>
+  <a href="../LICENSE"><img src="images/badges/license.svg" height="34" alt="GPL v3"></a>
+</p>
+
+<p align="center"><a href="#tính-năng">Tính năng</a> · <a href="#cài-đặt">Cài đặt</a> · <a href="#cách-sử-dụng">Cách sử dụng</a> · <a href="#dùng-trên-trình-duyệt-với-docker">Dùng trên trình duyệt, với Docker</a> · <a href="#tuyên-bố-miễn-trừ">Tuyên bố miễn trừ</a></p>
+
+<p align="center"><sub><a href="../README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt.md">Português</a> · <b>Tiếng Việt</b></sub></p>
+
+---
 
 Biến video YouTube và bài hát của bạn thành phòng karaoke trên macOS, Windows và Linux. Đây là dự án tự làm phục vụ giảng dạy, đồng thời là ví dụ mã nguồn mở kết hợp video trên web, xử lý âm thanh thời gian thực và tách giọng bằng AI. Bài hát YouTube phát ngay trong ứng dụng; không tải gì về.
 
+<table>
+<tr>
+<td width="41%"><img src="images/preparing.png" alt="Màn hình chờ và mã QR"></td>
+<td width="41%"><img src="images/game.png" alt="Đoán bài hát"></td>
+<td width="18%"><img src="images/phone.png" alt="Hiệu ứng từ điện thoại"></td>
+</tr>
+<tr>
+<td align="center"><sub>Màn hình chờ và mã QR</sub></td>
+<td align="center"><sub>Đoán bài hát</sub></td>
+<td align="center"><sub>Hiệu ứng từ điện thoại</sub></td>
+</tr>
+</table>
+
 ## Tính năng
 
-- **Chọn bài**: tìm ngay trong ứng dụng. Tệp của bạn đứng đầu, rồi đến MV chính thức, sau đó là phần còn lại. Cũng có thể dán liên kết.
-- **Chọn bài bằng điện thoại**: quét mã QR và nhập mã PIN bốn số để tìm, thêm, sắp xếp và chuyển bài. Nếu không có Wi-Fi chung, hãy kết nối máy tính và điện thoại vào điểm phát của một điện thoại. Nhập sai mười lần sẽ bị khóa 15 phút; máy tính có thể mở khóa. Điện thoại còn gửi lời chúc, phát hiệu ứng và làm micro.
-- **AI tách giọng** theo thời gian thực: bản gốc, hát mẫu, karaoke hoặc bất kỳ mức nào ở giữa.
-- **Lời bài hát** từ LRCLIB, tự khớp với giọng hát và tô màu từ trái sang phải; chọn ngôn ngữ và phiên bản, tự dán (không cần mốc thời gian), chỉnh thời gian hoặc bật tắt bằng **Phụ đề**.
-- **Song ca**: màu riêng cho nam, nữ và cả hai.
-- **Cao độ**: nốt của bạn so với giai điệu gốc, xem trước khoảng ba giây.
-- **Âm thanh**: tông, tốc độ, bộ cân bằng, echo, reverb; chọn riêng micro và tai nghe.
-- **Trò chơi**: đoán bài hát (theo ngôn ngữ, thời kỳ hoặc ca sĩ, năm đáp án và ba trợ giúp) và đoán nốt nhạc, chơi cùng lúc trên điện thoại và máy tính.
-- **Không khí**: hiệu ứng, âm thanh, toàn màn hình, hình chờ, vỗ tay, chữ chạy và màu sắc.
-- **Hình ảnh**: chọn chất lượng và cải thiện video kém nét.
+<table>
+<tr>
+<td width="50%" valign="top"><img src="images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>Chọn bài</b><br>Tìm ngay trong ứng dụng. Tệp của bạn đứng đầu, rồi đến MV chính thức, sau đó là phần còn lại. Cũng có thể dán liên kết.</td>
+<td width="50%" valign="top"><img src="images/icons/mobile-screen.svg" width="24" height="24" alt=""> <b>Chọn bài bằng điện thoại</b><br>Quét mã QR và nhập mã PIN bốn số để tìm, thêm, sắp xếp và chuyển bài. Nếu không có Wi-Fi chung, hãy kết nối máy tính và điện thoại vào điểm phát của một điện thoại. Nhập sai mười lần sẽ bị khóa 15 phút; máy tính có thể mở khóa. Điện thoại còn gửi lời chúc, phát hiệu ứng và làm micro.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>AI tách giọng</b><br>Theo thời gian thực: bản gốc, hát mẫu, karaoke hoặc bất kỳ mức nào ở giữa.</td>
+<td width="50%" valign="top"><img src="images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>Lời bài hát</b><br>Từ LRCLIB, tự khớp với giọng hát và tô màu từ trái sang phải; chọn ngôn ngữ và phiên bản, tự dán (không cần mốc thời gian), chỉnh thời gian hoặc bật tắt bằng <b>Phụ đề</b>.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="images/icons/user-group.svg" width="24" height="24" alt=""> <b>Song ca</b><br>Màu riêng cho nam, nữ và cả hai.</td>
+<td width="50%" valign="top"><img src="images/icons/music.svg" width="24" height="24" alt=""> <b>Cao độ</b><br>Nốt của bạn so với giai điệu gốc, xem trước khoảng ba giây.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="images/icons/sliders.svg" width="24" height="24" alt=""> <b>Âm thanh</b><br>Tông, tốc độ, bộ cân bằng, echo, reverb; chọn riêng micro và tai nghe.</td>
+<td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>Trò chơi</b><br>Đoán bài hát (theo ngôn ngữ, thời kỳ hoặc ca sĩ, năm đáp án và ba trợ giúp) và đoán nốt nhạc, chơi cùng lúc trên điện thoại và máy tính.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Không khí</b><br>Hiệu ứng, âm thanh, toàn màn hình, hình chờ, vỗ tay, chữ chạy và màu sắc.</td>
+<td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>Hình ảnh</b><br>Chọn chất lượng và cải thiện video kém nét.</td>
+</tr>
+</table>
 
 ## Cài đặt
 
 1. Tải từ trang [Releases](https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest): dmg cho macOS (`arm64` cho Apple silicon, `x64` cho Intel), `setup.exe` cho Windows, `AppImage` hoặc `deb` cho Linux.
 2. macOS chặn lần mở đầu tiên: cho phép trong Cài đặt hệ thống > Quyền riêng tư & Bảo mật > Vẫn mở. Trên Windows, nếu SmartScreen hiện ra, chọn More info > Run anyway.
 3. Cho phép micro và mạng nội bộ khi được hỏi (điện thoại cần mạng này).
-4. Hãy dùng tai nghe, nếu không micro sẽ thu cả nhạc.
+
+> [!TIP]
+> Hãy dùng tai nghe, nếu không micro sẽ thu cả nhạc.
 
 ## Cách sử dụng
 
@@ -117,7 +157,8 @@ Cách hoạt động và phát triển: xem [bản tiếng Anh](../README.md#how
 
 ## Tuyên bố miễn trừ
 
-Chỉ dùng cho học tập cá nhân, giảng dạy và nghiên cứu. Ứng dụng không liên quan đến YouTube, Google, KKBOX, LRCLIB hay hãng đĩa nào. Bạn tự chịu trách nhiệm về bản quyền, điều khoản của các trang được dùng và mọi hậu quả của việc sử dụng sai. Cung cấp nguyên trạng, không bảo hành. Toàn văn có ở trang giới thiệu trong ứng dụng.
+> [!IMPORTANT]
+> Chỉ dùng cho học tập cá nhân, giảng dạy và nghiên cứu. Ứng dụng không liên quan đến YouTube, Google, KKBOX, LRCLIB hay hãng đĩa nào. Bạn tự chịu trách nhiệm về bản quyền, điều khoản của các trang được dùng và mọi hậu quả của việc sử dụng sai. Cung cấp nguyên trạng, không bảo hành. Toàn văn có ở trang giới thiệu trong ứng dụng.
 
 ## Giấy phép
 

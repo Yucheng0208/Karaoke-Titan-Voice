@@ -1,30 +1,70 @@
-[English](../README.md) | [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | **Español** | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="images/banner.svg" width="100%" alt="Karaoke Titan Voice"></p>
 
-<p align="center"><img src="../src/ui/logo.png" width="180" alt="Encantados"></p>
+<h1 align="center">Encantados (KTV)</h1>
 
-# Encantados (KTV)
+<p align="center"><b>YouTube y tus canciones, convertidos en karaoke</b></p>
+
+<p align="center">
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/download.svg" height="34" alt="Download"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/platforms.svg" height="34" alt="macOS, Windows, Linux"></a>
+  <a href="#en-el-navegador-con-docker"><img src="images/badges/docker.svg" height="34" alt="Docker"></a>
+  <a href="../LICENSE"><img src="images/badges/license.svg" height="34" alt="GPL v3"></a>
+</p>
+
+<p align="center"><a href="#funciones">Funciones</a> · <a href="#instalación">Instalación</a> · <a href="#cómo-se-usa">Cómo se usa</a> · <a href="#en-el-navegador-con-docker">En el navegador, con Docker</a> · <a href="#aviso-legal">Aviso legal</a></p>
+
+<p align="center"><sub><a href="../README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <b>Español</b> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt.md">Português</a> · <a href="README.vi.md">Tiếng Việt</a></sub></p>
+
+---
 
 Convierte los vídeos de YouTube y tus propias canciones en una sala de karaoke, en macOS, Windows y Linux. Es un proyecto propio para la enseñanza y un ejemplo de código abierto que combina vídeo web, audio en tiempo real y separación de voz con IA. Las canciones de YouTube se reproducen dentro de la aplicación; no se descarga nada.
 
+<table>
+<tr>
+<td width="41%"><img src="images/preparing.png" alt="Pantalla de espera y código QR"></td>
+<td width="41%"><img src="images/game.png" alt="Adivina la canción"></td>
+<td width="18%"><img src="images/phone.png" alt="Efectos desde el móvil"></td>
+</tr>
+<tr>
+<td align="center"><sub>Pantalla de espera y código QR</sub></td>
+<td align="center"><sub>Adivina la canción</sub></td>
+<td align="center"><sub>Efectos desde el móvil</sub></td>
+</tr>
+</table>
+
 ## Funciones
 
-- **Canciones**: busca dentro de la aplicación. Primero salen tus archivos, luego los vídeos oficiales y después el resto. También puedes pegar un enlace.
-- **Peticiones desde el móvil**: escanea el código QR y escribe el PIN de cuatro cifras para buscar, añadir, ordenar y saltar canciones. Sin una Wi-Fi común, conecta el ordenador y los móviles al punto de acceso de un teléfono. Diez PIN erróneos bloquean el móvil 15 minutos; se puede desbloquear desde el ordenador. El móvil también envía saludos, lanza efectos y sirve de micrófono.
-- **Voz eliminada con IA** en tiempo real: original, guía, karaoke o cualquier punto intermedio.
-- **Letras** de LRCLIB, ajustadas automáticamente a la voz y coloreadas de izquierda a derecha; elige idioma y versión, pega las tuyas (también sin tiempos), muévelas o apágalas con **Subtítulos**.
-- **Duetos**: colores para hombre, mujer y ambos.
-- **Afinación**: tu nota frente a la melodía original, con unos tres segundos de adelanto.
-- **Sonido**: tono, velocidad, ecualizador, eco y reverberación; micrófono y auriculares a elegir.
-- **Juegos**: adivina la canción (por idioma, época o cantante, cinco opciones y tres ayudas) y adivina la nota, con móviles y ordenador a la vez.
-- **Ambiente**: efectos, sonidos, pantalla completa, imágenes de espera, aplausos, mensajes y colores.
-- **Imagen**: calidad a elegir y mejora de vídeos de baja calidad.
+<table>
+<tr>
+<td width="50%" valign="top"><img src="images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>Canciones</b><br>Busca dentro de la aplicación. Primero salen tus archivos, luego los vídeos oficiales y después el resto. También puedes pegar un enlace.</td>
+<td width="50%" valign="top"><img src="images/icons/mobile-screen.svg" width="24" height="24" alt=""> <b>Peticiones desde el móvil</b><br>Escanea el código QR y escribe el PIN de cuatro cifras para buscar, añadir, ordenar y saltar canciones. Sin una Wi-Fi común, conecta el ordenador y los móviles al punto de acceso de un teléfono. Diez PIN erróneos bloquean el móvil 15 minutos; se puede desbloquear desde el ordenador. El móvil también envía saludos, lanza efectos y sirve de micrófono.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>Voz eliminada con IA</b><br>En tiempo real: original, guía, karaoke o cualquier punto intermedio.</td>
+<td width="50%" valign="top"><img src="images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>Letras</b><br>De LRCLIB, ajustadas automáticamente a la voz y coloreadas de izquierda a derecha; elige idioma y versión, pega las tuyas (también sin tiempos), muévelas o apágalas con <b>Subtítulos</b>.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="images/icons/user-group.svg" width="24" height="24" alt=""> <b>Duetos</b><br>Colores para hombre, mujer y ambos.</td>
+<td width="50%" valign="top"><img src="images/icons/music.svg" width="24" height="24" alt=""> <b>Afinación</b><br>Tu nota frente a la melodía original, con unos tres segundos de adelanto.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="images/icons/sliders.svg" width="24" height="24" alt=""> <b>Sonido</b><br>Tono, velocidad, ecualizador, eco y reverberación; micrófono y auriculares a elegir.</td>
+<td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>Juegos</b><br>Adivina la canción (por idioma, época o cantante, cinco opciones y tres ayudas) y adivina la nota, con móviles y ordenador a la vez.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Ambiente</b><br>Efectos, sonidos, pantalla completa, imágenes de espera, aplausos, mensajes y colores.</td>
+<td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>Imagen</b><br>Calidad a elegir y mejora de vídeos de baja calidad.</td>
+</tr>
+</table>
 
 ## Instalación
 
 1. Descarga desde la página [Releases](https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest): dmg para macOS (`arm64` para Apple silicon, `x64` para Intel), `setup.exe` para Windows, `AppImage` o `deb` para Linux.
 2. macOS bloquea la primera apertura: permítela en Ajustes del Sistema > Privacidad y seguridad > Abrir igualmente. En Windows, si aparece SmartScreen, elige Más información > Ejecutar de todas formas.
 3. Permite el micrófono y la red local cuando se pida (necesaria para los móviles).
-4. Usa auriculares para que el micrófono no recoja la música.
+
+> [!TIP]
+> Usa auriculares para que el micrófono no recoja la música.
 
 ## Cómo se usa
 
@@ -117,7 +157,8 @@ Funcionamiento y desarrollo: [versión en inglés](../README.md#how-it-works).
 
 ## Aviso legal
 
-Solo para estudio personal, enseñanza e investigación. La aplicación no está vinculada a YouTube, Google, KKBOX, LRCLIB ni a ninguna discográfica. Eres responsable de los derechos de autor, de las condiciones de los sitios que uses y de todas las consecuencias de un mal uso. Se ofrece tal cual, sin garantía. El texto completo está en la página de información de la aplicación.
+> [!IMPORTANT]
+> Solo para estudio personal, enseñanza e investigación. La aplicación no está vinculada a YouTube, Google, KKBOX, LRCLIB ni a ninguna discográfica. Eres responsable de los derechos de autor, de las condiciones de los sitios que uses y de todas las consecuencias de un mal uso. Se ofrece tal cual, sin garantía. El texto completo está en la página de información de la aplicación.
 
 ## Licencia
 

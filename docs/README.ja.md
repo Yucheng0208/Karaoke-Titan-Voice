@@ -1,30 +1,70 @@
-[English](../README.md) | [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md) | **日本語** | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="images/banner.svg" width="100%" alt="Karaoke Titan Voice"></p>
 
-<p align="center"><img src="../src/ui/logo.png" width="180" alt="歌らオケ"></p>
+<h1 align="center">歌らオケ（KTV）</h1>
 
-# 歌らオケ（KTV）
+<p align="center"><b>YouTube も手持ちの曲も、そのままカラオケルームに</b></p>
+
+<p align="center">
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/download.svg" height="34" alt="Download"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/platforms.svg" height="34" alt="macOS, Windows, Linux"></a>
+  <a href="#ブラウザで使うdocker"><img src="images/badges/docker.svg" height="34" alt="Docker"></a>
+  <a href="../LICENSE"><img src="images/badges/license.svg" height="34" alt="GPL v3"></a>
+</p>
+
+<p align="center"><a href="#機能">機能</a> · <a href="#インストール">インストール</a> · <a href="#使い方">使い方</a> · <a href="#ブラウザで使うdocker">ブラウザで使う（Docker）</a> · <a href="#免責事項">免責事項</a></p>
+
+<p align="center"><sub><a href="../README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.zh-CN.md">简体中文</a> · <b>日本語</b> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt.md">Português</a> · <a href="README.vi.md">Tiếng Việt</a></sub></p>
+
+---
 
 YouTube の動画と手持ちの曲でカラオケルームを作るアプリです。macOS、Windows、Linux に対応。教育用の自作プロジェクトで、ウェブ動画、リアルタイム音声処理、AI ボーカル分離を組み合わせたオープンソースの例でもあります。YouTube の曲はアプリ内で再生し、ダウンロードはしません。
 
+<table>
+<tr>
+<td width="41%"><img src="images/preparing.png" alt="準備画面と QR 予約"></td>
+<td width="41%"><img src="images/game.png" alt="曲当てゲーム"></td>
+<td width="18%"><img src="images/phone.png" alt="スマホから効果音"></td>
+</tr>
+<tr>
+<td align="center"><sub>準備画面と QR 予約</sub></td>
+<td align="center"><sub>曲当てゲーム</sub></td>
+<td align="center"><sub>スマホから効果音</sub></td>
+</tr>
+</table>
+
 ## 機能
 
-- **選曲**：アプリ内で検索。自分のファイル、公式 MV、その他の順に表示します。リンクの貼り付けもできます。
-- **スマホで予約**：QR コードを読み取り、画面の 4 桁の PIN を入力すると、検索、予約、並べ替え、スキップができます。共通の Wi-Fi がないときは、パソコンとスマホを同じスマホのテザリングにつなぎます。10 回間違えると 15 分ロックされ、パソコン側で解除できます。メッセージ送信、効果音、マイクとしても使えます。
-- **AI ボーカル除去**：原曲、ガイド、カラオケ、その中間も自由に選べます。
-- **歌詞**：LRCLIB から取得し、歌声に自動で合わせ、左から右へ色が変わります。言語とバージョンを選べ、貼り付け（時間なしでも可）や時間調整もでき、**字幕** で表示を切り替えます。
-- **デュエット**：男性、女性、合唱を色分けします。
-- **音程**：自分の音程と原曲を比べ、現在位置の線と約 3 秒の先読みを表示します。
-- **サウンド**：キー、速度、イコライザー、エコー、リバーブ。マイクとヘッドホンを別々に選べます。
-- **ゲーム**：曲当て（言語、年代、歌手から 5 択。三択にする、文字を見る、みんなに聞く）と音当て。スマホとパソコンで一緒に遊べます。
-- **演出**：エフェクト、効果音、全画面、待機映像、拍手、流れるメッセージ、配色。
-- **映像**：画質の選択と低画質動画の補正。
+<table>
+<tr>
+<td width="50%" valign="top"><img src="images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>選曲</b><br>アプリ内で検索。自分のファイル、公式 MV、その他の順に表示します。リンクの貼り付けもできます。</td>
+<td width="50%" valign="top"><img src="images/icons/mobile-screen.svg" width="24" height="24" alt=""> <b>スマホで予約</b><br>QR コードを読み取り、画面の 4 桁の PIN を入力すると、検索、予約、並べ替え、スキップができます。共通の Wi-Fi がないときは、パソコンとスマホを同じスマホのテザリングにつなぎます。10 回間違えると 15 分ロックされ、パソコン側で解除できます。メッセージ送信、効果音、マイクとしても使えます。</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>AI ボーカル除去</b><br>原曲、ガイド、カラオケ、その中間も自由に選べます。</td>
+<td width="50%" valign="top"><img src="images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>歌詞</b><br>LRCLIB から取得し、歌声に自動で合わせ、左から右へ色が変わります。言語とバージョンを選べ、貼り付け（時間なしでも可）や時間調整もでき、<b>字幕</b> で表示を切り替えます。</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="images/icons/user-group.svg" width="24" height="24" alt=""> <b>デュエット</b><br>男性、女性、合唱を色分けします。</td>
+<td width="50%" valign="top"><img src="images/icons/music.svg" width="24" height="24" alt=""> <b>音程</b><br>自分の音程と原曲を比べ、現在位置の線と約 3 秒の先読みを表示します。</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="images/icons/sliders.svg" width="24" height="24" alt=""> <b>サウンド</b><br>キー、速度、イコライザー、エコー、リバーブ。マイクとヘッドホンを別々に選べます。</td>
+<td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>ゲーム</b><br>曲当て（言語、年代、歌手から 5 択。三択にする、文字を見る、みんなに聞く）と音当て。スマホとパソコンで一緒に遊べます。</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>演出</b><br>エフェクト、効果音、全画面、待機映像、拍手、流れるメッセージ、配色。</td>
+<td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>映像</b><br>画質の選択と低画質動画の補正。</td>
+</tr>
+</table>
 
 ## インストール
 
 1. [Releases](https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest) ページからダウンロードします。macOS は dmg（Apple シリコンは `arm64`、Intel は `x64`）、Windows は `setup.exe`、Linux は `AppImage` または `deb` です。
 2. macOS：初回起動はブロックされます。「システム設定 > プライバシーとセキュリティ」で「このまま開く」を選んでください。Windows：SmartScreen が出たら「詳細情報 > 実行」を選びます。
 3. マイクとローカルネットワークの使用を許可してください（スマホ予約に必要です）。
-4. マイクに音楽が入らないよう、ヘッドホンを使ってください。
+
+> [!TIP]
+> マイクに音楽が入らないよう、ヘッドホンを使ってください。
 
 ## 使い方
 
@@ -117,7 +157,8 @@ docker compose logs
 
 ## 免責事項
 
-個人の学習、教育、研究のためだけのものです。YouTube、Google、KKBOX、LRCLIB、レコード会社とは関係ありません。著作権、利用するサイトの規約、不適切な使用による結果はすべて利用者の責任です。現状のまま、無保証で提供します。全文はアプリの「このアプリについて」にあります。
+> [!IMPORTANT]
+> 個人の学習、教育、研究のためだけのものです。YouTube、Google、KKBOX、LRCLIB、レコード会社とは関係ありません。著作権、利用するサイトの規約、不適切な使用による結果はすべて利用者の責任です。現状のまま、無保証で提供します。全文はアプリの「このアプリについて」にあります。
 
 ## ライセンス
 
