@@ -9,7 +9,10 @@
   <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Mac-Intel.dmg"><img src="docs/images/badges/get-mac-intel.svg" width="200" alt="Download for macOS (Intel)"></a>
   <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Windows.exe"><img src="docs/images/badges/get-windows.svg" width="200" alt="Download for Windows"></a>
   <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Linux.AppImage"><img src="docs/images/badges/get-linux.svg" width="200" alt="Download for Linux"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Android.apk"><img src="docs/images/badges/get-android.svg" width="200" alt="Download for Android"></a>
 </p>
+
+<p align="center"><a href="https://yucheng0208.github.io/Karaoke-Titan-Voice/"><b>Not sure? The download page picks the right one for you</b></a></p>
 
 <details align="center">
 <summary><b>Not sure which one?</b></summary>
@@ -17,7 +20,7 @@
 <p><b>Windows</b>: there is a Windows logo on the taskbar at the bottom of the screen. Press <b>Windows</b>.</p>
 <p><b>Mac</b>: open the Apple menu at the top left, then <b>About This Mac</b>. If it says <b>Chip: Apple M…</b>, press <b>macOS Apple</b>; if it says <b>Processor: Intel</b>, press <b>macOS Intel</b>.</p>
 <p><b>Linux</b>: press <b>Linux</b>. For the deb package, see <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest">all files</a>.</p>
-<p><b>Phone or tablet</b>: nothing to install. Scan the QR code on the computer to request songs.</p>
+<p><b>Android phone, tablet or car screen</b>: press <b>Android</b> to sing on it. Only requesting songs? Nothing to install, scan the QR code on the computer.</p>
 
 </details>
 
@@ -102,8 +105,10 @@ Pick any song on YouTube, or drop in your own, and let AI take the singer out. T
    - macOS: the dmg, `arm64` for Apple silicon, `x64` for Intel. Drag KTV to Applications.
    - Windows 10 or later (64-bit): `setup.exe`.
    - Linux (64-bit): the `AppImage`, or the `deb` for Debian and Ubuntu.
+   - Android 8 or later: `android.apk`, one file for phones, tablets and car screens that can install apps.
 2. The app is not signed by a registered developer, so the system warns at the first launch. On macOS, allow it under
    System Settings > Privacy & Security > Open Anyway. On Windows, choose More info > Run anyway.
+   On Android, allow the browser to install unknown apps when it asks.
 3. Allow the microphone and incoming network connections (for phones) when asked.
 
 > [!TIP]
@@ -209,6 +214,7 @@ lyrics alignment. If the model cannot keep up, centre cancellation takes over.
 
 ## Limits
 
+- The Android app has no AI, only the basic vocal removal, and wants a fairly recent device. If its screen looks wrong, update Android System WebView. Do not use it while driving.
 - After starting or jumping in a song there is a 4.5 second wait.
 - Backing vocals and strong vocal reverb may remain.
 - The app depends on the layout of YouTube's pages, which may change.

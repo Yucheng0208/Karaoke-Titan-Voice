@@ -9,7 +9,10 @@
   <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Mac-Intel.dmg"><img src="images/badges/get-mac-intel.svg" width="200" alt="ダウンロード: macOS (Intel)"></a>
   <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Windows.exe"><img src="images/badges/get-windows.svg" width="200" alt="ダウンロード: Windows"></a>
   <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Linux.AppImage"><img src="images/badges/get-linux.svg" width="200" alt="ダウンロード: Linux"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Android.apk"><img src="images/badges/get-android.svg" width="200" alt="ダウンロード: Android"></a>
 </p>
+
+<p align="center"><a href="https://yucheng0208.github.io/Karaoke-Titan-Voice/"><b>迷ったらダウンロードページへ。端末に合うものを自動で選びます</b></a></p>
 
 <details align="center">
 <summary><b>どれを選べばいい？</b></summary>
@@ -17,7 +20,7 @@
 <p><b>Windows</b>：画面下のタスクバーに Windows のマークがあれば <b>Windows</b>。</p>
 <p><b>Mac</b>：左上のアップルメニュー &gt;「この Mac について」。<b>チップ Apple M…</b> なら <b>macOS Apple</b>、<b>プロセッサ Intel</b> なら <b>macOS Intel</b>。</p>
 <p><b>Linux</b>：<b>Linux</b>。deb は<a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest">すべてのファイル</a>から。</p>
-<p><b>スマホ・タブレット</b>：インストール不要。パソコンの QR コードを読み取れば予約できます。</p>
+<p><b>Android のスマホ・タブレット・カーナビ</b>：その画面で歌うなら <b>Android</b> を押します。予約だけならインストール不要。パソコンの QR コードを読み取ってください。</p>
 
 </details>
 
@@ -90,12 +93,15 @@ YouTube の曲も手持ちの曲も、選んだらすぐ歌える。ボーカル
 
 ## インストール
 
-1. [Releases](https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest) ページからダウンロードします。macOS は dmg（Apple シリコンは `arm64`、Intel は `x64`）、Windows は `setup.exe`、Linux は `AppImage` または `deb` です。
-2. macOS：初回起動はブロックされます。「システム設定 > プライバシーとセキュリティ」で「このまま開く」を選んでください。Windows：SmartScreen が出たら「詳細情報 > 実行」を選びます。
+1. [Releases](https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest) ページからダウンロードします。macOS は dmg（Apple シリコンは `arm64`、Intel は `x64`）、Windows は `setup.exe`、Linux は `AppImage` または `deb`、Android 8 以降は `android.apk` です。
+2. macOS：初回起動はブロックされます。「システム設定 > プライバシーとセキュリティ」で「このまま開く」を選んでください。Windows：SmartScreen が出たら「詳細情報 > 実行」を選びます。Android：確認が出たら、ブラウザの「不明なアプリのインストール」を許可してください。
 3. マイクとローカルネットワークの使用を許可してください（スマホ予約に必要です）。
 
 > [!TIP]
 > マイクに音楽が入らないよう、ヘッドホンを使ってください。
+
+> [!NOTE]
+> Android 版に AI はなく、ボーカル除去は基本のものだけです。近年の機種をおすすめします。表示がおかしいときは Android System WebView を更新してください。運転中は操作しないでください。
 
 ## 使い方
 

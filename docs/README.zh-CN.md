@@ -9,7 +9,10 @@
   <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Mac-Intel.dmg"><img src="images/badges/get-mac-intel.svg" width="200" alt="下载 macOS (Intel)"></a>
   <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Windows.exe"><img src="images/badges/get-windows.svg" width="200" alt="下载 Windows"></a>
   <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Linux.AppImage"><img src="images/badges/get-linux.svg" width="200" alt="下载 Linux"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Android.apk"><img src="images/badges/get-android.svg" width="200" alt="下载 Android"></a>
 </p>
+
+<p align="center"><a href="https://yucheng0208.github.io/Karaoke-Titan-Voice/"><b>不知道选哪个？下载网站会自动帮你选</b></a></p>
 
 <details align="center">
 <summary><b>不知道选哪个？</b></summary>
@@ -17,7 +20,7 @@
 <p><b>Windows</b>：屏幕下方任务栏有 Windows 标志，就按 <b>Windows</b>。</p>
 <p><b>Mac</b>：点左上角的苹果菜单 &gt;“关于本机”。写着<b>芯片 Apple M…</b> 就按 <b>macOS Apple</b>，写着<b>处理器 Intel</b> 就按 <b>macOS Intel</b>。</p>
 <p><b>Linux</b>：按 <b>Linux</b>。想用 deb 的话，到<a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest">所有文件</a>下载。</p>
-<p><b>手机、平板</b>：不用安装，扫描电脑上的二维码就能点歌。</p>
+<p><b>Android 手机、平板、车机</b>：想直接在上面唱，按 <b>Android</b>。只是要点歌就不用安装，扫描电脑上的 QR Code 即可。</p>
 
 </details>
 
@@ -90,12 +93,15 @@ YouTube 上想唱什么就点什么，自己的歌也能丢进来，AI 当场请
 
 ## 安装
 
-1. 到本项目的 [Releases](https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest) 页面下载：macOS 用 dmg（Apple 芯片选 `arm64`，Intel 选 `x64`），Windows 用 `setup.exe`，Linux 用 `AppImage` 或 `deb`。
-2. macOS：第一次打开会被拦下，请到“系统设置 > 隐私与安全性”点“仍要打开”。Windows：SmartScreen 出现时点“更多信息 > 仍要运行”。
+1. 到本项目的 [Releases](https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest) 页面下载：macOS 用 dmg（Apple 芯片选 `arm64`，Intel 选 `x64`），Windows 用 `setup.exe`，Linux 用 `AppImage` 或 `deb`，Android 8 以上用 `android.apk`。
+2. macOS：第一次打开会被拦下，请到“系统设置 > 隐私与安全性”点“仍要打开”。Windows：SmartScreen 出现时点“更多信息 > 仍要运行”。Android：出现提示时，允许浏览器“安装未知应用”。
 3. 出现询问时，允许使用麦克风和局域网连接（手机点歌需要）。
 
 > [!TIP]
 > 请戴耳机唱，否则麦克风会收到音乐。
+
+> [!NOTE]
+> Android 版没有 AI，只有基本去人声，比较适合近年的手机与平板。画面不正常时，请更新“Android System WebView”。行车时请勿操作。
 
 ## 操作步骤
 

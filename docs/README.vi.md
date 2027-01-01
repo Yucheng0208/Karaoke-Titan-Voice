@@ -9,7 +9,10 @@
   <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Mac-Intel.dmg"><img src="images/badges/get-mac-intel.svg" width="200" alt="Tải cho macOS (Intel)"></a>
   <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Windows.exe"><img src="images/badges/get-windows.svg" width="200" alt="Tải cho Windows"></a>
   <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Linux.AppImage"><img src="images/badges/get-linux.svg" width="200" alt="Tải cho Linux"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Android.apk"><img src="images/badges/get-android.svg" width="200" alt="Tải cho Android"></a>
 </p>
+
+<p align="center"><a href="https://yucheng0208.github.io/Karaoke-Titan-Voice/"><b>Không chắc? Trang tải về sẽ tự chọn giúp bạn</b></a></p>
 
 <details align="center">
 <summary><b>Không biết chọn bản nào?</b></summary>
@@ -17,7 +20,7 @@
 <p><b>Windows</b>: nếu thanh tác vụ phía dưới có biểu tượng Windows, hãy bấm <b>Windows</b>.</p>
 <p><b>Mac</b>: menu Apple ở góc trên trái &gt; <b>Giới thiệu về máy Mac này</b>. Nếu ghi <b>Chip Apple M…</b>, bấm <b>macOS Apple</b>; nếu ghi <b>Bộ xử lý Intel</b>, bấm <b>macOS Intel</b>.</p>
 <p><b>Linux</b>: bấm <b>Linux</b>. Gói deb có trong <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest">tất cả tệp</a>.</p>
-<p><b>Điện thoại, máy tính bảng</b>: không cần cài. Quét mã QR trên máy tính để chọn bài.</p>
+<p><b>Điện thoại, máy tính bảng, màn hình xe Android</b>: nhấn <b>Android</b> để hát ngay trên đó. Chỉ chọn bài thì không cần cài, quét mã QR trên máy tính.</p>
 
 </details>
 
@@ -90,12 +93,15 @@ Chọn bất kỳ bài nào trên YouTube, hoặc mang nhạc của bạn vào, 
 
 ## Cài đặt
 
-1. Tải từ trang [Releases](https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest): dmg cho macOS (`arm64` cho Apple silicon, `x64` cho Intel), `setup.exe` cho Windows, `AppImage` hoặc `deb` cho Linux.
-2. macOS chặn lần mở đầu tiên: cho phép trong Cài đặt hệ thống > Quyền riêng tư & Bảo mật > Vẫn mở. Trên Windows, nếu SmartScreen hiện ra, chọn More info > Run anyway.
+1. Tải từ trang [Releases](https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest): dmg cho macOS (`arm64` cho Apple silicon, `x64` cho Intel), `setup.exe` cho Windows, `AppImage` hoặc `deb` cho Linux, `android.apk` cho Android 8 trở lên.
+2. macOS chặn lần mở đầu tiên: cho phép trong Cài đặt hệ thống > Quyền riêng tư & Bảo mật > Vẫn mở. Trên Windows, nếu SmartScreen hiện ra, chọn More info > Run anyway. Trên Android, cho phép trình duyệt cài ứng dụng không rõ nguồn gốc khi được hỏi.
 3. Cho phép micro và mạng nội bộ khi được hỏi (điện thoại cần mạng này).
 
 > [!TIP]
 > Hãy dùng tai nghe, nếu không micro sẽ thu cả nhạc.
+
+> [!NOTE]
+> Bản Android không có AI, chỉ tách giọng cơ bản. Nên dùng máy đời mới. Nếu hiển thị lỗi, hãy cập nhật Android System WebView. Đừng thao tác khi đang lái xe.
 
 ## Cách sử dụng
 

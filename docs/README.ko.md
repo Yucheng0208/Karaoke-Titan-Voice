@@ -9,7 +9,10 @@
   <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Mac-Intel.dmg"><img src="images/badges/get-mac-intel.svg" width="200" alt="다운로드: macOS (Intel)"></a>
   <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Windows.exe"><img src="images/badges/get-windows.svg" width="200" alt="다운로드: Windows"></a>
   <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Linux.AppImage"><img src="images/badges/get-linux.svg" width="200" alt="다운로드: Linux"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Android.apk"><img src="images/badges/get-android.svg" width="200" alt="다운로드: Android"></a>
 </p>
+
+<p align="center"><a href="https://yucheng0208.github.io/Karaoke-Titan-Voice/"><b>잘 모르겠다면 다운로드 페이지가 알맞은 것을 골라 줍니다</b></a></p>
 
 <details align="center">
 <summary><b>어떤 걸 골라야 하나요?</b></summary>
@@ -17,7 +20,7 @@
 <p><b>Windows</b>: 화면 아래 작업 표시줄에 Windows 로고가 있으면 <b>Windows</b>를 누르세요.</p>
 <p><b>Mac</b>: 왼쪽 위 Apple 메뉴 &gt; 이 Mac에 관하여. <b>칩 Apple M…</b>이면 <b>macOS Apple</b>, <b>프로세서 Intel</b>이면 <b>macOS Intel</b>을 누르세요.</p>
 <p><b>Linux</b>: <b>Linux</b>를 누르세요. deb는 <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest">모든 파일</a>에 있습니다.</p>
-<p><b>휴대폰·태블릿</b>: 설치할 필요 없이 컴퓨터의 QR 코드를 스캔하면 예약할 수 있습니다.</p>
+<p><b>Android 휴대폰·태블릿·차량 화면</b>: 그 기기에서 바로 부르려면 <b>Android</b>를 누르세요. 예약만 할 때는 설치 없이 컴퓨터의 QR 코드를 스캔하면 됩니다.</p>
 
 </details>
 
@@ -90,12 +93,15 @@ YouTube 노래든 내 파일이든 고르면 바로 시작. 원곡 가수의 목
 
 ## 설치
 
-1. [Releases](https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest) 페이지에서 내려받으세요. macOS는 dmg(Apple 실리콘은 `arm64`, Intel은 `x64`), Windows는 `setup.exe`, Linux는 `AppImage` 또는 `deb`입니다.
-2. macOS: 처음 실행하면 차단됩니다. “시스템 설정 > 개인정보 보호 및 보안”에서 “그래도 열기”를 누르세요. Windows: SmartScreen이 나오면 “추가 정보 > 실행”을 누르세요.
+1. [Releases](https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest) 페이지에서 내려받으세요. macOS는 dmg(Apple 실리콘은 `arm64`, Intel은 `x64`), Windows는 `setup.exe`, Linux는 `AppImage` 또는 `deb`, Android 8 이상은 `android.apk`입니다.
+2. macOS: 처음 실행하면 차단됩니다. “시스템 설정 > 개인정보 보호 및 보안”에서 “그래도 열기”를 누르세요. Windows: SmartScreen이 나오면 “추가 정보 > 실행”을 누르세요. Android: 안내가 나오면 브라우저의 “알 수 없는 앱 설치”를 허용하세요.
 3. 마이크와 로컬 네트워크 사용을 허용하세요(휴대폰 예약에 필요합니다).
 
 > [!TIP]
 > 음악이 마이크로 들어가지 않도록 헤드폰을 쓰세요.
+
+> [!NOTE]
+> Android 버전에는 AI가 없어 기본 보컬 제거만 됩니다. 최근 기기를 권합니다. 화면이 이상하면 Android System WebView를 업데이트하세요. 운전 중에는 조작하지 마세요.
 
 ## 사용 방법
 

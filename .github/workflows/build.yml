@@ -115,9 +115,13 @@ jobs:
         env: { KTV_ADDRESS: 127.0.0.1 }
 
   # Publishes the installers once per version; bump "version" in package.json for a new one.
+  android:
+    uses: ./.github/workflows/android.yml
+    secrets: inherit
+
   release:
     if: github.ref == 'refs/heads/main'
-    needs: [test, dmg, others, web]
+    needs: [test, dmg, others, web, android]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -138,5 +142,27 @@ jobs:
           cp "dist/KTV-$v-x64.dmg" dist/KTV-Mac-Intel.dmg
           cp "dist/KTV-$v-windows-x64-setup.exe" dist/KTV-Windows.exe
           cp "dist/KTV-$v-linux-x86_64.AppImage" dist/KTV-Linux.AppImage
-          gh release create "$tag" dist/* --target "$GITHUB_SHA" --title "KTV $tag" --notes "macOS: arm64.dmg for Apple silicon, x64.dmg for Intel. Windows: setup.exe. Linux: AppImage or deb.
+          cp "dist/KTV-$v-android.apk" dist/KTV-Android.apk
+          gh release create "$tag" dist/* --target "$GITHUB_SHA" --title "KTV $tag" --notes "macOS: arm64.dmg for Apple silicon, x64.dmg for Intel. Windows: setup.exe. Linux: AppImage or deb. Android 8 or later: android.apk, for phones, tablets and car screens.
           The app is not signed by a registered developer. macOS: allow the first launch under System Settings > Privacy & Security > Open Anyway. Windows: More info > Run anyway."
+
+  # The download page, https://yucheng0208.github.io/Karaoke-Titan-Voice/, once the files are there.
+  site:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts && node site/make.js _site
+      - uses: actions/upload-pages-artifact@v5
+      - id: pages
+        uses: actions/deploy-pages@v5

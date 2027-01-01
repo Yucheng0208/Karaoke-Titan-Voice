@@ -9,7 +9,10 @@
   <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Mac-Intel.dmg"><img src="images/badges/get-mac-intel.svg" width="200" alt="Télécharger pour macOS (Intel)"></a>
   <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Windows.exe"><img src="images/badges/get-windows.svg" width="200" alt="Télécharger pour Windows"></a>
   <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Linux.AppImage"><img src="images/badges/get-linux.svg" width="200" alt="Télécharger pour Linux"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Android.apk"><img src="images/badges/get-android.svg" width="200" alt="Télécharger pour Android"></a>
 </p>
+
+<p align="center"><a href="https://yucheng0208.github.io/Karaoke-Titan-Voice/"><b>Un doute ? La page de téléchargement choisit pour vous</b></a></p>
 
 <details align="center">
 <summary><b>Lequel choisir ?</b></summary>
@@ -17,7 +20,7 @@
 <p><b>Windows</b> : si le logo Windows figure dans la barre en bas de l’écran, cliquez sur <b>Windows</b>.</p>
 <p><b>Mac</b> : menu Pomme en haut à gauche &gt; <b>À propos de ce Mac</b>. <b>Puce Apple M…</b> : cliquez sur <b>macOS Apple</b> ; <b>Processeur Intel</b> : cliquez sur <b>macOS Intel</b>.</p>
 <p><b>Linux</b> : cliquez sur <b>Linux</b>. Le paquet deb se trouve dans <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest">tous les fichiers</a>.</p>
-<p><b>Téléphone ou tablette</b> : rien à installer. Scannez le QR code de l’ordinateur pour demander des chansons.</p>
+<p><b>Téléphone, tablette ou écran de voiture Android</b> : appuyez sur <b>Android</b> pour y chanter. Juste demander des chansons ? Rien à installer, scannez le QR code de l’ordinateur.</p>
 
 </details>
 
@@ -90,12 +93,15 @@ Choisissez n’importe quel titre sur YouTube, ou apportez les vôtres, et laiss
 
 ## Installation
 
-1. Téléchargez depuis la page [Releases](https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest) : dmg pour macOS (`arm64` pour Apple silicon, `x64` pour Intel), `setup.exe` pour Windows, `AppImage` ou `deb` pour Linux.
-2. macOS bloque la première ouverture : autorisez-la dans Réglages Système > Confidentialité et sécurité > Ouvrir quand même. Sous Windows, si SmartScreen apparaît, choisissez Informations complémentaires > Exécuter quand même.
+1. Téléchargez depuis la page [Releases](https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest) : dmg pour macOS (`arm64` pour Apple silicon, `x64` pour Intel), `setup.exe` pour Windows, `AppImage` ou `deb` pour Linux, `android.apk` pour Android 8 ou plus récent.
+2. macOS bloque la première ouverture : autorisez-la dans Réglages Système > Confidentialité et sécurité > Ouvrir quand même. Sous Windows, si SmartScreen apparaît, choisissez Informations complémentaires > Exécuter quand même. Sous Android, autorisez le navigateur à installer des applications inconnues quand il le demande.
 3. Autorisez le micro et le réseau local (nécessaire pour les téléphones).
 
 > [!TIP]
 > Utilisez un casque, sinon le micro capte la musique.
+
+> [!NOTE]
+> La version Android n’a pas d’IA : seule la suppression simple de la voix y est disponible. Préférez un appareil récent. Si l’affichage est incorrect, mettez à jour Android System WebView. Ne l’utilisez pas en conduisant.
 
 ## Mode d’emploi
 
