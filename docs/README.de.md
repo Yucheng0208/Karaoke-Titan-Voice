@@ -47,7 +47,7 @@
 
 ---
 
-Such dir einen Song auf YouTube aus oder bring deine eigenen mit, und die KI schickt den Sänger in die Pause. Das Mikro gehört dir. Die perfekte Playlist liegt schon bei Spotify, Apple Music oder YouTube? Link einfügen, und sie reiht sich von selbst ein. Für macOS, Windows und Linux. Ein selbst gebautes Projekt für den Unterricht und ein Open-Source-Beispiel, das Webvideo, Echtzeit-Audio und KI-Stimmtrennung verbindet. YouTube-Songs laufen in der App; nichts wird heruntergeladen.
+Such dir einen Song auf YouTube aus oder bring deine eigenen mit, und die KI schickt den Sänger in die Pause. Das Mikro gehört dir. Die perfekte Playlist liegt schon bei Spotify, Apple Music oder YouTube? Link einfügen, und sie reiht sich von selbst ein. Für macOS, Windows, Linux und Android. Ein selbst gebautes Projekt für den Unterricht und ein Open-Source-Beispiel, das Webvideo, Echtzeit-Audio und KI-Stimmtrennung verbindet. YouTube-Songs laufen in der App; nichts wird heruntergeladen.
 
 <table>
 <tr>
@@ -66,7 +66,7 @@ Such dir einen Song auf YouTube aus oder bring deine eigenen mit, und die KI sch
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>Dein Song, sofort</b><br>Direkt in der App suchen: eigene Dateien in der ersten Reihe, offizielle Videos gleich dahinter. Link dabei? Einfügen und lossingen.</td>
+<td width="50%" valign="top"><img src="images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>Dein Song, sofort</b><br>Direkt in der App suchen: eigene Dateien in der ersten Reihe, offizielle Videos gleich dahinter, markiert mit <b>Offiziell</b>. Link dabei? Einfügen und lossingen.</td>
 <td width="50%" valign="top"><img src="images/icons/list-ul.svg" width="24" height="24" alt=""> <b>Bring deine Playlists mit</b><br>Eine öffentliche Playlist von Spotify, Apple Music oder YouTube einfügen, und sie landet komplett in der Warteliste, auch vom Handy aus. Zu Songs von Spotify und Apple Music sucht die App das YouTube-Video, offizielle zuerst. Spontane Wünsche kommen vor der Liste dran, und <b>Rückgängig</b> räumt alles wieder ab.</td>
 </tr>
 <tr>
@@ -112,7 +112,7 @@ Such dir einen Song auf YouTube aus oder bring deine eigenen mit, und die KI sch
 5. **Text.** Unter **Songtext** mit **Timing des Textes** verschieben, eigenen Text einfügen oder Zeilen antippen, um sie im Duett aufzuteilen. **Untertitel** blendet ihn ein und aus; passt er nicht, **Sprache des Songtexts** oder **Version des Songtexts** ändern. Kommt eine Zeile zur falschen Zeit oder steht ein Fehler darin, **Songtext korrigieren** öffnen und beim Hören mittippen: Nur diese und die folgenden Zeilen rücken, und die App merkt es sich.
 6. **Klang.** Unter **Klang** Mikrofon und Kopfhörer wählen sowie Lautstärke, Echo und Hall einstellen. **Metronom** lässt sich jederzeit ein- und ausschalten; unter **Klang** die BPM einstellen oder mit **Takt klopfen** an den Song anpassen. **Klangstil** stellt Bass, Mitten und Höhen auf einmal ein: Pop, Rock, Ballade und mehr, **Automatisch** nach dem Song oder **Eigene** mit deinen Werten.
 7. **Spiele.** **Spiele** drücken, **Song erraten** oder **Ton erraten** wählen, dann **Starten**. Handys machen über denselben QR-Code mit; **Spiel verlassen** führt zurück zum Singen. **Am Text erraten** zeigt die Zeile vor und nach der gehörten Stelle. Die Zahl der Fragen ist frei wählbar, von 1 bis 50.
-8. **Party.** **Party** und **Applaus** für die Party, **Vollbild** für das große Bild. Unter **Party** gibt es auch das Glücksrad **Die Auserwählten**: Anzahl oder Namen eingeben, und es lost aus, wer singt oder in welcher Reihenfolge. Wünscht drei Minuten lang niemand ein Lied, spielt die App von selbst Musik und lässt sie laufen, bis das gewünschte Lied geladen ist. Das, der Auftakt und der Abschied mit Feuerwerk lassen sich in den Einstellungen abschalten, Datum und Uhrzeit lassen sich dort einblenden: mit 24 oder 12 Stunden, in mehreren Formaten, oben links, oben rechts oder in der Laufschrift.
+8. **Party.** **Party** und **Applaus** für die Party, **Vollbild** für das große Bild. Unter **Party** gibt es auch das Glücksrad **Die Auserwählten**: Anzahl oder Namen eingeben, und es lost aus, wer singt oder in welcher Reihenfolge. Wünscht drei Minuten lang niemand ein Lied, spielt die App von selbst Musikvideos und lässt sie laufen, bis das gewünschte Lied geladen ist. Das, der Auftakt und der Abschied mit Feuerwerk lassen sich in den Einstellungen abschalten, Datum und Uhrzeit lassen sich dort einblenden: mit 24 oder 12 Stunden, in mehreren Formaten, oben links, oben rechts oder in der Laufschrift.
 9. **Einstellungen.** Unter **Einstellungen** stehen Sprache, Videoqualität, Laufschrift und Farben. **Ordner öffnen** öffnet den Ordner für eigene Songs und Bilder. Eine neue Version lädt die App beim Start von selbst; ein Knopf oben installiert sie; auch **Nach Updates suchen** unter **Einstellungen** hilft. Unter macOS KTV zum Schluss in den Ordner „Programme“ ziehen. Unter **Uhrzeit** lassen sich Sekunden und Wochentag anzeigen. An Neujahr und Weihnachten feiert die App mit einer Animation und einem Gruß.
 
 ## Dein Ordner

@@ -47,7 +47,7 @@
 
 ---
 
-Pick any song on YouTube, or drop in your own, and let AI take the singer out. The mic is yours. Already have the perfect playlist on Spotify, Apple Music or YouTube? Paste the link and it lines itself up. Runs on macOS, Windows and Linux. A self-made project for teaching, and an open-source example of web video, real-time audio and AI vocal separation working together. YouTube songs stream inside the app; nothing is downloaded.
+Pick any song on YouTube, or drop in your own, and let AI take the singer out. The mic is yours. Already have the perfect playlist on Spotify, Apple Music or YouTube? Paste the link and it lines itself up. Runs on macOS, Windows, Linux and Android. A self-made project for teaching, and an open-source example of web video, real-time audio and AI vocal separation working together. YouTube songs stream inside the app; nothing is downloaded.
 
 <table>
 <tr>
@@ -66,7 +66,7 @@ Pick any song on YouTube, or drop in your own, and let AI take the singer out. T
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>Any song, right now</b><br>Search inside the app and the official video comes first. Got a link? Paste it. Other sites open as a page, with the same effects where the site allows it.</td>
+<td width="50%" valign="top"><img src="docs/images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>Any song, right now</b><br>Search inside the app and the official video comes first, marked <b>Official</b>. Got a link? Paste it. Other sites open as a page, with the same effects where the site allows it.</td>
 <td width="50%" valign="top"><img src="docs/images/icons/list-ul.svg" width="24" height="24" alt=""> <b>Bring your playlists</b><br>Paste a public Spotify, Apple Music or YouTube playlist and the whole thing joins the queue, on the computer or from a phone. Songs from Spotify and Apple Music are matched with their YouTube videos, official ones first. Anything picked by hand cuts in ahead of the list, and <b>Undo</b> takes the lot back out.</td>
 </tr>
 <tr>
@@ -95,7 +95,7 @@ Pick any song on YouTube, or drop in your own, and let AI take the singer out. T
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/images/icons/film.svg" width="24" height="24" alt=""> <b>Old video, fresh look</b><br>Choose the quality, and let the app sharpen and clean up low-quality clips.</td>
-<td width="50%" valign="top"><img src="docs/images/icons/globe.svg" width="24" height="24" alt=""> <b>Speaks ten languages</b><br>It follows your system language, with a pun for a name in every one.</td>
+<td width="50%" valign="top"><img src="docs/images/icons/globe.svg" width="24" height="24" alt=""> <b>Speaks your language</b><br>Eleven of them, with separate Chinese for Taiwan and Hong Kong. It follows your system language, with a pun for a name in every one.</td>
 </tr>
 </table>
 
@@ -123,7 +123,7 @@ Pick any song on YouTube, or drop in your own, and let AI take the singer out. T
 5. **Lyrics.** Under **Lyrics**, shift them with **Lyrics timing**, paste your own, or tap lines to give them to the duet parts. The **Captions** button turns them on and off; **Lyrics language** and **Lyrics version** choose another script, language or source when the words are wrong. If a line comes at the wrong moment or has a wrong word, open **Fix the lyrics** and tap along: only that line and the ones after it move, and the app remembers it for next time.
 6. **Sound.** Under **Sound**, choose the microphone and the headphones, and set volume, echo and reverb. The **Metronome** button starts and stops the clicks; under **Sound**, set the BPM or press **Tap the beat** along with the song. **Sound style** sets the tone in one go: pop, rock, ballad and more, **Automatic** by the song, or **Custom** with your own values.
 7. **Games.** Press **Games**, choose **Guess the song** or **Guess the note**, then **Start**. Phones join with the same QR code; **Leave game** goes back to singing. **Guess from the lyrics** shows the line before and the line after the one you hear. Type any number of questions from 1 to 50.
-8. **Mood.** **Party** and **Applause** for the party, **Full screen** for the big picture. In **Party** there is also **The chosen one**, a wheel of fortune: enter the number of people or their names, and it draws who sings or the order of everyone. After three minutes without a request, the app plays some music by itself and keeps playing until the requested song is loaded. This, the opening and the goodbye with fireworks can be switched off in the settings, and the time and date switched on: in 24 or 12 hours, in several date formats, at the top left, top right or in the scrolling message.
+8. **Mood.** **Party** and **Applause** for the party, **Full screen** for the big picture. In **Party** there is also **The chosen one**, a wheel of fortune: enter the number of people or their names, and it draws who sings or the order of everyone. After three minutes without a request, the app plays music videos by itself and keeps playing until the requested song is loaded. This, the opening and the goodbye with fireworks can be switched off in the settings, and the time and date switched on: in 24 or 12 hours, in several date formats, at the top left, top right or in the scrolling message.
 9. **Settings.** **Settings** holds the language, video quality, scrolling messages and colours. **Open folder** there opens the folder for your own songs and pictures. The app looks for new versions by itself: it downloads them when it starts, and **Install** at the top puts one in place. **Check for updates** is under **Settings**. On a Mac, drag the new KTV into Applications at the end. Under **Time**, show the clock with seconds, the weekday and the local calendar. On New Year, Lunar New Year, Mid-Autumn or Christmas, whichever is celebrated where your language is spoken, the app plays an animation and wishes everyone well.
 
 ## Your folder

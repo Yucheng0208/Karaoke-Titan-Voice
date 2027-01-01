@@ -47,7 +47,7 @@
 
 ---
 
-Chọn bất kỳ bài nào trên YouTube, hoặc mang nhạc của bạn vào, rồi để AI mời ca sĩ gốc xuống sân khấu. Micro là của bạn. Đã có danh sách ruột trên Spotify, Apple Music hay YouTube? Dán liên kết là cả danh sách tự vào hàng. Chạy trên macOS, Windows và Linux. Đây là dự án tự làm phục vụ giảng dạy, đồng thời là ví dụ mã nguồn mở kết hợp video web, âm thanh thời gian thực và tách giọng bằng AI. Bài hát YouTube phát ngay trong ứng dụng; không tải xuống gì cả.
+Chọn bất kỳ bài nào trên YouTube, hoặc mang nhạc của bạn vào, rồi để AI mời ca sĩ gốc xuống sân khấu. Micro là của bạn. Đã có danh sách ruột trên Spotify, Apple Music hay YouTube? Dán liên kết là cả danh sách tự vào hàng. Chạy trên macOS, Windows, Linux và Android. Đây là dự án tự làm phục vụ giảng dạy, đồng thời là ví dụ mã nguồn mở kết hợp video web, âm thanh thời gian thực và tách giọng bằng AI. Bài hát YouTube phát ngay trong ứng dụng; không tải xuống gì cả.
 
 <table>
 <tr>
@@ -66,7 +66,7 @@ Chọn bất kỳ bài nào trên YouTube, hoặc mang nhạc của bạn vào, 
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>Thích là hát ngay</b><br>Tìm ngay trong ứng dụng: tệp của bạn ngồi hàng đầu, MV chính thức theo sát phía sau. Có liên kết? Dán vào là hát.</td>
+<td width="50%" valign="top"><img src="images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>Thích là hát ngay</b><br>Tìm ngay trong ứng dụng: tệp của bạn ngồi hàng đầu, MV chính thức theo sát phía sau, có nhãn <b>Chính thức</b>. Có liên kết? Dán vào là hát.</td>
 <td width="50%" valign="top"><img src="images/icons/list-ul.svg" width="24" height="24" alt=""> <b>Mang cả danh sách theo</b><br>Dán danh sách phát công khai của Spotify, Apple Music hoặc YouTube là cả danh sách vào hàng chờ, dán từ điện thoại cũng được. Bài từ Spotify và Apple Music được tự tìm video trên YouTube, ưu tiên MV chính thức. Bài chọn tại chỗ được hát trước danh sách, dán nhầm thì bấm <b>Hoàn tác</b>.</td>
 </tr>
 <tr>
@@ -112,7 +112,7 @@ Chọn bất kỳ bài nào trên YouTube, hoặc mang nhạc của bạn vào, 
 5. **Lời.** Trong **Lời bài hát**, chỉnh bằng **Căn thời gian lời**, dán lời của bạn, hoặc chạm vào từng dòng để chia phần song ca. **Phụ đề** để bật tắt; nếu lời sai, đổi **Ngôn ngữ lời** hoặc **Phiên bản lời**. Nếu một câu sai nhịp hoặc sai chữ, mở **Sửa lời bài hát** rồi vừa nghe vừa bấm: chỉ câu đó và các câu sau dời đi, và ứng dụng sẽ nhớ cho lần sau.
 6. **Âm thanh.** Trong **Âm thanh**, chọn micro và tai nghe, chỉnh âm lượng, echo và reverb. **Máy đếm nhịp** bật tắt lúc nào cũng được; trong **Âm thanh**, chỉnh BPM hoặc bấm **Gõ theo nhịp** cùng bài hát. **Phong cách âm** chỉnh âm trầm, trung và cao cùng lúc: pop, rock, ballad và nhiều kiểu khác, **Tự động** theo bài hát hoặc **Tùy chỉnh** theo ý bạn.
 7. **Trò chơi.** Bấm **Trò chơi**, chọn **Đoán bài hát** hoặc **Đoán nốt nhạc**, rồi **Bắt đầu**. Điện thoại tham gia bằng cùng mã QR; **Thoát trò chơi** để quay lại hát. **Đoán qua lời hát** cho xem câu trước và câu sau đoạn đang phát. Bạn có thể tự nhập số câu hỏi, từ 1 đến 50.
-8. **Tiệc.** **Tiệc** và **Vỗ tay** để khuấy động, **Toàn màn hình** để xem lớn. Trong **Tiệc** còn có vòng quay **Ca thần giáng lâm**: nhập số người hoặc tên, vòng quay sẽ chọn ai hát hoặc xếp thứ tự cho mọi người. Nếu ba phút không ai chọn bài, ứng dụng tự phát nhạc và phát tiếp cho đến khi bài được chọn tải xong. Tính năng này, màn mở đầu và lời tạm biệt pháo hoa đều có thể tắt trong phần cài đặt; ở đó cũng có thể bật ngày giờ: 24 hoặc 12 giờ, nhiều định dạng ngày, ở góc trên trái, trên phải hoặc trong dòng chữ chạy.
+8. **Tiệc.** **Tiệc** và **Vỗ tay** để khuấy động, **Toàn màn hình** để xem lớn. Trong **Tiệc** còn có vòng quay **Ca thần giáng lâm**: nhập số người hoặc tên, vòng quay sẽ chọn ai hát hoặc xếp thứ tự cho mọi người. Nếu ba phút không ai chọn bài, ứng dụng tự phát MV và phát tiếp cho đến khi bài được chọn tải xong. Tính năng này, màn mở đầu và lời tạm biệt pháo hoa đều có thể tắt trong phần cài đặt; ở đó cũng có thể bật ngày giờ: 24 hoặc 12 giờ, nhiều định dạng ngày, ở góc trên trái, trên phải hoặc trong dòng chữ chạy.
 9. **Cài đặt.** **Cài đặt** có ngôn ngữ, chất lượng video, chữ chạy và màu sắc. **Mở thư mục** mở thư mục cho bài hát và hình ảnh của bạn. Khi mở, ứng dụng tự tải bản mới, rồi nút ở phía trên sẽ cài đặt. Cũng có thể bấm **Kiểm tra cập nhật** trong **Cài đặt**. Trên macOS, cuối cùng hãy kéo KTV vào Ứng dụng. Trong **Giờ** có thể hiện giây, thứ và âm lịch. Vào Tết Dương lịch, Tết Nguyên đán và Trung thu, ứng dụng tự phát hình động chúc mừng.
 
 ## Thư mục của bạn

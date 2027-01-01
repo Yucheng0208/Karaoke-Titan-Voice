@@ -47,7 +47,7 @@
 
 ---
 
-Escolha qualquer música do YouTube, ou traga as suas, e deixe a IA tirar o cantor do palco. O microfone é seu. Já tem a playlist perfeita no Spotify, Apple Music ou YouTube? Cole o link e ela se organiza sozinha. Para macOS, Windows e Linux. É um projeto próprio para ensino e um exemplo de código aberto que une vídeo da web, áudio em tempo real e separação de voz com IA. As músicas do YouTube tocam dentro do aplicativo; nada é baixado.
+Escolha qualquer música do YouTube, ou traga as suas, e deixe a IA tirar o cantor do palco. O microfone é seu. Já tem a playlist perfeita no Spotify, Apple Music ou YouTube? Cole o link e ela se organiza sozinha. Para macOS, Windows, Linux e Android. É um projeto próprio para ensino e um exemplo de código aberto que une vídeo da web, áudio em tempo real e separação de voz com IA. As músicas do YouTube tocam dentro do aplicativo; nada é baixado.
 
 <table>
 <tr>
@@ -66,7 +66,7 @@ Escolha qualquer música do YouTube, ou traga as suas, e deixe a IA tirar o cant
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>A música que quiser, na hora</b><br>Busque dentro do aplicativo: seus arquivos na primeira fila, clipes oficiais logo atrás. Tem um link? Cole e cante.</td>
+<td width="50%" valign="top"><img src="images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>A música que quiser, na hora</b><br>Busque dentro do aplicativo: seus arquivos na primeira fila, clipes oficiais logo atrás, com a marca <b>Oficial</b>. Tem um link? Cole e cante.</td>
 <td width="50%" valign="top"><img src="images/icons/list-ul.svg" width="24" height="24" alt=""> <b>Traga as suas playlists</b><br>Cole uma playlist pública do Spotify, Apple Music ou YouTube e ela entra inteira na fila, até pelo celular. Para as músicas do Spotify e do Apple Music, o aplicativo acha o vídeo no YouTube, oficiais primeiro. Pedido feito na hora passa na frente, e <b>Desfazer</b> tira tudo de volta.</td>
 </tr>
 <tr>
@@ -112,7 +112,7 @@ Escolha qualquer música do YouTube, ou traga as suas, e deixe a IA tirar o cant
 5. **Letra.** Em **Letra**, ajuste com **Tempo da letra**, cole a sua ou toque nas linhas para dividir o dueto. **Legendas** mostra ou esconde a letra; se estiver errada, mude **Idioma da letra** ou **Versão da letra**. Se um verso entra na hora errada ou tem erro, abra **Corrigir a letra** e toque enquanto ouve: só ele e os seguintes mudam, e o app se lembra.
 6. **Som.** Em **Som**, escolha o microfone e os fones e ajuste volume, eco e reverberação. **Metrônomo** liga e desliga quando quiser; em **Som**, ajuste o BPM ou use **Marque o ritmo** junto com a música. **Estilo de som** ajusta graves, médios e agudos de uma vez: pop, rock, balada e mais, **Automático** conforme a música ou **Personalizado** com os seus valores.
 7. **Jogos.** Clique em **Jogos**, escolha **Adivinhe a música** ou **Adivinhe a nota** e depois **Começar**. Os celulares entram pelo mesmo QR code; **Sair do jogo** volta às músicas. **Adivinhe pela letra** mostra o verso anterior e o seguinte ao trecho que toca. Digite quantas perguntas quiser, de 1 a 50.
-8. **Festa.** **Festa** e **Aplausos** para animar, **Tela cheia** para ver em tamanho grande. Em **Festa** há também a roleta **Quem canta é você**: informe o número de pessoas ou os nomes e ela sorteia quem canta ou a ordem de todos. Após três minutos sem pedidos, o app toca música por conta própria e a deixa tocando até a canção pedida carregar. Isso, a abertura e a despedida com fogos podem ser desativados nas configurações, onde também se podem mostrar a data e a hora: em 24 ou 12 horas, em vários formatos, no canto superior esquerdo, direito ou na mensagem em movimento.
+8. **Festa.** **Festa** e **Aplausos** para animar, **Tela cheia** para ver em tamanho grande. Em **Festa** há também a roleta **Quem canta é você**: informe o número de pessoas ou os nomes e ela sorteia quem canta ou a ordem de todos. Após três minutos sem pedidos, o app toca clipes por conta própria e os deixa tocando até a canção pedida carregar. Isso, a abertura e a despedida com fogos podem ser desativados nas configurações, onde também se podem mostrar a data e a hora: em 24 ou 12 horas, em vários formatos, no canto superior esquerdo, direito ou na mensagem em movimento.
 9. **Ajustes.** Em **Ajustes** ficam idioma, qualidade do vídeo, mensagens e cores. **Abrir pasta** abre a pasta das suas músicas e imagens. Ao abrir, o app baixa sozinho a versão nova, e um botão no topo a instala. Ou use **Procurar atualizações** em **Ajustes**. No macOS, no fim arraste o KTV para Aplicativos. Em **Hora**, mostre os segundos e o dia da semana. No Ano Novo e no Natal, o app comemora com uma animação e votos.
 
 ## A sua pasta

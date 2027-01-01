@@ -47,7 +47,7 @@
 
 ---
 
-Choisissez n’importe quel titre sur YouTube, ou apportez les vôtres, et laissez l’IA faire sortir le chanteur de scène. Le micro est à vous. La playlist parfaite vous attend déjà sur Spotify, Apple Music ou YouTube ? Collez le lien, elle prend place toute seule. Pour macOS, Windows et Linux. C’est un projet personnel destiné à l’enseignement et un exemple open source mêlant vidéo web, audio en temps réel et séparation de la voix par IA. Les chansons YouTube sont lues dans l’application ; rien n’est téléchargé.
+Choisissez n’importe quel titre sur YouTube, ou apportez les vôtres, et laissez l’IA faire sortir le chanteur de scène. Le micro est à vous. La playlist parfaite vous attend déjà sur Spotify, Apple Music ou YouTube ? Collez le lien, elle prend place toute seule. Pour macOS, Windows, Linux et Android. C’est un projet personnel destiné à l’enseignement et un exemple open source mêlant vidéo web, audio en temps réel et séparation de la voix par IA. Les chansons YouTube sont lues dans l’application ; rien n’est téléchargé.
 
 <table>
 <tr>
@@ -66,7 +66,7 @@ Choisissez n’importe quel titre sur YouTube, ou apportez les vôtres, et laiss
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>Votre chanson, tout de suite</b><br>Cherchez dans l’application : vos fichiers au premier rang, les clips officiels juste derrière. Un lien ? Collez-le et chantez.</td>
+<td width="50%" valign="top"><img src="images/icons/magnifying-glass.svg" width="24" height="24" alt=""> <b>Votre chanson, tout de suite</b><br>Cherchez dans l’application : vos fichiers au premier rang, les clips officiels juste derrière, marqués <b>Officiel</b>. Un lien ? Collez-le et chantez.</td>
 <td width="50%" valign="top"><img src="images/icons/list-ul.svg" width="24" height="24" alt=""> <b>Venez avec vos playlists</b><br>Collez une playlist publique Spotify, Apple Music ou YouTube : elle rejoint la file en entier, même depuis un téléphone. Pour Spotify et Apple Music, l’application trouve les vidéos YouTube, clips officiels d’abord. Les demandes du moment passent devant, et <b>Annuler</b> retire le tout.</td>
 </tr>
 <tr>
@@ -112,7 +112,7 @@ Choisissez n’importe quel titre sur YouTube, ou apportez les vôtres, et laiss
 5. **Paroles.** Dans **Paroles**, décalez-les avec **Calage des paroles**, collez les vôtres ou touchez les lignes pour répartir le duo. **Sous-titres** les affiche ou les masque ; si elles sont fausses, changez **Langue des paroles** ou **Version des paroles**. Si une ligne arrive au mauvais moment ou contient une faute, ouvrez **Corriger les paroles** et appuyez en écoutant : seules cette ligne et les suivantes bougent, et l’app s’en souvient.
 6. **Son.** Dans **Son**, choisissez le micro et le casque, puis réglez volume, écho et réverbération. **Métronome** s’allume et s’éteint à tout moment ; dans **Son**, réglez le BPM ou appuyez sur **Tapez le rythme** avec la chanson. **Style de son** règle graves, médiums et aigus d’un coup : pop, rock, ballade et d’autres, **Automatique** selon le morceau ou **Personnalisé** avec vos valeurs.
 7. **Jeux.** Cliquez sur **Jeux**, choisissez **Devine la chanson** ou **Devine la note**, puis **Commencer**. Les téléphones rejoignent avec le même QR code ; **Quitter le jeu** revient au chant. **Devine par les paroles** montre la phrase d’avant et celle d’après le passage entendu. Saisissez le nombre de questions de votre choix, de 1 à 50.
-8. **Fête.** **Fête** et **Applaudir** pour la fête, **Plein écran** pour voir en grand. **Fête** contient aussi **L’élu du micro**, une roue de la fortune : entrez le nombre de personnes ou les noms, elle tire au sort qui chante ou l’ordre de passage. Après trois minutes sans demande, l’application joue de la musique d’elle-même et la laisse jouer jusqu’à ce que la chanson demandée soit chargée. Cette fonction, l’ouverture et l’au revoir en feu d’artifice se désactivent dans les réglages, où l’on peut aussi afficher la date et l’heure : sur 24 ou 12 heures, en plusieurs formats, en haut à gauche, à droite ou dans le message défilant.
+8. **Fête.** **Fête** et **Applaudir** pour la fête, **Plein écran** pour voir en grand. **Fête** contient aussi **L’élu du micro**, une roue de la fortune : entrez le nombre de personnes ou les noms, elle tire au sort qui chante ou l’ordre de passage. Après trois minutes sans demande, l’application passe des clips d’elle-même et les laisse jouer jusqu’à ce que la chanson demandée soit chargée. Cette fonction, l’ouverture et l’au revoir en feu d’artifice se désactivent dans les réglages, où l’on peut aussi afficher la date et l’heure : sur 24 ou 12 heures, en plusieurs formats, en haut à gauche, à droite ou dans le message défilant.
 9. **Réglages.** **Réglages** contient la langue, la qualité vidéo, les messages défilants et les couleurs. **Ouvrir le dossier** ouvre le dossier de vos chansons et images. Au démarrage, l’app télécharge d’elle-même la nouvelle version ; un bouton en haut l’installe. Sinon, **Rechercher une mise à jour** dans **Réglages**. Sur macOS, glissez enfin KTV dans Applications. Sous **Heure**, affichez les secondes et le jour de la semaine. Au Nouvel An et à Noël, l’app fête l’événement avec une animation et des vœux.
 
 ## Votre dossier
