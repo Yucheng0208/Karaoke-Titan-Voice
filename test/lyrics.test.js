@@ -154,3 +154,44 @@ test('a line can be started by hand, and only what follows moves', () => {
   // Pulled ahead of the line before it, which then has to make room.
   assert.deepStrictEqual(anchorLine(lines, 2, 3).map((l) => Math.round(l.time * 100) / 100), [1, 2.9, 3, 13]);
 });
+
+// Answers in the shape that YouTube Music gives them.
+const runs = (text) => ({ runs: [{ text }] });
+const column = (...texts) => ({ musicResponsiveListItemFlexColumnRenderer: { text: { runs: texts.map((text) => ({ text })) } } });
+const hit = (id, title, ...about) => ({ musicResponsiveListItemRenderer: { playlistItemData: { videoId: id }, flexColumns: [column(title), column(...about)] } });
+const timed = (lines) => ({ contents: { elementRenderer: { newElement: { type: { componentType: { model: { timedLyricsModel: { lyricsData: { timedLyricsData: lines } } } } } } } } });
+const plain = (text) => ({ contents: { sectionListRenderer: { contents: [{ musicDescriptionShelfRenderer: { description: runs(text), footer: runs('Source: X') } }] } } });
+const tab = { contents: { tabs: [{ tabRenderer: { endpoint: { browseEndpoint: { browseId: 'MPLYt_abc-1' } } } }] } };
+function musicSite(hits, lyrics, database = []) {
+  const asked = [];
+  const fetch = async (url, options) => {
+    if (url.startsWith('https://lrclib.net/')) return { ok: true, json: async () => database };
+    const path = url.match(/v1\/(\w+)/)[1], body = JSON.parse(options.body);
+    asked.push([path, body.videoId || body.browseId || body.query]);
+    return { ok: true, json: async () => ({ search: { contents: hits }, next: tab, browse: lyrics })[path] };
+  };
+  return { fetch, asked };
+}
+
+test('YouTube Music is the first source of lyrics', async () => {
+  const title = '小明 Ming【測試之歌】Official MV', database = [entry('測試之歌', '小明', 200, song(['完全不同的字', '另外一首的字']))];
+  const hits = [hit('aaaaaaaaaaa', '別的歌', '小明', ' • ', '專輯', ' • ', '4:20'), hit('bbbbbbbbbbb', '測試之歌', '小明', ' & ', '小華', ' • ', '專輯', ' • ', '4:18')];
+  const line = (lyricLine, ms) => ({ lyricLine, cueRange: { startTimeMilliseconds: String(ms), endTimeMilliseconds: '0' } });
+  const site = musicSite(hits, timed([line('♪', 0), ...WORDS.map((w, i) => line(w, 61234 + i * 3000))]), database);
+  const [best, second] = await findLyrics(title, '小明', 260, site.fetch, 'ccccccccccc');
+  assert.deepStrictEqual([best.source, best.name, best.duration], ['YouTube Music', '測試之歌', 258]);
+  assert.deepStrictEqual(parseLrc(best.text).slice(0, 2).map(({ time, text }) => [time, text]), [[0, ''], [61.23, WORDS[0]]]);
+  assert.strictEqual(second.source, undefined, 'the database stays there to choose from');
+  assert.deepStrictEqual(site.asked.map(([path, what]) => (path === 'search' ? path : what)), ['search', 'bbbbbbbbbbb', 'MPLYt_abc-1'], 'only this very song is asked for');
+});
+
+test('words without times get them from the database, or are left out', async () => {
+  const hits = [hit('bbbbbbbbbbb', '測試之歌', '小明', ' • ', '4:18')], text = WORDS.join('\r\n');
+  const [best] = await findLyrics('小明【測試之歌】', '', 260, musicSite(hits, plain(text), [entry('測試之歌', '小明', 250, song(WORDS))]).fetch);
+  assert.strictEqual(best.source, 'YouTube Music');
+  const twice = [hit('bbbbbbbbbbb', '測試之歌 - Test Song', '小明', ' • ', '4:18')];
+  assert.strictEqual((await findLyrics('小明【測試之歌】', '', 260, musicSite(twice, plain(text), [entry('測試之歌', '小明', 250, song(WORDS))]).fetch))[0].source, 'YouTube Music');
+  assert.deepStrictEqual(parseLrc(best.text).map((l) => l.time), [10, 13, 16, 19]);
+  assert.deepStrictEqual(await findLyrics('小明【測試之歌】', '', 260, musicSite(hits, plain(text)).fetch), []);
+  assert.deepStrictEqual(await findLyrics('小明【測試之歌】', '', 260, musicSite([hit('bbbbbbbbbbb', '測試之歌', '別人', ' • ', '4:20')], plain(text)).fetch), [], 'by someone else');
+});

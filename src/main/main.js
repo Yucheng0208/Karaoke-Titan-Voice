@@ -137,7 +137,7 @@ function publish() {
   win.webContents.send('state', {
     current: playlist.current, queue: playlist.queue, playback, panel, showQueue, theater, controls, notice, results, applause, qr,
     lyrics: lyrics && { lines: lyrics.lines.map(({ text, row, part, time }) => ({ text, row, part, time })), text: lyrics.text, offset: lyrics.offset, fixes: lyrics.fixes?.length || 0, busy: lyrics.busy,
-      languages: languagesOf(lyrics.versions), versions: lyrics.versions.map(({ name, artist, duration }) => ({ name, artist, duration })), version: lyrics.version, tracks: lyrics.tracks, track: lyrics.track },
+      languages: languagesOf(lyrics.versions), versions: lyrics.versions.map(({ name, artist, duration, source }) => ({ name, artist, duration, source })), version: lyrics.version, tracks: lyrics.tracks, track: lyrics.track },
     language: language(),
     lockedPhones: remote?.locked() || [],
     game: game && { ...game.view('host'), choices, busy: gameBusy, names: game.ranking().filter((p) => !p.host).map((p) => p.name) },
@@ -213,7 +213,7 @@ async function loadLyrics(song, duration) {
   const mine = lyrics;
   if (ownLyrics[songKey(song)]?.text || beside) chooseLyrics(song); // no need to wait for these
   const [versions, tracks] = await Promise.all([
-    findLyrics(song.title, song.channel, duration, (...a) => session.defaultSession.fetch(...a)),
+    findLyrics(song.title, song.channel, duration, (...a) => session.defaultSession.fetch(...a), song.id),
     captionTracks(song),
   ]);
   if (playlist.current !== song || lyrics?.uid !== mine.uid) return;

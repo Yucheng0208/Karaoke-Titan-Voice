@@ -1,10 +1,11 @@
 'use strict';
 const { version, homepage } = require('../../package.json');
+const { musicLyrics } = require('./ytmusic.js');
 // LRCLIB asks every client to say what it is.
 const WHO = { headers: { 'user-agent': `KTV/${version} (${homepage})` } };
 const OpenCC = require('opencc-js');
 const { textLanguage } = require('../i18n.js');
-// Time-synced lyrics from LRCLIB (https://lrclib.net), an open lyrics database.
+// Time-synced lyrics from YouTube Music and from LRCLIB (https://lrclib.net), an open lyrics database.
 
 const seconds = (m, s) => Number(m) * 60 + Number(s.replace(':', '.'));
 
@@ -115,30 +116,42 @@ function sameTiming(a, b) {
   return gaps.filter((g) => Math.abs(g - middle) < 0.7).length >= gaps.length * 0.8;
 }
 
-// The versions of this very song among what was found, best first. A song that
-// only has the right length, or is by the same singer, is not good enough.
-function rankLyrics(found, { title, channel = '', duration = 0 }) {
+// How well an entry's name, singer and length fit a song; null when it is another one.
+// A song that only has the right length, or is by the same singer, is not good enough.
+function matcher({ title, channel = '', duration = 0 }) {
   const whole = key(title), about = key(`${title} ${channel}`), other = new Set((title.match(OTHER) || []).map((w) => w.toLowerCase()));
-  const versions = new Map();
+  return (s, last = 0) => {
+    const singers = String(s.artistName || '').split(/[,/、&;()（）]|\s+(?:feat|ft)\.?\s+/i).flatMap((x) => [x, cjk(x)]).map(key).filter(Boolean);
+    let name = key(unbracketed(s.trackName)) || key(s.trackName);
+    for (const who of singers) if (name.length > who.length) name = name.replace(who, '');
+    const by = singers.some((who) => about.includes(who));
+    // YouTube Music names some songs twice: "ビビデバ - BIBBIDIBA".
+    if (s.id && by && !whole.includes(name)) name = String(s.trackName).split(/\s[-–—]\s/).map((n) => key(unbracketed(n))).find((n) => n.length > 1 && whole.includes(n)) || name;
+    // Entered the wrong way round now and then.
+    const swapped = !by && singers.some((who) => whole.includes(who)) && about.includes(name);
+    if (!name || !(whole.includes(name) || swapped)) return null;
+    if (!by && !swapped && name.length < 3 && whole !== name) return null; // a short word is in many titles
+    const length = Number(s.duration) || 0, off = Math.abs(length - duration);
+    const unlike = (`${s.trackName} ${s.albumName}`.match(OTHER) || []).filter((w) => !other.has(w.toLowerCase())).length;
+    const real = length > last; // otherwise the length is not this song's
+    return { by, duration: real ? length : 0, score: (by ? 3 : 0) + Math.min(1, name.length / whole.length) - Math.min(2, unlike) * 1.5 - (real ? Math.min(1, off / 60) : 0.7) };
+  };
+}
+
+// The versions of this very song among what was found, best first.
+function rankLyrics(found, song) {
+  const match = matcher(song), versions = new Map();
   for (const s of found) {
     if (!s || typeof s.syncedLyrics !== 'string' || versions.has(s.syncedLyrics)) continue;
     const lines = parseLrc(s.syncedLyrics), words = lines.filter((l) => l.text);
     // Some lists hold note names in place of words.
     if (words.length < 2 || (s.syncedLyrics.match(/[\u3105-\u3129]/g) || []).length > 30) continue;
-    const singers = String(s.artistName || '').split(/[,/、&;()（）]|\s+(?:feat|ft)\.?\s+/i).flatMap((x) => [x, cjk(x)]).map(key).filter(Boolean);
-    let name = key(unbracketed(s.trackName)) || key(s.trackName);
-    for (const who of singers) if (name.length > who.length) name = name.replace(who, '');
-    const by = singers.some((who) => about.includes(who));
-    // Entered the wrong way round now and then.
-    const swapped = !by && singers.some((who) => whole.includes(who)) && about.includes(name);
-    if (!name || !(whole.includes(name) || swapped)) continue;
-    if (!by && !swapped && name.length < 3 && whole !== name) continue; // a short word is in many titles
-    const length = Number(s.duration) || 0, off = Math.abs(length - duration);
-    const unlike = (`${s.trackName} ${s.albumName}`.match(OTHER) || []).filter((w) => !other.has(w.toLowerCase())).length;
-    const real = length > words.at(-1).time; // otherwise the length is not this song's
+    const fit = match(s, words.at(-1).time);
+    if (!fit) continue;
     versions.set(s.syncedLyrics, {
-      text: s.syncedLyrics, lines, name: String(s.trackName), artist: String(s.artistName || ''), duration: real ? length : 0, language: textLanguage(s.syncedLyrics),
-      score: (by ? 3 : 0) + Math.min(1, name.length / whole.length) - Math.min(2, unlike) * 1.5 - (real ? Math.min(1, off / 60) : 0.7),
+      text: s.syncedLyrics, lines, name: String(s.trackName), artist: String(s.artistName || ''), duration: fit.duration, language: textLanguage(s.syncedLyrics),
+      ...(s.source && { source: s.source }),
+      score: fit.score + (s.source ? 2 : 0), // what YouTube Music shows comes first
     });
   }
   const list = [...versions.values()].sort((a, b) => b.score - a.score).slice(0, 25);
@@ -151,8 +164,20 @@ function rankLyrics(found, { title, channel = '', duration = 0 }) {
 }
 const script = (language) => language.slice(0, 2);
 
-// Every version of a song's lyrics that turns up.
-async function findLyrics(title, channel, duration, fetch) {
+// What YouTube Music has for a song, or null.
+async function fromMusic(title, channel, duration, fetch, id) {
+  const match = matcher({ title, channel, duration });
+  // By this singer only: search always answers with something.
+  const choose = (songs) => songs.map((s) => ({ s, fit: match(s) })).filter(({ fit }) => fit?.by && fit.score > 2).sort((a, b) => b.fit.score - a.fit.score).map(({ s }) => s);
+  try {
+    return await musicLyrics({ queries: lyricQueries(title, channel), id, title, language: textLanguage(title) }, choose, fetch);
+  } catch (e) {
+    console.error('YouTube Music lookup failed:', e.message);
+    return null;
+  }
+}
+
+async function fromDatabase(title, channel, fetch) {
   const found = await Promise.all(lyricQueries(title, channel).map(async (query) => {
     try {
       const ask = () => fetch(`https://lrclib.net/api/search?q=${encodeURIComponent(query)}`, WHO);
@@ -168,7 +193,19 @@ async function findLyrics(title, channel, duration, fetch) {
       return [];
     }
   }));
-  return rankLyrics(found.flat(), { title, channel, duration });
+  return found.flat();
+}
+
+// Every version of a song's lyrics that turns up, YouTube Music's first. Words that
+// it shows without times get those of the database's versions.
+async function findLyrics(title, channel, duration, fetch, id) {
+  const about = { title, channel, duration };
+  const [music, found] = await Promise.all([fromMusic(title, channel, duration, fetch, id), fromDatabase(title, channel, fetch)]);
+  if (!music) return rankLyrics(found, about);
+  const { synced, plain, ...song } = music, versions = synced ? [] : rankLyrics(found, about);
+  const timed = synced || timeText(plain, versions);
+  // With the times of another version comes its length.
+  return rankLyrics([...(timed ? [{ ...song, ...(!synced && { duration: versions[0].duration }), syncedLyrics: timed, source: 'YouTube Music' }] : []), ...found], about);
 }
 
 // The languages a song's lyrics can be shown in. Chinese comes in both scripts.

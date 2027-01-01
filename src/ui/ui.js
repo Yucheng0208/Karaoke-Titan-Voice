@@ -123,8 +123,8 @@ function listVersions(l, wanted) {
   const name = (code) => (code === 'latin' ? t('latinLetters') : i18n.LANGUAGES[code] || code);
   const languages = [...new Set([...(l?.languages || []), ...(wanted === 'auto' ? [] : [wanted])])];
   fill($('lyricsLanguage'), [['auto', t('automatic')], ...languages.map((code) => [code, name(code)])], wanted);
-  const versions = (l?.versions || []).map((v, i) => [`v${i}`, `${v.name} - ${v.artist}${v.duration ? ` (${clock(v.duration)})` : ''}`]);
-  const tracks = (l?.tracks || []).map((c) => [`t${c.id}`, `YouTube: ${c.name}`]);
+  const versions = (l?.versions || []).map((v, i) => [`v${i}`, `${v.source ? `${v.source}: ` : ''}${v.name} - ${v.artist}${v.duration ? ` (${clock(v.duration)})` : ''}`]);
+  const tracks = (l?.tracks || []).map((c) => [`t${c.id}`, `YouTube CC: ${c.name}`]);
   const pasted = l && l.text && l.version === null;
   const none = l && !l.text && !l.track;
   fill($('lyricsVersion'), [...(pasted ? [['own', t('lyricsOwn')]] : none ? [['none', '-']] : []), ['auto', t('automatic')], ...versions, ...tracks],

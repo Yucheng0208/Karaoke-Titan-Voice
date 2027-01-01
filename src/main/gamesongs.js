@@ -60,7 +60,7 @@ async function prepareSong(song, { dir, search, fetch }, both = false) {
     id ||= best?.id;
     if (!id) return null;
     length = seconds(best?.duration);
-    text ||= (await findLyrics(`${song.singer} ${song.title}`, '', length, fetch))[0]?.text || '';
+    text ||= (await findLyrics(`${song.singer} ${song.title}`, '', length, fetch, id))[0]?.text || '';
   }
   const clip = pickClip(text, song.title, { both });
   if (both && !clip) return null; // the lyrics are the question
