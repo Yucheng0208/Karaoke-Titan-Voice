@@ -103,8 +103,12 @@ async function connect(site = 'http://localhost:', stands) {
   await wait(2500);
   const chosen = () => page("(document.activeElement.id || document.activeElement.dataset.panel || '')");
   await page('document.activeElement.blur()');
-  adb('shell', 'input', 'keyevent', 'DPAD_DOWN');
-  await until('something is chosen', async () => await chosen() === 'songs');
+  // After touches, Android takes the first press for itself.
+  await until('something is chosen', async () => { adb('shell', 'input', 'keyevent', 'DPAD_DOWN'); await wait(700); return await chosen() === 'songs'; }).catch(async (error) => {
+    shot('remote');
+    console.log('chosen:', await page("[document.activeElement.outerHTML.slice(0, 120), document.hasFocus(), state.panel, innerWidth, innerHeight].join(' | ')"));
+    throw error;
+  });
   for (let i = 0; i < 8 && await chosen() !== 'more'; i++) { adb('shell', 'input', 'keyevent', 'DPAD_RIGHT'); await wait(300); }
   assert.strictEqual(await chosen(), 'more');
   adb('shell', 'input', 'keyevent', 'DPAD_CENTER');

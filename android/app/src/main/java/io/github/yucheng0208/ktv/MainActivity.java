@@ -60,6 +60,7 @@ public final class MainActivity extends Activity {
     parent = all;
     stages[0] = new Stage(this, all, web, 0);
     setContentView(all);
+    web.requestFocus(); // for remote controls
     setUpPage();
     new Thread(this::startServer).start();
   }
