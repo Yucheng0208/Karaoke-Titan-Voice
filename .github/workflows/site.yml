@@ -1,0 +1,26 @@
+name: Website
+on:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --ignore-scripts && node site/make.js _site
+      # A name of its own for every attempt: a second one in the same run is refused otherwise.
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: _site, name: "github-pages-${{ github.run_attempt }}" }
+      - id: pages
+        uses: actions/deploy-pages@v5
+        with: { artifact_name: "github-pages-${{ github.run_attempt }}" }
