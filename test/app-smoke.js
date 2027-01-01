@@ -131,7 +131,7 @@ app.whenReady().then(async () => {
     // Before the terms are accepted nothing plays, not even from a phone.
     assert.ok(await ui("document.querySelector('main').inert && !document.getElementById('terms').hidden"), 'terms are shown');
     await shot('terms.png');
-    assert.ok(await ui("(welcome.state === 'playing' && !welcome.el.paused && welcome.el.currentTime > 1)"), 'music while the notice waits');
+    await until('music while the notice waits', () => ui("(welcome.state === 'playing' && !welcome.el.paused && welcome.el.currentTime > 1)"));
     await ui("ktv.command('toggle')");
     const refused = await fetch(`${state().qr.url}/api/add`, { method: 'POST', headers: { 'x-ktv': '1', 'x-pin': state().qr.pin }, body: JSON.stringify({ id: 'bbbbbbbbbbb', title: 'x' }) });
     assert.ok(!refused.ok, 'phones wait too');
