@@ -31,7 +31,8 @@ header { display: flex; gap: 8px; padding: 12px 16px; -webkit-app-region: drag; 
 #marquee span { position: absolute; white-space: nowrap; will-change: transform; }
 
 main { min-height: 0; display: flex; }
-.panel { flex: 0 0 390px; overflow-y: auto; padding: 14px 16px; background: var(--panel); }
+.panel { position: relative; flex: 0 0 390px; overflow-y: auto; padding: 14px 16px; background: var(--panel); }
+.panel > .leave { position: sticky; top: 0; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; min-height: 0; margin: -10px -12px -34px auto; padding: 0; border-radius: 50%; background: var(--panel); color: var(--text); font-size: 20px; } .panel:not(:has(> h2)) > .leave { margin-bottom: 2px; } .panel > h2:first-of-type { padding-right: 40px; }
 .panel h2, aside h2 { font-size: 16px; margin: 0 0 10px; }
 .panel h2:not(:first-child) { margin-top: 20px; }
 .panel label, .panel div.wide { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 12px; min-height: 36px; }
@@ -55,8 +56,8 @@ main { min-height: 0; display: flex; }
 #settings small { color: var(--dim); overflow-wrap: anywhere; } #folderPath { user-select: text; }
 #playing { color: var(--dim); text-align: right; }
 #fx { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } #fx button { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; align-content: center; gap: 8px; min-height: 52px; padding: 6px 4px; font-size: 13px; line-height: 1.2; text-align: center; overflow-wrap: anywhere; white-space: normal; } #fx i { margin: 0; font-size: 26px; }
-#fx .kinds { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding-bottom: 6px; } #fx .kinds button { gap: 4px; min-height: 48px; padding: 6px 2px; font-size: 12px; } #fx .kinds i { font-size: 18px; }
-#effects { display: flex; flex-direction: column; } #effects > * { flex: none; } #effects #fx { flex: 1 1 auto; grid-template-rows: auto; grid-auto-rows: minmax(52px, 104px); min-height: 0; } #duet p { color: var(--dim); } #parts { list-style: none; padding: 8px 0; }
+#fx .kinds { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding-bottom: 6px; } #fx .kinds button { gap: 4px; height: 58px; min-height: 0; padding: 6px 2px; font-size: 12px; } #fx .kinds i { font-size: 18px; }
+#effects { display: flex; flex-direction: column; } #effects > * { flex: none; } #effects #fx { flex: 1 1 auto; align-content: start; grid-template-rows: auto; grid-auto-rows: minmax(52px, 104px); min-height: 0; } #duet p { color: var(--dim); } #parts { list-style: none; padding: 8px 0; }
 #parts button { display: flex; gap: 10px; width: 100%; padding: 5px 8px; background: none; text-align: left; white-space: normal; }
 #parts button:hover { background: var(--raised); } #parts b { flex: 0 0 auto; min-width: 2.2em; font-size: 12px; }
 #fix { padding: 6px 0 12px; } #fixOpen { width: 100%; } #fixer p { color: var(--dim); margin: 10px 0; } #fixer .row button { flex: 1 1 auto; } #fixNow { min-height: 52px; }
@@ -155,7 +156,7 @@ footer { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 
 #bigQr { position: absolute; inset: 0; z-index: 3; width: 100%; display: grid; place-content: center; justify-items: center; gap: 14px; border-radius: 0; background: #000a; color: #fff; font-size: 28px; } #bigQr[hidden] { display: none; } #bigQr img { display: block; height: min(52vh, 60vw); padding: 14px; border-radius: 16px; background: #fff; }
 #scan.alert { outline: 3px solid var(--high); outline-offset: 3px; border-radius: 8px; }
 #scanPanel h3 { margin-top: 18px; font-size: 16px; } #otherQr img { width: 60%; border-radius: 8px; }
-#scanPanel .qr img { width: min(100%, 36vh); } #scanPanel [data-page=code] { text-align: center; } #scanPanel .qr { justify-self: center; width: fit-content; margin-inline: auto; }
+#scanPanel .qr img { display: block; width: min(100%, 36vh); margin-inline: auto; } #scanPanel [data-page=code] { text-align: center; } #scanPanel .qr { width: 100%; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } #address { margin: 14px 0 4px; font-size: 22px; font-weight: 600; user-select: text; }
 #scan[hidden] { display: none; }
 body.bare footer { display: none; }
@@ -260,10 +261,11 @@ body.theater.finding header { display: block; padding-left: 16px; }
 /* Low and wide: the panel takes more of the width, its parts stand in two columns. */
 @media (max-height: 620px) and (min-width: 701px) {
   .parted { width: min(640px, 76%); padding-block: 8px; }
+  .panel > .leave, .panel:not(:has(> h2)) > .leave { position: absolute; top: 8px; right: 10px; margin: 0; }
   .parted > h2 { display: none; } .parted > p { margin: 0 0 6px; font-size: 13px; }
-  .tabs { top: -8px; grid-template-columns: repeat(var(--tabs), minmax(0, 1fr)); margin-bottom: 8px; padding: 0 16px 8px; } .tabs button { min-height: 44px; font-size: 11px; } .tabs i { font-size: 16px; }
-  #effects { display: grid; grid-template-columns: 150px 1fr; gap: 12px; width: min(640px, 76%); padding-block: 8px; } #effects > h2 { display: none; } #wheelOpen { white-space: normal; height: 100%; margin: 0; }
-  #effects #fx { gap: 5px; grid-auto-rows: minmax(38px, 1fr); } #fx button { min-height: 38px; gap: 3px; padding: 3px; font-size: 11.5px; } #fx i { font-size: 19px; } #fx .kinds { padding: 0; } #fx .kinds button { min-height: 38px; font-size: 11px; } #fx .kinds i { font-size: 15px; }
+  .tabs { top: -8px; grid-template-columns: repeat(var(--tabs), minmax(0, 1fr)); margin-bottom: 8px; padding: 0 58px 8px 16px; } .tabs button { min-height: 44px; font-size: 11px; } .tabs i { font-size: 16px; }
+  #effects { display: grid; grid-template-columns: 150px 1fr; gap: 12px; width: min(640px, 76%); padding-block: 8px; padding-right: 58px; } #effects > h2 { display: none; } #wheelOpen { white-space: normal; height: 100%; margin: 0; }
+  #effects #fx { gap: 5px; grid-auto-rows: minmax(38px, 1fr); } #fx button { min-height: 38px; gap: 3px; padding: 3px; font-size: 11.5px; } #fx i { font-size: 19px; } #fx .kinds { padding: 0; } #fx .kinds button { height: 42px; font-size: 11px; } #fx .kinds i { font-size: 15px; }
   [data-page]:not(#duet, [data-page=timing], [data-page=paste]) { columns: 2; column-gap: 24px; } [data-page] > * { break-inside: avoid; }
 }
 /* One row of buttons: Key and tempo go above it, large enough for a finger. */

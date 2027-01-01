@@ -193,7 +193,7 @@
     wheelLeft: ['轉盤上有 {n} 人', '转盘上有 {n} 人', '{n} on the wheel', 'ルーレットに{n}人', '돌림판에 {n}명', '{n} en la ruleta', '{n} sur la roue', '{n} auf dem Rad', '{n} na roleta', '{n} người trên vòng quay'],
     wheelNumber: ['{n} 號', '{n} 号', 'No. {n}', '{n}番', '{n}번', 'N.º {n}', 'N° {n}', 'Nr. {n}', 'Nº {n}', 'Số {n}'],
     wheelDone: ['順序決定了！', '顺序决定了！', 'The order is set!', '順番が決まった！', '순서 결정!', '¡Orden decidido!', 'L’ordre est fixé !', 'Die Reihenfolge steht!', 'Ordem definida!', 'Đã có thứ tự!'],
-    fxPiano: ['鋼琴 Do Re Mi', '钢琴 Do Re Mi', 'Piano Do Re Mi', 'ピアノ ドレミ', '피아노 도레미', 'Piano Do Re Mi', 'Piano Do Ré Mi', 'Klavier Do Re Mi', 'Piano Dó Ré Mi', 'Piano Đồ Rê Mi'],
+    fxPiano: ['鋼琴', '钢琴', 'Piano', 'ピアノ', '피아노', 'Piano', 'Piano', 'Klavier', 'Piano', 'Đàn piano'],
     fxGuitar: ['吉他', '吉他', 'Guitar', 'ギター', '기타', 'Guitarra', 'Guitare', 'Gitarre', 'Violão', 'Ghi-ta'],
     fxBell: ['叮咚', '叮咚', 'Ding dong', 'ピンポン', '딩동', 'Din don', 'Ding dong', 'Ding Dong', 'Dim dom', 'Đinh đong'],
     fxGong: ['敲鑼', '敲锣', 'Gong', '銅鑼', '징', 'Gong', 'Gong', 'Gong', 'Gongo', 'Cồng'],

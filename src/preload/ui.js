@@ -1,7 +1,7 @@
 'use strict';
 const { contextBridge, ipcRenderer } = require('electron');
 
-const listen = (channel) => (fn) => { ipcRenderer.on(channel, (_e, value) => fn(value)); };
+const listen = (channel) => (fn) => { ipcRenderer.on(channel, (_e, ...values) => fn(...values)); };
 contextBridge.exposeInMainWorld('ktv', {
   command: (name, value) => ipcRenderer.send('ui:command', name, value),
   slot: (rect) => ipcRenderer.send('ui:slot', rect),

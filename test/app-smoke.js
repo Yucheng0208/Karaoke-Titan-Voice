@@ -570,6 +570,8 @@ app.whenReady().then(async () => {
     await shot(`settings-${tab}.png`);
   }
   await click('#settings [data-tab=general]');
+  await click('#settings .leave');
+  await until('the panel is left', () => state().panel === null);
   for (const panel of ['sound', 'lyrics', 'settings', 'about']) { await ui(`ktv.command('panel','${panel}')`); await wait(350); await shot(`${panel}.png`); }
   await ui("ktv.command('panel','about')");
 
@@ -589,6 +591,16 @@ app.whenReady().then(async () => {
   assert.deepStrictEqual(await inPage('[...new Set(reached)].filter((r) => r !== "DIV")'), ['skip'], 'clicks never reach the ad');
   assert.ok(stage.webContents.getURL().includes('ccccccccccc'));
   await until('the song again', () => state().playback.ad === false);
+  // The same while the page is hidden and draws nothing, as behind the casual music.
+  await wait(1100);
+  stage.setVisible(false);
+  await inPage(`{ const p = document.getElementById('movie_player'), b = document.createElement('button'); b.className = 'ytp-skip-ad-button'; b.style.cssText = 'position:fixed;right:20px;bottom:40px;width:90px;height:30px';
+    b.addEventListener('click', () => { p.classList.remove('ad-showing'); b.remove(); }); p.append(b); p.classList.add('ad-showing'); } 0`);
+  await wait(1500);
+  stage.setVisible(true);
+  await until('the hidden ad skipped', () => inPage("!document.querySelector('.ad-showing')"), 15000);
+  await until('the song after it', () => state().playback.ad === false);
+  require('electron').ipcMain.emit('stage:skip-ad', { sender: stage.webContents }, null); // as 1.0.0 sent it from a slow page
   await ui('ktv.command("seek", 39)');
   await ui('cheer.sounds.cheer?.pause()');
   await until('applause when a song ends', () => state().applause, 12000);
@@ -605,6 +617,8 @@ app.whenReady().then(async () => {
   await click('[data-do=cheer]');
   await until('the applause button is heard', () => ui('cheer.sounds.cheer.currentTime > 0.2 && !cheer.sounds.cheer.paused'), 3000);
   await ui("ktv.command('effect','encore')");
+  await ui("ktv.command('effect','piano')");
+  await until('a key of the piano', () => ui("(Object.entries(cheer.sounds).some(([name, el]) => /^piano-\\d+$/.test(name) && el.currentTime > 0))"));
   await wait(900);
   assert.strictEqual(await ui("document.querySelectorAll('.said').length + Number(document.getElementById('clap').checkVisibility())"), 0, 'no words over a song');
   assert.ok(state().theater);
@@ -676,10 +690,12 @@ app.whenReady().then(async () => {
   assert.strictEqual(await inPage('window.ads || 0'), 0, 'an ad of another site');
   // Nobody asks for a song: the app plays something, with its vocals, until somebody does.
   await ui("settings({ vocalRemoval: 1, autoApplause: false })");
+  for (const n of ['一', '二']) execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'testsrc=s=320x180:r=15:d=30', '-f', 'lavfi', '-i', 'sine=300:d=30', '-c:v', 'libvpx', '-deadline', 'realtime', '-cpu-used', '8', '-c:a', 'libopus', path.join(songs, `小明 - 影片${n}.webm`)]);
   process.env.KTV_TEST_QUIET = '1500';
   await click('[data-do=next]');
   await until('silence', () => !state().playlist.current);
-  await until('music of its own accord', () => state().playlist.current?.casual && state().playback.time > 0.5, 20000);
+  await until('music of its own accord', () => state().playlist.current?.casual && state().playback.time > 0.5, 40000);
+  assert.ok(state().playback.height > 0 && ktv.views().stage.getVisible(), 'with its picture');
   assert.strictEqual(state().playlist.queue.length, 0);
   const casual = state().playlist.current.uid;
   await ui("settings({ clock: true })");

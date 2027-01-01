@@ -60,6 +60,16 @@ for (const panel of all('.panel')) {
   show(pages[0]);
   fitted.observe(panel);
 }
+// Every panel can be left at its upper corner.
+function leavable(panel) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'leave';
+  b.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+  b.addEventListener('click', () => ktv.command('panel', null));
+  panel.prepend(b);
+}
+all('.panel').forEach(leavable);
 // A part that has nothing to offer now leaves the menu.
 function offer(id, on) {
   const page = $(id), tab = page.closest('.panel').querySelector(`[data-tab=${page.dataset.page}]`);
@@ -87,6 +97,8 @@ function renderText() {
     el.replaceChildren(make('h2', t('appName')), make('p', intro),
       ...points.flatMap(([title, text], i) => [make('h3', `${i + 1}. ${title}`), make('p', text)]));
   }
+  leavable($('about'));
+  for (const el of all('.leave')) el.setAttribute('aria-label', t('closeYes'));
   for (const el of [$('vocal'), document.querySelector('.steps')]) el.title = t('soundNotice');
 }
 

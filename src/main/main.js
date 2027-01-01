@@ -351,11 +351,13 @@ const CASUAL_AFTER = 3 * 60000; // without a request
 let quietSince = Date.now();
 let casualTitles = []; // played lately
 
-function playCasual() {
-  const own = findSongs(folderPath(), '').map(({ file, title }) => ({ file, title }));
+// With a picture, like any other song: the user's own videos, and music videos. Files with
+// sound alone only when nothing can be found online.
+function playCasual(offline = false) {
+  const own = findSongs(folderPath(), '').filter(({ file }) => offline || /\.(mp4|m4v|mov|webm)$/i.test(file)).map(({ file, title }) => ({ file, title }));
   const spoken = language(), known = { 'zh-TW': ['zh', 'nan'], 'zh-HK': ['yue', 'zh'], 'zh-CN': ['zh'], ja: ['ja'], ko: ['ko'] }[spoken] || ['en'];
   const famous = known.flatMap((l) => catalog(l)).map(({ title, singer }) => ({ find: 0, title, channel: singer }));
-  const pool = (own.length && Math.random() < 0.5 ? own : famous);
+  const pool = (own.length && (offline || Math.random() < 0.5) ? own : famous);
   const fresh = pool.filter((s) => !casualTitles.includes(s.title)), from = fresh.length ? fresh : pool;
   const song = from[Math.floor(Math.random() * from.length)];
   casualTitles = [...casualTitles, song.title].slice(-40);
@@ -399,6 +401,7 @@ async function playWhenFound(song) {
   const found = await findVideo(song);
   if (playlist.current !== song) return;
   if (found) { notice = ''; showOnStage(song); publish(); return; }
+  if (found === false && song.casual && findSongs(folderPath(), '').length) { playlist.current = null; return playCasual(true); }
   notice = 'notFound';
   publish();
   if (found === null) setTimeout(() => { if (playlist.current === song) playNext(); }, 3000); // but wait when offline
@@ -1094,7 +1097,7 @@ ipcMain.on('stage:ahead', (e, data) => {
   if (offset !== lyrics.offset) { lyrics.offset = offset; sendStageSettings(); publish(); }
 });
 ipcMain.on('stage:skip-ad', (e, p) => {
-  if (!(fromStage(e) || fromSpare(e)) || !Number.isFinite(p.x) || !Number.isFinite(p.y)) return;
+  if (!(fromStage(e) || fromSpare(e)) || !Number.isFinite(p?.x) || !Number.isFinite(p?.y)) return;
   const at = { x: Math.round(p.x), y: Math.round(p.y), button: 'left', clickCount: 1 };
   pressing = { ...at, until: Date.now() + 250 };
   e.sender.sendInputEvent({ type: 'mouseMove', ...at });

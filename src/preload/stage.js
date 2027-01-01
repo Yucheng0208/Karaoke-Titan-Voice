@@ -649,9 +649,17 @@ function watchAds() {
   skipped = performance.now();
   skipping = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
   overlay.host.style.pointerEvents = 'none';
-  // Two frames later the page can be clicked.
-  requestAnimationFrame(() => requestAnimationFrame(() => ipcRenderer.send('stage:skip-ad', skipping)));
-  setTimeout(() => { skipping = null; }, 250);
+  // Two frames later the page can be clicked; a busy or hidden page draws late or not at all.
+  let pressed = false;
+  const press = () => {
+    if (pressed) return;
+    pressed = true;
+    if (!adShowing()) { skipping = null; return; } // it ended by itself
+    ipcRenderer.send('stage:skip-ad', skipping);
+    setTimeout(() => { skipping = null; }, 250);
+  };
+  requestAnimationFrame(() => requestAnimationFrame(press));
+  setTimeout(press, 300);
 }
 let skipping = null; // where the ad's skip button is, while it is being pressed
 let skipped = -Infinity;
