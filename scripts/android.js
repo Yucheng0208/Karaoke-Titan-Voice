@@ -54,6 +54,29 @@ function packages() {
   return [...found];
 }
 
+// Node.js for Android comes without the Unicode tables, so \p{L} is a syntax error there:
+// the characters themselves take its place.
+const CLASSES = {};
+function spelledOut(name) {
+  if (CLASSES[name]) return CLASSES[name];
+  const like = new RegExp(`^\\p{${name}}$`, 'u'), ranges = [], hex = (c) => `\\u{${c.toString(16)}}`;
+  for (let c = 0, from = -1; c <= 0x110000; c++) {
+    const is = c < 0x110000 && !(c >= 0xd800 && c < 0xe000) && like.test(String.fromCodePoint(c));
+    if (is && from < 0) from = c;
+    if (!is && from >= 0) { ranges.push(from === c - 1 ? hex(from) : `${hex(from)}-${hex(c - 1)}`); from = -1; }
+  }
+  return (CLASSES[name] = ranges.join(''));
+}
+function withoutTables(folder) {
+  for (const name of fs.readdirSync(folder)) {
+    const file = path.join(folder, name), text = name.endsWith('.js') && fs.readFileSync(file, 'utf8');
+    if (!text || !/\\p\{/.test(text)) continue;
+    const out = text.replace(/\\p\{([LN])\}/g, (_, c) => spelledOut(c));
+    if (/\\p\{/i.test(out)) throw new Error(`${name} needs Unicode tables that Android does not have`);
+    fs.writeFileSync(file, out);
+  }
+}
+
 function code() {
   const stage = clean(path.join(OUT, 'stage'));
   const copy = (name, filter) => fs.cpSync(path.join(ROOT, name), path.join(stage, name), { recursive: true, filter });
@@ -61,6 +84,7 @@ function code() {
   copy('LICENSE');
   copy('licenses');
   copy('src', (f) => !/[\\/]src[\\/]ai([\\/]|$)/.test(f));
+  withoutTables(path.join(stage, 'src', 'main'));
   const unused = /fontawesome-free\/(js|less|scss|sprites|svgs|metadata|otfs)(\/|$)|opencc-js\/(dist\/esm|dist\/esm-lib|types)(\/|$)|\.(map|md|ts)$/;
   for (const name of packages()) copy(name, (f) => !unused.test(f.replaceAll('\\', '/')));
   fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });

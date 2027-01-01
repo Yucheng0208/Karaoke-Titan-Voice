@@ -662,6 +662,7 @@ $('lyricsSave').addEventListener('click', () => ktv.command('lyrics', { text: $(
 $('marqueeText').addEventListener('input', (e) => ktv.command('marquee', e.target.value));
 $('splash').addEventListener('click', () => $('splash').remove());
 $('splash').addEventListener('animationend', (e) => { if (e.animationName === 'leave') $('splash').remove(); });
+setTimeout(() => $('splash')?.remove(), 6000); // also where no frames are drawn, as on a busy machine
 for (const el of $('splash').querySelectorAll('[data-t]')) el.textContent = t(el.dataset.t);
 
 async function listDevices() {
