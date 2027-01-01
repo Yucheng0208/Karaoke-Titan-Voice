@@ -242,11 +242,14 @@ function render() {
   }
   const language = changed('language', state.language);
   if (language) renderText();
-  const ask = s.terms !== about.version;
-  if (changed('ask', ask)) {
-    $('terms').hidden = !ask;
-    for (const el of all('header, main, footer')) el.inert = ask;
-    if (ask) { document.querySelector('#terms .terms').focus(); readAll(); }
+  if (changed('terms', state.terms)) {
+    const open = Boolean(state.terms), ask = state.terms === 'ask';
+    $('terms').hidden = !open;
+    for (const el of all('header, main, footer')) el.inert = open;
+    for (const el of all('#agree, #terms [data-do=decline], #termsScroll')) el.hidden = !ask;
+    $('termsClose').hidden = ask;
+    if (open) document.querySelector('#terms .terms').scrollTop = 0;
+    if (open) { document.querySelector('#terms .terms').focus(); readAll(); }
   }
   document.body.classList.toggle('theater', state.theater);
   document.body.style.setProperty('--size', s.textSize);
@@ -431,6 +434,10 @@ function readAll() {
   $('termsScroll').style.visibility = 'hidden';
 }
 document.querySelector('#terms .terms').addEventListener('scroll', readAll);
+document.addEventListener('keydown', (e) => {
+  if (!state?.terms) return;
+  if (e.ctrlKey && (e.key === 'Escape' || (e.shiftKey && e.code === 'KeyD'))) { e.preventDefault(); ktv.command('termsQuiet'); } else if (e.key === 'Escape' && state.terms === 'read') ktv.command('terms');
+});
 
 // --- Input -----------------------------------------------------------------------
 

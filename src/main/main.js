@@ -31,7 +31,7 @@ const DEFAULTS = {
   micVolume: 1, micBass: 0, micTreble: 0, echo: 0.25, echoTime: 0.24, reverb: 0.35,
   input: '', output: '', language: 'auto', autoApplause: true, showLyrics: true, lyricsLanguage: 'auto',
   nextLine: true, lyricsLayout: 'sides', textSize: 1, quality: 'auto', enhance: true, showPitch: false,
-  metronome: false, metronomeBpm: 100, metronomeBeats: 4, metronomeVolume: 0.6, autoUpdate: true, terms: 0,
+  metronome: false, metronomeBpm: 100, metronomeBeats: 4, metronomeVolume: 0.6, autoUpdate: true, terms: 0, termsQuiet: 0,
   accent: PRESETS[0][0], background: PRESETS[0][1],
 };
 const RANGES = {
@@ -74,6 +74,7 @@ let ownLyrics = {};   // song id or url -> { text, offset } entered or adjusted 
 let game = null;          // the guessing game, a mode of its own
 let gameSong = null;      // what it plays: { uid, id or file, start }
 let gameBusy = false;
+let terms = 'ask';        // the notice is on the screen: to be accepted, at every start, or only to be 'read'
 let wheel = null;         // the wheel of fortune is on the screen: { paused, next }, what to go on with
 const onStage = () => gameSong || playlist.current;
 
@@ -93,6 +94,7 @@ function load() {
   // Before 0.7.1 the centre was the default, and was saved without being chosen.
   if (!data.version && data.settings) delete data.settings.lyricsLayout;
   applySettings(data.settings || {});
+  if (settings.terms === about.version && settings.termsQuiet === about.version) terms = null;
   try { prepareFolder(folderPath(), String(data.settings?.marquee || '')); } catch (e) { console.error('Could not create the folder:', e.message); }
   folder = readFolder(folderPath());
   settings.key = 0;
@@ -121,7 +123,7 @@ function applySettings(patch) {
   for (const [name, [min, max]] of Object.entries(RANGES)) {
     if (Number.isFinite(patch[name])) settings[name] = Math.min(max, Math.max(min, patch[name]));
   }
-  if (Number.isInteger(patch.terms)) settings.terms = patch.terms;
+  for (const name of ['terms', 'termsQuiet']) if (Number.isInteger(patch[name])) settings[name] = patch[name];
   if (['stereo', 'left', 'right'].includes(patch.channel)) settings.channel = patch.channel;
   for (const name of ['autoApplause', 'showLyrics', 'nextLine', 'enhance', 'showPitch', 'metronome', 'autoUpdate']) if (typeof patch[name] === 'boolean') settings[name] = patch[name];
   if (['1', '2', '3', '4', '6'].includes(String(patch.metronomeBeats))) settings.metronomeBeats = Number(patch.metronomeBeats);
@@ -142,7 +144,7 @@ function publish() {
     language: language(),
     lockedPhones: remote?.locked() || [],
     game: game && { ...game.view('host'), choices, busy: gameBusy, names: game.ranking().filter((p) => !p.host).map((p) => p.name) },
-    wheel: Boolean(wheel), update, settings, folder: { ...folder, path: folderPath() },
+    wheel: Boolean(wheel), terms, update, settings, folder: { ...folder, path: folderPath() },
   });
   if (!saveTimer) saveTimer = setTimeout(save, 500);
 }
@@ -151,7 +153,7 @@ function publish() {
 function layout() {
   if (!win || win.isDestroyed()) return;
   stage.setBounds(slot);
-  stage.setVisible(Boolean(playlist.current) && !applause && !wheel);
+  stage.setVisible(Boolean(playlist.current) && !applause && !wheel && !terms);
 }
 
 function sendStageSettings() {
@@ -539,9 +541,17 @@ const held = (name) => (game || wheel) && NOT_IN_GAME.includes(name);
 const stageCommand = (name, value) => stage.webContents.send('stage:command', name, value);
 
 // Nothing else works until the terms are accepted, on phones either.
-const agreed = () => settings.terms === about.version;
+const agreed = () => terms !== 'ask';
 const commands = {
-  agree() { settings.terms = about.version; },
+  agree() { settings.terms = about.version; terms = null; layout(); },
+  terms() { terms = terms ? null : 'read'; layout(); },
+  // For testing: no notice at the next starts, or again one.
+  termsQuiet() {
+    if (!terms || settings.terms !== about.version) return;
+    settings.termsQuiet = settings.termsQuiet === about.version ? 0 : about.version;
+    terms = null;
+    layout();
+  },
   decline() { if (process.versions.electron) app.quit(); },
   async submit(text) {
     text = String(text || '').trim();
@@ -902,7 +912,7 @@ ipcMain.on('ui:slot', (e, r) => {
   layout();
 });
 ipcMain.on('ui:command', (e, name, value) => {
-  if (e.sender !== win?.webContents || !Object.hasOwn(commands, name) || (!agreed() && !['agree', 'decline'].includes(name)) || held(name)) return;
+  if (e.sender !== win?.webContents || !Object.hasOwn(commands, name) || (!agreed() && !['agree', 'decline', 'termsQuiet'].includes(name)) || held(name)) return;
   commands[name](value);
   publish();
 });
@@ -987,5 +997,5 @@ else {
 
 module.exports = {
   views: () => ({ win, stage }),
-  state: () => ({ playlist, settings, folder, playback, wheel, panel, showQueue, theater, controls, results, applause, aiReady, qr, game }),
+  state: () => ({ playlist, settings, folder, playback, wheel, terms, panel, showQueue, theater, controls, results, applause, aiReady, qr, game }),
 };

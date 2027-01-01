@@ -30,9 +30,11 @@ const voice = path.join(tmp, 'voice.wav');
 execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'aevalsrc=0.3*sin(2*PI*500*t):s=48000:d=20', voice]);
 app.commandLine.appendSwitch('use-fake-device-for-media-stream');
 app.commandLine.appendSwitch('use-file-for-fake-audio-capture', voice);
-// A queue left over from last time must be startable.
+// A queue left over from last time must be startable. The notice was accepted then, and still shows at every start.
+require('../src/about.js');
+const KTV_TERMS = globalThis.about.version;
 fs.writeFileSync(path.join(tmp, 'ktv.json'), JSON.stringify({
-  queue: [{ id: 'aaaaaaaaaaa', title: 'Saved', channel: 'Someone' }], settings: { vocalRemoval: 0, language: 'zh-TW', lyricsLayout: 'center' }, // the layout as an old version left it
+  queue: [{ id: 'aaaaaaaaaaa', title: 'Saved', channel: 'Someone' }], settings: { vocalRemoval: 0, language: 'zh-TW', lyricsLayout: 'center', terms: KTV_TERMS, ...(process.env.KTV_GAME && { termsQuiet: KTV_TERMS }) }, // the layout as an old version left it
 }));
 
 const watch = (url) => `<title>Song ${url.searchParams.get('v')} - YouTube</title>
@@ -113,26 +115,45 @@ app.whenReady().then(async () => {
   await wait(2200);
   assert.strictEqual(win.getTitle(), '歌神上聲');
   assert.strictEqual(state().settings.lyricsLayout, 'sides');
-  // Before the terms are accepted nothing plays, not even from a phone.
-  assert.ok(await ui("document.querySelector('main').inert && !document.getElementById('terms').hidden"), 'terms are shown');
   await until('QR code', () => state().qr);
   await until('splash gone', () => ui("document.getElementById('splash') === null"));
-  await shot('terms.png');
-  await ui("ktv.command('toggle')");
-  const refused = await fetch(`${state().qr.url}/api/add`, { method: 'POST', headers: { 'x-ktv': '1', 'x-pin': state().qr.pin }, body: JSON.stringify({ id: 'bbbbbbbbbbb', title: 'x' }) });
-  assert.ok(!refused.ok, 'phones wait too');
-  await wait(300);
-  assert.deepStrictEqual([state().playlist.current, state().playlist.queue.length], [null, 1]);
-  // The button works once the notice was read to its end.
-  assert.ok(await ui("document.getElementById('agree').disabled"), 'not before reading');
-  await click('#agree');
-  await wait(200);
-  assert.ok(await ui("(document.getElementById('terms').hidden === false)"), 'still asked');
-  await ui("document.querySelector('#terms .terms').scrollTo(0, 1e6)");
-  await until('may agree', () => ui("(document.getElementById('agree').disabled === false)"));
-  await shot('terms-read.png');
-  await click('#agree');
-  await until('terms accepted', () => ui("document.getElementById('terms').hidden && !document.querySelector('main').inert"));
+  if (process.env.KTV_GAME) assert.ok(await ui("document.getElementById('terms').hidden && !document.querySelector('main').inert"), 'no notice after the shortcut at the last start');
+  else {
+    // Before the terms are accepted nothing plays, not even from a phone.
+    assert.ok(await ui("document.querySelector('main').inert && !document.getElementById('terms').hidden"), 'terms are shown');
+    await shot('terms.png');
+    await ui("ktv.command('toggle')");
+    const refused = await fetch(`${state().qr.url}/api/add`, { method: 'POST', headers: { 'x-ktv': '1', 'x-pin': state().qr.pin }, body: JSON.stringify({ id: 'bbbbbbbbbbb', title: 'x' }) });
+    assert.ok(!refused.ok, 'phones wait too');
+    await wait(300);
+    assert.deepStrictEqual([state().playlist.current, state().playlist.queue.length], [null, 1]);
+    // The button works once the notice was read to its end.
+    assert.ok(await ui("document.getElementById('agree').disabled"), 'not before reading');
+    await click('#agree');
+    await wait(200);
+    assert.ok(await ui("(document.getElementById('terms').hidden === false)"), 'still asked');
+    await ui("document.querySelector('#terms .terms').scrollTo(0, 1e6)");
+    await until('may agree', () => ui("(document.getElementById('agree').disabled === false)"));
+    await shot('terms-read.png');
+    await click('#agree');
+    await until('terms accepted', () => ui("document.getElementById('terms').hidden && !document.querySelector('main').inert"));
+    // They can be read again at any time, without accepting them anew.
+    const hit = (modifiers, keyCode) => { win.webContents.sendInputEvent({ type: 'keyDown', keyCode, modifiers }); win.webContents.sendInputEvent({ type: 'keyUp', keyCode, modifiers }); };
+    await click('[data-do=terms]');
+    await until('terms to read', () => ui("(document.getElementById('terms').hidden === false && document.getElementById('agree').hidden && document.getElementById('termsClose').hidden === false)"));
+    await shot('terms-again.png');
+    hit([], 'Escape');
+    await until('terms closed', () => state().terms === null);
+    // Without the notice at the next starts, and with it again.
+    await click('[data-do=terms]');
+    await until('reading', () => state().terms === 'read');
+    hit(['control'], 'Escape');
+    await until('quiet', () => state().terms === null && state().settings.termsQuiet === state().settings.terms);
+    await click('[data-do=terms]');
+    await until('reading', () => state().terms === 'read');
+    hit(['control', 'shift'], 'D');
+    await until('asked again', () => state().terms === null && state().settings.termsQuiet === 0);
+  }
   await shot('idle.png');
   assert.strictEqual(state().playlist.current, null);
   const running = () => ui("document.getElementById('marquee').textContent");
