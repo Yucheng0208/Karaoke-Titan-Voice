@@ -132,10 +132,10 @@ async function connect(site = 'http://localhost:', stands) {
   if (real?.time > 1 && !real.ad) assert.strictEqual(real.effects, 'on', 'the real page lets its sound be taken over');
   if (real?.effects === 'on' && !real.paused) await until('the real song goes on', () => page('state.playback.time > 2'), 60000);
   shot('youtube');
-  const real0 = await youtube('(() => { const r = [...document.documentElement.children].at(-1).getBoundingClientRect(); return [r.width, visualViewport.width, innerWidth]; })()');
+  // YouTube may change the page in the meantime: measured once it stands.
+  const real0 = await until("the size of YouTube's page", () => youtube('(() => { const r = [...document.documentElement.children].at(-1).getBoundingClientRect(); return r.width && [r.width, visualViewport.width, innerWidth, document.documentElement.scrollWidth, location.href]; })()'));
   console.log('the cover, what is seen, the page:', real0);
   assert.ok(Math.abs(real0[0] - real0[1]) <= 1, "the picture is as large as what is seen of YouTube's page");
-  console.log('its size:', await youtube('JSON.stringify([visualViewport.width, visualViewport.scale, innerWidth, document.documentElement.scrollWidth, devicePixelRatio])'), await page('JSON.stringify([document.querySelector("#slot").clientWidth, devicePixelRatio])'));
   const html = '<!DOCTYPE html><title>Song - YouTube</title><div id="movie_player"><video autoplay></video></div><div style="width:106vw;height:1px"></div><script nonce="t">fetch("/clip.webm").then((r) => r.blob()).then((b) => { document.querySelector("video").src = URL.createObjectURL(b); })</script>';
   stands = ({ requestId, request }) => {
     if (request.url.endsWith('/ktv-processor.js')) { youtube.call('Fetch.continueRequest', { requestId }); return; }
