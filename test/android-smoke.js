@@ -46,6 +46,10 @@ async function connect(site = 'http://localhost:', stands) {
   adb('shell', 'settings', 'put', 'secure', 'immersive_mode_confirmations', 'confirmed');
   const songs = `/sdcard/Android/data/${APP}/files/KTV/Songs`, clip = path.join(os.tmpdir(), 'clip.webm');
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'testsrc=s=640x360:r=24:d=60', '-f', 'lavfi', '-i', 'sine=440:d=60', '-c:v', 'libvpx', '-deadline', 'realtime', '-cpu-used', '8', '-c:a', 'libopus', clip]);
+  // One pixel a dp all along: a page keeps the density that it was opened with.
+  adb('shell', 'wm', 'size', '412x915');
+  adb('shell', 'wm', 'density', '160');
+  await wait(2500);
   adb('shell', 'am', 'start', '-W', '-n', `${APP}/.MainActivity`);
   const page = await until('the page', connect, 90000);
   await until('the interface', () => page("typeof state !== 'undefined' && Boolean(state)"));
@@ -66,11 +70,10 @@ async function connect(site = 'http://localhost:', stands) {
   await until('it plays', () => page('state.playback?.time > 2'), 30000);
   await page("ktv.command('settings', { clock: true })");
 
-  const sizes = { phone: ['1080x2400', 420, 0], 'phone-wide': ['1080x2400', 420, 1], tablet: ['1600x2560', 320, 1], car: ['1024x600', 160, 0], 'car-wide': ['1280x480', 160, 0] };
+  const sizes = { phone: ['412x915', 0], 'phone-wide': ['412x915', 1], tablet: ['800x1280', 1], 'tablet-tall': ['800x1280', 0], car: ['1024x600', 0], 'car-wide': ['1280x480', 0] };
   adb('shell', 'settings', 'put', 'system', 'accelerometer_rotation', '0');
-  for (const [name, [size, density, turned]] of Object.entries(sizes)) {
+  for (const [name, [size, turned]] of Object.entries(sizes)) {
     adb('shell', 'wm', 'size', size);
-    adb('shell', 'wm', 'density', String(density));
     adb('shell', 'settings', 'put', 'system', 'user_rotation', String(turned));
     await wait(2500);
     await page("ktv.command('panel', null)");
@@ -81,7 +84,7 @@ async function connect(site = 'http://localhost:', stands) {
     console.log(name, JSON.stringify(fits));
     assert.ok(fits.wide && fits.slot && fits.footer, name);
     // No status bar and no navigation bar: the app has the whole screen.
-    const [short, long] = size.split('x').map((n) => (n * 160) / density).sort((x, y) => x - y);
+    const [short, long] = size.split('x').map(Number).sort((x, y) => x - y);
     assert.ok(Math.abs(Math.min(...fits.size) - short) < 3 && Math.abs(Math.max(...fits.size) - long) < 3, `${name} fills the screen: ${fits.size} of ${short} x ${long}`);
     await page("ktv.command('panel', 'settings')");
     await until('settings', () => page("!document.getElementById('settings').hidden"));
@@ -97,8 +100,7 @@ async function connect(site = 'http://localhost:', stands) {
 
   // YouTube's page in the view over the picture. What the real one does here is only
   // told, since YouTube refuses many data centres; the rest is tried with a stand-in.
-  adb('shell', 'wm', 'size', '1080x2400');
-  adb('shell', 'wm', 'density', '420');
+  adb('shell', 'wm', 'size', '412x915');
   await page("ktv.command('submit', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ')");
   await until('the song waits', () => page('state.queue.length > 0'));
   await page("ktv.command('next')");
