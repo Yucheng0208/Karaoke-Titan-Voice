@@ -14,6 +14,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const shot = (name) => { if (shots) fs.writeFileSync(path.join(shots, `${name}.png`), execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 1e8 })); };
 async function until(what, fn, ms = 30000) {
   for (const end = Date.now() + ms; Date.now() < end; await wait(250)) { const v = await Promise.resolve().then(fn).catch(() => null); if (v) return v; }
+  console.log(adb('shell', 'dumpsys window | grep -E "mCurrentFocus|mFocusedApp"; dumpsys activity activities | grep -E "ResumedActivity"'));
   throw new Error(`timed out: ${what}`);
 }
 
@@ -41,6 +42,8 @@ async function connect(site = 'http://localhost:', stands) {
   if (shots) fs.mkdirSync(shots, { recursive: true });
   adb('install', '-r', '-g', process.argv[2]);
   adb('logcat', '-c');
+  // Android explains full screen once, in a window that would take the back button.
+  adb('shell', 'settings', 'put', 'secure', 'immersive_mode_confirmations', 'confirmed');
   const songs = `/sdcard/Android/data/${APP}/files/KTV/Songs`, clip = path.join(os.tmpdir(), 'clip.webm');
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'testsrc=s=640x360:r=24:d=60', '-f', 'lavfi', '-i', 'sine=440:d=60', '-c:v', 'libvpx', '-deadline', 'realtime', '-cpu-used', '8', '-c:a', 'libopus', clip]);
   adb('shell', 'am', 'start', '-W', '-n', `${APP}/.MainActivity`);
@@ -85,7 +88,10 @@ async function connect(site = 'http://localhost:', stands) {
     await wait(400);
     shot(`${name}-settings`);
     adb('shell', 'input', 'keyevent', 'BACK');
-    await until('back closes them', () => page('state.panel === null'));
+    await until('back closes them', () => page('state.panel === null'), 15000).catch(async (error) => {
+      console.log(await page("JSON.stringify([state.panel, state.terms, state.closing, document.visibilityState, document.hasFocus()])"));
+      throw error;
+    });
   }
   assert.ok(await page('state.playback.time > 4'), 'the song went on through it all');
 

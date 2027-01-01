@@ -22,7 +22,7 @@ jobs:
             base64 -d <<< "$KEYSTORE" > "$RUNNER_TEMP/check.p12"
             keytool -list -keystore "$RUNNER_TEMP/check.p12" -storepass:env PASSWORD -alias ktv > /dev/null && echo "signing key: ready" || echo "signing key: does not open"
             rm "$RUNNER_TEMP/check.p12"
-          else echo "signing key: not set"; fi
+          else echo "signing key: not set; KTV_KEYSTORE_BASE64 ${KEYSTORE:+is there}, KTV_KEYSTORE_PASSWORD ${PASSWORD:+is there}"; fi
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with: { node-version: 24, cache: npm }
