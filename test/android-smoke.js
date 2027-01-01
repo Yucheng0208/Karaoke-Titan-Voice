@@ -92,7 +92,7 @@ async function connect(site = 'http://localhost:', stands) {
     shot(`${name}-settings`);
     adb('shell', 'input', 'keyevent', 'BACK');
     await until('back closes them', () => page('state.panel === null'), 15000).catch(async (error) => {
-      console.log(await page("JSON.stringify([state.panel, state.terms, state.closing, document.visibilityState, document.hasFocus()])"));
+      console.log(adb('shell', 'dumpsys input_method | grep -m3 -E "mInputShown|mServedView|mIsInputViewShown"'), await page("JSON.stringify([document.activeElement.id, state.panel, state.terms, state.closing, document.visibilityState, document.hasFocus()])"));
       throw error;
     });
   }

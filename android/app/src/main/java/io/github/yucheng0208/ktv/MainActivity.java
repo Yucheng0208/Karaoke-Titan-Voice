@@ -192,6 +192,13 @@ public final class MainActivity extends Activity {
       | View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
   }
 
+  /** Before the page, which would keep the key for itself. */
+  @Override public boolean dispatchKeyEvent(android.view.KeyEvent event) {
+    if (event.getKeyCode() != android.view.KeyEvent.KEYCODE_BACK) return super.dispatchKeyEvent(event);
+    if (event.getAction() == android.view.KeyEvent.ACTION_UP && !event.isCanceled()) onBackPressed();
+    return true;
+  }
+
   /** Back closes what is open; otherwise the app steps aside and the music goes on. */
   @SuppressWarnings("deprecation")
   @Override public void onBackPressed() {

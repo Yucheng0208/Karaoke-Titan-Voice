@@ -329,7 +329,8 @@ function render() {
   $('queuePanel').hidden = !state.showQueue || Boolean(state.game || state.wheel);
   $('queueToggle').setAttribute('aria-pressed', state.showQueue);
   if (changed('panel', panel)) {
-    if (panel === 'songs') $('query').focus();
+    // Not where that brings up a keyboard over the songs just found.
+    if (panel === 'songs' && !window.ktvAndroid && !matchMedia('(pointer: coarse)').matches) $('query').focus();
     if (panel === 'sound') listDevices();
   }
 
