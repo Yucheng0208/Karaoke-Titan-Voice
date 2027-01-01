@@ -133,7 +133,7 @@ async function connect(site = 'http://localhost:', stands) {
   if (real?.effects === 'on' && !real.paused) await until('the real song goes on', () => page('state.playback.time > 2'), 60000);
   shot('youtube');
   // YouTube may change the page in the meantime: measured once it stands.
-  const real0 = await until("the size of YouTube's page", () => youtube('(() => { const r = [...document.documentElement.children].at(-1).getBoundingClientRect(); return r.width && [r.width, visualViewport.width, innerWidth, document.documentElement.scrollWidth, location.href]; })()'));
+  const real0 = await until("the size of YouTube's page", () => youtube('(() => { const r = [...document.documentElement.children].find((e) => getComputedStyle(e).zIndex === "2147483647").getBoundingClientRect(); return r.width && [r.width, visualViewport.width, innerWidth, document.documentElement.scrollWidth, location.href]; })()'));
   console.log('the cover, what is seen, the page:', real0);
   assert.ok(Math.abs(real0[0] - real0[1]) <= 1, "the picture is as large as what is seen of YouTube's page");
   const html = '<!DOCTYPE html><title>Song - YouTube</title><div id="movie_player"><video autoplay></video></div><div style="width:106vw;height:1px"></div><script nonce="t">fetch("/clip.webm").then((r) => r.blob()).then((b) => { document.querySelector("video").src = URL.createObjectURL(b); })</script>';
@@ -155,7 +155,7 @@ async function connect(site = 'http://localhost:', stands) {
   console.log('four seconds of it took', (Date.now() - from) / 1000);
   shot('youtube-stand-in');
   // The song's view covers the place that the page keeps for it, whatever the density says.
-  const covers = () => youtube('(() => { const r = [...document.documentElement.children].at(-1).getBoundingClientRect(); return [r.left, r.top, r.width - visualViewport.width, r.height - visualViewport.height, innerWidth - visualViewport.width].map(Math.round); })()');
+  const covers = () => youtube('(() => { const r = [...document.documentElement.children].find((e) => getComputedStyle(e).zIndex === "2147483647").getBoundingClientRect(); return [r.left, r.top, r.width - visualViewport.width, r.height - visualViewport.height, innerWidth - visualViewport.width].map(Math.round); })()');
   const places = async () => [await page("(() => { const r = document.querySelector('#slot').getBoundingClientRect(); return { slot: [r.width, r.height], seen: [visualViewport.width, visualViewport.scale, innerWidth, devicePixelRatio] }; })()"),
     await youtube('({ slot: [visualViewport.width, visualViewport.height], seen: [visualViewport.width, visualViewport.scale, innerWidth, devicePixelRatio, screen.width] })')];
   for (const [density, turned] of [[160, 0], [170, 0], [170, 1], [160, 0]]) {
