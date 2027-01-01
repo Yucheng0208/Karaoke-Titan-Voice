@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="icons/css/solid.min.css">
 <link rel="stylesheet" href="game.css">
 <style>
+* { scrollbar-width: none; } ::-webkit-scrollbar { display: none; }
 :root { color-scheme: dark; --bg: #120d1c; --panel: #1d162b; --raised: #2c2340; --line: #3b3053; --text: #f5f0ff; --dim: #ab9fc4; --gold: #ffb938; --ink: #1c1200; }
 * { box-sizing: border-box; margin: 0; }
 body { background: var(--bg); color: var(--text); font: 16px/1.45 system-ui, sans-serif; padding: 16px max(16px, env(safe-area-inset-right)) 180px max(16px, env(safe-area-inset-left)); }
@@ -65,7 +66,7 @@ small b { color: var(--accent-text, var(--gold)); font-weight: 600; }
 .actions { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 100%; }
 .actions button { font-size: 14px; min-height: 44px; padding: 0 10px; }
 nav { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; background: var(--panel); border-top: 1px solid var(--line); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); padding-inline: max(16px, env(safe-area-inset-left)); }
-nav p { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; margin-bottom: 8px; }
+nav p { margin-bottom: 8px; line-height: 1.35; } nav p small { display: block; color: var(--dim); } nav p small:empty { display: none; } #now { display: block; }
 nav div { display: flex; gap: 8px; }
 nav button { flex: 1 1 auto; font-size: 15px; padding: 0 6px; }
 nav > * { width: 100%; }
@@ -121,13 +122,14 @@ nav > * { width: 100%; }
 <section><h2 id="queueTitle"></h2><ul id="queue"></ul></section>
 </main>
 <div id="fx" hidden></div>
-<nav><p id="now"></p><div>
+<nav><p><small id="nowWhat"></small><span id="now"></span></p><div>
   <button data-do="toggle"></button><button data-do="replay"></button><button data-do="next"></button><button data-do="cheer"></button><button id="fxOpen" aria-expanded="false" aria-controls="fx"></button>
 </div></nav>
 <script src="i18n.js"></script>
 <script src="theme.js"></script>
 <script src="effects.js"></script>
 <script src="reorder.js"></script>
+<script src="roll.js"></script>
 <script src="gameview.js"></script>
 <script>
 'use strict';
@@ -337,7 +339,8 @@ async function refresh() {
   shown = JSON.stringify(s);
   sharedColors = s.theme;
   paint();
-  $('now').textContent = s.current ? `${t('nowSinging')}: ${s.current.title}` : t('idleTitle');
+  $('nowWhat').textContent = s.current ? t('nowSinging') : '';
+  ktvRoll($('now'), s.current ? s.current.title : t('idleTitle'));
   $('queueTitle').textContent = `${t('queue')} ${s.queue.length || ''}`;
   $('queue').replaceChildren(...s.queue.map((q, i) => {
     const li = row(q.title, q.by || '', false, [

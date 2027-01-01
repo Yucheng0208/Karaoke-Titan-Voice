@@ -71,7 +71,7 @@ Escolha qualquer música do YouTube, ou traga as suas, e deixe a IA tirar o cant
 <td width="50%" valign="top"><img src="images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>Agora o cantor é você</b><br>A IA tira a voz em tempo real: original, guia, karaokê ou qualquer ponto no meio.<br><i>Atenção: use a remoção de voz e as mudanças de tom, velocidade e som somente em áudio e vídeo seus ou para os quais você tenha autorização.</i></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/captions.svg" width="24" height="24" alt=""> <b>Letra que acompanha</b><br>A letra do YouTube Music e do LRCLIB se alinha sozinha à voz e ganha cor enquanto você canta. Troque de idioma, alfabeto ou versão, ou cole só o texto: o tempo se ajusta sozinho. Já sabe de cor? Desligue em <b>Legendas</b>.</td>
+<td width="50%" valign="top"><img src="images/icons/language.svg" width="24" height="24" alt=""> <b>Letra que acompanha</b><br>A letra do YouTube Music e do LRCLIB se alinha sozinha à voz e ganha cor enquanto você canta. Troque de idioma, alfabeto ou versão, ou cole só o texto: o tempo se ajusta sozinho. Já sabe de cor? Desligue em <b>Legendas</b>.</td>
 <td width="50%" valign="top"><img src="images/icons/user-group.svg" width="24" height="24" alt=""> <b>Dueto sem confusão</b><br>Uma cor para ele, uma para ela e outra para os dois: todo mundo sabe a sua vez.</td>
 </tr>
 <tr>
@@ -83,7 +83,7 @@ Escolha qualquer música do YouTube, ou traga as suas, e deixe a IA tirar o cant
 <td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>Cansou a voz? Bora jogar</b><br>Adivinhe a música por idioma, época ou cantor: cinco opções e três ajudas. Ou adivinhe a nota. Celulares e computador disputam ao mesmo tempo.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Modo festa ligado</b><br>33 efeitos, dos fogos ao globo disco e aos beijos, aplausos cruzando a tela, vídeos de espera, mensagens, tela cheia e as suas cores.</td>
+<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Modo festa ligado</b><br>36 efeitos, dos fogos ao globo disco e aos beijos, aplausos cruzando a tela, vídeos de espera, mensagens, tela cheia e as suas cores.</td>
 <td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>Clipe antigo, cara nova</b><br>Escolha a qualidade, e os vídeos borrados são recuperados na medida do possível.</td>
 </tr>
 </table>
@@ -104,10 +104,10 @@ Escolha qualquer música do YouTube, ou traga as suas, e deixe a IA tirar o cant
 3. **Cantar.** Ative **Microfone** e escolha **Original**, **Guia** ou **Karaokê**. Mude **Tom** e **Velocidade** com − e +. Com o microfone ligado, **Afinação** mostra ou esconde a sua afinação e os pontos. **Atenção: use a remoção de voz e as mudanças de tom, velocidade e som somente em áudio e vídeo seus ou para os quais você tenha autorização.**
 4. **Ordem.** **Recomeçar** volta ao início e **Pular** passa para a próxima. Em **Na fila**, arraste o botão de grade para reordenar, ou remova músicas.
 5. **Letra.** Em **Letra**, ajuste com **Tempo da letra**, cole a sua ou toque nas linhas para dividir o dueto. **Legendas** mostra ou esconde a letra; se estiver errada, mude **Idioma da letra** ou **Versão da letra**. Se um verso entra na hora errada ou tem erro, abra **Corrigir a letra** e toque enquanto ouve: só ele e os seguintes mudam, e o app se lembra.
-6. **Som.** Em **Som**, escolha o microfone e os fones e ajuste volume, eco e reverberação. **Metrônomo** liga e desliga quando quiser; em **Som**, ajuste o BPM ou use **Marque o ritmo** junto com a música.
+6. **Som.** Em **Som**, escolha o microfone e os fones e ajuste volume, eco e reverberação. **Metrônomo** liga e desliga quando quiser; em **Som**, ajuste o BPM ou use **Marque o ritmo** junto com a música. **Estilo de som** ajusta graves, médios e agudos de uma vez: pop, rock, balada e mais, **Automático** conforme a música ou **Personalizado** com os seus valores.
 7. **Jogos.** Clique em **Jogos**, escolha **Adivinhe a música** ou **Adivinhe a nota** e depois **Começar**. Os celulares entram pelo mesmo QR code; **Sair do jogo** volta às músicas. **Adivinhe pela letra** mostra o verso anterior e o seguinte ao trecho que toca. Digite quantas perguntas quiser, de 1 a 50.
 8. **Festa.** **Festa** e **Aplausos** para animar, **Tela cheia** para ver em tamanho grande. Em **Festa** há também a roleta **Quem canta é você**: informe o número de pessoas ou os nomes e ela sorteia quem canta ou a ordem de todos. Após três minutos sem pedidos, o app toca música por conta própria e dá lugar assim que alguém pede uma canção. Isso, a abertura e a despedida com fogos podem ser desativados nas configurações, onde também se podem mostrar a data e a hora: em 24 ou 12 horas, em vários formatos, no canto superior esquerdo, direito ou na mensagem em movimento.
-9. **Ajustes.** Em **Ajustes** ficam idioma, qualidade do vídeo, mensagens e cores. **Abrir pasta** abre a pasta das suas músicas e imagens. Ao abrir, o app baixa sozinho a versão nova, e um botão no topo a instala. Ou use **Procurar atualizações** em **Ajustes**. No macOS, no fim arraste o KTV para Aplicativos.
+9. **Ajustes.** Em **Ajustes** ficam idioma, qualidade do vídeo, mensagens e cores. **Abrir pasta** abre a pasta das suas músicas e imagens. Ao abrir, o app baixa sozinho a versão nova, e um botão no topo a instala. Ou use **Procurar atualizações** em **Ajustes**. No macOS, no fim arraste o KTV para Aplicativos. Em **Hora**, mostre os segundos e o dia da semana. No Ano Novo e no Natal, o app comemora com uma animação e votos.
 
 ## A sua pasta
 

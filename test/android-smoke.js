@@ -18,22 +18,23 @@ async function until(what, fn, ms = 30000) {
 }
 
 // What the page answers.
-async function connect() {
+async function connect(site = 'http://localhost:', stands) {
   const pid = adb('shell', 'pidof', APP);
   adb('forward', 'tcp:9333', `localabstract:webview_devtools_remote_${pid}`);
   const pages = await (await fetch('http://127.0.0.1:9333/json')).json();
-  const page = pages.find((p) => p.type === 'page' && p.url.startsWith('http://localhost:'));
+  const page = pages.find((p) => p.type === 'page' && p.url.startsWith(site));
   if (!page) return null;
   const socket = new WebSocket(page.webSocketDebuggerUrl, { perMessageDeflate: false }), waiting = new Map();
   await new Promise((done, fail) => { socket.on('open', done).on('error', fail); });
-  socket.on('message', (m) => { const { id, result } = JSON.parse(m); waiting.get(id)?.(result); });
+  socket.on('message', (m) => { const { id, result, method, params } = JSON.parse(m); waiting.get(id)?.(result); if (method === 'Fetch.requestPaused') stands(params); });
   let turn = 0;
-  const ask = (expression) => new Promise((done) => { waiting.set(++turn, done); socket.send(JSON.stringify({ id: turn, method: 'Runtime.evaluate', params: { expression, awaitPromise: true, returnByValue: true, userGesture: true } })); });
-  return async (expression) => {
+  const call = (method, params) => new Promise((done) => { waiting.set(++turn, done); socket.send(JSON.stringify({ id: turn, method, params })); });
+  const ask = (expression) => call('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true, userGesture: true });
+  return Object.assign(async (expression) => {
     const r = await Promise.race([ask(expression), wait(10000).then(() => ({ exceptionDetails: 'no answer' }))]);
     if (r.exceptionDetails) throw new Error(`${expression}: ${JSON.stringify(r.exceptionDetails).slice(0, 300)}`);
     return r.result.value;
-  };
+  }, { call });
 }
 
 (async () => {
@@ -76,6 +77,9 @@ async function connect() {
       return { wide: d.scrollWidth <= innerWidth, slot: box('#slot').height > innerHeight * 0.3, footer: Math.round(box('footer').bottom) <= innerHeight + 1, size: [innerWidth, innerHeight] }; })()`);
     console.log(name, JSON.stringify(fits));
     assert.ok(fits.wide && fits.slot && fits.footer, name);
+    // No status bar and no navigation bar: the app has the whole screen.
+    const [short, long] = size.split('x').map((n) => (n * 160) / density).sort((x, y) => x - y);
+    assert.ok(Math.abs(Math.min(...fits.size) - short) < 3 && Math.abs(Math.max(...fits.size) - long) < 3, `${name} fills the screen: ${fits.size} of ${short} x ${long}`);
     await page("ktv.command('panel', 'settings')");
     await until('settings', () => page("!document.getElementById('settings').hidden"));
     await wait(400);
@@ -84,6 +88,41 @@ async function connect() {
     await until('back closes them', () => page('state.panel === null'));
   }
   assert.ok(await page('state.playback.time > 4'), 'the song went on through it all');
+
+  // YouTube's page in the view over the picture. What the real one does here is only
+  // told, since YouTube refuses many data centres; the rest is tried with a stand-in.
+  adb('shell', 'wm', 'size', '1080x2400');
+  adb('shell', 'wm', 'density', '420');
+  await page("ktv.command('submit', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ')");
+  await until('the song waits', () => page('state.queue.length > 0'));
+  await page("ktv.command('next')");
+  let stands = () => {};
+  const youtube = await until("YouTube's page", () => connect('https://www.youtube.com/watch', (p) => stands(p)), 30000);
+  await wait(12000);
+  console.log('the real page:', await page('JSON.stringify([state.playback, state.notice])'), await youtube("document.title + ' | ' + window.ytInitialPlayerResponse?.playabilityStatus?.status").catch((e) => e.message));
+  shot('youtube');
+  const html = '<!DOCTYPE html><title>Song - YouTube</title><div id="movie_player"><video autoplay></video></div><script nonce="t">fetch("/clip.webm").then((r) => r.blob()).then((b) => { document.querySelector("video").src = URL.createObjectURL(b); })</script>';
+  stands = ({ requestId, request }) => {
+    const { pathname } = new URL(request.url), file = { '/watch': Buffer.from(html), '/clip.webm': fs.readFileSync(clip) }[pathname];
+    youtube.call('Fetch.fulfillRequest', { requestId, responseCode: file ? 200 : 404, body: (file || Buffer.alloc(0)).toString('base64'), responseHeaders: [
+      { name: 'content-type', value: pathname === '/watch' ? 'text/html; charset=utf-8' : 'video/webm' },
+      { name: 'content-security-policy', value: "require-trusted-types-for 'script'" }, { name: 'content-security-policy', value: "script-src 'nonce-t' 'strict-dynamic'" }] });
+  };
+  await youtube.call('Fetch.enable', { patterns: [{ urlPattern: 'https://www.youtube.com/*' }] });
+  await youtube.call('Page.reload', {});
+  await until('its sound is taken over', () => page("state.playback?.effects === 'on' && state.playback.time > 2"), 40000);
+  await page("ktv.command('settings', { key: 2, vocalRemoval: 1 })");
+  await wait(2000);
+  const before = await page('state.playback.time');
+  await wait(3000);
+  assert.ok(await page('state.playback.time') > before + 1.5, 'it goes on with another key');
+  shot('youtube-stand-in');
+  const at = await page("(() => { const r = document.querySelector('#slot').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2].map((n) => Math.round(n * devicePixelRatio)); })()");
+  adb('shell', 'input', 'tap', ...at.map(String));
+  await wait(1500);
+  assert.strictEqual(await page('state.playback.paused'), false, 'a tap on the picture does nothing');
+  await page("ktv.command('toggle')");
+  await until('paused', () => page('state.playback.paused'));
 
   // Phones reach their page; the screen itself is only for this app.
   adb('forward', 'tcp:9334', 'tcp:8686');

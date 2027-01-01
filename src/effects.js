@@ -12,6 +12,9 @@
         kiss: { icon: 'fa-face-kiss-wink-heart', sound: 'kiss' },
         hearts: { icon: 'fa-heart' },
         trophy: { icon: 'fa-trophy', sound: 'trophy' },
+        flowers: { icon: 'fa-spa', sound: 'flowers' },
+        toast: { icon: 'fa-beer-mug-empty', sound: 'toast' },
+        lights: { icon: 'fa-wand-sparkles', sound: 'cheer' },
       },
     },
     instruments: {
@@ -22,7 +25,7 @@
         tambourine: { icon: 'fa-drum-steelpan', sound: 'tambourine' },
         woodfish: { icon: 'fa-fish', sound: 'woodfish' },
         horn: { icon: 'fa-bullhorn', sound: 'horn' },
-        piano: { icon: 'fa-music', sound: 'piano' },
+        piano: { icon: 'fa-music', sound: 'piano', notes: 14 },
         guitar: { icon: 'fa-guitar', sound: 'guitar' },
         bell: { icon: 'fa-bell', sound: 'bell' },
         gong: { icon: 'fa-bullseye', sound: 'gong' },

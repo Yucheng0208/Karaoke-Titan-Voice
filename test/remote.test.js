@@ -85,18 +85,19 @@ test('the licence of every package that is delivered comes along', () => {
   assert.match(require('../src/main/lyrics.js').WHO.headers['user-agent'], /^KTV\/\d+\.\d+\.\d+ \(https:/);
 });
 
-test('every text exists in ten languages, and the system language is matched', () => {
+test('every text exists in every language, and the system language is matched', () => {
   require('../src/about.js');
-  assert.strictEqual(Object.keys(LANGUAGES).length, 10);
-  for (const [key, row] of Object.entries(TEXT)) assert.ok(row.length === 10 && row.every(Boolean), key);
+  assert.strictEqual(Object.keys(LANGUAGES).length, 11);
+  for (const [key, row] of Object.entries(TEXT)) assert.ok(row.length === 11 && row.every(Boolean), key);
   for (const code of Object.keys(LANGUAGES)) {
     const [purpose, points] = globalThis.about[code];
     assert.strictEqual(points.length, 22, code);
+    if (code === 'zh-HK') { assert.ok(!/麥克風|網路|軟體/.test(JSON.stringify(globalThis.about[code]))); continue; } // made from zh-TW
     // The README says the same as the app.
     const readme = fs.readFileSync(path.join(__dirname, '..', code === 'en' ? 'README.md' : `docs/README.${code}.md`), 'utf8');
     for (const text of [purpose, ...points.flat()]) assert.ok(text && readme.includes(text), `${code}: ${text}`);
   }
-  for (const [tags, want] of [[['zh-Hant-TW'], 'zh-TW'], [['zh-HK'], 'zh-TW'], [['zh-Hans-CN'], 'zh-CN'], [['pt-BR'], 'pt'], [['it-IT', 'fr-FR'], 'fr'], [['th'], 'en']]) {
+  for (const [tags, want] of [[['zh-Hant-TW'], 'zh-TW'], [['zh-HK'], 'zh-HK'], [['zh-Hant-MO'], 'zh-HK'], [['zh-Hans-CN'], 'zh-CN'], [['pt-BR'], 'pt'], [['it-IT', 'fr-FR'], 'fr'], [['th'], 'en']]) {
     assert.strictEqual(pickLanguage(tags), want);
   }
   assert.strictEqual(translate('zh-TW', 'requested', { name: '小明', title: '晴天' }), '小明 點歌：晴天');

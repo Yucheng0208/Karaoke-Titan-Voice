@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KTV {{version}}</title>
+<meta name="description" content="Free, open-source karaoke for macOS, Windows, Linux and Android.">
+<meta property="og:title" content="Karaoke Titan Voice">
+<meta property="og:description" content="Free, open-source karaoke for macOS, Windows, Linux and Android.">
+<meta property="og:image" content="https://yucheng0208.github.io/Karaoke-Titan-Voice/screen.png">
+<meta name="theme-color" content="#08031c">
+<link rel="icon" href="logo.png">
+<!-- Icons: Font Awesome Free, CC BY 4.0, https://fontawesome.com/license/free -->
+<style>
+:root { color-scheme: dark; --night: #08031c; --stage: #170a36; --pink: #ff4fd0; --violet: #8b3dff; --teal: #3bd6c6; --gold: #ffd23f; --text: #f8f4ff; --dim: #b9aed3; --edge: #ffffff24; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { background: var(--night); }
+body { min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto auto; gap: clamp(16px, 2.6vh, 32px); max-width: 1280px; margin: auto; padding: max(16px, env(safe-area-inset-top)) clamp(18px, 4vw, 48px) 20px; color: var(--text); font: 16px/1.6 -apple-system, "Segoe UI", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, select:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+svg { width: 1.2em; height: 1.2em; fill: currentColor; flex: none; }
+
+/* The stage: two beams that sweep slowly, and the level meter along its floor. */
+.stage { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: radial-gradient(120% 80% at 50% 0, #2a1250, var(--night) 75%); }
+.stage i { position: absolute; top: -12vh; width: 46vh; height: 130vh; clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%); transform-origin: 50% 0; animation: sweep 11s ease-in-out infinite alternate; }
+.stage i:nth-child(1) { left: 8%; background: linear-gradient(#ff4fd066, #ff4fd000 80%); }
+.stage i:nth-child(2) { left: 62%; background: linear-gradient(#3bd6c64d, #3bd6c600 80%); animation-duration: 14s; animation-direction: alternate-reverse; }
+@keyframes sweep { from { transform: rotate(20deg); } to { transform: rotate(-24deg); } }
+
+header { display: flex; align-items: center; gap: 12px; }
+header img { width: 44px; height: 44px; border-radius: 11px; }
+header b { font-size: 19px; line-height: 1.2; } header small { display: block; color: var(--dim); font-size: 12.5px; font-weight: 400; }
+header .gap { flex: 1; }
+.pill { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--edge); border-radius: 22px; background: #ffffff12; font: inherit; font-weight: 600; color: inherit; }
+.pill:hover { border-color: var(--pink); } .pill svg { color: var(--gold); }
+select.pill { appearance: none; max-width: 210px; padding-right: 38px; text-overflow: ellipsis; cursor: pointer; background-image: linear-gradient(45deg, #0000 50%, var(--gold) 50%), linear-gradient(135deg, var(--gold) 50%, #0000 50%); background-position: calc(100% - 22px) 52%, calc(100% - 16px) 52%; background-size: 6px 6px; background-repeat: no-repeat; } select option { color: #fff; background: #1c1431; }
+
+main { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+main > * { min-width: 0; }
+h1 { font-size: clamp(34px, 4.6vw, 62px); font-weight: 900; line-height: 1.16; letter-spacing: -.01em; text-wrap: balance; }
+:is(:lang(zh), :lang(ja), :lang(ko)) h1 { letter-spacing: .01em; word-break: keep-all; overflow-wrap: anywhere; }
+/* The headline is sung: its colour runs from left to right, line after line. */
+h1 span { background: linear-gradient(90deg, var(--pink), var(--violet) 25%, var(--teal) 50%, var(--text) 50.2%) 100% 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sing 7s linear infinite; }
+@keyframes sing { 0%, 6% { background-position: 100% 0; } 62%, 94% { background-position: 0 0; } 100% { background-position: 0 0; } }
+.about { margin: 16px 0 24px; max-width: 34em; color: var(--dim); font-size: clamp(15px, 1.25vw, 18px); }
+.get { display: inline-grid; grid-template-columns: auto auto; align-items: center; gap: 2px 16px; min-height: 76px; padding: 12px 30px 12px 24px; border-radius: 20px; background: linear-gradient(110deg, #e02bb0, #7a2cff); box-shadow: 0 10px 44px #ff4fd059, inset 0 1px #ffffff59; transition: transform .15s, box-shadow .15s; }
+.get:hover { transform: translateY(-2px); box-shadow: 0 14px 56px #ff4fd08c, inset 0 1px #ffffff59; }
+.get svg { grid-row: 1 / 3; width: 34px; height: 34px; } .get b { font-size: 21px; line-height: 1.25; } .get small { font-size: 13px; }
+.hint { margin-top: 14px; color: var(--dim); font-size: 14px; max-width: 36em; }
+h2 { margin: 22px 0 10px; font-size: 14px; color: var(--dim); font-weight: 600; }
+.others { display: flex; flex-wrap: wrap; gap: 10px; } .others .pill svg { color: var(--pink); } .others small { color: var(--dim); font-weight: 400; }
+.others [aria-current] { border-color: var(--pink); background: #ff4fd026; }
+
+.show { position: relative; padding-bottom: 7%; }
+.show img { display: block; height: auto; }
+.screen { width: 100%; border: 1px solid var(--edge); border-radius: 16px; box-shadow: 0 24px 90px #8b3dff66; }
+.phone { position: absolute; right: -2%; bottom: 0; width: 21%; border: 3px solid #453466; border-radius: 16px; box-shadow: 0 14px 44px #000c; }
+
+.crowd { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.crowd a { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px 14px; padding: 16px 18px; border: 1px solid var(--edge); border-radius: 16px; background: #1c1034d9; transition: border-color .15s, transform .15s; }
+.crowd a:hover { border-color: var(--tone); transform: translateY(-2px); }
+.crowd svg { grid-row: 1 / 3; width: 30px; height: 30px; color: var(--tone); } .crowd b { font-size: 17px; } .crowd span { color: var(--dim); font-size: 14px; line-height: 1.45; }
+footer { color: var(--dim); font-size: 13px; } footer a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 860px) {
+  main { grid-template-columns: minmax(0, 1fr); } .show { max-width: 560px; }
+  .crowd { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  body { gap: 24px; } header { flex-wrap: wrap; } header > a:first-child { flex: 1 1 60%; } header .gap { display: none; }
+  header select { flex: 1; max-width: none; }
+  .get { display: grid; justify-content: start; } .others { display: grid; grid-template-columns: 1fr 1fr; } .others .pill { padding: 6px 12px; border-radius: 14px; line-height: 1.25; } .others small { display: block; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } h1 span { background-position: 0 0; } }
+</style>
+</head>
+<body>
+<div class="stage" aria-hidden="true"><i></i><i></i></div>
+<header>
+  <a href="{{repo}}" style="display:flex;align-items:center;gap:12px"><img src="logo.png" alt=""><b><span data-name>Singcerely</span><small><span data-t="version">Current version</span> <span id="version">{{version}}</span></small></b></a>
+  <span class="gap"></span>
+  <select class="pill" id="language" aria-label="Language"></select>
+  <a class="pill" href="{{repo}}">{{icon:star}}<span>Star</span><span id="stars"></span></a>
+</header>
+<main>
+  <section>
+    <h1><span data-t="line">Your sofa just became the best karaoke room in town</span></h1>
+    <p class="about" data-t="about">Free, open-source karaoke.</p>
+    <a class="get" id="get" href="{{repo}}/releases/latest">{{icon:download}}<b id="getText">Download</b><small id="getNote">{{version}}</small></a>
+    <p class="hint" id="hint" hidden></p>
+    <h2 data-t="all">All versions</h2>
+    <nav class="others" id="others">
+      <a class="pill" data-os="mac-apple" href="{{repo}}/releases/latest/download/KTV-Mac-Apple.dmg">{{icon:apple:brands}}<span>macOS <small data-t="apple">Apple chip</small></span></a>
+      <a class="pill" data-os="mac-intel" href="{{repo}}/releases/latest/download/KTV-Mac-Intel.dmg">{{icon:apple:brands}}<span>macOS <small data-t="intel">Intel processor</small></span></a>
+      <a class="pill" data-os="windows" href="{{repo}}/releases/latest/download/KTV-Windows.exe">{{icon:windows:brands}}<span>Windows</span></a>
+      <a class="pill" data-os="linux" href="{{repo}}/releases/latest/download/KTV-Linux.AppImage">{{icon:linux:brands}}<span>Linux</span></a>
+      <a class="pill" data-os="android" href="{{repo}}/releases/latest/download/KTV-Android.apk">{{icon:android:brands}}<span>Android</span></a>
+    </nav>
+  </section>
+  <div class="show"><img class="screen" src="screen.png" width="1360" height="860" alt="KTV"><img class="phone" src="phone.png" width="393" height="852" alt=""></div>
+</main>
+<section class="crowd">
+  <a href="{{repo}}" style="--tone:var(--gold)">{{icon:star}}<b data-t="star">Give it a star</b><span data-t="starText"></span></a>
+  <a href="{{repo}}/issues/new" style="--tone:var(--pink)">{{icon:wand-magic-sparkles}}<b data-t="wish">Wish for a feature</b><span data-t="wishText"></span></a>
+  <a href="{{repo}}/pulls" style="--tone:var(--teal)">{{icon:code-branch}}<b data-t="join">Help build it</b><span data-t="joinText"></span></a>
+</section>
+<footer><span data-t="note"></span> <a id="terms" href="{{repo}}#disclaimer" data-t="terms">Disclaimer</a> · <a href="{{repo}}/blob/main/LICENSE">GPL v3</a></footer>
+<script>
+const WORDS = {{words}};
+const REPO = 'Yucheng0208/Karaoke-Titan-Voice';
+const $ = (id) => document.getElementById(id), each = (q, f) => document.querySelectorAll(q).forEach(f);
+let version = $('version').textContent, system = null, unsure = false;
+
+function languageOf() {
+  let chosen = null;
+  try { chosen = localStorage.language; } catch {}
+  for (const tag of [decodeURIComponent(location.hash.slice(1)), chosen, ...(navigator.languages || [navigator.language])]) {
+    if (!tag) continue;
+    if (WORDS[tag]) return tag;
+    const low = tag.toLowerCase();
+    if (low.startsWith('zh')) return /hk|mo/.test(low) ? 'zh-HK' : /tw|hant/.test(low) ? 'zh-TW' : 'zh-CN';
+    if (WORDS[low.split('-')[0]]) return low.split('-')[0];
+  }
+  return 'en';
+}
+let language = languageOf();
+
+// Which computer this is. Browsers on a Mac do not always tell the chip; then both stand ready.
+async function detect() {
+  const agent = navigator.userAgent, hints = navigator.userAgentData;
+  if (/android/i.test(agent)) return 'android';
+  if (/iphone|ipad|ipod/i.test(agent) || (/macintosh/i.test(agent) && navigator.maxTouchPoints > 1)) return 'ios';
+  if (/windows/i.test(agent)) return 'windows';
+  if (/macintosh|mac os/i.test(agent)) {
+    const chip = await hints?.getHighEntropyValues?.(['architecture']).then((v) => v.architecture, () => '');
+    if (chip) return chip === 'arm' ? 'mac-apple' : 'mac-intel';
+    unsure = true;
+    return 'mac-apple';
+  }
+  return /linux|x11/i.test(agent) && !/cros/i.test(agent) ? 'linux' : null;
+}
+
+function draw() {
+  const w = WORDS[language];
+  document.documentElement.lang = language;
+  document.title = `${w.name} KTV ${version}`;
+  each('[data-t]', (el) => { el.textContent = w[el.dataset.t]; });
+  each('[data-name]', (el) => { el.textContent = w.name; });
+  $('language').setAttribute('aria-label', w.language);
+  $('version').textContent = version;
+  const readme = { en: '', 'zh-HK': 'zh-TW' }[language] ?? language;
+  $('terms').href = `https://github.com/${REPO}${readme ? `/blob/main/docs/README.${readme}.md` : '#disclaimer'}`;
+  const link = document.querySelector(`[data-os="${system}"]`);
+  each('[data-os]', (el) => { if (el === link) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current'); });
+  $('get').hidden = !link;
+  if (link) {
+    const os = { windows: 'Windows', linux: 'Linux', android: 'Android' }[system] || 'macOS';
+    $('get').href = link.href;
+    $('getText').textContent = w.get.replace('{os}', os);
+    $('getNote').textContent = [version, system.startsWith('mac') && w[system.slice(4)], unsure ? '' : w.yours].filter(Boolean).join(' · ');
+  }
+  const hint = system === 'ios' ? w.ios : system === 'android' ? w.android : unsure ? w.mac : '';
+  $('hint').textContent = hint;
+  $('hint').hidden = !hint;
+}
+
+for (const [code, { label }] of Object.entries(WORDS)) $('language').append(new Option(label, code));
+$('language').value = language;
+$('language').addEventListener('change', ({ target }) => { language = target.value; try { localStorage.language = language; } catch {} draw(); });
+draw();
+detect().then((found) => { system = found; draw(); });
+
+// The newest version and the stars, as GitHub has them now.
+const ask = (path) => fetch(`https://api.github.com/repos/${REPO}${path}`).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+ask('/releases/latest').then((r) => { if (/^v?\d+(\.\d+)+$/.test(r.tag_name)) { version = r.tag_name.replace(/^v/, ''); draw(); } }).catch(() => {});
+ask('').then((r) => { if (r.stargazers_count > 0) $('stars').textContent = r.stargazers_count.toLocaleString(language); }).catch(() => {});
+</script>
+</body>
+</html>

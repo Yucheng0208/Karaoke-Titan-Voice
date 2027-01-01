@@ -1,8 +1,9 @@
 'use strict';
-// Interface text. Columns follow LANGUAGES. Shared by the app and the phone page.
+// Interface text. Columns follow LANGUAGES without Hong Kong, which is made from the
+// first column at the end. Shared by the app and the phone page.
 (function (root) {
   const LANGUAGES = {
-    'zh-TW': '繁體中文', 'zh-CN': '简体中文', en: 'English', ja: '日本語', ko: '한국어',
+    'zh-TW': '繁體中文（臺灣）', 'zh-HK': '繁體中文（香港）', 'zh-CN': '简体中文', en: 'English', ja: '日本語', ko: '한국어',
     es: 'Español', fr: 'Français', de: 'Deutsch', pt: 'Português', vi: 'Tiếng Việt',
   };
   const TEXT = {
@@ -106,6 +107,19 @@
     music: ['音樂', '音乐', 'Music', '音楽', '음악', 'Música', 'Musique', 'Musik', 'Música', 'Nhạc'],
     volume: ['音量', '音量', 'Volume', '音量', '음량', 'Volumen', 'Volume', 'Lautstärke', 'Volume', 'Âm lượng'],
     vocals: ['保留人聲', '保留人声', 'Vocals kept', 'ボーカル残量', '보컬 유지', 'Voz original', 'Voix gardée', 'Gesang behalten', 'Voz mantida', 'Giữ giọng hát'],
+    loadingSong: ['正在載入：{title}', '正在载入：{title}', 'Loading: {title}', '読み込み中：{title}', '불러오는 중: {title}', 'Cargando: {title}', 'Chargement : {title}', 'Wird geladen: {title}', 'Carregando: {title}', 'Đang tải: {title}'],
+    soundStyle: ['音樂風格', '音乐风格', 'Sound style', '音のスタイル', '음악 스타일', 'Estilo de sonido', 'Style de son', 'Klangstil', 'Estilo de som', 'Phong cách âm'],
+    styleFlat: ['預設', '默认', 'Default', '標準', '기본', 'Predeterminado', 'Par défaut', 'Standard', 'Padrão', 'Mặc định'],
+    styleAuto: ['自動（依歌曲調整）', '自动（按歌曲调整）', 'Automatic (by the song)', '自動（曲に合わせる）', '자동(곡에 맞춤)', 'Automático (según la canción)', 'Automatique (selon le morceau)', 'Automatisch (nach Song)', 'Automático (conforme a música)', 'Tự động (theo bài hát)'],
+    stylePop: ['流行', '流行', 'Pop', 'ポップス', '팝', 'Pop', 'Pop', 'Pop', 'Pop', 'Pop'],
+    styleRock: ['搖滾', '摇滚', 'Rock', 'ロック', '록', 'Rock', 'Rock', 'Rock', 'Rock', 'Rock'],
+    styleBallad: ['抒情', '抒情', 'Ballad', 'バラード', '발라드', 'Balada', 'Ballade', 'Ballade', 'Balada', 'Ballad'],
+    styleJazz: ['爵士', '爵士', 'Jazz', 'ジャズ', '재즈', 'Jazz', 'Jazz', 'Jazz', 'Jazz', 'Jazz'],
+    styleDance: ['舞曲', '舞曲', 'Dance', 'ダンス', '댄스', 'Dance', 'Dance', 'Dance', 'Dance', 'Dance'],
+    styleHiphop: ['嘻哈', '嘻哈', 'Hip-hop', 'ヒップホップ', '힙합', 'Hip-hop', 'Hip-hop', 'Hip-Hop', 'Hip-hop', 'Hip-hop'],
+    styleFolk: ['民謠', '民谣', 'Folk', 'フォーク', '포크', 'Folk', 'Folk', 'Folk', 'Folk', 'Dân ca'],
+    styleClassical: ['古典', '古典', 'Classical', 'クラシック', '클래식', 'Clásica', 'Classique', 'Klassik', 'Clássica', 'Cổ điển'],
+    styleOwn: ['自訂', '自定义', 'Custom', 'カスタム', '사용자 설정', 'Personalizado', 'Personnalisé', 'Eigene', 'Personalizado', 'Tùy chỉnh'],
     bass: ['低音', '低音', 'Bass', '低音', '저음', 'Graves', 'Graves', 'Bass', 'Graves', 'Âm trầm'],
     mid: ['中音', '中音', 'Mid', '中音', '중음', 'Medios', 'Médiums', 'Mitten', 'Médios', 'Âm trung'],
     treble: ['高音', '高音', 'Treble', '高音', '고음', 'Agudos', 'Aigus', 'Höhen', 'Agudos', 'Âm cao'],
@@ -124,6 +138,7 @@
     marquee: ['廣告跑馬燈（選填）', '广告跑马灯（选填）', 'Scrolling message (optional)', '流れる文字（任意）', '흐르는 문구(선택)', 'Mensaje en movimiento (opcional)', 'Message défilant (facultatif)', 'Lauftext (optional)', 'Mensagem rolante (opcional)', 'Dòng chữ chạy (tùy chọn)'],
     warmup: ['暖場影片或圖片', '暖场视频或图片', 'Warm-up videos or pictures', '待機中の動画・画像', '대기 화면 영상/사진', 'Vídeos o fotos de espera', 'Vidéos ou images d’attente', 'Videos oder Bilder für die Pause', 'Vídeos ou fotos de espera', 'Video hoặc ảnh chờ'],
     openFolder: ['打開資料夾', '打开文件夹', 'Open folder', 'フォルダを開く', '폴더 열기', 'Abrir carpeta', 'Ouvrir le dossier', 'Ordner öffnen', 'Abrir pasta', 'Mở thư mục'],
+    addFiles: ['加入歌曲或圖片', '添加歌曲或图片', 'Add songs or pictures', '曲や画像を追加', '노래나 사진 추가', 'Añadir canciones o imágenes', 'Ajouter chansons ou images', 'Lieder oder Bilder hinzufügen', 'Adicionar músicas ou imagens', 'Thêm bài hát hoặc ảnh'],
     folderHint: ['把影片或圖片放進這個資料夾，沒人唱歌時會自動輪播。跑馬燈寫在同資料夾的 marquee.txt。', '把视频或图片放进这个文件夹，没人唱歌时会自动轮播。跑马灯写在同一文件夹的 marquee.txt。', 'Put videos or pictures in this folder and they play whenever nobody is singing. Scrolling messages are in marquee.txt in the same folder.', 'このフォルダに動画や画像を入れると、歌っていない間に流れます。流れる文字は同じフォルダの marquee.txt にあります。', '이 폴더에 영상이나 사진을 넣으면 노래하지 않을 때 재생됩니다. 흐르는 문구는 같은 폴더의 marquee.txt에 있습니다.', 'Pon vídeos o fotos en esta carpeta y se mostrarán cuando nadie cante. Los mensajes están en marquee.txt, en la misma carpeta.', 'Placez des vidéos ou images dans ce dossier : elles défilent quand personne ne chante. Les messages sont dans marquee.txt, au même endroit.', 'Videos oder Bilder in diesem Ordner laufen, wenn niemand singt. Die Lauftexte stehen im selben Ordner in marquee.txt.', 'Coloque vídeos ou fotos nesta pasta para exibi-los quando ninguém canta. As mensagens ficam em marquee.txt, na mesma pasta.', 'Đặt video hoặc ảnh vào thư mục này để phát khi không có ai hát. Dòng chữ chạy nằm trong marquee.txt cùng thư mục.'],
     onePerLine: ['一行一則', '一行一条', 'One message per line', '1 行に 1 件', '한 줄에 하나씩', 'Un mensaje por línea', 'Un message par ligne', 'Eine Nachricht pro Zeile', 'Uma mensagem por linha', 'Mỗi dòng một nội dung'],
     fileCount: ['{n} 個檔案', '{n} 个文件', '{n} files', '{n} 件', '파일 {n}개', '{n} archivos', '{n} fichiers', '{n} Dateien', '{n} arquivos', '{n} tệp'],
@@ -159,7 +174,6 @@
     fxDisco: ['Disco 球', 'Disco 球', 'Disco ball', 'ミラーボール', '디스코 볼', 'Bola disco', 'Boule disco', 'Discokugel', 'Globo disco', 'Quả cầu disco'],
     fxMoney: ['鈔票雨', '钞票雨', 'Money rain', 'お札の雨', '돈비', 'Lluvia de billetes', 'Pluie de billets', 'Geldregen', 'Chuva de dinheiro', 'Mưa tiền'],
     fxBubbles: ['泡泡', '泡泡', 'Bubbles', 'シャボン玉', '비눗방울', 'Burbujas', 'Bulles', 'Seifenblasen', 'Bolhas', 'Bong bóng'],
-    captionsIcon: ['ㄅㄆㄇ', '字', 'ABC', 'あ', '가', 'ABC', 'ABC', 'ABC', 'ABC', 'ABC'],
     termsScroll: ['請把聲明滑到最底，才能按下同意', '请把声明滑到最底，才能按下同意', 'Scroll to the end of the notice to go on', '最後までスクロールすると同意できます', '끝까지 내려야 동의할 수 있습니다', 'Baja hasta el final para poder aceptar', 'Faites défiler jusqu’en bas pour pouvoir accepter', 'Zum Zustimmen bis ganz nach unten scrollen', 'Role até o fim para poder aceitar', 'Cuộn đến cuối để có thể đồng ý'],
     wheelTitle: ['歌神降臨', '歌神降临', 'The chosen one', '歌神降臨', '가신 강림', 'El elegido', 'L’élu du micro', 'Die Auserwählten', 'Quem canta é você', 'Ca thần giáng lâm'],
     wheelWho: ['誰參加', '谁参加', 'Who is in', '参加者', '참가자', 'Participantes', 'Participants', 'Wer macht mit', 'Quem participa', 'Ai tham gia'],
@@ -184,6 +198,9 @@
     fxBell: ['叮咚', '叮咚', 'Ding dong', 'ピンポン', '딩동', 'Din don', 'Ding dong', 'Ding Dong', 'Dim dom', 'Đinh đong'],
     fxGong: ['敲鑼', '敲锣', 'Gong', '銅鑼', '징', 'Gong', 'Gong', 'Gong', 'Gongo', 'Cồng'],
     fxTrophy: ['冠軍', '冠军', 'Champion', '優勝', '우승', 'Campeón', 'Victoire', 'Sieg', 'Campeão', 'Vô địch'],
+    fxFlowers: ['獻花', '献花', 'Flowers', '花束', '꽃다발', 'Flores', 'Fleurs', 'Blumen', 'Flores', 'Tặng hoa'],
+    fxToast: ['乾杯', '干杯', 'Cheers!', '乾杯', '건배', '¡Salud!', 'Santé !', 'Prost!', 'Saúde!', 'Cạn ly'],
+    fxLights: ['螢光棒', '荧光棒', 'Light sticks', 'ペンライト', '응원봉', 'Barras de luz', 'Bâtons lumineux', 'Leuchtstäbe', 'Bastões de luz', 'Que sáng'],
     fxFail: ['哇哇哇', '哇哇哇', 'Sad trombone', 'ざんねん', '망했다', 'Qué pena', 'Raté', 'Schade', 'Que pena', 'Tiếc quá'],
     fxGhost: ['鬼來了', '鬼来了', 'Ghost', 'おばけ', '유령', 'Fantasma', 'Fantôme', 'Gespenst', 'Fantasma', 'Ma kìa'],
     fxFart: ['放屁', '放屁', 'Whoopee', 'おなら', '방귀', 'Pedorreta', 'Prout', 'Pups', 'Pum', 'Xì hơi'],
@@ -213,7 +230,7 @@
     yourName: ['你的名字', '你的名字', 'Your name', 'あなたの名前', '이름', 'Tu nombre', 'Votre nom', 'Dein Name', 'Seu nome', 'Tên của bạn'],
     nowSinging: ['正在唱', '正在唱', 'Now singing', '歌唱中', '지금 부르는 곡', 'Sonando', 'En cours', 'Jetzt läuft', 'Cantando', 'Đang hát'],
     preparing: ['歌曲準備中', '歌曲准备中', 'Getting the song ready', '曲を準備中', '곡 준비 중', 'Preparando la canción', 'Préparation du morceau', 'Song wird vorbereitet', 'Preparando a música', 'Đang chuẩn bị bài hát'],
-    comingUp: ['即將播放：{title}', '即将播放：{title}', 'Coming up: {title}', 'まもなく再生：{title}', '곧 재생: {title}', 'A continuación: {title}', 'Bientôt : {title}', 'Gleich: {title}', 'A seguir: {title}', 'Sắp phát: {title}'],
+    comingUp: ['即將播放', '即将播放', 'Coming up', 'まもなく再生', '곧 재생', 'A continuación', 'Bientôt', 'Gleich', 'A seguir', 'Sắp phát'],
     aiOn: ['AI 去人聲', 'AI 去人声', 'AI vocal removal', 'AI ボーカル除去', 'AI 보컬 제거', 'IA quita la voz', 'Voix retirée par IA', 'KI entfernt Gesang', 'IA remove a voz', 'AI tách giọng'],
     basicOn: ['基本去人聲（AI 準備中）', '基本去人声（AI 准备中）', 'Basic vocal removal (AI not ready)', '簡易ボーカル除去（AI 準備中）', '기본 보컬 제거(AI 준비 중)', 'Modo básico (IA no lista)', 'Mode simple (IA pas prête)', 'Einfacher Modus (KI nicht bereit)', 'Modo básico (IA não pronta)', 'Chế độ cơ bản (AI chưa sẵn sàng)'],
     noEffects: ['這個來源無法調整聲音', '这个来源无法调整声音', 'Sound cannot be adjusted for this source', 'この音源は調整できません', '이 소스는 소리를 조절할 수 없습니다', 'No se puede ajustar el sonido de esta fuente', 'Son non réglable pour cette source', 'Klang dieser Quelle nicht anpassbar', 'Não dá para ajustar o som desta fonte', 'Không chỉnh được âm thanh nguồn này'],
@@ -290,6 +307,26 @@
     clockHours: ['時間格式', '时间格式', 'Time format', '時刻の形式', '시각 형식', 'Formato de hora', 'Format de l’heure', 'Uhrzeitformat', 'Formato da hora', 'Định dạng giờ'],
     hours24: ['24 小時制', '24 小时制', '24-hour', '24時間制', '24시간제', '24 horas', '24 heures', '24 Stunden', '24 horas', '24 giờ'],
     hours12: ['12 小時制', '12 小时制', '12-hour', '12時間制', '12시간제', '12 horas', '12 heures', '12 Stunden', '12 horas', '12 giờ'],
+    tabGeneral: ['一般', '一般', 'General', '一般', '일반', 'General', 'Général', 'Allgemein', 'Geral', 'Chung'],
+    tabPicture: ['畫面', '画面', 'Picture', '画面', '화면', 'Imagen', 'Image', 'Bild', 'Imagem', 'Hình ảnh'],
+    tabTime: ['時間', '时间', 'Time', '時刻', '시각', 'Hora', 'Heure', 'Uhrzeit', 'Hora', 'Giờ'],
+    tabMedia: ['素材', '素材', 'Media', '素材', '소재', 'Material', 'Médias', 'Medien', 'Mídia', 'Tư liệu'],
+    tabPhones: ['手機', '手机', 'Phones', 'スマホ', '휴대폰', 'Móviles', 'Mobiles', 'Handys', 'Celulares', 'Điện thoại'],
+    tabDevices: ['裝置', '设备', 'Devices', '機器', '장치', 'Equipos', 'Appareils', 'Geräte', 'Aparelhos', 'Thiết bị'],
+    tabDisplay: ['顯示', '显示', 'Display', '表示', '표시', 'Pantalla', 'Affichage', 'Anzeige', 'Exibição', 'Hiển thị'],
+    tabTiming: ['對時', '对时', 'Timing', 'タイミング', '싱크', 'Tiempos', 'Synchro', 'Timing', 'Tempo', 'Căn giờ'],
+    tabPaste: ['貼上', '粘贴', 'Paste', '貼り付け', '붙여넣기', 'Pegar', 'Coller', 'Einfügen', 'Colar', 'Dán'],
+    tabCode: ['掃描點歌', '扫码点歌', 'Scan', 'スキャン', '스캔', 'Escanear', 'Scanner', 'Scannen', 'Escanear', 'Quét mã'],
+    tabRoutes: ['連線方式', '连接方式', 'How to connect', '接続方法', '연결 방법', 'Cómo conectar', 'Connexion', 'So geht’s', 'Como conectar', 'Cách kết nối'],
+    clockWeekday: ['顯示星期', '显示星期', 'Show the weekday', '曜日を表示', '요일 표시', 'Mostrar el día de la semana', 'Afficher le jour de la semaine', 'Wochentag anzeigen', 'Mostrar o dia da semana', 'Hiện thứ trong tuần'],
+    clockLunar: ['顯示農曆', '显示农历', 'Show the lunar date', '旧暦を表示', '음력 표시', 'Mostrar la fecha lunar', 'Afficher la date lunaire', 'Monddatum anzeigen', 'Mostrar a data lunar', 'Hiện âm lịch'],
+    festivals: ['節日自動慶祝（動畫與祝福）', '节日自动庆祝（动画与祝福）', 'Celebrate holidays (animation and wishes)', '祝日をお祝い（アニメとメッセージ）', '명절 축하(애니메이션과 인사)', 'Celebrar las fiestas (animación y saludo)', 'Fêter les jours de fête (animation et vœux)', 'Feiertage feiern (Animation und Grüße)', 'Festejar datas (animação e votos)', 'Mừng ngày lễ (hình động và lời chúc)'],
+    wishNewYear: ['祝大家元旦快樂，{year} 年歡唱一整年！', '祝大家元旦快乐，{year} 年欢唱一整年！', 'Happy New Year {year}! Sing all year long!', '{year}年 あけましておめでとうございます！', '{year}년 새해 복 많이 받으세요!', '¡Feliz Año Nuevo {year}!', 'Bonne année {year} !', 'Frohes neues Jahr {year}!', 'Feliz Ano Novo {year}!', 'Chúc mừng năm mới {year}!'],
+    wishLunarEve: ['除夕快樂，闔家團圓！', '除夕快乐，阖家团圆！', 'Happy Lunar New Year’s Eve!', '旧暦の大みそか、よいお年を！', '설 연휴 즐겁게 보내세요!', '¡Feliz víspera del Año Nuevo Lunar!', 'Bon réveillon du Nouvel An lunaire !', 'Schönen Abend vor dem Mondneujahr!', 'Feliz véspera do Ano Novo Lunar!', 'Giao thừa vui vẻ, đoàn viên ấm áp!'],
+    wishLunarNewYear: ['祝大家農曆新年快樂，恭喜發財！', '祝大家春节快乐，恭喜发财！', 'Happy Lunar New Year!', '旧正月おめでとうございます！', '즐거운 설날 보내세요!', '¡Feliz Año Nuevo Lunar!', 'Bonne année lunaire !', 'Frohes Mondneujahr!', 'Feliz Ano Novo Lunar!', 'Chúc mừng năm mới, an khang thịnh vượng!'],
+    wishMidAutumn: ['祝大家中秋節快樂，月圓人團圓！', '祝大家中秋节快乐，月圆人团圆！', 'Happy Mid-Autumn Festival!', '中秋の名月、楽しい夜を！', '풍성한 한가위 보내세요!', '¡Feliz Festival del Medio Otoño!', 'Joyeuse fête de la mi-automne !', 'Frohes Mondfest!', 'Feliz Festival da Lua!', 'Chúc Tết Trung thu vui vẻ!'],
+    wishChristmas: ['祝大家聖誕快樂！', '祝大家圣诞快乐！', 'Merry Christmas!', 'メリークリスマス！', '메리 크리스마스!', '¡Feliz Navidad!', 'Joyeux Noël !', 'Frohe Weihnachten!', 'Feliz Natal!', 'Giáng sinh vui vẻ!'],
+    clockSeconds: ['顯示秒數', '显示秒数', 'Show seconds', '秒を表示', '초 표시', 'Mostrar segundos', 'Afficher les secondes', 'Sekunden anzeigen', 'Mostrar segundos', 'Hiện giây'],
     clockDate: ['日期格式', '日期格式', 'Date format', '日付の形式', '날짜 형식', 'Formato de fecha', 'Format de la date', 'Datumsformat', 'Formato da data', 'Định dạng ngày'],
     noDate: ['不顯示日期', '不显示日期', 'No date', '日付なし', '날짜 없음', 'Sin fecha', 'Sans date', 'Kein Datum', 'Sem data', 'Không hiện ngày'],
     evenSound: ['自動優化音質（每首歌音量一致、人聲更清楚）', '自动优化音质（每首歌音量一致、人声更清楚）', 'Improve the sound (even loudness, clearer voice)', '音質を自動で最適化（音量をそろえ、声をくっきり）', '음질 자동 최적화(곡마다 같은 음량, 또렷한 목소리)', 'Mejorar el sonido (volumen parejo, voz más clara)', 'Améliorer le son (volume égal, voix plus claire)', 'Klang verbessern (gleiche Lautstärke, klarere Stimme)', 'Melhorar o som (volume uniforme, voz mais clara)', 'Tối ưu âm thanh (âm lượng đều, giọng rõ hơn)'],
@@ -310,13 +347,20 @@
     about: ['說明', '说明', 'About', 'このアプリについて', '정보', 'Acerca de', 'À propos', 'Info', 'Sobre', 'Giới thiệu'],
     raise: ['提高', '提高', 'Raise', '上げる', '높이기', 'Subir', 'Monter', 'Erhöhen', 'Aumentar', 'Tăng'],
   };
+  // Hong Kong: the same script with the words used there.
+  const HONG_KONG = [['麥克風', '咪高峰'], ['網路', '網絡'], ['軟體', '軟件'], ['品質', '質素'], ['按讚', '讚好'], ['安可', '安哥'], ['乾杯', '飲勝'], ['吉他', '結他'],
+    ['回音', '回聲'], ['跑馬燈', '走馬燈'], ['隱私', '私隱'], ['智慧財產權', '知識產權'], ['即時', '實時']];
+  const OWN = { wishLunarNewYear: '祝大家新年快樂，恭喜發財，身體健康！', fxMoney: '銀紙雨' };
+  const hongKong = (text) => HONG_KONG.reduce((s, [a, b]) => s.replaceAll(a, b), text);
+  for (const [key, row] of Object.entries(TEXT)) row.splice(1, 0, OWN[key] || hongKong(row[0]));
+
   const codes = Object.keys(LANGUAGES);
 
   // Best match for a list of BCP 47 tags; English when none is supported.
   function pickLanguage(tags) {
     for (const tag of tags) {
       const t = String(tag).toLowerCase();
-      if (t.startsWith('zh')) return /hans|cn|sg|my/.test(t) ? 'zh-CN' : /hant|tw|hk|mo/.test(t) ? 'zh-TW' : 'zh-CN';
+      if (t.startsWith('zh')) return /hans|cn|sg|my/.test(t) ? 'zh-CN' : /-(hk|mo)/.test(t) ? 'zh-HK' : /hant|tw/.test(t) ? 'zh-TW' : 'zh-CN';
       const code = codes.find((c) => c === t.split('-')[0]);
       if (code) return code;
     }
@@ -328,7 +372,7 @@
     return TEXT[key][i].replace(/\{(\w+)\}/g, (_, name) => values[name] ?? '');
   }
 
-  const api = { textLanguage, LANGUAGES, TEXT, pickLanguage, translate };
+  const api = { textLanguage, LANGUAGES, TEXT, hongKong, pickLanguage, translate };
   // The language a song title or its lyrics are written in, whatever the interface uses.
   const SIMPLIFIED = /[们这个来说时会过还没爱梦风飞泪听见谁给让从对开关进远边难欢乐离别无尽变样语谢轻声树阳温单双东车长门问间]/;
   const TRADITIONAL = /[們這個來說時會過還沒愛夢風飛淚聽見誰給讓從對開關進遠邊難歡樂離別無盡變樣語謝輕聲樹陽溫單雙東車長門問間]/;

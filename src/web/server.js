@@ -39,7 +39,7 @@ function allowed({ headers }) {
 
 // The scripts come first, to hear the song start.
 const songFrame = (kind, body) => `<!DOCTYPE html><meta charset="utf-8"><script>globalThis.ktvWeb = ${JSON.stringify(kind)}</script>
-${['src/web/frame', 'src/party', 'src/preload/sharpen', 'src/preload/stage'].map((f) => `<script src="/${f}.js"></script>`).join('\n')}
+${['src/web/frame', 'src/party', 'src/styles', 'src/roll', 'src/preload/sharpen', 'src/preload/stage'].map((f) => `<script src="/${f}.js"></script>`).join('\n')}
 ${body}`;
 
 async function answer(req) {
@@ -89,6 +89,8 @@ async function handle(req, res) {
 // --- The connected page. A new one takes over from the last. ---------------------
 
 let connected = null;
+const running = new Map(); // code sent to YouTube's page, waiting for its answer
+let runs = 0;
 function sendJson(message) {
   if (connected?.readyState !== 1) return;
   // Addresses that only mean something inside the desktop app.
@@ -100,6 +102,11 @@ function connect(socket) {
   connected?.close(4000);
   connected = socket;
   page.send = sendJson;
+  page.run = (code, n) => new Promise((done, fail) => {
+    const id = ++runs, timer = setTimeout(() => { running.delete(id); fail(new Error('No answer from the page')); }, 5000);
+    running.set(id, (value) => { clearTimeout(timer); running.delete(id); done(value); });
+    sendJson({ run: id, code, n });
+  });
   page.sendSound = (m) => { if (connected?.readyState === 1) connected.send(pack(m)); };
   socket.on('close', () => { if (connected === socket) connected = null; });
   socket.on('message', async (data, binary) => {
@@ -107,16 +114,16 @@ function connect(socket) {
     if (binary) { page.toAi?.(unpack(data)); return; }
     let m;
     try { m = JSON.parse(data); } catch { return; }
-    const { window: win, stage } = page;
+    const { window: win, stages } = page;
     if (m.hello) {
       if (Array.isArray(m.hello)) page.languages = m.hello.map(String).slice(0, 10);
-      sendJson({ visible: stage.visible });
-      if (stage.webContents.url) sendJson({ load: stage.webContents.url });
+      for (const { shown, webContents: { url, n } } of stages) { sendJson({ n, visible: shown }); if (url) sendJson({ n, load: url }); }
     }
     if (m.pointer) page.pointer = { x: page.pointer.x ? 0 : 99, y: 0 };
+    if (m.ran) running.get(m.ran)?.(m.value);
     if (m.leftFullScreen) win.emit('leave-full-screen');
     if (typeof m.channel !== 'string' || !/^(ui|stage):[\w-]+$/.test(m.channel)) return;
-    const sender = m.channel.startsWith('ui:') ? win.webContents : stage.webContents;
+    const sender = m.channel.startsWith('ui:') ? win.webContents : stages[m.n === 1 && stages[1] ? 1 : 0].webContents;
     const args = Array.isArray(m.args) ? m.args : [];
     try {
       if (m.ask) sendJson({ answer: m.ask, value: await ipcMain.handlers.get(m.channel)?.({ sender }, ...args) });

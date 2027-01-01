@@ -91,7 +91,7 @@ class DelayedPicture {
   }
 
   capture(video, now) {
-    if (!this.encoder || !video.videoWidth || now - this.last < 1 / 32) return;
+    if (!settings || !this.encoder || !video.videoWidth || now - this.last < 1 / 32) return;
     const source = `${video.videoWidth}x${video.videoHeight}`;
     if (source !== this.source) {
       this.source = source;
@@ -162,7 +162,7 @@ const make = (tag, css, parent) => {
 const FONT = '-apple-system, "PingFang TC", "Hiragino Sans", "Noto Sans CJK TC", sans-serif';
 // Shared characters are drawn differently in each language.
 const FONTS = {
-  'zh-TW': '"PingFang TC", "Noto Sans CJK TC"', 'zh-CN': '"PingFang SC", "Noto Sans CJK SC"',
+  'zh-TW': '"PingFang TC", "Noto Sans CJK TC"', 'zh-HK': '"PingFang HK", "Noto Sans CJK HK"', 'zh-CN': '"PingFang SC", "Noto Sans CJK SC"',
   ja: '"Hiragino Sans", "Noto Sans CJK JP"', ko: '"Apple SD Gothic Neo", "Noto Sans CJK KR"',
 };
 
@@ -187,6 +187,9 @@ function progress(line, next, time) {
 
 const overlay = {
   build() {
+    // The page behind may be longer than the window; its scroll bar would stand beside the picture.
+    // Other sites can still be scrolled, which their players may need.
+    for (const [name, value] of isOwn || isYouTube ? [['overflow', 'hidden']] : [['scrollbar-width', 'none']]) document.documentElement.style.setProperty(name, value, 'important');
     this.host = make('div', 'all:initial;position:fixed;inset:0;z-index:2147483647;overflow:hidden;background:#000;');
     const root = this.host.attachShadow({ mode: 'closed' });
     const layer = make('div', 'position:absolute;inset:0;container-type:size;color:#fff;', root);
@@ -198,6 +201,8 @@ const overlay = {
     this.preparing = make('div', '', this.message);
     this.letters = make('div', '', this.preparing);
     this.coming = make('div', '', this.preparing);
+    this.comingWhat = make('div', 'font-size:.62em;opacity:.8;', this.coming);
+    this.comingName = make('div', 'max-width:100%;', this.coming);
     this.caption = make('div', `position:absolute;left:8%;right:8%;bottom:7%;text-align:center;white-space:pre-line;font:600 calc(5cqh * var(--size))/1.35 ${FONT};text-shadow:0 0 6px #000,0 2px 4px #000;`, layer);
     this.lyrics = make('div', `position:absolute;left:5%;right:5%;bottom:5%;display:grid;font:700 calc(7cqh * var(--size))/1.4 ${FONT};paint-order:stroke;-webkit-text-stroke:.17em #000;white-space:pre;`, layer);
     // Each row is the words twice: plain, and coloured on top, uncovered from the left.
@@ -207,7 +212,7 @@ const overlay = {
     });
     this.dots = make('div', 'position:absolute;left:8%;bottom:24%;display:flex;gap:2.4cqh;', layer);
     for (let i = 0; i < 3; i++) make('i', 'width:6cqh;height:6cqh;border-radius:50%;border:.6cqh solid #fff;box-shadow:0 0 12px #000;', this.dots);
-    this.name = make('div', `position:absolute;left:8%;right:8%;top:22%;text-align:center;text-wrap:balance;font:800 8cqh/1.3 ${FONT};`, layer);
+    this.name = make('div', `position:absolute;left:8%;right:8%;top:22%;text-align:center;font:800 8cqh/1.3 ${FONT};`, layer);
     this.party = new Party(make('canvas', 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;', layer));
     // The way in for everyone, large enough to scan from the sofa.
     this.time = make('div', `position:absolute;right:2.5cqh;top:2.5cqh;display:none;padding:.6cqh 2cqh;border-radius:4cqh;background:#0008;font:700 4cqh/1.3 ${FONT};font-variant-numeric:tabular-nums;white-space:pre;`, layer);
@@ -273,7 +278,7 @@ const overlay = {
     const late = isEmbed || live ? 0 : DELAY * settings.tempo;
     this.canvas.style.display = showing && !soundOnly && !isEmbed ? 'block' : 'none';
     this.name.style.display = showing && soundOnly ? 'block' : 'none';
-    this.name.textContent = document.title;
+    ktvRoll(this.name, document.title);
     // Without a graphics card the repair can hold everything up; then do without.
     const now = performance.now();
     if (this.sharp.style.display === 'block') this.pace = (this.pace || 16) * 0.95 + Math.min(300, now - this.lastFrame) * 0.05;
@@ -328,8 +333,10 @@ const overlay = {
     const turnOf = text.comingUp ? Math.floor(performance.now() / 3500) % 2 : 0;
     this.letters.style.display = turnOf ? 'none' : 'block';
     this.coming.style.display = turnOf ? 'block' : 'none';
-    this.coming.textContent = text.comingUp;
-    this.coming.lang = settings.titleLanguage;
+    // What it is stands above, the name below.
+    if (this.comingWhat.textContent !== text.comingUp) this.comingWhat.textContent = text.comingUp;
+    ktvRoll(this.comingName, text.title || '');
+    this.comingName.lang = settings.titleLanguage;
     const key = on ? JSON.stringify([text.preparing, ads, Boolean(qr)]) : '';
     if (key === this.prepared) return;
     this.prepared = key;
@@ -340,7 +347,6 @@ const overlay = {
     this.preparing.style.cssText = ads.length
       ? `position:absolute;${settings.clock && settings.clockPlace === 'left' ? 'right' : 'left'}:2.5cqh;top:2.5cqh;padding:1cqh 2.2cqh;border-radius:4cqh;background:#000b;font-size:3.4cqh;max-width:${settings.clock ? 55 : 80}cqw;`
       : `position:absolute;left:5%;right:5%;top:${qr ? 4 : 30}%;height:28cqh;display:grid;align-content:center;text-align:center;line-height:1.25;`;
-    this.coming.style.cssText += ads.length ? ';display:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;' : ';display:none;text-wrap:balance;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;';
     [...text.preparing].forEach((letter, i) => {
       const el = make('span', 'display:inline-block;white-space:pre;', this.letters);
       el.textContent = letter;
@@ -493,7 +499,7 @@ const overlay = {
 
 const audioReady = !isPlayer || isEmbed ? Promise.resolve() : (async () => {
   const ctx = new AudioContext({ latencyHint: 'playback', sampleRate: RATE });
-  await ctx.audioWorklet.addModule(web ? '/ktv-processor.js' : 'ktv://app/ktv-processor.js');
+  await ctx.audioWorklet.addModule(typeof ktvWorklet === 'string' ? ktvWorklet : web ? '/ktv-processor.js' : 'ktv://app/ktv-processor.js');
   const node = new AudioWorkletNode(ctx, 'ktv-processor', {
     outputChannelCount: [2], channelCount: 2, channelCountMode: 'explicit',
   });
@@ -542,10 +548,27 @@ async function chooseOutput() {
 // Every song about as loud as the next: the song's own average so far, silence
 // left out, decides how much louder or softer it is played.
 const EVEN = { loud: 0.13, least: 0.5, most: 1.6, quiet: 0.004, from: 20, window: 600 }; // the last two in tenths of a second
+// The automatic style: the song's balance of bass, mid and treble so far decides.
+const tone = { bass: 0, treble: 0, n: 0, set: false, power: { bass: 0, mid: 0, treble: 0 }, bins: new Float32Array(2048) };
+function listenForTone() {
+  const { meter, ctx } = audio, { bins, power } = tone, hz = ctx.sampleRate / meter.fftSize;
+  meter.getFloatFrequencyData(bins);
+  const now = { bass: 0, mid: 0, treble: 0 };
+  for (let i = Math.ceil(30 / hz); i * hz < 14000; i++) now[i * hz < 160 ? 'bass' : i * hz < 3500 ? 'mid' : 'treble'] += 10 ** (bins[i] / 10);
+  tone.n = Math.min(900, tone.n + 1);
+  for (const band of Object.keys(power)) power[band] += (now[band] - power[band]) / tone.n;
+  if (tone.n < 50 || tone.n % 20) return; // from five seconds on, every two
+  const { bass, treble } = ktvStyles.balance(power);
+  if (bass === tone.bass && treble === tone.treble) return;
+  Object.assign(tone, { bass, treble, set: true });
+  apply();
+  tone.set = false;
+}
 const heardSoFar = { power: 0, n: 0, samples: new Float32Array(4096) };
 function evenOut() {
   const { samples } = heardSoFar, { level, meter, ctx } = audio;
   let to = 1;
+  if (settings?.soundStyle === 'auto' && media && !media.paused && !inAd) listenForTone();
   if (settings?.evenSound) {
     meter.getFloatTimeDomainData(samples);
     const power = samples.reduce((sum, x) => sum + x * x, 0) / samples.length;
@@ -564,12 +587,14 @@ function apply() {
     media.preservesPitch = true;
     media.playbackRate = settings.tempo;
   }
+  // Without the karaoke sound the page has to be quiet by itself.
+  if (media && effects === 'unavailable') { if (isEmbed) media.silence(Boolean(settings.silent)); else if (isYouTube) media.muted = Boolean(settings.silent); }
   if (!audio) return;
   const { vocalRemoval, channel, key } = settings;
   audio.node.port.postMessage({ type: 'set', vocalRemoval, channel, key });
   const now = audio.ctx.currentTime;
-  audio.gain.gain.setTargetAtTime(settings.volume, now, 0.03);
-  for (const band of ['bass', 'mid', 'treble']) audio[band].gain.setTargetAtTime(settings[band], now, 0.03);
+  audio.gain.gain.setTargetAtTime(settings.silent ? 0 : settings.volume, now, 0.03);
+  for (const band of ['bass', 'mid', 'treble']) audio[band].gain.setTargetAtTime(settings[band] + (settings.soundStyle === 'auto' && tone[band] || 0), now, tone.set ? 0.8 : 0.03);
   chooseOutput();
 }
 
@@ -715,10 +740,11 @@ ipcRenderer.on('stage:command', (_e, name, value) => {
     settings = value;
     apply();
     if (overlay.qr) overlay.drawQr(settings.qr);
+    if (overlay.time) overlay.clock();
     return;
   }
   if (name === 'caption') { for (const c of overlay.captions) if (c.text === value.text) c.shown = value.shown; return; }
-  if (name === 'effect') { if (settings && overlay.layer) overlay.party.play(value); return; }
+  if (name === 'effect') { if (settings && overlay.layer) overlay.party.play(...[].concat(value)); return; }
   if (name === 'marquee') { if (settings && overlay.layer) overlay.marquee(value); return; }
   if (name === 'say') { if (settings && overlay.layer) overlay.say(value); return; }
   if (name === 'cheer') { if (settings && overlay.layer) overlay.party.play('applause'); return; }
@@ -742,7 +768,7 @@ if (isPlayer) {
   };
   if (isYouTube && !isEmbed) {
     // Covered from the page's very first element on. Dialogs would lie on top.
-    webFrame.insertCSS('dialog, [popover] { display: none !important; }');
+    webFrame.insertCSS('dialog, [popover] { display: none !important; } html, body { overflow: hidden !important; }');
     if (document.documentElement) overlay.build();
     else {
       new MutationObserver((_list, observer) => {

@@ -7,10 +7,11 @@ const path = require('node:path');
 
 const DATA = process.env.KTV_DATA || path.join(__dirname, '..', '..', 'data');
 const paths = { videos: DATA, userData: process.env.KTV_STATE || path.join(DATA, 'state') };
+const PAGES = Boolean(process.env.KTV_PAGES);
 const nothing = () => {};
 
 // Set by server.js: sends to the browser page, and what the page told about itself.
-const page = { send: nothing, sendSound: nothing, languages: ['en'], pointer: { x: 0, y: 0 } };
+const page = { stages: [], send: nothing, sendSound: nothing, run: async () => {}, languages: ['en'], pointer: { x: 0, y: 0 } };
 
 const app = Object.assign(new EventEmitter(), {
   isPackaged: false,
@@ -24,39 +25,44 @@ const app = Object.assign(new EventEmitter(), {
 });
 
 class WebContents extends EventEmitter {
-  constructor(name) { super(); this.name = name; }
-  send(channel, ...args) { page.send({ to: this.name, channel, args }); }
+  constructor(name, n) { super(); this.name = name; this.n = n; }
+  send(channel, ...args) { page.send({ to: this.name, n: this.n, channel, args }); }
+  setAudioMuted() {} // stage.js keeps quiet by itself
   postMessage(channel) { this.send(channel); } // only used to connect the vocal separation
   setWindowOpenHandler() {}
-  executeJavaScript() { return Promise.resolve(); }
-  sendInputEvent() {}
+  // Only the Android app shows YouTube's own page; see page.js.
+  executeJavaScript(code) { return PAGES && this.url?.startsWith('https:') ? page.run(code, this.n) : Promise.resolve(); }
+  sendInputEvent({ type, x, y }) { if (PAGES && type === 'mouseDown') page.send({ n: this.n, press: { x, y } }); }
   focus() {}
   close() {}
   getURL() { return ''; }
   async loadURL(url) {
     const { protocol, hostname, pathname, searchParams } = new URL(url);
-    this.url = url === 'about:blank' ? '' : protocol === 'ktv:' ? pathname : /(^|\.)youtube\.com$/.test(hostname) && searchParams.get('v') ? `/youtube/${searchParams.get('v')}` : null;
+    const id = /(^|\.)youtube\.com$/.test(hostname) && searchParams.get('v');
+    this.url = url === 'about:blank' ? '' : protocol === 'ktv:' ? pathname : id ? (PAGES ? `https://www.youtube.com/watch?v=${encodeURIComponent(id)}` : `/youtube/${id}`) : null;
     if (this.url === null) { // other sites do not allow being shown in a frame
       this.url = '';
       setImmediate(() => this.emit('did-fail-load', {}, -1, '', url, true));
     }
-    page.send({ load: this.url });
+    page.send({ n: this.n, load: this.url });
   }
 }
 
 class WebContentsView {
-  constructor() { this.webContents = new WebContents('stage'); this.visible = true; page.stage = this; }
+  constructor() { this.webContents = new WebContents('stage', page.stages.length); this.visible = true; this.under = false; page.stages.push(this); }
   setBackgroundColor() {}
   setBounds() {}
   getVisible() { return this.visible; }
-  setVisible(on) { if (on !== this.visible) page.send({ visible: on }); this.visible = on; }
+  get shown() { return this.visible && !this.under; }
+  tell() { page.send({ n: this.webContents.n, visible: this.shown }); }
+  setVisible(on) { const before = this.shown; this.visible = on; if (this.shown !== before) this.tell(); }
 }
 
 class BrowserWindow extends EventEmitter {
   constructor() {
     super();
     this.webContents = new WebContents('ui');
-    this.contentView = { addChildView: nothing };
+    this.contentView = { addChildView(view, index) { view.under = index === 0; view.tell(); } };
     page.window = this;
   }
   isDestroyed() { return false; }

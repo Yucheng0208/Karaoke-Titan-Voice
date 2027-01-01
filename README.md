@@ -72,7 +72,7 @@ Pick any song on YouTube, or drop in your own, and let AI take the singer out. T
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>Singer, step aside</b><br>AI pulls the vocal out in real time. Go original, guided or full karaoke, or stop anywhere in between.<br><i>Please note: use vocal removal, key, speed and other sound changes only on audio and video that you own or are licensed to use this way.</i></td>
-<td width="50%" valign="top"><img src="docs/images/icons/captions.svg" width="24" height="24" alt=""> <b>Lyrics that keep up</b><br>Words from YouTube Music and <a href="https://lrclib.net">LRCLIB</a> line themselves up with the singing. Switch between Traditional and Simplified Chinese, original and romanized, pick another version, or paste your own: plain text gets its timing by itself. Hit <b>Captions</b> to go without.</td>
+<td width="50%" valign="top"><img src="docs/images/icons/language.svg" width="24" height="24" alt=""> <b>Lyrics that keep up</b><br>Words from YouTube Music and <a href="https://lrclib.net">LRCLIB</a> line themselves up with the singing. Switch between Traditional and Simplified Chinese, original and romanized, pick another version, or paste your own: plain text gets its timing by itself. Hit <b>Captions</b> to go without.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/images/icons/music.svg" width="24" height="24" alt=""> <b>Nail every note</b><br>Your pitch against the original melody, with a "now" line and about three seconds of warning.</td>
@@ -88,11 +88,11 @@ Pick any song on YouTube, or drop in your own, and let AI take the singer out. T
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/images/icons/gamepad.svg" width="24" height="24" alt=""> <b>Game on</b><br>Name that tune by language, decade, singer or from your own files: five choices, three kinds of help. Or guess the note. Phones and computer play together, and the fastest fingers score more.</td>
-<td width="50%" valign="top"><img src="docs/images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Bring the party</b><br>33 effects, from fireworks and a disco ball to a wooden fish and a passing train, drifting applause, warm-up clips, scrolling messages, full screen, and colours to match your mood.</td>
+<td width="50%" valign="top"><img src="docs/images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Bring the party</b><br>36 effects, from fireworks and a disco ball to a wooden fish and a passing train, drifting applause, warm-up clips, scrolling messages, full screen, and colours to match your mood.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/images/icons/film.svg" width="24" height="24" alt=""> <b>Old video, fresh look</b><br>Choose the quality, and let the app sharpen and clean up low-quality clips.</td>
-<td width="50%" valign="top"><img src="docs/images/icons/language.svg" width="24" height="24" alt=""> <b>Speaks ten languages</b><br>It follows your system language, with a pun for a name in every one.</td>
+<td width="50%" valign="top"><img src="docs/images/icons/globe.svg" width="24" height="24" alt=""> <b>Speaks ten languages</b><br>It follows your system language, with a pun for a name in every one.</td>
 </tr>
 </table>
 
@@ -116,10 +116,10 @@ Pick any song on YouTube, or drop in your own, and let AI take the singer out. T
 3. **Sing.** Press **Microphone**, then choose **Original**, **Guide** or **Karaoke**. Change **Key** and **Speed** with − and +. With the microphone on, **Pitch** shows or hides your intonation and score. **Please note: use vocal removal, key, speed and other sound changes only on audio and video that you own or are licensed to use this way.**
 4. **Run the queue.** **Restart** starts the song again and **Skip** skips it. Under **Up next**, drag the grid button to reorder songs, or delete them.
 5. **Lyrics.** Under **Lyrics**, shift them with **Lyrics timing**, paste your own, or tap lines to give them to the duet parts. The **Captions** button turns them on and off; **Lyrics language** and **Lyrics version** choose another script, language or source when the words are wrong. If a line comes at the wrong moment or has a wrong word, open **Fix the lyrics** and tap along: only that line and the ones after it move, and the app remembers it for next time.
-6. **Sound.** Under **Sound**, choose the microphone and the headphones, and set volume, echo and reverb. The **Metronome** button starts and stops the clicks; under **Sound**, set the BPM or press **Tap the beat** along with the song.
+6. **Sound.** Under **Sound**, choose the microphone and the headphones, and set volume, echo and reverb. The **Metronome** button starts and stops the clicks; under **Sound**, set the BPM or press **Tap the beat** along with the song. **Sound style** sets the tone in one go: pop, rock, ballad and more, **Automatic** by the song, or **Custom** with your own values.
 7. **Games.** Press **Games**, choose **Guess the song** or **Guess the note**, then **Start**. Phones join with the same QR code; **Leave game** goes back to singing. **Guess from the lyrics** shows the line before and the line after the one you hear. Type any number of questions from 1 to 50.
 8. **Mood.** **Party** and **Applause** for the party, **Full screen** for the big picture. In **Party** there is also **The chosen one**, a wheel of fortune: enter the number of people or their names, and it draws who sings or the order of everyone. After three minutes without a request, the app plays some music by itself and gives way as soon as somebody requests a song. This, the opening and the goodbye with fireworks can be switched off in the settings, and the time and date switched on: in 24 or 12 hours, in several date formats, at the top left, top right or in the scrolling message.
-9. **Settings.** **Settings** holds the language, video quality, scrolling messages and colours. **Open folder** there opens the folder for your own songs and pictures. The app looks for new versions by itself: it downloads them when it starts, and **Install** at the top puts one in place. **Check for updates** is under **Settings**. On a Mac, drag the new KTV into Applications at the end.
+9. **Settings.** **Settings** holds the language, video quality, scrolling messages and colours. **Open folder** there opens the folder for your own songs and pictures. The app looks for new versions by itself: it downloads them when it starts, and **Install** at the top puts one in place. **Check for updates** is under **Settings**. On a Mac, drag the new KTV into Applications at the end. Under **Time**, show the clock with seconds, the weekday and the local calendar. On New Year, Lunar New Year, Mid-Autumn or Christmas, whichever is celebrated where your language is spoken, the app plays an animation and wishes everyone well.
 
 ## Your folder
 

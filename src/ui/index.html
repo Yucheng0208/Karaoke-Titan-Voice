@@ -48,43 +48,51 @@
     </section>
 
     <section id="sound" class="panel" hidden>
-      <p class="note"><i class="fa-solid fa-circle-info"></i> <span data-t="soundNotice"></span></p>
-      <h2 data-t="music"></h2>
-      <label><span data-t="volume"></span><input type="range" data-set="volume" min="0" max="1.5" step="0.01"></label>
-      <label><span data-t="vocals"></span><input type="range" data-set="vocals" min="0" max="1" step="0.01"></label>
-      <label class="check"><input type="checkbox" data-set="evenSound"><span data-t="evenSound"></span></label>
-      <label><span data-t="bass"></span><input type="range" data-set="bass" min="-12" max="12" step="0.5"></label>
-      <label><span data-t="mid"></span><input type="range" data-set="mid" min="-12" max="12" step="0.5"></label>
-      <label><span data-t="treble"></span><input type="range" data-set="treble" min="-12" max="12" step="0.5"></label>
-      <label><span data-t="channel"></span><select data-set="channel"><option value="stereo" data-t="stereo"></option><option value="left" data-t="left"></option><option value="right" data-t="right"></option></select></label>
-      <h2 data-t="mic"></h2>
-      <label><span data-t="volume"></span><input type="range" data-set="micVolume" min="0" max="2" step="0.01"></label>
-      <label><span data-t="echo"></span><input type="range" data-set="echo" min="0" max="0.6" step="0.01"></label>
-      <label><span data-t="echoTime"></span><input type="range" data-set="echoTime" min="0.08" max="0.6" step="0.01"></label>
-      <label><span data-t="reverb"></span><input type="range" data-set="reverb" min="0" max="1" step="0.01"></label>
-      <label><span data-t="bass"></span><input type="range" data-set="micBass" min="-12" max="12" step="0.5"></label>
-      <label><span data-t="treble"></span><input type="range" data-set="micTreble" min="-12" max="12" step="0.5"></label>
-      <label class="wide"><span data-t="input"></span><select data-set="input"></select></label>
-      <label class="wide"><span data-t="output"></span><select data-set="output"></select></label>
-      <h2 data-t="metronome"></h2>
-      <label class="check"><input type="checkbox" data-set="metronome"><span data-t="metronomeOn"></span><span id="beatDots"></span></label>
-      <div class="step"><span data-t="metronomeBpm"></span><button data-step="metronomeBpm" data-by="-1">−</button><output id="bpm"></output><button data-step="metronomeBpm" data-by="1">+</button></div>
-      <button id="tap"><i class="fa-solid fa-hand-pointer"></i><span data-t="tap"></span></button>
-      <small data-t="tapHint"></small>
-      <label><span data-t="beats"></span><select data-set="metronomeBeats"><option>1</option><option>2</option><option>3</option><option>4</option><option>6</option></select></label>
-      <label><span data-t="volume"></span><input type="range" data-set="metronomeVolume" min="0" max="1" step="0.01"></label>
+      <div data-page="music" data-name="music" data-icon="fa-music">
+        <label><span data-t="volume"></span><input type="range" data-set="volume" min="0" max="1.5" step="0.01"></label>
+        <div class="told"><label><span data-t="vocals"></span><input type="range" data-set="vocals" min="0" max="1" step="0.01"></label><button type="button" class="info"><i class="fa-solid fa-circle-info"></i><span role="tooltip" data-t="soundNotice"></span></button></div>
+        <label class="check"><input type="checkbox" data-set="evenSound"><span data-t="evenSound"></span></label>
+        <label><span data-t="soundStyle"></span><select data-set="soundStyle"><option value="flat" data-t="styleFlat"></option><option value="auto" data-t="styleAuto"></option><option value="pop" data-t="stylePop"></option><option value="rock" data-t="styleRock"></option><option value="ballad" data-t="styleBallad"></option><option value="jazz" data-t="styleJazz"></option><option value="dance" data-t="styleDance"></option><option value="hiphop" data-t="styleHiphop"></option><option value="folk" data-t="styleFolk"></option><option value="classical" data-t="styleClassical"></option><option value="own" data-t="styleOwn"></option></select></label>
+        <label><span data-t="bass"></span><input type="range" data-set="bass" min="-12" max="12" step="0.5"></label>
+        <label><span data-t="mid"></span><input type="range" data-set="mid" min="-12" max="12" step="0.5"></label>
+        <label><span data-t="treble"></span><input type="range" data-set="treble" min="-12" max="12" step="0.5"></label>
+        <label><span data-t="channel"></span><select data-set="channel"><option value="stereo" data-t="stereo"></option><option value="left" data-t="left"></option><option value="right" data-t="right"></option></select></label>
+      </div>
+      <div data-page="mic" data-name="mic" data-icon="fa-microphone">
+        <label><span data-t="volume"></span><input type="range" data-set="micVolume" min="0" max="2" step="0.01"></label>
+        <label><span data-t="echo"></span><input type="range" data-set="echo" min="0" max="0.6" step="0.01"></label>
+        <label><span data-t="echoTime"></span><input type="range" data-set="echoTime" min="0.08" max="0.6" step="0.01"></label>
+        <label><span data-t="reverb"></span><input type="range" data-set="reverb" min="0" max="1" step="0.01"></label>
+        <label><span data-t="bass"></span><input type="range" data-set="micBass" min="-12" max="12" step="0.5"></label>
+        <label><span data-t="treble"></span><input type="range" data-set="micTreble" min="-12" max="12" step="0.5"></label>
+      </div>
+      <div data-page="devices" data-name="tabDevices" data-icon="fa-headphones">
+        <label class="wide"><span data-t="input"></span><select data-set="input"></select></label>
+        <label class="wide"><span data-t="output"></span><select data-set="output"></select></label>
+      </div>
+      <div data-page="metronome" data-name="metronome" data-icon="metro">
+        <label class="check"><input type="checkbox" data-set="metronome"><span data-t="metronomeOn"></span><span id="beatDots"></span></label>
+        <div class="step"><span data-t="metronomeBpm"></span><button data-step="metronomeBpm" data-by="-1">−</button><output id="bpm"></output><button data-step="metronomeBpm" data-by="1">+</button></div>
+        <button id="tap"><i class="fa-solid fa-hand-pointer"></i><span data-t="tap"></span></button>
+        <small data-t="tapHint"></small>
+        <label><span data-t="beats"></span><select data-set="metronomeBeats"><option>1</option><option>2</option><option>3</option><option>4</option><option>6</option></select></label>
+        <label><span data-t="volume"></span><input type="range" data-set="metronomeVolume" min="0" max="1" step="0.01"></label>
+      </div>
     </section>
 
     <section id="lyrics" class="panel" hidden>
       <h2 data-t="lyrics"></h2>
+      <p id="lyricsNote"></p>
+      <div data-page="display" data-name="tabDisplay" data-icon="fa-align-center">
       <label class="check"><input type="checkbox" data-set="showLyrics"><span data-t="showLyrics"></span></label>
       <label><span data-t="lyricsLanguage"></span><select id="lyricsLanguage"></select></label>
       <label><span data-t="lyricsVersion"></span><select id="lyricsVersion"></select></label>
       <label class="check"><input type="checkbox" data-set="nextLine"><span data-t="nextLine"></span></label>
       <label><span data-t="textSize"></span><input type="range" data-set="textSize" min="0.6" max="1.6" step="0.05"></label>
       <label><span data-t="layout"></span><select data-set="lyricsLayout"><option value="center" data-t="centered"></option><option value="sides" data-t="sides"></option></select></label>
+      </div>
+      <div data-page="timing" data-name="tabTiming" data-icon="fa-stopwatch">
       <div class="step"><span data-t="lyricsTiming"></span><button id="lyricsEarlier">−</button><output id="lyricsOffset"></output><button id="lyricsLater">+</button></div>
-      <p id="lyricsNote"></p>
       <div id="fix" hidden>
         <button id="fixOpen" aria-expanded="false" aria-controls="fixer"><i class="fa-solid fa-pen-to-square"></i><span data-t="fixLyrics"></span></button>
         <div id="fixer" hidden>
@@ -93,10 +101,12 @@
           <div class="row"><button class="primary" id="fixNow"><i class="fa-solid fa-hand-pointer"></i><span data-t="fixNow"></span></button><button id="fixUndo"><i class="fa-solid fa-rotate-left"></i><span data-t="undo"></span></button></div>
         </div>
       </div>
+      </div>
+      <div data-page="paste" data-name="tabPaste" data-icon="fa-paste">
       <label class="wide"><span data-t="lyricsPaste"></span><textarea id="lyricsText" rows="12" spellcheck="false"></textarea></label>
       <div class="row"><button class="primary" id="lyricsSave" data-t="saveText"></button></div>
-      <div id="duet" hidden>
-        <h2 data-t="duet"></h2>
+      </div>
+      <div data-page="duet" data-name="duet" data-icon="fa-user-group" id="duet">
         <p data-t="duetHint"></p>
         <ul id="parts"></ul>
       </div>
@@ -104,38 +114,56 @@
 
     <section id="settings" class="panel" hidden>
       <h2 data-t="settings"></h2>
-      <label class="wide"><span data-t="language"></span><select data-set="language"></select></label>
-      <label><span data-t="quality"></span><select data-set="quality"><option value="auto" data-t="automatic"></option><option value="4320">8K (4320p)</option><option value="2160">4K (2160p)</option><option value="1440">1440p</option><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option><option value="360">360p</option></select></label>
-      <p id="playing"></p>
-      <small data-t="qualityHint"></small>
-      <button data-panel="scan"><i class="fa-solid fa-mobile-screen"></i> <span data-t="phones"></span></button>
-      <label class="check"><input type="checkbox" data-set="enhance"><span data-t="enhance"></span></label>
-      <label class="wide"><span data-t="marquee"></span><textarea id="marqueeText" rows="4" data-hint="onePerLine"></textarea></label>
-      <div class="wide"><span data-t="warmup"></span><div class="row"><button data-do="folder"><i class="fa-solid fa-folder-open"></i><span data-t="openFolder"></span></button><span id="warmupCount"></span></div><small data-t="folderHint"></small><small data-t="songsHint"></small><small data-t="adsHint"></small><small id="folderPath"></small></div>
-      <label class="check"><input type="checkbox" data-set="autoApplause"><span data-t="autoApplause"></span></label>
-      <label class="check"><input type="checkbox" data-set="clock"><span data-t="clock"></span></label>
-      <label><span data-t="clockPlace"></span><select data-set="clockPlace"><option value="left" data-t="topLeft"></option><option value="right" data-t="topRight"></option><option value="marquee" data-t="inMarquee"></option></select></label>
-      <label><span data-t="clockHours"></span><select data-set="clockHours"><option value="24" data-t="hours24"></option><option value="12" data-t="hours12"></option></select></label>
-      <label><span data-t="clockDate"></span><select data-set="clockDate"><option value="none" data-t="noDate"></option><option value="short"></option><option value="long"></option><option value="slash"></option><option value="dash"></option><option value="dmy"></option><option value="mdy"></option><option value="roc"></option></select></label>
-      <label class="check"><input type="checkbox" data-set="casual"><span data-t="casual"></span></label>
-      <label class="check"><input type="checkbox" data-set="opening"><span data-t="opening"></span></label>
-      <label class="check"><input type="checkbox" data-set="farewell"><span data-t="farewell"></span></label>
-      <h2 data-t="colors"></h2>
-      <div id="presets" class="row"></div>
-      <label><span data-t="accent"></span><input type="color" data-set="accent"></label>
-      <label><span data-t="background"></span><input type="color" data-set="background"></label>
-      <label><span data-t="marqueeColor"></span><input type="color" data-set="marqueeColor"></label>
-      <label><span data-t="marqueeInk"></span><input type="color" data-set="marqueeInk"></label>
-      <label><span data-t="marqueeClear"></span><input type="range" data-set="marqueeClear" min="0" max="1" step="0.05"></label>
-      <button id="colorsReset"><i class="fa-solid fa-rotate-left"></i><span data-t="colorsReset"></span></button>
-      <div id="version" hidden>
-        <h2 data-t="updates"></h2>
-        <p id="versionText" role="status"></p>
-        <button data-do="checkUpdate" id="checkUpdate"><i class="fa-solid fa-rotate"></i><span data-t="checkUpdate"></span></button>
-        <label class="check"><input type="checkbox" data-set="autoUpdate"><span data-t="autoUpdate"></span></label>
+      <div data-page="general" data-name="tabGeneral" data-icon="fa-sliders">
+        <label class="wide"><span data-t="language"></span><select data-set="language"></select></label>
+        <label class="check"><input type="checkbox" data-set="festivals"><span data-t="festivals"></span></label>
+        <label class="check"><input type="checkbox" data-set="autoApplause"><span data-t="autoApplause"></span></label>
+        <label class="check"><input type="checkbox" data-set="casual"><span data-t="casual"></span></label>
+        <label class="check"><input type="checkbox" data-set="opening"><span data-t="opening"></span></label>
+        <label class="check"><input type="checkbox" data-set="farewell"><span data-t="farewell"></span></label>
       </div>
-      <button data-panel="about"><i class="fa-solid fa-circle-info"></i><span data-t="about"></span></button>
-      <button data-do="terms"><i class="fa-solid fa-scale-balanced"></i><span data-t="disclaimer"></span></button>
+      <div data-page="picture" data-name="tabPicture" data-icon="fa-tv">
+        <label><span data-t="quality"></span><select data-set="quality"><option value="auto" data-t="automatic"></option><option value="4320">8K (4320p)</option><option value="2160">4K (2160p)</option><option value="1440">1440p</option><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option><option value="360">360p</option></select></label>
+        <p id="playing"></p>
+        <small data-t="qualityHint"></small>
+        <label class="check"><input type="checkbox" data-set="enhance"><span data-t="enhance"></span></label>
+      </div>
+      <div data-page="time" data-name="tabTime" data-icon="fa-clock">
+        <label class="check"><input type="checkbox" data-set="clock"><span data-t="clock"></span></label>
+        <label><span data-t="clockPlace"></span><select data-set="clockPlace"><option value="left" data-t="topLeft"></option><option value="right" data-t="topRight"></option><option value="marquee" data-t="inMarquee"></option></select></label>
+        <label><span data-t="clockHours"></span><select data-set="clockHours"><option value="24" data-t="hours24"></option><option value="12" data-t="hours12"></option></select></label>
+        <div class="pair">
+        <label class="check"><input type="checkbox" data-set="clockSeconds"><span data-t="clockSeconds"></span></label>
+        <label class="check"><input type="checkbox" data-set="clockWeekday"><span data-t="clockWeekday"></span></label>
+        </div>
+        <label class="check"><input type="checkbox" data-set="clockLunar"><span data-t="clockLunar"></span></label>
+        <label><span data-t="clockDate"></span><select data-set="clockDate"><option value="none" data-t="noDate"></option><option value="short"></option><option value="long"></option><option value="slash"></option><option value="dash"></option><option value="dmy"></option><option value="mdy"></option><option value="roc"></option></select></label>
+      </div>
+      <div data-page="marquee" data-name="inMarquee" data-icon="fa-rectangle-ad">
+        <label class="wide"><span data-t="marquee"></span><textarea id="marqueeText" rows="4" data-hint="onePerLine"></textarea></label>
+        <label><span data-t="marqueeColor"></span><input type="color" data-set="marqueeColor"></label>
+        <label><span data-t="marqueeInk"></span><input type="color" data-set="marqueeInk"></label>
+        <label><span data-t="marqueeClear"></span><input type="range" data-set="marqueeClear" min="0" max="1" step="0.05"></label>
+      </div>
+      <div data-page="media" data-name="tabMedia" data-icon="fa-photo-film">
+        <div class="wide"><span data-t="warmup"></span><div class="row"><button data-do="folder"><i class="fa-solid fa-folder-open"></i><span data-t="openFolder"></span></button><span id="warmupCount"></span></div><small data-t="folderHint"></small><small data-t="songsHint"></small><small data-t="adsHint"></small><small id="folderPath"></small></div>
+      </div>
+      <div data-page="colors" data-name="colors" data-icon="fa-palette">
+        <div id="presets" class="row"></div>
+        <label><span data-t="accent"></span><input type="color" data-set="accent"></label>
+        <label><span data-t="background"></span><input type="color" data-set="background"></label>
+        <button id="colorsReset"><i class="fa-solid fa-rotate-left"></i><span data-t="colorsReset"></span></button>
+      </div>
+      <div data-page="about" data-name="about" data-icon="fa-circle-info">
+        <div id="version" hidden>
+          <h2 data-t="updates"></h2>
+          <p id="versionText" role="status"></p>
+          <button data-do="checkUpdate" id="checkUpdate"><i class="fa-solid fa-rotate"></i><span data-t="checkUpdate"></span></button>
+          <label class="check"><input type="checkbox" data-set="autoUpdate"><span data-t="autoUpdate"></span></label>
+        </div>
+        <button data-panel="about"><i class="fa-solid fa-circle-info"></i><span data-t="about"></span></button>
+        <button data-do="terms"><i class="fa-solid fa-scale-balanced"></i><span data-t="disclaimer"></span></button>
+      </div>
     </section>
 
     <section id="effects" class="panel" hidden>
@@ -146,13 +174,17 @@
 
     <section id="scanPanel" class="panel" hidden>
       <h2 data-t="scan"></h2>
+      <div data-page="code" data-name="tabCode" data-icon="fa-qrcode">
       <div class="qr"><img alt=""></div>
       <p id="address"></p>
       <p class="pin"></p>
       <div id="locked" hidden><h3><i class="fa-solid fa-lock"></i> <span data-t="lockedPhones"></span></h3><ul></ul></div>
       <div id="otherQr" hidden><img alt=""><p></p></div>
+      </div>
+      <div data-page="routes" data-name="tabRoutes" data-icon="fa-circle-question">
       <h3><i class="fa-solid fa-wifi"></i> <span data-t="route1"></span></h3><p data-t="route1How"></p>
       <h3><i class="fa-solid fa-mobile-screen"></i> <span data-t="route2"></span></h3><p data-t="route2How"></p>
+      </div>
     </section>
 
     <section id="about" class="panel terms" hidden></section>
@@ -161,6 +193,7 @@
       <div id="warm"></div>
       <div id="idle">
         <h1 data-t="idleTitle"></h1>
+        <p id="wish" hidden></p>
       </div>
       <div id="clap" hidden><h1 data-t="applauseBanner"></h1><p id="clapTitle"></p><p id="clapScore"></p></div>
       <div id="game" class="g-box" hidden><div id="gamePage" class="g-page"></div></div>
@@ -204,10 +237,10 @@
       </div>
       <button id="mic" aria-pressed="false"><i class="fa-solid fa-microphone"></i><span></span></button>
       <button id="pitchToggle" hidden><i class="fa-solid fa-wave-square"></i><span data-t="intonation"></span></button>
-      <button id="metronome"><i class="fa-solid fa-drum"></i><span data-t="metronome"></span></button>
+      <button id="metronome"><i class="metro"></i><span data-t="metronome"></span></button>
       <button data-do="cheer"><i class="fa-solid fa-hands-clapping"></i><span data-t="applause"></span></button>
       <button data-panel="effects"><i class="fa-solid fa-champagne-glasses"></i><span data-t="effects"></span></button>
-      <button data-do="captions"><i class="letters" data-t="captionsIcon" aria-hidden="true"></i><span data-t="captions"></span></button>
+      <button data-do="captions"><i class="fa-solid fa-language"></i><span data-t="captions"></span></button>
       <button data-panel="songs"><i class="fa-solid fa-magnifying-glass"></i><span data-t="songs"></span></button>
       <button data-panel="sound"><i class="fa-solid fa-sliders"></i><span data-t="sound"></span></button>
       <button data-panel="lyrics"><i class="fa-solid fa-align-center"></i><span data-t="lyrics"></span></button>
@@ -221,6 +254,7 @@
 
   <script src="../i18n.js"></script>
   <script src="../reorder.js"></script>
+  <script src="../roll.js"></script>
   <script src="../theme.js"></script>
   <script src="../clockface.js"></script>
   <script src="../effects.js"></script>

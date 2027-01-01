@@ -51,6 +51,10 @@ function isYouTubeUrl(text) {
 }
 
 const OFFICIAL = /official\s*(music\s*)?(video|m\/?v)\b|官方.{0,8}(mv|音樂錄影帶|音乐录影带|完整版)|公式.{0,4}(mv|ミュージックビデオ)|공식.{0,4}(mv|뮤직비디오)/i;
+// Channels of record companies, by the name; only counted when YouTube has verified the channel.
+const LABEL = new RegExp(['唱片', '滾石', '滚石', '相信音樂', '相信音乐', '華研', '华研', '杰威爾', '杰威尔', '福茂', '海蝶', '種子音樂', '种子音乐', '豐華', '添翼', '亞神', '亚神', '何樂音樂', '環球音樂', '环球音乐', '華納音樂', '华纳音乐', '索尼音樂', '索尼音乐', '英皇娛樂', '寰亞', '寰宇音樂', '太陽娛樂', '豪記', '大信音樂', '愛貝克思', 'レコード', 'レコーズ', 'エイベックス', 'ポニーキャニオン', 'ビクターエンタテインメント',
+  '\\brecords?\\b', '\\brecordings?\\b', 'universal music', 'sony music', 'warner (?:music|bros\\.? rec)', 'bin ?music', '\\bavex\\b', 'pony canyon', 'king ?records', 'nippon columbia', '\\bbmg\\b', '\\bemi\\b', 'seed ?music', 'him ?international', 'linfair', 'forward music', 'emperor entertainment', 'media asia',
+  'smtown', 'hybe labels', 'jyp entertainment', 'yg entertainment', 'starshipTV', 'stone music', '1thek', 'genie music'].join('|'), 'i');
 const text = (t) => t?.simpleText || (t?.runs || []).map((r) => r.text).join('');
 
 // Songs from a results page, official music videos first.
@@ -68,9 +72,10 @@ function parseResults(html, query = '') {
       const verified = Boolean(v.ownerBadges);
       const titled = OFFICIAL.test(title);
       const official = titled && verified;
+      const label = verified && LABEL.test(text(v.ownerText));
       songs.set(v.videoId, {
-        id: v.videoId, title, channel: text(v.ownerText), duration: text(v.lengthText), official,
-        rank: official ? 3 : titled ? 2 : artist && /\bm\/?v\b/i.test(title) ? 1 : 0,
+        id: v.videoId, title, channel: text(v.ownerText), duration: text(v.lengthText), official: official || label,
+        rank: official ? 3 : titled || label ? 2 : artist && /\bm\/?v\b/i.test(title) ? 1 : 0,
       });
     }
     for (const child of Array.isArray(node) ? node : Object.values(node)) walk(child);

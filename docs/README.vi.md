@@ -71,7 +71,7 @@ Chọn bất kỳ bài nào trên YouTube, hoặc mang nhạc của bạn vào, 
 <td width="50%" valign="top"><img src="images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>Giờ bạn là ca sĩ</b><br>AI tách giọng hát ngay lúc phát: bản gốc, hát dẫn, karaoke, hay bất cứ mức nào ở giữa.<br><i>Lưu ý: chỉ dùng tính năng tách giọng, đổi tông, tốc độ và chỉnh âm thanh với âm thanh, video mà bạn có quyền hoặc đã được cấp phép.</i></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/captions.svg" width="24" height="24" alt=""> <b>Lời chạy theo bạn</b><br>Lời từ YouTube Music và LRCLIB tự khớp với giọng hát và lên màu theo từng câu. Đổi ngôn ngữ, kiểu chữ hay phiên bản tùy ý; chỉ dán chữ thôi thì thời gian cũng tự khớp. Thuộc lòng rồi? Tắt bằng <b>Phụ đề</b>.</td>
+<td width="50%" valign="top"><img src="images/icons/language.svg" width="24" height="24" alt=""> <b>Lời chạy theo bạn</b><br>Lời từ YouTube Music và LRCLIB tự khớp với giọng hát và lên màu theo từng câu. Đổi ngôn ngữ, kiểu chữ hay phiên bản tùy ý; chỉ dán chữ thôi thì thời gian cũng tự khớp. Thuộc lòng rồi? Tắt bằng <b>Phụ đề</b>.</td>
 <td width="50%" valign="top"><img src="images/icons/user-group.svg" width="24" height="24" alt=""> <b>Song ca không lạc nhịp</b><br>Nam một màu, nữ một màu, hát chung một màu: nhìn là biết đến lượt ai.</td>
 </tr>
 <tr>
@@ -83,7 +83,7 @@ Chọn bất kỳ bài nào trên YouTube, hoặc mang nhạc của bạn vào, 
 <td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>Mỏi giọng thì chơi game</b><br>Đoán bài hát theo ngôn ngữ, thập niên hay ca sĩ: năm đáp án, ba kiểu trợ giúp. Hoặc đoán nốt nhạc. Điện thoại và máy tính cùng thi đấu.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Bật chế độ tiệc</b><br>33 hiệu ứng, từ pháo hoa, quả cầu disco đến nụ hôn gió, những bàn tay vỗ bay ngang màn hình, video chờ, chữ chạy, toàn màn hình và màu sắc của riêng bạn.</td>
+<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Bật chế độ tiệc</b><br>36 hiệu ứng, từ pháo hoa, quả cầu disco đến nụ hôn gió, những bàn tay vỗ bay ngang màn hình, video chờ, chữ chạy, toàn màn hình và màu sắc của riêng bạn.</td>
 <td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>MV cũ, diện mạo mới</b><br>Tự chọn chất lượng, video mờ được cứu lại hết mức có thể.</td>
 </tr>
 </table>
@@ -104,10 +104,10 @@ Chọn bất kỳ bài nào trên YouTube, hoặc mang nhạc của bạn vào, 
 3. **Hát.** Bật **Micro**, rồi chọn **Bản gốc**, **Hát mẫu** hoặc **Karaoke**. Đổi **Tông** và **Tốc độ** bằng − và +. Khi micro đang bật, **Cao độ** hiện hoặc ẩn cao độ và điểm của bạn. **Lưu ý: chỉ dùng tính năng tách giọng, đổi tông, tốc độ và chỉnh âm thanh với âm thanh, video mà bạn có quyền hoặc đã được cấp phép.**
 4. **Thứ tự.** **Hát lại** hát lại từ đầu, **Qua bài** chuyển bài. Trong **Chờ hát**, kéo nút hình lưới để đổi thứ tự, hoặc xóa bài.
 5. **Lời.** Trong **Lời bài hát**, chỉnh bằng **Căn thời gian lời**, dán lời của bạn, hoặc chạm vào từng dòng để chia phần song ca. **Phụ đề** để bật tắt; nếu lời sai, đổi **Ngôn ngữ lời** hoặc **Phiên bản lời**. Nếu một câu sai nhịp hoặc sai chữ, mở **Sửa lời bài hát** rồi vừa nghe vừa bấm: chỉ câu đó và các câu sau dời đi, và ứng dụng sẽ nhớ cho lần sau.
-6. **Âm thanh.** Trong **Âm thanh**, chọn micro và tai nghe, chỉnh âm lượng, echo và reverb. **Máy đếm nhịp** bật tắt lúc nào cũng được; trong **Âm thanh**, chỉnh BPM hoặc bấm **Gõ theo nhịp** cùng bài hát.
+6. **Âm thanh.** Trong **Âm thanh**, chọn micro và tai nghe, chỉnh âm lượng, echo và reverb. **Máy đếm nhịp** bật tắt lúc nào cũng được; trong **Âm thanh**, chỉnh BPM hoặc bấm **Gõ theo nhịp** cùng bài hát. **Phong cách âm** chỉnh âm trầm, trung và cao cùng lúc: pop, rock, ballad và nhiều kiểu khác, **Tự động** theo bài hát hoặc **Tùy chỉnh** theo ý bạn.
 7. **Trò chơi.** Bấm **Trò chơi**, chọn **Đoán bài hát** hoặc **Đoán nốt nhạc**, rồi **Bắt đầu**. Điện thoại tham gia bằng cùng mã QR; **Thoát trò chơi** để quay lại hát. **Đoán qua lời hát** cho xem câu trước và câu sau đoạn đang phát. Bạn có thể tự nhập số câu hỏi, từ 1 đến 50.
 8. **Tiệc.** **Tiệc** và **Vỗ tay** để khuấy động, **Toàn màn hình** để xem lớn. Trong **Tiệc** còn có vòng quay **Ca thần giáng lâm**: nhập số người hoặc tên, vòng quay sẽ chọn ai hát hoặc xếp thứ tự cho mọi người. Nếu ba phút không ai chọn bài, ứng dụng tự phát nhạc và nhường chỗ ngay khi có người chọn bài. Tính năng này, màn mở đầu và lời tạm biệt pháo hoa đều có thể tắt trong phần cài đặt; ở đó cũng có thể bật ngày giờ: 24 hoặc 12 giờ, nhiều định dạng ngày, ở góc trên trái, trên phải hoặc trong dòng chữ chạy.
-9. **Cài đặt.** **Cài đặt** có ngôn ngữ, chất lượng video, chữ chạy và màu sắc. **Mở thư mục** mở thư mục cho bài hát và hình ảnh của bạn. Khi mở, ứng dụng tự tải bản mới, rồi nút ở phía trên sẽ cài đặt. Cũng có thể bấm **Kiểm tra cập nhật** trong **Cài đặt**. Trên macOS, cuối cùng hãy kéo KTV vào Ứng dụng.
+9. **Cài đặt.** **Cài đặt** có ngôn ngữ, chất lượng video, chữ chạy và màu sắc. **Mở thư mục** mở thư mục cho bài hát và hình ảnh của bạn. Khi mở, ứng dụng tự tải bản mới, rồi nút ở phía trên sẽ cài đặt. Cũng có thể bấm **Kiểm tra cập nhật** trong **Cài đặt**. Trên macOS, cuối cùng hãy kéo KTV vào Ứng dụng. Trong **Giờ** có thể hiện giây, thứ và âm lịch. Vào Tết Dương lịch, Tết Nguyên đán và Trung thu, ứng dụng tự phát hình động chúc mừng.
 
 ## Thư mục của bạn
 

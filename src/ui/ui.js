@@ -24,6 +24,49 @@ function make(tag, text, props = {}) {
 
 // --- Rendering ---------------------------------------------------------------
 
+// Panels in parts: a menu on top shows one part at a time, made smaller where the
+// screen is too low for it, so that there is nothing to scroll.
+function fit(panel) {
+  const pages = panel && !panel.hidden ? [...panel.querySelectorAll('[data-page]')].filter((p) => !p.hidden) : [];
+  for (const page of pages) {
+    page.style.zoom = '';
+    for (const zoom of [0.94, 0.88, 0.82, 0.76, 0.7]) { if (panel.scrollHeight <= panel.clientHeight + 1) break; page.style.zoom = zoom; }
+  }
+}
+const fitted = new ResizeObserver((entries) => entries.forEach(({ target }) => fit(target.closest('.panel'))));
+for (const panel of all('.panel')) {
+  const pages = [...panel.querySelectorAll('[data-page]')];
+  if (!pages.length) continue;
+  const tabs = document.createElement('div');
+  tabs.className = 'tabs';
+  const show = (page) => {
+    for (const p of pages) p.hidden = p !== page;
+    for (const b of tabs.children) b.setAttribute('aria-pressed', b.dataset.tab === page.dataset.page);
+    panel.scrollTop = 0;
+    fit(panel);
+  };
+  for (const page of pages) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.tab = page.dataset.page;
+    b.innerHTML = `<i class="${page.dataset.icon === 'metro' ? '' : 'fa-solid '}${page.dataset.icon}"></i><span data-t="${page.dataset.name}"></span>`;
+    b.addEventListener('click', () => show(page));
+    tabs.append(b);
+  }
+  if (panel.id === 'settings') tabs.insertAdjacentHTML('beforeend', '<button type="button" data-panel="scan"><i class="fa-solid fa-mobile-screen"></i><span data-t="tabPhones"></span></button>');
+  tabs.style.setProperty('--tabs', tabs.children.length);
+  panel.classList.add('parted');
+  pages[0].before(tabs);
+  show(pages[0]);
+  fitted.observe(panel);
+}
+// A part that has nothing to offer now leaves the menu.
+function offer(id, on) {
+  const page = $(id), tab = page.closest('.panel').querySelector(`[data-tab=${page.dataset.page}]`);
+  tab.hidden = !on;
+  if (!on && !page.hidden) tab.parentElement.firstElementChild.click();
+}
+
 function renderText() {
   document.documentElement.lang = state.language;
   for (const el of all('[data-t]')) el.textContent = t(el.dataset.t);
@@ -120,7 +163,7 @@ function listVersions(l, wanted) {
     el.replaceChildren(...options.map(([v, text]) => make('option', text, { value: v })));
     el.value = value;
   };
-  const name = (code) => (code === 'latin' ? t('latinLetters') : i18n.LANGUAGES[code] || code);
+  const name = (code) => (code === 'latin' ? t('latinLetters') : i18n.LANGUAGES[code]?.replace(/（.*/, '') || code);
   const languages = [...new Set([...(l?.languages || []), ...(wanted === 'auto' ? [] : [wanted])])];
   fill($('lyricsLanguage'), [['auto', t('automatic')], ...languages.map((code) => [code, name(code)])], wanted);
   const versions = (l?.versions || []).map((v, i) => [`v${i}`, `${v.source ? `${v.source}: ` : ''}${v.name} - ${v.artist}${v.duration ? ` (${clock(v.duration)})` : ''}`]);
@@ -135,7 +178,7 @@ function listVersions(l, wanted) {
 // Lyric lines with who sings them; a click moves on to the next singer.
 const PARTS = { m: ['male', '#4aa8ff'], f: ['female', '#ff7ab8'], b: ['both', '#ffd23f'] };
 function renderParts(lines) {
-  $('duet').hidden = !lines.length;
+  offer('duet', lines.length > 0);
   $('parts').replaceChildren(...lines.filter((l) => l.text).map(({ text, row, part }) => {
     const li = make('li'), b = make('button', ''), who = make('b', part ? t(PARTS[part][0]) : '–');
     if (part) who.style.color = PARTS[part][1];
@@ -220,6 +263,7 @@ $('fixUndo').addEventListener('click', () => { Object.assign(fixer, { aim: -1, p
 
 function statusText({ current, playback, notice, settings: s }) {
   if (notice) return t(notice);
+  if (state.arriving) return t('loadingSong', { title: state.arriving });
   if (!current) return '';
   if (playback.paused === undefined || playback.ad) return `${t('preparing')}…`;
   if (playback.effects === 'unavailable') return t('noEffects');
@@ -277,9 +321,9 @@ function render() {
     if (panel === 'sound') listDevices();
   }
 
-  $('title').textContent = current ? current.title : state.applause?.title || t('idleTitle');
+  ktvRoll($('title'), current ? current.title : state.applause?.title || t('idleTitle'));
   $('title').lang = $('clapTitle').lang = i18n.textLanguage($('title').textContent);
-  $('status').textContent = statusText(state);
+  ktvRoll($('status'), statusText(state));
   const playing = playback.paused === false;
   $('toggle').firstChild.className = `fa-solid ${playing ? 'fa-pause' : 'fa-play'}`;
   $('toggle').lastChild.textContent = t(playing ? 'pause' : 'play');
@@ -475,10 +519,26 @@ window.ktvBack = () => {
   return Boolean(open);
 };
 
+// A festival of the place: wishes on the empty stage and in the marquee, and its animation
+// when the app opens and every ten minutes, but never over somebody's song.
+const FESTIVAL_SOUND = { newYear: 'fireworks', lunarNewYear: 'fireworks', lunarEve: 'fireworks', christmas: 'snow', midAutumn: 'flowers' };
+function celebrate(now, name = state.settings.festivals && clockFace.festival(now, state.language)) {
+  const wish = name ? t(`wish${name[0].toUpperCase()}${name.slice(1)}`, { year: now.getFullYear() }) : '';
+  $('wish').hidden = !wish;
+  if ($('wish').textContent !== wish) $('wish').textContent = wish;
+  if (!wish || welcome.state !== 'over' || state.terms || state.closing || state.game || state.wheel) return;
+  if (now - (celebrate.at || 0) < 600000 || (state.current && !state.current.casual && !state.applause)) return;
+  celebrate.at = now;
+  if (!state.current) { party.play(name); cheer.sound(FESTIVAL_SOUND[name], loudness()); } else ktv.command('festival', name);
+  marquee.announcements.push(wish);
+  marquee.run();
+}
+
 // The time of day on the empty stage; a song shows its own.
 function tick() {
   if (!state) return;
   welcome.run(state.terms === 'ask');
+  celebrate(new Date());
   const now = new Date(), text = clockFace.line(now, state.settings, state.language);
   const { clockPlace } = state.settings, runs = state.settings.clock && clockPlace === 'marquee';
   $('clock').hidden = !state.settings.clock || runs || Boolean(state.current && !state.applause); // the song's picture has its own
@@ -488,13 +548,16 @@ function tick() {
     if ($('clock').textContent !== text) $('clock').textContent = text;
     if (state.clockText !== text && state.terms !== 'ask') ktv.command('clockLine', text);
   }
+  document.querySelector('[data-set=clockLunar]').closest('label').hidden = !clockFace.MOON[state.language];
   // The choices show today's date as it would look.
   for (const option of all('[data-set=clockDate] option')) {
-    const label = clockFace.date(now, option.value, state.language);
+    const label = clockFace.date(now, option.value, state.language, state.settings.clockWeekday);
+    if (option.value === 'roc') option.hidden = !label;
     if (label && option.textContent !== label) option.textContent = label;
   }
 }
-setInterval(tick, 1000);
+// Just after each second begins, so that none is skipped.
+(function next() { tick(); setTimeout(next, 1005 - (Date.now() % 1000)); })();
 
 // Fireworks until the app closes.
 function goodbye() {
@@ -542,10 +605,10 @@ function drift(text) {
   el.animate([{ transform: 'none' }, { transform: `translateX(-${$('slot').clientWidth + el.offsetWidth}px)` }], { duration: 9000 });
   setTimeout(() => el.remove(), 9000);
 }
-ktv.onEffect((name) => {
+ktv.onEffect((name, note) => {
   const { sound, shout } = EFFECTS[name];
-  if (!state.current) party.play(name);
-  if (sound) cheer.sound(sound, loudness());
+  if (!state.current) party.play(name, note);
+  if (sound) cheer.sound(note === undefined ? sound : `${sound}-${note}`, loudness());
   if (shout && !state.current) drift(t(shout));
 });
 // Once every script of the page is there.
@@ -621,10 +684,10 @@ async function setMic(on) {
   mic.stop();
   if (on) {
     try {
-      if (await ktv.askMic()) { await mic.start(); listDevices(); } else $('status').textContent = t('micDenied');
+      if (await ktv.askMic()) { await mic.start(); listDevices(); } else ktvRoll($('status'), t('micDenied'));
     } catch (e) {
       console.error('Microphone:', e);
-      $('status').textContent = t('micFailed');
+      ktvRoll($('status'), t('micFailed'));
     }
   }
   micBusy = false;

@@ -2,7 +2,7 @@
 // In the song's frame: stands in for Electron's ipcRenderer, and for YouTube
 // makes its embedded player look like a media element.
 (function () {
-  const bridge = parent.stageBridge, heard = {};
+  const bridge = parent.stageBridge.of(Number(frameElement.dataset.n)), heard = {};
   // The vocal separation, as the message port that stage.js expects.
   const port = { postMessage: (block) => bridge.sound(block), onmessage: null };
   window.fromAi = (data) => port.onmessage?.({ data });
@@ -27,6 +27,7 @@
     get paused() { return this.state !== 1 && this.state !== 3; },
     get playbackRate() { return this.rate; },
     set playbackRate(rate) { this.rate = rate; this.player?.setPlaybackRate(rate); },
+    silence(on) { if (!this.player || on === this.silent) return; this.silent = on; if (on) this.player.mute(); else this.player.unMute?.(); },
     play() { this.player?.playVideo(); },
     pause() { this.player?.pauseVideo(); },
   };
@@ -39,7 +40,7 @@
       videoId: id, width: '100%', height: '100%',
       playerVars: { autoplay: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3, playsinline: 1, origin: location.origin },
       events: {
-        onReady: () => { media.player = player; player.playVideo(); },
+        onReady: () => { media.player = player; media.silent = bridge.silent(); if (media.silent) player.mute(); player.playVideo(); },
         onError: fail,
         onStateChange: ({ data }) => {
           media.player = player;

@@ -39,6 +39,8 @@ import java.net.Socket;
 public final class MainActivity extends Activity {
   private static final int MICROPHONE = 1, FILES = 2;
   private WebView web;
+  private final Stage[] stages = new Stage[2]; // the second loads the next song behind casual music
+  private FrameLayout parent;
   private PermissionRequest asked;
 
   @Override protected void onCreate(Bundle saved) {
@@ -55,6 +57,8 @@ public final class MainActivity extends Activity {
     all.setBackgroundColor(0xFF05021A);
     all.addView(logo, new FrameLayout.LayoutParams(size, size, android.view.Gravity.CENTER));
     all.addView(web, new FrameLayout.LayoutParams(-1, -1));
+    parent = all;
+    stages[0] = new Stage(this, all, web, 0);
     setContentView(all);
     setUpPage();
     new Thread(this::startServer).start();
@@ -74,6 +78,14 @@ public final class MainActivity extends Activity {
     } catch (IOException | InterruptedException e) { Log.e("KTV", "Could not start", e); }
   }
 
+  private void toStage(String message) {
+    int n;
+    try { n = new org.json.JSONObject(message).optInt("n") == 1 ? 1 : 0; } catch (org.json.JSONException e) { return; }
+    if (isDestroyed()) return;
+    if (stages[n] == null) stages[n] = new Stage(this, parent, web, n);
+    stages[n].receive(message);
+  }
+
   private static String home() { return "http://localhost:" + Node.port + "/"; }
   private static boolean isHome(Uri uri) { return "localhost".equals(uri.getHost()) && uri.getPort() == Node.port; }
 
@@ -86,9 +98,10 @@ public final class MainActivity extends Activity {
     settings.setAllowContentAccess(false);
     settings.setTextZoom(100);
     web.setOverScrollMode(View.OVER_SCROLL_NEVER);
-    // Also visible to YouTube's frame, so it can only open the file picker.
+    // Only the app's own pages are ever shown here.
     web.addJavascriptInterface(new Object() {
       @JavascriptInterface public void addFiles() { runOnUiThread(MainActivity.this::pickFiles); }
+      @JavascriptInterface public void stage(String message) { runOnUiThread(() -> toStage(message)); }
     }, "ktvAndroid");
     web.setWebViewClient(new WebViewClient() {
       @Override public void onReceivedHttpAuthRequest(WebView view, HttpAuthHandler handler, String host, String realm) {
@@ -96,7 +109,8 @@ public final class MainActivity extends Activity {
       }
       @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
         Uri uri = request.getUrl();
-        if (!request.isForMainFrame() || isHome(uri)) return false;
+        if (isHome(uri)) return false;
+        if (!request.isForMainFrame()) return true;
         if ("https".equals(uri.getScheme()) && request.hasGesture()) {
           try { startActivity(new Intent(Intent.ACTION_VIEW, uri)); } catch (android.content.ActivityNotFoundException nothingOpensIt) { Log.w("KTV", "No browser"); }
         }
@@ -182,5 +196,5 @@ public final class MainActivity extends Activity {
     web.evaluateJavascript("(window.ktvBack && ktvBack()) || false", (done) -> { if (!"true".equals(done)) moveTaskToBack(true); });
   }
 
-  @Override protected void onDestroy() { web.destroy(); super.onDestroy(); }
+  @Override protected void onDestroy() { for (Stage stage : stages) if (stage != null) stage.destroy(); web.destroy(); super.onDestroy(); }
 }

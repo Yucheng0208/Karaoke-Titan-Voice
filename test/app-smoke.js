@@ -50,6 +50,9 @@ const watch = (url) => `<title>Song ${url.searchParams.get('v')} - YouTube</titl
 const video = (videoId, title, badge) => ({ videoRenderer: { videoId, title: { runs: [{ text: title }] }, ownerText: { runs: [{ text: '頻道' }] }, lengthText: { simpleText: '4:00' }, ...(badge ? { ownerBadges: [{ x: 'BADGE_STYLE_TYPE_VERIFIED_ARTIST' }] } : {}) } });
 const results = `<script>var ytInitialData = ${JSON.stringify([video('ddddddddddd', '測試歌 翻唱'), video('ccccccccccc', '測試歌 Official Music Video', true)])};</script>`;
 
+// Electron would wait for somebody to close its error window.
+process.on('uncaughtException', (error) => { console.error(error); process.exit(1); });
+
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 async function until(what, fn, ms = 15000) {
   for (const end = Date.now() + ms; Date.now() < end; await wait(50)) if (await fn()) return;
@@ -99,7 +102,8 @@ app.whenReady().then(async () => {
     ]);
   });
   await until('window', () => ktv.views().win && !ktv.views().win.webContents.isLoading());
-  const { win, stage } = ktv.views();
+  const { win } = ktv.views();
+  let { stage } = ktv.views();
   for (const wc of [win.webContents, stage.webContents]) wc.on('console-message', (e) => { if (e.level === 'error') console.log('page:', e.message); });
   const ui = async (code) => {
     const r = await win.webContents.executeJavaScript(`(async()=>{try{return{ok:await (()=>{${/^[[(\w]/.test(code) && !code.includes(';') ? 'return ' + code : code}})()}}catch(e){return{error:String(e)}}})()`, true);
@@ -142,6 +146,11 @@ app.whenReady().then(async () => {
     await until('may agree', () => ui("(document.getElementById('agree').disabled === false)"));
     await shot('terms-read.png');
     await click('#agree');
+    // The festival of the day, on whatever day this runs.
+    const day = new Date().toDateString();
+    if (new Date().getMonth() === 0 && new Date().getDate() === 1) await until(`wishes on ${day}`, () => ui("(document.getElementById('wish').textContent.includes(String(new Date().getFullYear())))"));
+    await ui('settings({ festivals: false })');
+    await until('none when switched off', () => ui("(document.getElementById('wish').hidden)"));
     await until('the music makes room', () => ui("(welcome.state === 'over' && welcome.el.paused)"), 4000);
   await until('terms accepted', () => ui("document.getElementById('terms').hidden && !document.querySelector('main').inert"));
     // They can be read again at any time, without accepting them anew.
@@ -272,7 +281,9 @@ app.whenReady().then(async () => {
   await click('#toggle');
   await wait(1500);
   await shot('preparing.png');
-  assert.match(sent.text.comingUp, /即將播放：./);
+  for (let i = 0; i < 4; i++) { await wait(900); await shot(`preparing-${i}.png`); }
+  assert.strictEqual(sent.text.comingUp, '即將播放');
+  assert.ok(sent.text.title);
   execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'smptebars=s=640x360:d=2', '-c:v', 'libvpx', path.join(tmp, 'KTV', 'Ads', '廣告 1.webm')]);
   await until('ad found', () => state().folder.ads.length === 1, 4000);
   await wait(500);
@@ -299,6 +310,7 @@ app.whenReady().then(async () => {
   stage.webContents.sendInputEvent({ type: 'keyDown', keyCode: 'f' });
   await wait(300);
   assert.deepStrictEqual(await inPage('[reached.filter((r) => r !== "DIV"), keys]'), [[], 0], 'neither clicks nor keys reach YouTube');
+  assert.ok(await stage.webContents.executeJavaScript('innerWidth === document.documentElement.clientWidth && innerHeight === document.documentElement.clientHeight'), 'no scroll bar beside the picture');
   assert.ok(width > 600 && height > 300, `${x},${y} ${width}x${height}`);
 
   await until('fill', () => state().playback.time > 2.2);
@@ -309,7 +321,7 @@ app.whenReady().then(async () => {
   await click('[data-panel=effects]');
   assert.strictEqual((await fetch(`${state().qr.url}/api/say`, { method: 'POST', headers: { 'x-ktv': '1', 'x-pin': state().qr.pin }, body: JSON.stringify({ by: '小明', text: '生日快樂，天天開心' }) })).status, 200);
   await wait(2500);
-  assert.strictEqual(await ui("document.querySelectorAll('#fx [data-of]:not([hidden])').length"), 6); // one kind at a time
+  assert.strictEqual(await ui("document.querySelectorAll('#fx [data-of]:not([hidden])').length"), 9); // one kind at a time
   await click('#fx [data-tab=show]');
   await click('#fx [data-fx=fireworks]');
   await until('effect sound', () => ui('cheer.sounds.fireworks?.currentTime > 0.2'), 3000);
@@ -549,6 +561,15 @@ app.whenReady().then(async () => {
   assert.strictEqual((await (await phone('state')).json()).queue[1].by, '小明');
   await until('announcement', async () => /小明 點歌：手機的歌/.test(await ui("document.getElementById('marquee').textContent")), 20000);
   await shot('announce.png');
+  await ui("ktv.command('panel','settings')");
+  for (const tab of ['general', 'picture', 'time', 'media', 'colors', 'about']) {
+    await click(`#settings [data-tab=${tab}]`);
+    await wait(200);
+    assert.strictEqual(await ui("[...document.querySelectorAll('#settings [data-page]')].filter((p) => p.offsetHeight).map((p) => p.dataset.page).join()"), tab, 'one part at a time');
+    assert.ok(await ui("((p) => p.scrollWidth <= p.clientWidth && p.offsetWidth === p.clientWidth)(document.getElementById('settings'))"), 'no bars');
+    await shot(`settings-${tab}.png`);
+  }
+  await click('#settings [data-tab=general]');
   for (const panel of ['sound', 'lyrics', 'settings', 'about']) { await ui(`ktv.command('panel','${panel}')`); await wait(350); await shot(`${panel}.png`); }
   await ui("ktv.command('panel','about')");
 
@@ -680,14 +701,25 @@ app.whenReady().then(async () => {
   await until('in the marquee', () => ui(`(document.getElementById('clock').hidden && document.getElementById('marquee').textContent.startsWith('${day}/'))`), 60000);
   await wait(2500);
   await shot('clock3.png');
+  await ui("settings({ clockSeconds: true })");
+  await until('with seconds', () => /\d:\d\d:\d\d/.test(state().clockText), 2500);
+  await ui("settings({ clockSeconds: false })");
+  await until('without them', () => !/\d:\d\d:\d\d/.test(state().clockText), 2500);
   await ui("settings({ clockDate: 'dash' })");
   await until('it changes while it runs', () => ui(`document.getElementById('marquee').textContent.startsWith('${day}-')`), 2500);
   await ui("settings({ clock: false })");
   await until('gone', () => ui(`(!document.getElementById('marquee').textContent.startsWith('${day}-'))`), 2500);
   await click('[data-do=next]');
   await until('another one', () => state().playlist.current?.casual && state().playlist.current.uid !== casual);
+  await until('it is heard', () => state().playback.time > 1 && !state().playback.paused);
   await ui("ktv.command('add', { id: 'bbbbbbbbbbb', title: '點的歌', by: '小明' })");
-  await until('the request at once', () => state().playlist.current?.title.includes('bbbbbbbbbbb') || state().playlist.current?.title === '點的歌', 3000);
+  assert.ok(state().playlist.current.casual && !state().playback.paused, 'the music goes on');
+  await until('it says so', () => ui("document.getElementById('status').textContent === '正在載入：點的歌'"), 3000);
+  assert.ok(ktv.views().spare.webContents.isAudioMuted(), 'nobody hears it load');
+  await until('the request', () => state().playlist.current?.id === 'bbbbbbbbbbb', 25000);
+  ({ stage } = ktv.views());
+  assert.ok(state().playback.time > 0 && state().playback.time < 3 && !stage.webContents.isAudioMuted(), 'heard from its beginning');
+  assert.ok(stage.getVisible() && stage.webContents.getURL().includes('bbbbbbbbbbb'));
   assert.ok(!state().playlist.current.casual && !state().playlist.queue.length);
   await ui("settings({ casual: false })");
   await click('[data-do=next]');

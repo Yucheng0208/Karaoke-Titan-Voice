@@ -11,7 +11,8 @@ const updates = require('./update.js');
 const { parsePlaylist, readPlaylist, pickVideo } = require('./playlists.js');
 const { startRemote } = require('./remote.js');
 const { LANGUAGES, pickLanguage, translate, textLanguage } = require('../i18n.js');
-const { findLyrics, parseLrc, setPart, writeLrc, anchorLine, languagesOf, versionsFor, inScript, timeText } = require('./lyrics.js');
+const { findLyrics, parseLrc, setPart, shareParts, writeLrc, anchorLine, languagesOf, versionsFor, inScript, timeText } = require('./lyrics.js');
+const { STYLES } = require('../styles.js');
 const { findSongs, isSong, songLyrics, songsFolder, pageUrl, songPage } = require('./library.js');
 const { Game, songQuestions, noteQuestions, plain } = require('./game.js');
 const { gameSongs, prepareSong } = require('./gamesongs.js');
@@ -28,11 +29,11 @@ const SRC = path.join(__dirname, '..');
 const APPLAUSE_MS = 6000;
 const ENLARGED_MS = 10000;
 const DEFAULTS = {
-  vocalRemoval: 1, channel: 'stereo', key: 0, tempo: 1, volume: 1, bass: 0, mid: 0, treble: 0,
+  vocalRemoval: 1, channel: 'stereo', key: 0, tempo: 1, volume: 1, soundStyle: 'flat', ownBands: [0, 0, 0], bass: 0, mid: 0, treble: 0,
   micVolume: 1, micBass: 0, micTreble: 0, echo: 0.25, echoTime: 0.24, reverb: 0.35,
   input: '', output: '', language: 'auto', autoApplause: true, showLyrics: true, lyricsLanguage: 'auto',
   nextLine: true, lyricsLayout: 'sides', textSize: 1, quality: 'auto', enhance: true, showPitch: false,
-  metronome: false, metronomeBpm: 100, metronomeBeats: 4, metronomeVolume: 0.6, autoUpdate: true, terms: 0, termsQuiet: 0, bye: 0, farewell: true, opening: true, evenSound: true, casual: true, clock: false, clockHours: '24', clockDate: 'short', clockPlace: 'right',
+  metronome: false, metronomeBpm: 100, metronomeBeats: 4, metronomeVolume: 0.6, autoUpdate: true, terms: 0, termsQuiet: 0, bye: 0, farewell: true, opening: true, evenSound: true, casual: true, clock: false, clockHours: '24', clockSeconds: false, clockWeekday: true, clockLunar: false, festivals: true, clockDate: 'short', clockPlace: 'right',
   accent: PRESETS[0][0], background: PRESETS[0][1],
   marqueeColor: '', marqueeInk: '', marqueeClear: 0, // colours of its own, or those of the theme
 };
@@ -49,7 +50,7 @@ protocol.registerSchemesAsPrivileged([{
   privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, bypassCSP: true, stream: true },
 }]);
 
-let win, stage, playlist, settings, ai, remote;
+let win, stage, spare, playlist, settings, ai, remote;
 let aiReady = false;
 const PANELS = ['songs', 'sound', 'lyrics', 'settings', 'about', 'scan', 'effects'];
 let panel = null;     // null or one of PANELS
@@ -83,7 +84,9 @@ let closing = null;       // on the screen: { asked } whether to close, then { b
 const BYES = 6;
 let terms = 'ask';        // the notice is on the screen: to be accepted, at every start, or only to be 'read'
 let wheel = null;         // the wheel of fortune is on the screen: { paused, next }, what to go on with
+let lastNote = 0;         // of the party's piano
 const onStage = () => gameSong || playlist.current;
+let arriving = null;      // a request that loads behind the casual music: { song, since }
 
 let folder = { warmup: [], ads: [], marquee: '' };
 let adTurn = 0;           // so that each song starts with the next ad
@@ -127,13 +130,20 @@ function save() {
 }
 
 function applySettings(patch) {
+  // A style sets the bands. Turning one of them by hand makes it the user's own, which is
+  // kept to come back to, or trims the automatic one.
+  const bands = ['bass', 'mid', 'treble'], style = (patch.soundStyle === 'own' || Object.hasOwn(STYLES, patch.soundStyle)) && patch.soundStyle;
+  if (Array.isArray(patch.ownBands) && patch.ownBands.length === 3 && patch.ownBands.every((x) => Math.abs(x) <= 12)) settings.ownBands = patch.ownBands;
+  if (style) { settings.soundStyle = style; bands.forEach((band, i) => { settings[band] = (STYLES[style] || settings.ownBands)[i]; }); }
+  const byHand = !style && settings.soundStyle !== 'auto' && bands.some((band) => Number.isFinite(patch[band]));
   for (const [name, [min, max]] of Object.entries(RANGES)) {
     if (Number.isFinite(patch[name])) settings[name] = Math.min(max, Math.max(min, patch[name]));
   }
+  if (byHand) { settings.soundStyle = 'own'; settings.ownBands = bands.map((band) => settings[band]); }
   if (patch.bye >= 0 && patch.bye < BYES) settings.bye = Math.floor(patch.bye);
   for (const name of ['terms', 'termsQuiet']) if (Number.isInteger(patch[name])) settings[name] = patch[name];
   if (['stereo', 'left', 'right'].includes(patch.channel)) settings.channel = patch.channel;
-  for (const name of ['autoApplause', 'farewell', 'opening', 'evenSound', 'casual', 'clock', 'showLyrics', 'nextLine', 'enhance', 'showPitch', 'metronome', 'autoUpdate']) if (typeof patch[name] === 'boolean') settings[name] = patch[name];
+  for (const name of ['autoApplause', 'farewell', 'opening', 'evenSound', 'casual', 'clock', 'clockSeconds', 'clockWeekday', 'clockLunar', 'festivals', 'showLyrics', 'nextLine', 'enhance', 'showPitch', 'metronome', 'autoUpdate']) if (typeof patch[name] === 'boolean') settings[name] = patch[name];
   if (['1', '2', '3', '4', '6'].includes(String(patch.metronomeBeats))) settings.metronomeBeats = Number(patch.metronomeBeats);
   if (clockFormats.HOURS.includes(patch.clockHours)) settings.clockHours = patch.clockHours;
   if (clockFormats.PLACES.includes(patch.clockPlace)) settings.clockPlace = patch.clockPlace;
@@ -149,7 +159,7 @@ function applySettings(patch) {
 function publish() {
   if (!win || win.isDestroyed()) return;
   win.webContents.send('state', {
-    current: playlist.current, queue: playlist.queue, playback, panel, showQueue, theater, controls, notice, results, applause, qr,
+    current: playlist.current, arriving: arriving?.song.title, queue: playlist.queue, playback, panel, showQueue, theater, controls, notice, results, applause, qr,
     lyrics: lyrics && { lines: lyrics.lines.map(({ text, row, part, time }) => ({ text, row, part, time })), text: lyrics.text, offset: lyrics.offset, fixes: lyrics.fixes?.length || 0, busy: lyrics.busy,
       languages: languagesOf(lyrics.versions), versions: lyrics.versions.map(({ name, artist, duration, source }) => ({ name, artist, duration, source })), version: lyrics.version, tracks: lyrics.tracks, track: lyrics.track },
     language: language(),
@@ -164,14 +174,23 @@ function publish() {
 function layout() {
   if (!win || win.isDestroyed()) return;
   stage.setBounds(slot);
+  spare?.setBounds(slot);
   stage.setVisible(Boolean(playlist.current) && !applause && !wheel && !terms && !closing);
+}
+
+// The next song, while it loads behind the casual music: silent, and as it will be sung.
+function sendSpareSettings() {
+  if (!arriving || !spare) return;
+  const { song } = arriving;
+  spare.webContents.send('stage:command', 'settings', { ...settings, key: 0, tempo: 1, silent: true, uid: song.uid, captions: false, lyrics: null, titleLanguage: textLanguage(song.title || ''), clockText: '',
+    text: { preparing: '', comingUp: '', title: '', scan: '', scanHere: '', scanInvite: '' }, ads: [], adTurn, qr: null, pin: null, hideCursor: true });
 }
 
 function sendStageSettings() {
   stage.webContents.send('stage:command', 'settings', {
     ...settings, ...(playlist.current?.casual && !playlist.current.touched && { vocalRemoval: 0, channel: 'stereo' }), ...(gameSong && { vocalRemoval: 0, key: 0, tempo: 1, channel: 'stereo' }), uid: onStage()?.uid, captions: !gameSong && settings.showLyrics && Boolean(lyrics?.track), lyrics: !gameSong && settings.showLyrics && lyrics ? { lines: lyrics.lines, offset: lyrics.offset, language: textLanguage(lyrics.text) || language() } : null,
     titleLanguage: textLanguage(playlist.current?.title || ''), clockText,
-    text: { preparing: t('preparing'), comingUp: !gameSong && playlist.current?.title ? t('comingUp', { title: playlist.current.title }) : '', scan: t('scan'), scanHere: t('scanHere'), scanInvite: t('scanInvite') }, ads: folder.ads.map((f) => `ktv://app/ads/${encodeURIComponent(f)}`), adTurn, qr: qr?.image, pin: qr?.pin, hideCursor: !controls,
+    text: { preparing: t('preparing'), comingUp: !gameSong && playlist.current?.title ? t('comingUp') : '', title: playlist.current?.title || '', scan: t('scan'), scanHere: t('scanHere'), scanInvite: t('scanInvite') }, ads: folder.ads.map((f) => `ktv://app/ads/${encodeURIComponent(f)}`), adTurn, qr: qr?.image, pin: qr?.pin, hideCursor: !controls,
   });
 }
 
@@ -180,7 +199,8 @@ const songKey = (song) => song.id || song.file || song.url || song.title;
 // What the singer wants to read, for lyrics that come in several languages.
 const lyricsLanguage = () => settings.lyricsLanguage;
 // Chinese in the script that was asked for, or else the one the app speaks.
-const readable = (text) => inScript(text, lyricsLanguage() === 'auto' ? language() : lyricsLanguage());
+const scriptOf = (code) => (code === 'zh-HK' ? 'zh-TW' : code);
+const readable = (text) => inScript(text, scriptOf(lyricsLanguage() === 'auto' ? language() : lyricsLanguage()));
 
 function setLyrics(song, text, { offset = 0, slack = 0, ...rest } = {}) {
   const lines = parseLrc(text);
@@ -202,7 +222,7 @@ function setLyrics(song, text, { offset = 0, slack = 0, ...rest } = {}) {
 function chooseLyrics(song) {
   const own = ownLyrics[songKey(song)], { versions, tracks, beside } = lyrics;
   const offset = own?.offset || 0;
-  const use = (v) => setLyrics(song, readable(v.text), { offset, slack: v.duration ? playback.duration - v.duration : 0, version: versions.indexOf(v) });
+  const use = (v) => setLyrics(song, readable(shareParts(v.text, versions)), { offset, slack: v.duration ? playback.duration - v.duration : 0, version: versions.indexOf(v) });
   if (own?.text) {
     const chosen = versions.find((v) => v.text === own.text);
     if (chosen) return use(chosen);
@@ -279,20 +299,61 @@ function setTheater(on) {
   win.webContents.focus();
 }
 
-function showOnStage(song) {
+function showOnStage(song, view = stage) {
   const url = !song || Number.isFinite(song.find) ? 'about:blank' : song.url || (song.file ? pageUrl(song.file) : watchUrl(song.id));
-  stage.webContents.loadURL(url).catch(() => { /* did-fail-load reports it */ });
+  view.webContents.loadURL(url).catch(() => { /* did-fail-load reports it */ });
 }
 
 // Music picked by the app itself when nobody asks for any: it gives way at once.
 const waiting = () => (!playlist.current || playlist.current.casual) && !applause && !game;
+
+// A request loads behind the casual music, which plays on until the song can be heard.
+function bringIn() {
+  const song = playlist.queue[0];
+  if (!song || !playlist.current?.casual || applause || game || wheel || closing || terms) return leaveOut();
+  if (arriving?.song === song) { if (Date.now() - arriving.since > 30000) playNext(); return; }
+  if (!arriving && !(playback.time > 0 && !playback.paused)) { playNext(); return; } // nothing to listen to meanwhile
+  arriving = { song, since: Date.now() };
+  if (!spare) { spare = makeStage(); win.contentView.addChildView(spare, 0); } // beneath the other one
+  spare.webContents.setAudioMuted(true);
+  layout();
+  showOnStage(song, spare);
+  win.webContents.send('announce', t('loadingSong', { title: song.title }));
+  if (Number.isFinite(song.find)) {
+    findVideo(song).then((found) => {
+      if (arriving?.song !== song) return;
+      if (found) showOnStage(song, spare); else playNext(); // which says so
+    });
+  }
+  publish();
+}
+
+function leaveOut() {
+  if (!arriving) return;
+  arriving = null;
+  showOnStage(null, spare);
+  publish();
+}
+
+// The view with the loaded song comes to the front; the other one waits for the next time.
+function takeOver() {
+  arriving = null;
+  [stage, spare] = [spare, stage];
+  win.contentView.addChildView(spare, 0);
+  win.contentView.addChildView(stage);
+  showOnStage(null, spare);
+  stage.webContents.setAudioMuted(false);
+  sendStageSettings();
+  connectAi();
+}
+
 const CASUAL_AFTER = 3 * 60000; // without a request
 let quietSince = Date.now();
 let casualTitles = []; // played lately
 
 function playCasual() {
   const own = findSongs(folderPath(), '').map(({ file, title }) => ({ file, title }));
-  const spoken = language(), known = { 'zh-TW': ['zh', 'nan'], 'zh-CN': ['zh'], ja: ['ja'], ko: ['ko'] }[spoken] || ['en'];
+  const spoken = language(), known = { 'zh-TW': ['zh', 'nan'], 'zh-HK': ['yue', 'zh'], 'zh-CN': ['zh'], ja: ['ja'], ko: ['ko'] }[spoken] || ['en'];
   const famous = known.flatMap((l) => catalog(l)).map(({ title, singer }) => ({ find: 0, title, channel: singer }));
   const pool = (own.length && Math.random() < 0.5 ? own : famous);
   const fresh = pool.filter((s) => !casualTitles.includes(s.title)), from = fresh.length ? fresh : pool;
@@ -325,7 +386,8 @@ function playNext() {
   notice = '';
   settings.key = 0;
   settings.tempo = 1;
-  showOnStage(song);
+  if (song && arriving?.song === song && !Number.isFinite(song.find)) takeOver();
+  else { leaveOut(); showOnStage(song); }
   layout();
   publish();
   if (Number.isFinite(song?.find)) playWhenFound(song);
@@ -357,9 +419,11 @@ function addSong(song, first = false) {
   if (first) playlist.bump(added.uid);
   if (added.id && !song.title) lookUpTitle(added);
   if (song.by) win?.webContents.send('announce', t('requested', { name: added.by, title: added.title }));
-  if (waiting()) playNext();
+  if (waiting()) begin();
   publish();
 }
+
+const begin = () => { if (playlist.current?.casual) bringIn(); else playNext(); };
 
 const youtubeSession = () => session.fromPartition('persist:youtube');
 
@@ -446,7 +510,7 @@ async function importPlaylist(from, by = '') {
   const room = Math.max(0, MAX_QUEUE - playlist.queue.length);
   const uids = songs.slice(0, room).map((s) => playlist.add({ ...(s.id ? { id: s.id } : { find: Math.round(s.seconds) || 0 }), title: s.title, channel: s.channel, by, list: true }).uid);
   if (uids.length && by) win?.webContents.send('announce', t('requested', { name: by, title: `${title} (${uids.length})` }));
-  if (waiting()) playNext();
+  if (waiting()) begin();
   prepareNext();
   publish();
   return { title, count: uids.length, uids };
@@ -687,10 +751,14 @@ const commands = {
     win.webContents.send('cheer');
     stageCommand('cheer');
   },
+  festival(name) { if (['newYear', 'lunarEve', 'lunarNewYear', 'midAutumn', 'christmas'].includes(name)) stageCommand('effect', name); }, // over casual music
   effect(name) {
     if (!Object.hasOwn(EFFECTS, name)) return;
-    win.webContents.send('effect', name);
-    stageCommand('effect', name);
+    // The piano plays another note each time.
+    const { notes } = EFFECTS[name], note = notes && (lastNote + 1 + Math.floor(Math.random() * (notes - 1))) % notes;
+    if (notes) lastNote = note;
+    win.webContents.send('effect', name, note);
+    stageCommand('effect', notes ? [name, note] : name);
   },
   // The QR code in the middle of the screen for a few seconds; again to put it away.
   enlarge() {
@@ -873,6 +941,46 @@ function connectAi() {
   stage.webContents.postMessage('stage:ai', null, [port2]);
 }
 
+// The page with the song. There are two when a request loads behind the casual music.
+function makeStage() {
+  const view = new WebContentsView({
+    webPreferences: {
+      partition: 'persist:youtube', sandbox: true, contextIsolation: true, backgroundThrottling: false,
+      preload: path.join(SRC, 'preload/stage.js'), autoplayPolicy: 'no-user-gesture-required',
+    },
+  });
+  const song = () => (view === spare ? arriving?.song : onStage());
+  // YouTube has keyboard shortcuts of its own, which nobody should press by accident.
+  const playingYouTube = () => /^https:\/\/www\.youtube\.com\/watch/.test(view.webContents.getURL());
+  view.setBackgroundColor('#000000');
+  view.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  view.webContents.on('will-navigate', (e) => {
+    const allowed = song()?.url ? e.url.startsWith('https://')
+      : playingYouTube() ? parseVideoId(e.url) === song()?.id || /^https:\/\/consent\.youtube\.com\//.test(e.url) : isYouTubeUrl(e.url);
+    if (!allowed) e.preventDefault();
+  });
+  view.webContents.on('did-fail-load', (_e, code, _text, _url, isMainFrame) => {
+    if (!isMainFrame || code === -3) return; // -3: superseded by another load
+    if (view === spare) { if (arriving) playNext(); return; }
+    if (gameSong) { game.failed(); return; }
+    notice = 'loadFailed';
+    publish();
+  });
+  view.webContents.on('before-input-event', (e) => { if (playingYouTube()) e.preventDefault(); });
+  // The picture is for watching: no press on it does anything, so that no ad is opened by accident.
+  view.webContents.on('before-mouse-event', (e, m) => {
+    if (!/^(mouseDown|mouseUp|mouseWheel|contextMenu)$/.test(m.type)) return;
+    if (pressing && Date.now() < pressing.until && m.x === pressing.x && m.y === pressing.y) return;
+    if (playingYouTube() || view.webContents.getURL().startsWith('ktv:') || playback.time > 0) e.preventDefault();
+  });
+  view.webContents.on('focus', () => { if (playingYouTube()) win.webContents.focus(); });
+  view.webContents.on('before-input-event', (e, input) => {
+    if (input.type === 'keyDown' && input.key === 'Escape' && theater) { e.preventDefault(); setTheater(false); }
+    touched = Date.now();
+  });
+  return view;
+}
+
 function createWindow() {
   win = new BrowserWindow({
     width: 1360, height: 860, minWidth: 1080, minHeight: 680,
@@ -881,26 +989,8 @@ function createWindow() {
     titleBarStyle: process.platform === 'darwin' ? 'hiddenInset' : 'default',
     webPreferences: { preload: path.join(SRC, 'preload/ui.js'), sandbox: true, contextIsolation: true, backgroundThrottling: false, autoplayPolicy: 'no-user-gesture-required' },
   });
-  stage = new WebContentsView({
-    webPreferences: {
-      partition: 'persist:youtube', sandbox: true, contextIsolation: true, backgroundThrottling: false,
-      preload: path.join(SRC, 'preload/stage.js'), autoplayPolicy: 'no-user-gesture-required',
-    },
-  });
-  stage.setBackgroundColor('#000000');
+  stage = makeStage();
   win.contentView.addChildView(stage);
-  stage.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
-  stage.webContents.on('will-navigate', (e) => {
-    const allowed = onStage()?.url ? e.url.startsWith('https://')
-      : playingYouTube() ? parseVideoId(e.url) === onStage()?.id || /^https:\/\/consent\.youtube\.com\//.test(e.url) : isYouTubeUrl(e.url);
-    if (!allowed) e.preventDefault();
-  });
-  stage.webContents.on('did-fail-load', (_e, code, _text, _url, isMainFrame) => {
-    if (!isMainFrame || code === -3) return; // -3: superseded by another load
-    if (gameSong) { game.failed(); return; }
-    notice = 'loadFailed';
-    publish();
-  });
 
   // Nobody should end the evening by a slip of the hand.
   win.on('close', (e) => {
@@ -918,25 +1008,13 @@ function createWindow() {
   win.on('page-title-updated', (e) => e.preventDefault());
   win.webContents.on('will-navigate', (e) => e.preventDefault());
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
-  for (const wc of [win.webContents, stage.webContents]) {
-    wc.on('before-input-event', (e, input) => {
-      if (input.type === 'keyDown' && input.key === 'Escape' && theater) { e.preventDefault(); setTheater(false); }
-      touched = Date.now();
-    });
-  }
-  // YouTube has keyboard shortcuts of its own, which nobody should press by accident.
-  const playingYouTube = () => /^https:\/\/www\.youtube\.com\/watch/.test(stage.webContents.getURL());
-  stage.webContents.on('before-input-event', (e) => { if (playingYouTube()) e.preventDefault(); });
-  // The picture is for watching: no press on it does anything, so that no ad is opened by accident.
-  stage.webContents.on('before-mouse-event', (e, m) => {
-    if (!/^(mouseDown|mouseUp|mouseWheel|contextMenu)$/.test(m.type)) return;
-    if (pressing && Date.now() < pressing.until && m.x === pressing.x && m.y === pressing.y) return;
-    if (playingYouTube() || stage.webContents.getURL().startsWith('ktv:') || playback.time > 0) e.preventDefault();
+  win.webContents.on('before-input-event', (e, input) => {
+    if (input.type === 'keyDown' && input.key === 'Escape' && theater) { e.preventDefault(); setTheater(false); }
+    touched = Date.now();
   });
-  stage.webContents.on('focus', () => { if (playingYouTube()) win.webContents.focus(); });
   win.on('leave-full-screen', () => { if (theater) setTheater(false); });
   const watching = setInterval(updateControls, 150);
-  win.on('closed', () => { clearInterval(watching); stage.webContents.close(); win = null; });
+  win.on('closed', () => { clearInterval(watching); stage.webContents.close(); spare?.webContents.close(); win = null; });
   layout();
   win.loadFile(path.join(SRC, 'ui/index.html'));
 }
@@ -944,7 +1022,7 @@ function createWindow() {
 function setUpSessions() {
   const yt = youtubeSession();
   // Shared with stage.js, which cannot load files itself.
-  for (const file of ['party.js', 'preload/sharpen.js']) yt.registerPreloadScript({ type: 'frame', filePath: path.join(SRC, file) });
+  for (const file of ['party.js', 'styles.js', 'roll.js', 'preload/sharpen.js']) yt.registerPreloadScript({ type: 'frame', filePath: path.join(SRC, file) });
   yt.protocol.handle('ktv', (req) => {
     const { pathname } = new URL(req.url);
     if (pathname.startsWith('/ads/')) return serveAd(folderPath(), decodeURIComponent(pathname.slice(5)), req.headers.get('range'));
@@ -990,7 +1068,9 @@ ipcMain.on('ui:command', (e, name, value) => {
 });
 
 const fromStage = (e) => e.sender === stage?.webContents && win && onStage();
+const fromSpare = (e) => arriving && win && e.sender === spare?.webContents;
 ipcMain.on('stage:ready', (e) => {
+  if (fromSpare(e)) return sendSpareSettings();
   if (!fromStage(e)) return;
   sendStageSettings();
   connectAi();
@@ -1014,14 +1094,19 @@ ipcMain.on('stage:ahead', (e, data) => {
   if (offset !== lyrics.offset) { lyrics.offset = offset; sendStageSettings(); publish(); }
 });
 ipcMain.on('stage:skip-ad', (e, p) => {
-  if (!fromStage(e) || !Number.isFinite(p.x) || !Number.isFinite(p.y)) return;
+  if (!(fromStage(e) || fromSpare(e)) || !Number.isFinite(p.x) || !Number.isFinite(p.y)) return;
   const at = { x: Math.round(p.x), y: Math.round(p.y), button: 'left', clickCount: 1 };
   pressing = { ...at, until: Date.now() + 250 };
-  stage.webContents.sendInputEvent({ type: 'mouseMove', ...at });
-  stage.webContents.sendInputEvent({ type: 'mouseDown', ...at });
-  stage.webContents.sendInputEvent({ type: 'mouseUp', ...at });
+  e.sender.sendInputEvent({ type: 'mouseMove', ...at });
+  e.sender.sendInputEvent({ type: 'mouseDown', ...at });
+  e.sender.sendInputEvent({ type: 'mouseUp', ...at });
 });
 ipcMain.on('stage:status', (e, s) => {
+  if (fromSpare(e)) {
+    const { uid, id } = arriving.song;
+    if (s.uid !== uid || (id && s.pageId !== id) || !(s.failed || (!s.ad && !s.paused && s.time > 0 && s.effects !== 'loading'))) return;
+    playNext();
+  }
   if (gameSong) { if (fromStage(e)) gameStatus(s); return; }
   // Late messages from the previous song's page must not affect this one.
   if (!fromStage(e) || s.uid !== playlist.current.uid) return;
@@ -1060,6 +1145,7 @@ else {
     setInterval(refreshFolder, 2000);
     setInterval(prepareNext, 5000);
     setInterval(lookForQuiet, 2000);
+    setInterval(bringIn, 1000); // the order may change, or something else may come first
     const lookForUpdate = () => { if (settings.autoUpdate) checkUpdate(true); };
     setTimeout(lookForUpdate, 5000);
     setInterval(lookForUpdate, 6 * 3600 * 1000);
@@ -1075,6 +1161,6 @@ else {
 }
 
 module.exports = {
-  views: () => ({ win, stage }),
+  views: () => ({ win, stage, spare }),
   state: () => ({ playlist, settings, folder, playback, wheel, terms, closing, clockText, panel, showQueue, theater, controls, results, applause, aiReady, qr, game, update }),
 };

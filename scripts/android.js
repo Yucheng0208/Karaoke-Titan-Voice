@@ -6,6 +6,7 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const { LANGUAGES, TEXT } = require('../src/i18n.js');
+const { pageScript } = require('../src/web/page.js');
 
 const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'android', 'build');
 // Node.js 18 as a library, from the nodejs-mobile project (MIT).
@@ -63,6 +64,7 @@ function code() {
   const unused = /fontawesome-free\/(js|less|scss|sprites|svgs|metadata|otfs)(\/|$)|opencc-js\/(dist\/esm|dist\/esm-lib|types)(\/|$)|\.(map|md|ts)$/;
   for (const name of packages()) copy(name, (f) => !unused.test(f.replaceAll('\\', '/')));
   fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'assets', 'page.js'), pageScript());
   const zip = path.join(OUT, 'assets', 'app.zip');
   fs.rmSync(zip, { force: true });
   execFileSync('zip', ['-qrX9', zip, '.'], { cwd: stage });
@@ -71,14 +73,22 @@ function code() {
 
 function resources() {
   const res = clean(path.join(OUT, 'res'));
-  const folders = { en: 'values', 'zh-TW': 'values-zh', 'zh-CN': 'values-zh-rCN' };
+  const folders = { en: 'values', 'zh-TW': 'values-zh', 'zh-HK': 'values-zh-rHK', 'zh-CN': 'values-zh-rCN' };
   Object.keys(LANGUAGES).forEach((code, i) => {
     const dir = path.join(res, folders[code] || `values-${code}`);
     fs.mkdirSync(dir);
     fs.writeFileSync(path.join(dir, 'strings.xml'), `<?xml version="1.0" encoding="utf-8"?>\n<resources><string name="app_name">${TEXT.appName[i].replace(/&/g, '&amp;').replace(/'/g, "\\'")}</string></resources>\n`);
   });
   fs.mkdirSync(path.join(res, 'mipmap-xxxhdpi'));
-  fs.copyFileSync(path.join(ROOT, 'src', 'ui', 'logo.png'), path.join(res, 'mipmap-xxxhdpi', 'ic_launcher.png'));
+  const logo = path.join(ROOT, 'src', 'ui', 'logo.png');
+  fs.copyFileSync(logo, path.join(res, 'mipmap-xxxhdpi', 'ic_launcher.png'));
+  // Launchers cut the icon to their own shape: the logo's background goes on around it.
+  const write = (file, text) => { fs.mkdirSync(path.join(res, path.dirname(file)), { recursive: true }); fs.writeFileSync(path.join(res, file), `<?xml version="1.0" encoding="utf-8"?>\n${text}\n`); };
+  fs.mkdirSync(path.join(res, 'drawable-nodpi'), { recursive: true });
+  fs.copyFileSync(logo, path.join(res, 'drawable-nodpi', 'logo.png'));
+  write('drawable/ic_front.xml', '<inset xmlns:android="http://schemas.android.com/apk/res/android" android:drawable="@drawable/logo" android:inset="12%" />');
+  write('drawable/ic_back.xml', '<shape xmlns:android="http://schemas.android.com/apk/res/android"><solid android:color="#02001f" /></shape>');
+  write('mipmap-anydpi-v26/ic_launcher.xml', '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@drawable/ic_back" /><foreground android:drawable="@drawable/ic_front" /></adaptive-icon>');
 }
 
 (async () => { await node(); code(); resources(); })().catch((e) => { console.error(e.message); process.exit(1); });

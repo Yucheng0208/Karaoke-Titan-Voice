@@ -22,7 +22,7 @@
   const HEART = 'M0 .42C-.62 .02-.5-.4-.22-.4-.08-.4 0-.3 0-.2 0-.3 .08-.4 .22-.4 .5-.4 .62 .02 0 .42Z';
   const HEART_SMALL = 'M0 .1C-.15 .005-.12-.095-.053-.095-.02-.095 0-.072 0-.048 0-.072 .02-.095 .053-.095 .12-.095 .15 .005 0 .1Z';
   const DRUM_HITS = [0.04, 0.46]; // seconds, as in the recording
-  const PIANO_HITS = [0.03, 0.45, 0.87];
+  const SCALE = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'], KEYS = ['#ff5d8f', '#ff8a3c', '#ffd23f', '#7be03d', '#3bd6c6', '#4aa8ff', '#b06bff'];
   const SHAPES = {
     heart(g, t, color = '#ff4d7d') {
       shape(g, HEART, color);
@@ -154,11 +154,11 @@
       const d = 'M-.09-.03C-.02-.08 .02-.17 .03-.27 .04-.35 .16-.33 .16-.21 .16-.15 .14-.1 .12-.05H.24C.31-.05 .33 .03 .28 .07 .32 .11 .3 .17 .26 .18 .28 .23 .25 .28 .2 .28 .2 .32 .17 .34 .12 .34H.02C-.03 .34-.06 .31-.09 .29Z';
       shape(g, d, '#ffffff'); g.beginPath(); g.roundRect(-0.27, -0.04, 0.14, 0.36, 0.03); g.fillStyle = '#ffffff'; g.fill();
     },
-    keys(g, t = 0) { // a grand piano's keys, struck at the times of the recording
+    keys(g, pressed = -1) { // a grand piano's keys, one of them down
       g.beginPath(); g.roundRect(-0.72, -0.3, 1.44, 0.2, 0.05); g.fillStyle = '#2b1a24'; g.fill(); g.fillStyle = '#d99a1f'; g.fillRect(-0.72, -0.12, 1.44, 0.025);
       for (let i = 0; i < 7; i++) {
-        const down = PIANO_HITS[i] !== undefined && t > PIANO_HITS[i] && t < PIANO_HITS[i] + (i === 2 ? 0.9 : 0.36), x = -0.7 + i * 0.2;
-        g.beginPath(); g.roundRect(x + 0.006, -0.1, 0.188, down ? 0.53 : 0.5, [0, 0, 0.03, 0.03]); g.fillStyle = down ? ['#ff5d8f', '#ffd23f', '#3bd6c6'][i] : '#fffaf0'; g.fill();
+const down = i === pressed, x = -0.7 + i * 0.2;
+        g.beginPath(); g.roundRect(x + 0.006, -0.1, 0.188, down ? 0.53 : 0.5, [0, 0, 0.03, 0.03]); g.fillStyle = down ? KEYS[i] : '#fffaf0'; g.fill();
         if (!down) { g.fillStyle = '#c9c0b0'; g.fillRect(x + 0.006, 0.375, 0.188, 0.025); }
       }
       for (const i of [1, 2, 4, 5, 6]) { g.beginPath(); g.roundRect(-0.7 + i * 0.2 - 0.055, -0.1, 0.11, 0.3, [0, 0, 0.02, 0.02]); g.fillStyle = '#1b1017'; g.fill(); g.fillStyle = '#54424c'; g.fillRect(-0.7 + i * 0.2 - 0.035, -0.1, 0.07, 0.25); }
@@ -413,16 +413,12 @@
         oval(g, cx - r * 0.38, cy - r * 0.45, r * 0.24, r * 0.13, -0.7, '#ffffffdd'); dot(g, cx + r * 0.42, cy + r * 0.45, r * 0.07, '#ffffffaa');
       } };
     }),
-    piano: (W) => [{ life: 2.4, draw(g, t) {
-      const seen = Math.min(1, t * 12, fadeOut(t, 2.4, 0.5));
-      g.globalAlpha = seen; draw(g, 'keys', W / 2, 78, 34, 0, t);
-      PIANO_HITS.forEach((at, i) => {
-        const s = t - at, x = W / 2 + (i - 1) * 27 - 3;
-        if (s < 0) return;
-        const pop = Math.min(1, s * 8) * (1 + 0.3 * Math.exp(-s * 7)), c = ['#ff5d8f', '#ffd23f', '#3bd6c6'][i];
-        g.globalAlpha = seen; draw(g, 'note', x - 7, 44 - s * 5, 10 * pop, Math.sin(s * 5) * 0.2, t, c);
-        g.save(); g.translate(x + 2, 45 - s * 5); g.scale(pop, pop); Object.assign(g, { font: '900 9px "Arial Rounded MT Bold", "Arial Black", sans-serif', textAlign: 'left', textBaseline: 'middle', lineJoin: 'round', lineWidth: 1.5, strokeStyle: '#1b1030', fillStyle: c }); g.strokeText(['Do', 'Re', 'Mi'][i], 0, 0); g.fillText(['Do', 'Re', 'Mi'][i], 0, 0); g.restore();
-      });
+    piano: (W, note = 0) => [{ life: 1.9, draw(g, t) { // one key, and its name
+      const seen = Math.min(1, t * 14, fadeOut(t, 1.9, 0.5)), key = note % 7, c = KEYS[key];
+      g.globalAlpha = seen; draw(g, 'keys', W / 2, 78, 34, 0, t < 0.9 ? key : -1);
+      const x = W / 2 + (-0.6 + key * 0.2) * 34, y = 52 - 16 * (1 - Math.exp(-t * 3)) - (note > 6 ? 5 : 0), pop = Math.min(1, t * 9) * (1 + 0.35 * Math.exp(-t * 7));
+      draw(g, 'note', x - 7, y, 10 * pop, Math.sin(t * 5) * 0.2, t, c);
+      g.save(); g.translate(x + 1, y + 1); g.scale(pop, pop); Object.assign(g, { font: '900 11px "Arial Rounded MT Bold", "Arial Black", sans-serif', textAlign: 'left', textBaseline: 'middle', lineJoin: 'round', lineWidth: 1.8, strokeStyle: '#1b1030', fillStyle: c }); g.strokeText(SCALE[key], 0, 0); g.fillText(SCALE[key], 0, 0); g.restore();
     } }],
     guitar: (W) => [{ life: 2.6, draw(g, t) {
       const seen = Math.min(1, t * 10, fadeOut(t, 2.6, 0.5)), hit = Math.min(...[0.03, 0.46, 0.69, 0.92].map((at) => (t > at ? t - at : 9)));
@@ -445,6 +441,59 @@
         g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = seen * 0.45 * up; for (let i = 0; i < 12; i++) { const a = (i / 12) * TAU + t * 0.4; g.beginPath(); g.moveTo(W / 2, y); g.lineTo(W / 2 + Math.cos(a - 0.09) * 70, y + Math.sin(a - 0.09) * 70); g.lineTo(W / 2 + Math.cos(a + 0.09) * 70, y + Math.sin(a + 0.09) * 70); const ray = g.createRadialGradient(W / 2, y, 8, W / 2, y, 60); ray.addColorStop(0, '#ffd23faa'); ray.addColorStop(1, '#ffd23f00'); g.fillStyle = ray; g.fill(); } g.restore();
         if (t > 1.17) for (const b of bits) { const s = t - 1.17; g.save(); g.globalAlpha = seen; g.translate(W / 2 + Math.cos(b.a) * b.v * s * 1.3, y - 12 + Math.sin(b.a) * b.v * s + 14 * s * s); g.rotate(s * 6 + b.a); g.fillStyle = b.c; g.fillRect(-b.s, -b.s / 2, b.s * 2, b.s); g.restore(); }
         g.globalAlpha = seen; draw(g, 'cup', W / 2, y, 42 * (t > 1.17 ? 1 + 0.15 * Math.exp(-(t - 1.17) * 6) : 1), Math.sin(t * 3) * 0.05, t);
+      } }];
+    },
+    flowers: (W) => { // a bouquet, and petals around it
+      const petals = Array.from({ length: 26 }, () => [rand(0, W), rand(0, 1.4), rand(20, 34), rand(0, 6), rand(1.3, 2.4), pick(['#ff7ab8', '#ffd0e4', '#ff5d8f', '#ffffff'])]);
+      const rose = (g, x, y, r, c, dark) => {
+        for (let k = 0; k < 6; k++) dot(g, x + Math.cos((k / 6) * TAU) * r * 0.52, y + Math.sin((k / 6) * TAU) * r * 0.52, r * 0.62, c);
+        dot(g, x, y, r * 0.66, c);
+        for (const [k, a] of [[0.72, 0.4], [0.46, 2.4], [0.2, 4.6]]) arc(g, x, y, r * k, a, a + 4.1, r * 0.11, dark);
+      };
+      return [{ life: 3.8, draw(g, t) {
+        const seen = Math.min(1, t * 6, fadeOut(t, 3.8, 0.7)), up = 1 - (1 - Math.min(1, t / 0.6)) ** 3, x = W / 2, y = 140 - up * 72;
+        for (const [px, at, v, sway, r, c] of petals) { const s = t - at; if (s > 0) { g.globalAlpha = seen * 0.95; oval(g, px + Math.sin(s * 2 + sway) * 5, -4 + s * v, r, r * 0.55, s * 2 + sway, c); } }
+        g.save(); g.globalAlpha = seen; g.translate(x, y + 24); g.rotate(Math.sin(t * 2.6) * 0.07); g.translate(-x, -y - 24);
+        for (const [dx, a] of [[-15, -0.9], [15, 0.9], [-8, -0.45], [8, 0.45]]) oval(g, x + dx, y - 9, 3.2, 9, a, '#3f9b6a');
+        g.beginPath(); g.moveTo(x - 17, y - 3); g.lineTo(x + 17, y - 3); g.lineTo(x + 4, y + 25); g.lineTo(x - 4, y + 25); g.closePath(); g.fillStyle = '#fff3da'; g.fill();
+        g.beginPath(); g.moveTo(x - 17, y - 3); g.lineTo(x + 3, y + 1); g.lineTo(x + 4, y + 25); g.lineTo(x - 4, y + 25); g.closePath(); g.fillStyle = '#f3dcb4'; g.fill();
+        for (const [dx, dy, c, dark] of [[-7, -17, '#ffd0e4', '#e58ab4'], [7, -17, '#ff5d8f', '#b92d5c'], [-14, -8, '#ff5d8f', '#b92d5c'], [14, -8, '#ffd0e4', '#e58ab4'], [0, -8, '#e8315f', '#98173c']]) rose(g, x + dx, y + dy, 7, c, dark);
+        for (const s of [-1, 1]) { oval(g, x + s * 4.6, y + 15, 4.8, 2.3, s * 0.35, '#ff4fd0'); line(g, 1.5, '#ff4fd0', [x, y + 15], [x + s * 4, y + 23]); } dot(g, x, y + 15, 1.8, '#c42a9c');
+        g.restore();
+      } }];
+    },
+    toast: (W) => { // two mugs meet
+      const drops = Array.from({ length: 22 }, () => [rand(-2.7, -0.45), rand(22, 48), rand(0.7, 1.7)]);
+      const mug = (g, x, y, side, turn, t) => {
+        g.save(); g.translate(x, y); g.scale(side, 1); g.rotate(turn);
+        g.beginPath(); g.ellipse(-12, 2, 7, 9, 0, 0, TAU); g.lineWidth = 3.4; g.strokeStyle = '#e8f4ff'; g.stroke();
+        g.beginPath(); g.roundRect(-11, -14, 22, 31, 3); g.fillStyle = '#dff0ff'; g.fill();
+        g.beginPath(); g.roundRect(-9, -11, 18, 25.5, 2); g.fillStyle = '#ffb52e'; g.fill();
+        for (let k = 0; k < 7; k++) { const p = (t * 0.55 + k * 0.29) % 1; dot(g, -7 + ((k * 5) % 14), 13 - p * 22, 0.75, '#fff0b8'); }
+        for (const dx of [-4.5, 1.5]) line(g, 1.5, '#ffd98a', [dx, -5], [dx, 11]);
+        for (const [dx, dy, r] of [[-8, -13, 4.4], [-2.5, -15.5, 5.2], [3.5, -15, 5], [8.5, -13, 4.2], [0, -12, 4.6]]) dot(g, dx, dy, r, '#ffffff');
+        g.restore();
+      };
+      return [{ life: 2.8, draw(g, t) {
+        const seen = Math.min(1, t * 7, fadeOut(t, 2.8, 0.6)), x = W / 2, hit = t - 0.45, apart = hit < 0 ? 46 * (1 - (t / 0.45) ** 2) : Math.min(7, hit * 16) * Math.exp(-hit * 1.2);
+        g.globalAlpha = seen;
+        for (const s of [-1, 1]) mug(g, x + s * (13.5 + apart), 64, -s, 0.16 - apart * 0.004, t);
+        if (hit < 0) return;
+        for (const [a, v, r] of drops) { g.globalAlpha = seen * Math.max(0, 1 - hit * 0.75); dot(g, x + Math.cos(a) * v * hit, 47 + Math.sin(a) * v * hit + 42 * hit * hit, r, r > 1.2 ? '#ffffff' : '#ffd23f'); }
+        const r = 6 + hit * 34; for (let k = 0; k < 9; k++) { const a = Math.PI + (k / 8) * Math.PI; g.globalAlpha = seen * Math.max(0, 1 - hit * 2.4); line(g, 1, '#ffd23f', [x + Math.cos(a) * r, 44 + Math.sin(a) * r], [x + Math.cos(a) * (r + 7), 44 + Math.sin(a) * (r + 7)]); }
+      } }];
+    },
+    lights: (W) => { // a hall full of light sticks, swaying together
+      const colours = ['#ff4fd0', '#4aa8ff', '#8be04e', '#ffd23f', '#a46bff', '#ff7a45'];
+      const crowd = [0, 1, 2].flatMap((row) => Array.from({ length: Math.round(W / 9) }, (_, i) => ({ x: (i + 0.5 + (row % 2) / 2) * 9 + rand(-1.5, 1.5), y: 78 + row * 10 + rand(-2, 2), size: 0.8 + row * 0.15, late: rand(0, 0.35), c: pick(colours) })));
+      return [{ life: 5.5, draw(g, t) {
+        const seen = Math.min(1, t * 2.5, fadeOut(t, 5.5, 0.9)), up = (1 - Math.min(1, t / 0.6)) ** 2 * 40;
+        for (const { x, y, size, late, c } of crowd) {
+          const a = Math.sin((t - late) * 3.4) * 0.5, sx = Math.sin(a), sy = -Math.cos(a), at = (d) => [x + sx * d * size, y + up + sy * d * size];
+          g.globalAlpha = seen; line(g, 2.2 * size, '#2b2540', at(-3), at(4));
+          g.globalAlpha = seen * 0.28; line(g, 6.5 * size, c, at(6), at(19));
+          g.globalAlpha = seen; line(g, 3 * size, c, at(6), at(19)); line(g, 1.1 * size, '#ffffff', at(7), at(18));
+        }
       } }];
     },
     fail: (W) => [{ life: 3.3, draw(g, t) { // rain from a cloud of one's own, and a falling line
@@ -482,6 +531,61 @@
       if (!go) { g.save(); g.globalAlpha = Math.min(1, t * 3); g.translate(W / 2, 90 - lift * 52); g.rotate(lift * 7); const s = 1 - lift * 0.55; g.scale(s, s); line(g, 3, '#54516b', [0, 0], [0, 9]); dot(g, 0, -4, 4.4, '#c9cbe0'); g.fillStyle = '#54516b'; g.fillRect(-4.4, -2, 8.8, 1.6); oval(g, -1.5, -6, 1.3, 0.8, -0.6, '#ffffff'); g.restore(); }
       g.globalAlpha = 1; draw(g, 'saucer', x, y, 36, Math.sin(t * 4) * 0.06 + go * 0.3, t);
     } }],
+    // Festivals, on their day only.
+    newYear: (W) => [...EFFECTS.fireworks(W), ...EFFECTS.cheer(W)],
+    lunarEve: (W) => EFFECTS.lunarNewYear(W),
+    christmas: (W) => EFFECTS.snow(W).concat({ life: 6, draw(g, t) { // a tree with lights
+      const seen = Math.min(1, t * 2, fadeOut(t, 6, 0.9)), x = W / 2;
+      g.globalAlpha = seen; g.fillStyle = '#7a4a2b'; g.fillRect(x - 3, 84, 6, 12);
+      for (const [y, w, c] of [[86, 27, '#1f7a4d'], [70, 21, '#27915c'], [55, 15, '#33a86c']]) { g.beginPath(); g.moveTo(x - w, y); g.quadraticCurveTo(x, y + 5, x + w, y); g.lineTo(x, y - 25); g.closePath(); g.fillStyle = c; g.fill(); }
+      [[-14, 81], [0, 84], [14, 81], [-20, 84], [20, 84], [-9, 66], [8, 68], [0, 60], [-6, 50], [6, 52], [0, 42]].forEach(([dx, y], i) => { const on = 0.5 + 0.5 * Math.sin(t * 4 + i * 1.9); g.globalAlpha = seen * 0.35 * on; dot(g, x + dx, y, 3.6, BRIGHT[i % 6]); g.globalAlpha = seen * (0.45 + 0.55 * on); dot(g, x + dx, y, 1.5, BRIGHT[i % 6]); });
+      g.globalAlpha = seen; g.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + (k * Math.PI) / 5, r = k % 2 ? 2.4 : 5.6; g.lineTo(x + Math.cos(a) * r, 29 + Math.sin(a) * r); } g.closePath(); g.fillStyle = '#ffd23f'; g.fill();
+    } }),
+    lunarNewYear: (W) => { // lanterns, firecrackers and red envelopes' gold
+      const coins = Array.from({ length: 30 }, () => [rand(0, W), rand(0, 4.5), rand(24, 38), rand(0, 6), rand(2, 3.4)]);
+      const pops = Array.from({ length: 70 }, (_, i) => ({ at: 0.6 + i * 0.085, side: i % 2 ? 1 : -1, bits: Array.from({ length: 7 }, () => [rand(0, TAU), rand(8, 24), pick(['#ffd23f', '#ff5d5d', '#ffffff'])]) }));
+      const lantern = (g, x, y, r, t, k) => {
+        line(g, 0.5, '#ffd23f', [x, 0], [x, y - r]);
+        g.save(); g.translate(x, y); g.rotate(Math.sin(t * 1.7 + k) * 0.09);
+        g.save(); g.globalAlpha *= 0.25; dot(g, 0, 0, r * 1.5, '#ff6a3c'); g.restore();
+        oval(g, 0, 0, r * 1.15, r, 0, '#d8232a'); oval(g, 0, 0, r * 0.72, r, 0, '#ee3a35'); oval(g, 0, 0, r * 0.28, r, 0, '#ff6b4a');
+        g.fillStyle = '#ffd23f'; g.fillRect(-r * 0.5, -r * 1.12, r, r * 0.22); g.fillRect(-r * 0.5, r * 0.9, r, r * 0.22);
+        for (const dx of [-0.25, 0, 0.25]) line(g, r * 0.08, '#ffd23f', [dx * r, r * 1.1], [dx * r + Math.sin(t * 3 + k) * r * 0.1, r * 1.9]);
+        g.restore();
+      };
+      return [{ life: 9, draw(g, t) {
+        const seen = Math.min(1, t * 2, fadeOut(t, 9, 1));
+        for (const [x, at, v, sway, r] of coins) { const s = t - at; if (s > 0) { const turn = Math.abs(Math.cos(s * 4 + sway)); g.globalAlpha = seen; oval(g, x, -5 + s * v, r * Math.max(0.2, turn), r, 0, '#e8a91c'); oval(g, x, -5 + s * v, r * 0.72 * Math.max(0.15, turn), r * 0.72, 0, '#ffd75a'); } }
+        g.globalAlpha = seen; const drop = (1 - Math.min(1, t / 0.7)) ** 3 * 40;
+        [[0.24, 20, 8], [0.38, 13, 6], [0.62, 13, 6], [0.76, 20, 8]].forEach(([at, y, r], k) => lantern(g, W * at, y - drop, r, t, k));
+        // Two strings that burn up from below.
+        for (const s of [-1, 1]) {
+          const x = W / 2 + s * W * 0.43, left = Math.max(0, 1 - Math.max(0, t - 0.6) / 6), n = Math.ceil(left * 22);
+          g.globalAlpha = seen; line(g, 0.6, '#c98a2b', [x, 0], [x, 6 + left * 72 - drop]);
+          for (let k = 0; k < n; k++) for (const side of [-1, 1]) { g.save(); g.translate(x, 8 + k * 3.3 - drop); g.rotate(side * 0.95); g.fillStyle = k % 2 ? '#d8232a' : '#ee3a35'; g.fillRect(-1, 0.3, 2, 5.4); g.fillStyle = '#ffd23f'; g.fillRect(-1, 4.7, 2, 1); g.restore(); }
+        }
+        g.globalCompositeOperation = 'lighter';
+        for (const { at, side, bits } of pops) { const s = t - at; if (s < 0 || s > 0.5 || at > 6.6) continue; const x = W / 2 + side * W * 0.43, y = 8 + Math.max(0, 1 - (at - 0.6) / 6) * 72; g.globalAlpha = seen * (1 - s / 0.5); dot(g, x, y, 5 * (1 - s), '#ffb14a'); for (const [a, v, c] of bits) line(g, 0.6, c, [x + Math.cos(a) * v * s, y + Math.sin(a) * v * s], [x + Math.cos(a) * v * s * 1.35, y + Math.sin(a) * v * s * 1.35]); }
+      } }];
+    },
+    midAutumn: (W) => { // the full moon with its rabbit, clouds and sky lanterns
+      const stars = Array.from({ length: 40 }, () => [rand(0, W), rand(0, 70), rand(0.2, 0.6), rand(0, 6)]);
+      const sky = Array.from({ length: 9 }, (_, i) => [W * ((i + 0.5) / 9) + rand(-5, 5), rand(0, 2.5), rand(9, 14), rand(2.6, 4.4), rand(0, 6)]);
+      const cloud = (g, x, y, s) => { for (const [dx, dy, r] of [[-13, 1, 5], [-6, -2, 7], [3, -3, 8], [11, 0, 6], [0, 3, 7]]) dot(g, x + dx * s, y + dy * s, r * s, '#d9def5'); };
+      return [{ life: 9, draw(g, t) {
+        const seen = Math.min(1, t * 1.5, fadeOut(t, 9, 1)), up = 1 - (1 - Math.min(1, t / 1.6)) ** 3, x = W / 2, y = 120 - up * 74, R = 27;
+        for (const [sx, sy, r, p] of stars) { g.globalAlpha = seen * (0.4 + 0.6 * Math.abs(Math.sin(t * 2 + p))); dot(g, sx, sy, r, '#ffffff'); }
+        const glow = g.createRadialGradient(x, y, R * 0.8, x, y, R * 1.65); glow.addColorStop(0, '#ffe9a866'); glow.addColorStop(1, '#ffe9a800'); g.globalAlpha = seen; g.fillStyle = glow; g.fillRect(x - R * 2, y - R * 2, R * 4, R * 4);
+        dot(g, x, y, R, '#ffeeb5'); for (const [dx, dy, r] of [[-14, -10, 4.5], [13, -13, 3], [17, 4, 4], [-17, 8, 3]]) dot(g, x + dx, y + dy, r, '#f6dc92');
+        // The rabbit, pounding.
+        const pound = Math.abs(Math.sin(t * 4)), c = '#c79a4b', by = y + 10;
+        oval(g, x - 3, by, 7.5, 6, 0.25, c); dot(g, x + 3.5, by - 8, 4.6, c); oval(g, x + 1, by - 16, 1.5, 5.4, -0.22, c); oval(g, x + 4.8, by - 16, 1.5, 5.4, 0.12, c); dot(g, x - 10.5, by + 1, 2.2, c); dot(g, x + 5, by - 8.6, 0.7, '#fff6da');
+        line(g, 2.2, c, [x + 2, by - 2], [x + 9, by - 6 - pound * 3]); line(g, 1.6, '#a87a32', [x + 10, by + 4 - pound * 3], [x + 10, by - 11 - pound * 3]); oval(g, x + 10, by + 3 - pound * 3, 2, 2.8, 0, '#a87a32');
+        g.beginPath(); g.moveTo(x + 5.5, by + 4); g.lineTo(x + 14.5, by + 4); g.lineTo(x + 13, by + 10); g.lineTo(x + 7, by + 10); g.closePath(); g.fillStyle = '#a87a32'; g.fill();
+        g.globalAlpha = seen * 0.5; cloud(g, x - 34 + t * 2.4, y + 17, 1); cloud(g, x + 36 - t * 2, y + 8, 0.8); cloud(g, x - 6 + t * 1.6, y + 28, 0.7);
+        for (const [lx, at, v, r, p] of sky) { const s = t - at; if (s < 0) continue; const px = lx + Math.sin(s * 1.2 + p) * 2, py = 104 - s * v; g.globalAlpha = seen * 0.3; dot(g, px, py, r * 2, '#ff9a3c'); g.globalAlpha = seen; g.beginPath(); g.moveTo(px - r * 0.75, py + r); g.lineTo(px - r, py - r * 0.6); g.quadraticCurveTo(px, py - r * 1.7, px + r, py - r * 0.6); g.lineTo(px + r * 0.75, py + r); g.closePath(); g.fillStyle = '#ff9f45'; g.fill(); oval(g, px, py + r * 0.7, r * 0.4, r * 0.55, 0, '#fff3b0'); }
+      } }];
+    },
     descend: (W, at = 0.5) => [{ life: 5, draw(g, t) { // the one whom the wheel chose
       const seen = Math.min(1, t * 2.5, fadeOut(t, 5, 0.8)), x = W * at, down = 1 - (1 - Math.min(1, t / 1.3)) ** 3, y = -18 + down * 42;
       g.save(); g.globalCompositeOperation = 'lighter'; for (let i = -2; i <= 2; i++) { const beam = g.createLinearGradient(0, 0, 0, 100); beam.addColorStop(0, '#fff3b0aa'); beam.addColorStop(1, '#ffd23f00'); g.globalAlpha = seen * (0.45 + 0.15 * Math.sin(t * 3 + i * 2)); g.beginPath(); g.moveTo(x + i * 2 - 2, -4); g.lineTo(x + i * 2 + 2, -4); g.lineTo(x + i * 17 + 12, 104); g.lineTo(x + i * 17 - 12, 104); g.fillStyle = beam; g.fill(); } g.restore();

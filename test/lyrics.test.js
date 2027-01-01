@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
-const { parseLrc, setPart, writeLrc, anchorLine, lyricQueries, rankLyrics, findLyrics, languagesOf, versionsFor, inScript, timeText } = require('../src/main/lyrics.js');
+const { parseLrc, setPart, shareParts, writeLrc, anchorLine, lyricQueries, rankLyrics, findLyrics, languagesOf, versionsFor, inScript, timeText } = require('../src/main/lyrics.js');
 const { Aligner } = require('../src/main/align.js');
 
 test('parses LRC, including repeated tags', () => {
@@ -199,4 +199,14 @@ test('words without times get them from the database, or are left out', async ()
   assert.deepStrictEqual(parseLrc(best.text).map((l) => l.time), [10, 13, 16, 19]);
   assert.deepStrictEqual(await findLyrics('小明【測試之歌】', '', 260, musicSite(hits, plain(text)).fetch), []);
   assert.deepStrictEqual(await findLyrics('小明【測試之歌】', '', 260, musicSite([hit('bbbbbbbbbbb', '測試之歌', '別人', ' • ', '4:20')], plain(text)).fetch), [], 'by someone else');
+});
+
+test('who sings is taken from a version that tells it, or left alone', () => {
+  const plain = '[00:01.00]第一句\n[00:02.00]第二句\n[00:03.00]第三句\n[00:04.00]副歌\n[00:05.00]副歌';
+  const told = { text: '[00:01.00]男：第一句\n[00:02.00]女：第二句\n[00:03.00]第三句\n[00:04.00]男：副歌\n[00:05.00]合：副歌' };
+  const parts = (text) => parseLrc(text).map((l) => l.part || '-').join('');
+  assert.strictEqual(parts(shareParts(plain, [{ text: plain }, told])), 'mffmb');
+  assert.strictEqual(shareParts(plain, [{ text: plain }]), plain);
+  assert.strictEqual(shareParts(plain, [{ text: '[00:01.00]M: another\n[00:02.00]F: song' }]), plain);
+  assert.strictEqual(parts('[00:01.00]M: one\n[00:02.00]F: two\n[00:03.00]D: three\n[00:04.00]（女生）四\n[00:05.00]남: 다섯\n[00:06.00]男&女：六'), 'mfbfmb');
 });

@@ -28,7 +28,7 @@ final class Node {
     int free;
     try (ServerSocket socket = new ServerSocket(0, 1, InetAddress.getByName("127.0.0.1"))) { free = socket.getLocalPort(); }
     String[] environment = {
-      "HOME=" + context.getFilesDir(), "TMPDIR=" + context.getCacheDir(), "NODE_ENV=production", "KTV_NO_AI=1",
+      "HOME=" + context.getFilesDir(), "TMPDIR=" + context.getCacheDir(), "NODE_ENV=production", "KTV_NO_AI=1", "KTV_PAGES=1",
       "KTV_DATA=" + data, "KTV_STATE=" + new File(context.getFilesDir(), "state"),
       "KTV_HOST=127.0.0.1", "KTV_PORT=" + free, "KTV_PASSWORD=" + PASSWORD,
     };

@@ -25,8 +25,8 @@ test('links to other sites are told apart from song names', () => {
 });
 
 test('official music videos come first', () => {
-  const video = (videoId, title, badge) => ({ videoRenderer: {
-    videoId, title: { runs: [{ text: title }] }, ownerText: { runs: [{ text: 'C' }] }, lengthText: { simpleText: '4:00' },
+  const video = (videoId, title, badge, by = 'C') => ({ videoRenderer: {
+    videoId, title: { runs: [{ text: title }] }, ownerText: { runs: [{ text: by }] }, lengthText: { simpleText: '4:00' },
     ...(badge ? { ownerBadges: [{ metadataBadgeRenderer: { style: badge } }] } : {}) } });
   const html = `<script>var ytInitialData = ${JSON.stringify({ a: [
     video('aaaaaaaaaaa', '歌 cover'), video('bbbbbbbbbbb', '歌 Official MV'), video('ccccccccccc', '歌 Official Music Video', 'BADGE_STYLE_TYPE_VERIFIED_ARTIST'),
@@ -35,6 +35,9 @@ test('official music videos come first', () => {
   assert.deepStrictEqual(songs.map((s) => s.id[0]), ['c', 'b', 'a', 'd']);
   assert.deepStrictEqual(songs[0], { id: 'ccccccccccc', title: '歌 Official Music Video', channel: 'C', duration: '4:00', official: true });
   assert.strictEqual(parseResults(html, '歌 伴奏')[0].id[0], 'a');
+  // What a record company puts up is official too, but not what only bears its name.
+  const labels = `<script>var ytInitialData = ${JSON.stringify([video('aaaaaaaaaaa', '歌', '', '某某唱片'), video('bbbbbbbbbbb', '歌', 'BADGE_STYLE_TYPE_VERIFIED', '某某唱片 ROCK RECORDS')])};</script>`;
+  assert.deepStrictEqual(parseResults(labels, '歌').map((s) => [s.id[0], s.official]), [['b', true], ['a', false]]);
   assert.throws(() => parseResults('<html>', ''));
 });
 

@@ -14,10 +14,10 @@ test('every effect has a name, an icon, a drawing and its recording', () => {
   const drawings = read('src', 'party.js').split('const EFFECTS = {')[1];
   const named = (key) => assert.strictEqual(TEXT[key]?.filter(Boolean).length, Object.keys(LANGUAGES).length, key);
   for (const [kind, { icon }] of Object.entries(KINDS)) { named(label('kind', kind)); assert.ok(icons.includes(`.${icon} {`), icon); }
-  for (const [name, { icon, sound }] of Object.entries(EFFECTS)) {
+  for (const [name, { icon, sound, notes }] of Object.entries(EFFECTS)) {
     named(label('fx', name));
     assert.ok(icons.includes(`.${icon} {`), icon);
-    assert.match(drawings, new RegExp(`^    ${name}: \\(W\\)`, 'm'));
-    if (sound) assert.ok(fs.statSync(path.join(__dirname, '..', 'src', 'ui', 'sounds', `${sound}.mp3`)).size > 5000, sound);
+    assert.match(drawings, new RegExp(`^    ${name}: \\(W[,)]`, 'm'));
+    for (const file of notes ? Array.from({ length: notes }, (_, i) => `${sound}-${i}`) : sound ? [sound] : []) assert.ok(fs.statSync(path.join(__dirname, '..', 'src', 'ui', 'sounds', `${file}.mp3`)).size > 5000, file);
   }
 });

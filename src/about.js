@@ -235,3 +235,8 @@ globalThis.about = {
 };
 // Raise this when the text changes in substance: everyone is then asked again.
 globalThis.about.version = 3;
+// Hong Kong reads the same notice, in the words used there.
+{
+  const { hongKong } = globalThis.i18n || require('./i18n.js'), [purpose, points] = globalThis.about['zh-TW'];
+  globalThis.about['zh-HK'] = [hongKong(purpose), points.map((point) => point.map(hongKong))];
+}

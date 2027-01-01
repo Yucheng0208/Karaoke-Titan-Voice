@@ -8,17 +8,19 @@ body { height: 100vh; display: grid; grid-template-rows: auto auto 1fr auto auto
   background: var(--bg); color: var(--text); font: 14px/1.45 -apple-system, "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", "Noto Sans CJK TC", sans-serif; }
 header { grid-row: 1; } #marquee { grid-row: 2; } main { grid-row: 3; } #pitch { grid-row: 4; } footer { grid-row: 5; }
 button, input, select, textarea { font: inherit; color: inherit; }
-button { padding: 7px 14px; border: 0; border-radius: 8px; background: var(--raised); white-space: nowrap; cursor: pointer; }
+button { min-height: 40px; padding: 7px 14px; border: 0; border-radius: 8px; background: var(--raised); white-space: nowrap; cursor: pointer; }
 button:hover { background: var(--line); }
 button:disabled { opacity: .4; cursor: default; }
 button i { margin-right: 7px; }
+/* A metronome, drawn for this app. */
+.metro { display: inline-block; width: 1em; height: 1em; background: currentColor; -webkit-mask: var(--metro) center / contain no-repeat; mask: var(--metro) center / contain no-repeat; --metro: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%2244%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M352 200 322 62c-3-13-13-22-27-22h-78c-14 0-24 9-27 22L104 442c-3 16 8 30 25 30h254c17 0 28-14 25-30l-24-108%22/%3E%3Cpath d=%22M122 366h268%22/%3E%3Cpath d=%22M256 360 448 110%22/%3E%3Cpath fill=%22%23000%22 stroke-width=%2220%22 d=%22m333 190 54 42 30-39-54-42z%22/%3E%3C/svg%3E"); }
 button.primary, .seg button.on, button[aria-pressed=true] { background: var(--gold); color: var(--ink); font-weight: 600; }
 :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
 input[type=range] { width: 100%; min-width: 0; accent-color: var(--gold); }
 input[type=checkbox] { accent-color: var(--gold); width: 17px; height: 17px; }
 input[type=text], input[type=search], input[type=number], select, textarea { width: 100%; min-width: 0; padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); user-select: text; }
 input[type=color] { width: 100%; height: 32px; padding: 2px; border: 1px solid var(--line); border-radius: 8px; background: none; }
-textarea { resize: vertical; }
+textarea { resize: none; } #lyricsText { height: clamp(80px, 32vh, 290px); }
 
 header { display: flex; gap: 8px; padding: 12px 16px; -webkit-app-region: drag; }
 .mac header { padding-left: 90px; }
@@ -36,16 +38,25 @@ main { min-height: 0; display: flex; }
 .panel .wide { grid-template-columns: 1fr !important; gap: 5px !important; margin-bottom: 12px; }
 .panel label.check { grid-template-columns: 20px 1fr; }
 .panel > button { margin-top: 18px; }
-#lyrics .step { grid-template-columns: 1fr 34px 50px 34px; margin: 6px 0 14px; } #lyrics .step span { font-size: inherit; }
+.tabs { position: sticky; top: -14px; z-index: 1; display: grid; grid-template-columns: repeat(min(4, var(--tabs)), minmax(0, 1fr)); gap: 6px; flex: none; margin: 0 -16px 12px; padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.tabs button { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; align-content: center; gap: 4px; min-height: 50px; padding: 6px 2px; font-size: 12px; line-height: 1.2; text-align: center; white-space: normal; overflow-wrap: anywhere; } .tabs i { margin: 0; font-size: 18px; }
+[data-page] > button { display: block; margin: 14px 0 0; } [data-page] p { margin: 6px 0; } [data-page] > :is(h2, #version h2):first-child { margin-top: 0; }
+/* A part with a list fills the panel, and only its list moves. */
+.parted { display: flex; flex-direction: column; } .parted > * { flex: none; }
+.parted > #duet, .parted > [data-page=timing], #fix, #fixer { display: flex; flex-direction: column; min-height: 0; flex: 1 1 0; } #fix > button { align-self: flex-start; flex: none; margin-bottom: 8px; } #fixer > * { flex: none; }
+.parted #parts, .parted #fixLines { flex: 1 1 0; min-height: 110px; max-height: none; overflow-y: auto; margin-bottom: 8px; }
+/* Everything scrolls by wheel, finger and keys, without bars. */
+* { scrollbar-width: none; } ::-webkit-scrollbar { display: none; }
+#lyrics .step { grid-template-columns: 1fr 48px 50px 48px; margin: 6px 0 14px; } #lyrics .step span { font-size: inherit; }
 .panel label > span, .panel .wide > span { color: var(--dim); }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 #presets button { width: 44px; height: 44px; padding: 0; border: 2px solid var(--line); border-radius: 50%; }
 #presets button[aria-pressed=true] { border-color: var(--text); }
 #settings small { color: var(--dim); overflow-wrap: anywhere; } #folderPath { user-select: text; }
 #playing { color: var(--dim); text-align: right; }
-#fx { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } #fx button { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; align-content: center; gap: 8px; min-height: 84px; padding: 10px 4px; font-size: 13px; line-height: 1.2; text-align: center; overflow-wrap: anywhere; white-space: normal; } #fx i { margin: 0; font-size: 26px; }
-#fx .kinds { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding-bottom: 6px; } #fx .kinds button { gap: 5px; min-height: 58px; padding: 6px 2px; font-size: 12px; } #fx .kinds i { font-size: 18px; }
-#fx { grid-auto-rows: 1fr; } #duet p { color: var(--dim); } #parts { list-style: none; padding: 8px 0; }
+#fx { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } #fx button { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; align-content: center; gap: 8px; min-height: 52px; padding: 6px 4px; font-size: 13px; line-height: 1.2; text-align: center; overflow-wrap: anywhere; white-space: normal; } #fx i { margin: 0; font-size: 26px; }
+#fx .kinds { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding-bottom: 6px; } #fx .kinds button { gap: 4px; min-height: 48px; padding: 6px 2px; font-size: 12px; } #fx .kinds i { font-size: 18px; }
+#effects { display: flex; flex-direction: column; } #effects > * { flex: none; } #effects #fx { flex: 1 1 auto; grid-template-rows: auto; grid-auto-rows: minmax(52px, 104px); min-height: 0; } #duet p { color: var(--dim); } #parts { list-style: none; padding: 8px 0; }
 #parts button { display: flex; gap: 10px; width: 100%; padding: 5px 8px; background: none; text-align: left; white-space: normal; }
 #parts button:hover { background: var(--raised); } #parts b { flex: 0 0 auto; min-width: 2.2em; font-size: 12px; }
 #fix { padding: 6px 0 12px; } #fixOpen { width: 100%; } #fixer p { color: var(--dim); margin: 10px 0; } #fixer .row button { flex: 1 1 auto; } #fixNow { min-height: 52px; }
@@ -55,7 +66,11 @@ main { min-height: 0; display: flex; }
 #fixLines .sung button:nth-child(2) { color: var(--accent-text); font-weight: 600; } #fixLines .aim { background: var(--raised); box-shadow: inset 0 0 0 2px var(--gold); } #fixLines button:hover { color: var(--text); }
 #presets { margin-bottom: 10px; }
 .terms h2 { font-size: 22px; } .terms h3 { font-size: 15px; margin: 16px 0 4px; } .terms p { color: var(--dim); user-select: text; }
-.note { margin-bottom: 14px; padding: 10px 12px; border-radius: 8px; background: var(--raised); }
+/* A word of advice behind a small i: on hover, focus or a tap. */
+.told { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 40px; align-items: center; gap: 4px; }
+.info { display: grid; place-items: center; width: 40px; padding: 0; background: none; color: var(--accent-text); } .info > i { margin: 0; font-size: 19px; }
+.info > span { position: absolute; inset: 100% 0 auto; z-index: 5; display: none; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); color: var(--text); box-shadow: 0 6px 20px #000a; font-size: 13px; line-height: 1.5; text-align: left; white-space: normal; cursor: default; }
+.info:is(:hover, :focus) > span { display: block; }
 #terms { position: fixed; inset: 0; z-index: 8; display: grid; place-items: center; padding: 24px; background: var(--bg); }
 #terms .card { display: flex; flex-direction: column; gap: 16px; width: min(760px, 100%); max-height: 100%; min-height: 0; } #terms h1 { font-size: 26px; }
 #terms ul { display: grid; gap: 10px; padding: 0; list-style: none; font-size: 15px; } #terms li { display: flex; gap: 12px; } #terms li i { flex: 0 0 22px; margin-top: 4px; text-align: center; color: var(--accent-text); }
@@ -70,7 +85,7 @@ main { min-height: 0; display: flex; }
 #results { list-style: none; padding: 0; }
 #results li { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 8px; align-items: center; }
 #results div div { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-#results button { padding: 4px 11px; font-size: 13px; }
+#results button { padding: 6px 12px; font-size: 13px; }
 #results img { width: 120px; height: 68px; object-fit: cover; border-radius: 6px; background: var(--raised); }
 .cover { display: grid; place-items: center; width: 120px; height: 68px; border-radius: 6px; font-size: 26px; color: var(--accent-text); background: var(--raised); }
 #results p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -82,6 +97,7 @@ main { min-height: 0; display: flex; }
 #idle, #clap { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 26px; text-align: center; padding: 24px; }
 #idle h1, #clap h1 { font-size: clamp(30px, 4.6vw, 72px); line-height: 1.2; text-wrap: balance; }
 #slot.warm #idle h1, .clapping #idle h1 { display: none; }
+#wish { max-width: 30em; color: #ffd23f; font-size: clamp(18px, 2.2vw, 34px); font-weight: 700; line-height: 1.35; text-wrap: balance; text-shadow: 0 2px 10px #000a; } #slot.warm #wish, .clapping #wish { display: none; }
 #clap h1 { font-size: clamp(24px, 3vw, 46px); color: var(--accent-text); }
 #clap p { font-size: 20px; } #clap #clapScore { font-size: clamp(34px, 5vw, 80px); font-weight: 700; } #clapScore:empty { display: none; }
 .said { position: absolute; left: 100%; white-space: nowrap; font-size: 30px; font-weight: 600; text-shadow: 0 0 6px #000, 0 2px 4px #000; }
@@ -98,7 +114,7 @@ aside { flex: 0 0 280px; display: flex; flex-direction: column; min-height: 0; p
 #queue p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 #queue small, #empty { color: var(--dim); }
 #queue div { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-#queue button { padding: 3px 10px; font-size: 13px; }
+#queue button { padding: 6px 11px; font-size: 13px; }
 #queue li { display: grid; grid-template-columns: 30px 1fr; gap: 8px; }
 #queue li > div { display: block; margin: 0; min-width: 0; }
 #queue .grip { padding: 0; height: 40px; display: grid; place-items: center; cursor: grab; touch-action: none; background: none; color: var(--dim); }
@@ -123,13 +139,12 @@ footer { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 
 .buttons > button, .buttons .seg button { display: grid; justify-items: center; align-content: center; gap: 5px; min-width: 0; padding: 7px 5px; font-size: clamp(10.5px, .92vw, 12px); line-height: 1.15; }
 .buttons > button, .buttons .seg button { flex: 1 1 auto; height: 58px; } /* as wide as the words need, all of one height */
 .buttons i { font-size: 19px; margin: 0; }
-.buttons .letters { display: grid; place-items: center; min-width: 27px; height: 21px; margin: -1px 0; padding: 0 4px; border: 1.7px solid; border-radius: 4px; font: 800 13px/1 -apple-system, "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif; }
 .buttons span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .seg { display: flex; gap: 6px; height: 58px; border-radius: 8px; background: var(--raised); flex: 3 1 auto; min-width: 0; }
 .seg button { background: none; }
-.steps { display: grid; grid-template-rows: 27px 27px; gap: 4px; flex: 0 0 172px; }
-.step { display: grid; grid-template-columns: 1fr 30px 44px 30px; align-items: center; gap: 4px; }
-.step button { padding: 0; height: 27px; }
+.steps { display: grid; }
+.step { display: grid; grid-template-columns: 1fr 48px 46px 48px; align-items: center; gap: 4px; }
+.step button { padding: 0; height: 42px; font-size: 20px; }
 .step output { text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; }
 .step span { color: var(--dim); font-size: 12px; }
 
@@ -140,7 +155,8 @@ footer { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 
 #bigQr { position: absolute; inset: 0; z-index: 3; width: 100%; display: grid; place-content: center; justify-items: center; gap: 14px; border-radius: 0; background: #000a; color: #fff; font-size: 28px; } #bigQr[hidden] { display: none; } #bigQr img { display: block; height: min(52vh, 60vw); padding: 14px; border-radius: 16px; background: #fff; }
 #scan.alert { outline: 3px solid var(--high); outline-offset: 3px; border-radius: 8px; }
 #scanPanel h3 { margin-top: 18px; font-size: 16px; } #otherQr img { width: 60%; border-radius: 8px; }
-#scanPanel .qr img { width: 100%; } #address { margin: 14px 0 4px; font-size: 22px; font-weight: 600; user-select: text; }
+#scanPanel .qr img { width: min(100%, 36vh); } #scanPanel [data-page=code] { text-align: center; } #scanPanel .qr { justify-self: center; width: fit-content; margin-inline: auto; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } #address { margin: 14px 0 4px; font-size: 22px; font-weight: 600; user-select: text; }
 #scan[hidden] { display: none; }
 body.bare footer { display: none; }
 body.bare { cursor: none; }
@@ -192,7 +208,6 @@ body.theater.finding header { display: block; padding-left: 16px; }
 /* Phones, tablets and cars. The desktop window is never this small. */
 @media (max-width: 1079px), (max-height: 600px) {
   body { height: 100dvh; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
-  button { min-height: 40px; }
   input[type=text], input[type=search], input[type=number], select, textarea { min-height: 42px; font-size: 16px; } /* smaller, and the page zooms in */
   input[type=range] { height: 36px; } input[type=checkbox] { width: 22px; height: 22px; }
   .panel label.check { grid-template-columns: 24px 1fr; min-height: 44px; }
@@ -200,19 +215,27 @@ body.theater.finding header { display: block; padding-left: 16px; }
   main { position: relative; }
   .panel, aside { position: absolute; inset: 0 auto 0 0; z-index: 4; width: min(400px, 100%); box-shadow: 0 0 30px #000a; }
   aside { inset: 0 0 0 auto; width: min(320px, 100%); }
-  #queue button, #results button { min-height: 38px; }
   footer { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; padding: 8px 10px; }
-  .now { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 2px 12px; } #status { grid-column: 1 / -1; grid-row: 2; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #status:empty { display: none; }
-  /* One row to slide with a finger; a cut-off button shows that there is more. */
-  .buttons { justify-content: flex-start; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; } .buttons::-webkit-scrollbar { display: none; }
-  .buttons > button, .buttons .seg button { flex: 0 0 auto; min-width: 66px; font-size: 12px; } .seg { flex: 0 0 auto; }
-  .steps button { min-height: 0; }
+  .now { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 2px 12px; } #status { grid-column: 1 / -1; grid-row: 2; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #status:has(span:empty) { display: none; }
+  .buttons { gap: 4px; } .buttons > button, .buttons .seg button { padding-inline: 2px; }
   #scan img { width: 64px; } #scan .pin { font-size: 12px; } #scan { min-height: 0; }
   #wheel { padding: 10px; gap: 12px; grid-template-columns: minmax(0, 1fr) minmax(240px, 320px); }
   #terms { padding: 12px; } #terms h1 { font-size: 21px; } #terms .card { gap: 10px; }
   #closing.bye h1 { padding: 0 12px; }
 }
+/* Every button in view: two rows of twelve on a tablet, five of five on a phone. */
+@media (max-width: 999px) and (min-height: 521px) {
+  .buttons { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-flow: dense; grid-column: 1 / -1; }
+  .buttons > button, .buttons .seg button { width: 100%; font-size: 11.5px; } .seg { grid-column: span 3; } .buttons > .steps { grid-column: span 6; }
+  .buttons:has(#pitchToggle:not([hidden])) > .steps { grid-column: span 5; }
+  .steps { grid-template: 1fr / 1fr 1fr; gap: 10px; height: 58px; } .buttons .step { height: 100%; grid-template-columns: minmax(0, 1fr) 48px 40px 48px; gap: 2px; } .buttons .step button { height: 100%; max-height: 50px; font-size: 20px; } .step span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
 @media (max-width: 700px) and (orientation: portrait) {
+  .buttons { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+  .buttons > button, .buttons .seg button, .seg, .steps { height: 46px; } .buttons > button, .buttons .seg button { min-height: 0; gap: 3px; padding: 3px 2px; font-size: 11px; } .buttons i { font-size: 16px; }
+  .seg { gap: 5px; } .seg, .buttons > .steps { grid-column: 1 / -1; } .buttons:has(#pitchToggle:not([hidden])) { & > .seg { grid-column: span 4; } & > .steps { grid-column: 1 / -1; } }
+  /* With a panel open only what belongs to it stays, and the panel gets the room. */
+  body:has(.panel:not([hidden])) :is(.now, .seg, .steps, #pitchToggle, #metronome, #gameToggle, #theater, [data-do=replay], [data-do=captions]) { display: none; }
   .panel, aside { inset: 0; width: 100%; box-shadow: none; }
   .now { grid-template-columns: minmax(0, 1fr); } #title { text-align: center; } #status { grid-row: auto; text-align: center; }
   .now, .buttons { grid-column: 1 / -1; }
@@ -224,14 +247,35 @@ body.theater.finding header { display: block; padding-left: 16px; }
 }
 /* A phone on its side, or a low screen in a car. */
 @media (max-height: 520px) {
-  header { padding: 5px 8px; } header button, #query { min-height: 36px; }
+  header { padding: 5px 8px; } header button, #query { min-height: 40px; }
   #marquee { height: 28px; font-size: 14px; }
   footer { padding: 5px 8px; row-gap: 4px; }
   .now { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.4fr); } #status { grid-area: auto; }
   .seek input { height: 24px; }
   .buttons > button, .buttons .seg button, .seg { height: 48px; } .buttons > button, .buttons .seg button { gap: 2px; padding: 4px; } .buttons i { font-size: 17px; }
-  .steps { grid-template-rows: 22px 22px; } .step button { height: 22px; }
   #pitch, body.theater #pitch { height: 64px; } #lane, body.theater #lane { height: 63px; } #note { font-size: 20px; } #score { font-size: 24px; }
   #terms ul { font-size: 13px; gap: 4px; }
   #clock { top: 8px; font-size: 17px; }
+}
+/* Low and wide: the panel takes more of the width, its parts stand in two columns. */
+@media (max-height: 620px) and (min-width: 701px) {
+  .parted { width: min(640px, 76%); padding-block: 8px; }
+  .parted > h2 { display: none; } .parted > p { margin: 0 0 6px; font-size: 13px; }
+  .tabs { top: -8px; grid-template-columns: repeat(var(--tabs), minmax(0, 1fr)); margin-bottom: 8px; padding: 0 16px 8px; } .tabs button { min-height: 44px; font-size: 11px; } .tabs i { font-size: 16px; }
+  #effects { display: grid; grid-template-columns: 150px 1fr; gap: 12px; width: min(640px, 76%); padding-block: 8px; } #effects > h2 { display: none; } #wheelOpen { white-space: normal; height: 100%; margin: 0; }
+  #effects #fx { gap: 5px; grid-auto-rows: minmax(38px, 1fr); } #fx button { min-height: 38px; gap: 3px; padding: 3px; font-size: 11.5px; } #fx i { font-size: 19px; } #fx .kinds { padding: 0; } #fx .kinds button { min-height: 38px; font-size: 11px; } #fx .kinds i { font-size: 15px; }
+  [data-page]:not(#duet, [data-page=timing], [data-page=paste]) { columns: 2; column-gap: 24px; } [data-page] > * { break-inside: avoid; }
+}
+/* One row of buttons: Key and tempo go above it, large enough for a finger. */
+@media (max-height: 520px), (min-width: 1000px) {
+  .buttons { position: relative; } .now { min-height: 42px; padding-right: 372px; }
+  .buttons > .steps { position: absolute; right: 0; bottom: calc(100% + 5px); display: grid; grid-template: 42px / 1fr 1fr; gap: 12px; width: 360px; }
+  .buttons .step { grid-template-columns: minmax(0, 1fr) 46px 42px 46px; gap: 2px; } .buttons .step button { height: 42px; font-size: 20px; } .step span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@media (max-height: 620px) and (min-width: 701px) { body:has(.panel:not([hidden])) :is(.now, .steps) { display: none; } }
+@media (max-height: 520px) and (min-width: 701px) { body:has(.panel:not([hidden])) #scan { display: none; } }
+@media (max-height: 520px) and (max-width: 999px) { #scan { display: none; } .now, .buttons { grid-column: 1 / -1; } }
+@media (max-height: 520px) and (max-width: 999px) { /* only pictures; the words stay for screen readers */
+  .buttons { gap: 4px; } .buttons > button > span, .seg button > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .buttons > button, .buttons .seg button, .seg { height: 44px; } .buttons > button, .buttons .seg button { flex: 1 1 0; min-height: 0; padding: 2px; } .seg { gap: 4px; flex: 3 1 0; }
 }

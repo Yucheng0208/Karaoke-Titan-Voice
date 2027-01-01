@@ -87,6 +87,7 @@ async function startRemote(api, { port = 8686, certFile, pin = String(randomInt(
     '/gameview.js': ['gameview.js', 'text/javascript'],
     '/game.css': ['game.css', 'text/css'],
     '/effects.js': ['effects.js', 'text/javascript'],
+    '/roll.js': ['roll.js', 'text/javascript'],
     '/reorder.js': ['reorder.js', 'text/javascript'],
     '/logo.png': ['ui/logo.png', 'image/png'],
     ...Object.fromEntries([['css/fontawesome.min.css', 'text/css'], ['css/solid.min.css', 'text/css'], ['webfonts/fa-solid-900.woff2', 'font/woff2']]

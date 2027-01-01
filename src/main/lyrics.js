@@ -11,7 +11,11 @@ const seconds = (m, s) => Number(m) * 60 + Number(s.replace(':', '.'));
 
 // Who sings: "男：", "(女)", "[合唱]", "(Both)"... at the start of a line. It holds
 // until the next mark.
-const PARTS = { m: '男[聲声]?|male|man', f: '女[聲声]?|female|woman', b: '合[唱聲声]?|男女|both|all|duet' };
+const PARTS = {
+  m: '男[聲声生]?|男性|male|man|boy|m|남자?|homme|hombre|mann|homem|nam',
+  f: '女[聲声生]?|女性|female|woman|girl|f|여자?|femme|mujer|frau|mulher|nữ',
+  b: '合[唱聲声]?|[齊齐]唱?|全[員体體]?|男女合?唱?|男\\s*[&＆+/／、]\\s*女|both|all|duet|together|d|합창?|같이|함께|ensemble|ambos|juntos|beide|zusammen|cả hai',
+};
 const MARK = new RegExp(`^\\s*(?:[(（【\\[](?<a>${Object.values(PARTS).join('|')})[)）】\\]]\\s*[:：]?|(?<b>${Object.values(PARTS).join('|')})\\s*[:：])\\s*`, 'i');
 const partOf = (word) => Object.keys(PARTS).find((p) => new RegExp(`^(?:${PARTS[p]})$`, 'i').test(word));
 const TIMES = /^((?:\s*\[\d+:[\d.:]+\])*)/;
@@ -51,6 +55,31 @@ function setPart(text, row, part) {
   const rest = rows[row].slice(times.length).replace(MARK, '');
   rows[row] = `${times}${{ m: '男：', f: '女：', b: '合：' }[part] || ''}${rest}`;
   return rows.join('\n');
+}
+
+// Who sings, taken from another version of the same words that tells it.
+// Without one the lyrics stay as they are, in one colour.
+function shareParts(text, versions) {
+  const lines = parseLrc(text).filter((l) => l.text);
+  if (!lines.length || lines.some((l) => l.part)) return text;
+  for (const v of versions) {
+    const told = parseLrc(v.text).filter((l) => l.text);
+    if (new Set(told.map((l) => l.part).filter(Boolean)).size < 2) continue;
+    // A line that comes again may be someone else's then: the nth time here is the nth there.
+    const parts = new Map();
+    for (const l of told) { const k = key(l.text); parts.set(k, [...(parts.get(k) || []), l.part]); }
+    const turn = new Map(), found = lines.map((l) => { const k = key(l.text), all = parts.get(k), n = turn.get(k) || 0; turn.set(k, n + 1); return all && all[Math.min(n, all.length - 1)]; });
+    if (found.filter(Boolean).length < lines.length * 0.6) continue;
+    const rows = new Set();
+    let now;
+    lines.forEach((l, i) => {
+      if (!found[i] || found[i] === now || rows.has(l.row)) return;
+      rows.add(l.row);
+      text = setPart(text, l.row, now = found[i]);
+    });
+    return text;
+  }
+  return text;
 }
 
 // Lines as LRC text again, one row each.
@@ -281,4 +310,4 @@ function timeText(text, versions) {
   return rows.map((r) => (r.key ? clock(r.time) : '') + r.raw).join('\n');
 }
 
-module.exports = { WHO, songKey: key, parseLrc, setPart, writeLrc, anchorLine, lyricQueries, rankLyrics, findLyrics, languagesOf, versionsFor, inScript, sameTiming, timeText };
+module.exports = { WHO, songKey: key, parseLrc, setPart, shareParts, writeLrc, anchorLine, lyricQueries, rankLyrics, findLyrics, languagesOf, versionsFor, inScript, sameTiming, timeText };
