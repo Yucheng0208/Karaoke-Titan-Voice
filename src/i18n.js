@@ -282,6 +282,29 @@
     termsOwn: ['著作權、平台條款與使用的一切後果由使用者自行負責；本軟體不附任何保證。', '著作权、平台条款与使用的一切后果由用户自行负责；本软件不附任何保证。', 'You are responsible for copyright, platform terms and all consequences of use. There is no warranty.', '著作権、各サービスの規約、使用による結果はすべて利用者の責任です。本ソフトは無保証です。', '저작권, 플랫폼 약관, 사용에 따른 모든 결과는 사용자 책임입니다. 이 앱은 보증하지 않습니다.', 'Eres responsable de los derechos de autor, las condiciones de las plataformas y todas las consecuencias del uso. No hay garantía.', 'Vous êtes responsable des droits d’auteur, des conditions des plateformes et de toutes les conséquences de l’usage. Aucune garantie.', 'Für Urheberrecht, Plattformbedingungen und alle Folgen der Nutzung bist du verantwortlich. Es gibt keine Gewährleistung.', 'Você é responsável pelos direitos autorais, pelos termos das plataformas e por todas as consequências do uso. Não há garantia.', 'Bạn chịu trách nhiệm về bản quyền, điều khoản nền tảng và mọi hậu quả khi sử dụng. Không có bảo đảm.'],
     agree: ['已詳閱並同意', '已详阅并同意', 'I have read it all and agree', 'すべて読み、同意します', '모두 읽었으며 동의합니다', 'Lo he leído todo y acepto', 'J’ai tout lu et j’accepte', 'Alles gelesen und einverstanden', 'Li tudo e concordo', 'Tôi đã đọc hết và đồng ý'],
     decline: ['不同意，離開', '不同意，离开', 'Decline and quit', '同意せず終了', '동의하지 않고 종료', 'No acepto, salir', 'Refuser et quitter', 'Ablehnen und beenden', 'Não concordo, sair', 'Không đồng ý, thoát'],
+    clock: ['在畫面上顯示現在時間', '在画面上显示现在时间', 'Show the time of day on the screen', '画面に現在時刻を表示', '화면에 현재 시각 표시', 'Mostrar la hora en pantalla', 'Afficher l’heure à l’écran', 'Uhrzeit auf dem Bildschirm anzeigen', 'Mostrar a hora na tela', 'Hiện giờ trên màn hình'],
+    clockPlace: ['時間位置', '时间位置', 'Where the time goes', '時刻の位置', '시각 위치', 'Posición de la hora', 'Position de l’heure', 'Position der Uhrzeit', 'Posição da hora', 'Vị trí giờ'],
+    inMarquee: ['跑馬燈', '跑马灯', 'In the scrolling message', '流れる文字', '흐르는 글자', 'En el mensaje en movimiento', 'Dans le message défilant', 'In der Laufschrift', 'Na mensagem em movimento', 'Trong dòng chữ chạy'],
+    topLeft: ['左上角', '左上角', 'Top left', '左上', '왼쪽 위', 'Arriba a la izquierda', 'En haut à gauche', 'Oben links', 'Superior esquerdo', 'Góc trên trái'],
+    topRight: ['右上角', '右上角', 'Top right', '右上', '오른쪽 위', 'Arriba a la derecha', 'En haut à droite', 'Oben rechts', 'Superior direito', 'Góc trên phải'],
+    clockHours: ['時間格式', '时间格式', 'Time format', '時刻の形式', '시각 형식', 'Formato de hora', 'Format de l’heure', 'Uhrzeitformat', 'Formato da hora', 'Định dạng giờ'],
+    hours24: ['24 小時制', '24 小时制', '24-hour', '24時間制', '24시간제', '24 horas', '24 heures', '24 Stunden', '24 horas', '24 giờ'],
+    hours12: ['12 小時制', '12 小时制', '12-hour', '12時間制', '12시간제', '12 horas', '12 heures', '12 Stunden', '12 horas', '12 giờ'],
+    clockDate: ['日期格式', '日期格式', 'Date format', '日付の形式', '날짜 형식', 'Formato de fecha', 'Format de la date', 'Datumsformat', 'Formato da data', 'Định dạng ngày'],
+    noDate: ['不顯示日期', '不显示日期', 'No date', '日付なし', '날짜 없음', 'Sin fecha', 'Sans date', 'Kein Datum', 'Sem data', 'Không hiện ngày'],
+    evenSound: ['自動優化音質（每首歌音量一致、人聲更清楚）', '自动优化音质（每首歌音量一致、人声更清楚）', 'Improve the sound (even loudness, clearer voice)', '音質を自動で最適化（音量をそろえ、声をくっきり）', '음질 자동 최적화(곡마다 같은 음량, 또렷한 목소리)', 'Mejorar el sonido (volumen parejo, voz más clara)', 'Améliorer le son (volume égal, voix plus claire)', 'Klang verbessern (gleiche Lautstärke, klarere Stimme)', 'Melhorar o som (volume uniforme, voz mais clara)', 'Tối ưu âm thanh (âm lượng đều, giọng rõ hơn)'],
+    casual: ['三分鐘沒人點歌就隨興播音樂', '三分钟没人点歌就随兴播音乐', 'Play some music after three minutes without a request', '3分間リクエストがなければ音楽を流す', '3분간 예약이 없으면 음악 재생', 'Poner música tras tres minutos sin peticiones', 'Jouer de la musique après trois minutes sans demande', 'Musik spielen, wenn drei Minuten niemand etwas wünscht', 'Tocar música após três minutos sem pedidos', 'Tự phát nhạc nếu ba phút không ai chọn bài'],
+    opening: ['啟動時播放開場動畫和音樂', '启动时播放开场动画和音乐', 'Opening animation and music at the start', '起動時にオープニングの映像と音楽を流す', '시작할 때 오프닝 화면과 음악 재생', 'Animación y música al abrir', 'Animation et musique au démarrage', 'Animation und Musik beim Start', 'Animação e música ao abrir', 'Hiệu ứng và nhạc mở đầu khi khởi động'],
+    farewell: ['關閉時顯示道別畫面', '关闭时显示道别画面', 'Say goodbye with fireworks when closing', '終了時にお別れの花火を表示', '종료할 때 작별 화면 표시', 'Despedida con fuegos artificiales al cerrar', 'Feu d’artifice d’au revoir à la fermeture', 'Abschied mit Feuerwerk beim Schließen', 'Despedida com fogos ao fechar', 'Hiện lời tạm biệt khi đóng'],
+    closeAsk: ['確定要關閉嗎？', '确定要关闭吗？', 'Close the app?', 'アプリを終了しますか？', '앱을 종료할까요?', '¿Cerrar la aplicación?', 'Fermer l’application ?', 'App wirklich schließen?', 'Fechar o aplicativo?', 'Đóng ứng dụng?'],
+    closeYes: ['關閉', '关闭', 'Close', '終了', '종료', 'Cerrar', 'Fermer', 'Schließen', 'Fechar', 'Đóng'],
+    closeNo: ['繼續唱', '继续唱', 'Keep singing', '歌い続ける', '계속 부르기', 'Seguir cantando', 'Continuer à chanter', 'Weitersingen', 'Continuar cantando', 'Hát tiếp'],
+    bye0: ['再會！', '再会！', 'See you again!', 'また会おう！', '또 만나요!', '¡Hasta pronto!', 'À bientôt !', 'Auf Wiedersingen!', 'Até a próxima!', 'Hẹn gặp lại!'],
+    bye1: ['下次再來當歌神！', '下次再来当歌神！', 'Same stage, next time!', '次も歌神で！', '다음에도 가신으로!', '¡Este escenario te espera!', 'La scène t’attend !', 'Die Bühne wartet auf dich!', 'O palco te espera!', 'Lần sau lại làm ca thần nhé!'],
+    bye2: ['散場不散心，晚安！', '散场不散心，晚安！', 'Good night, superstar!', 'おやすみ、スーパースター！', '잘 자요, 슈퍼스타!', '¡Buenas noches, estrella!', 'Bonne nuit, superstar !', 'Gute Nacht, Superstar!', 'Boa noite, estrela!', 'Chúc ngủ ngon, siêu sao!'],
+    bye3: ['記得喝水，顧好喉嚨！', '记得喝水，护好嗓子！', 'Drink some water, save that voice!', 'お水を飲んで、のどを大切に！', '물 마시고 목 아껴요!', '¡Bebe agua y cuida esa voz!', 'Bois de l’eau, ménage ta voix !', 'Trink Wasser und schon die Stimme!', 'Beba água e cuide da voz!', 'Nhớ uống nước, giữ giọng nhé!'],
+    bye4: ['安可留到下次！', '安可留到下次！', 'Save the encore for next time!', 'アンコールはまた今度！', '앙코르는 다음에!', '¡El bis, para la próxima!', 'Le rappel, ce sera la prochaine fois !', 'Die Zugabe gibt’s beim nächsten Mal!', 'O bis fica para a próxima!', 'Để dành màn encore lần sau!'],
+    bye5: ['今晚唱得真好！', '今晚唱得真好！', 'You sang beautifully tonight!', '今夜は最高の歌でした！', '오늘 노래 최고였어요!', '¡Qué bien has cantado hoy!', 'Tu as chanté à merveille !', 'Heute hast du toll gesungen!', 'Você cantou muito bem hoje!', 'Tối nay bạn hát hay lắm!'],
     disclaimer: ['免責聲明', '免责声明', 'Disclaimer', '免責事項', '면책 조항', 'Aviso legal', 'Avertissement légal', 'Haftungsausschluss', 'Aviso legal', 'Miễn trừ trách nhiệm'],
     termsClose: ['關閉', '关闭', 'Close', '閉じる', '닫기', 'Cerrar', 'Fermer', 'Schließen', 'Fechar', 'Đóng'],
     about: ['說明', '说明', 'About', 'このアプリについて', '정보', 'Acerca de', 'À propos', 'Info', 'Sobre', 'Giới thiệu'],
@@ -310,10 +333,12 @@
   const SIMPLIFIED = /[们这个来说时会过还没爱梦风飞泪听见谁给让从对开关进远边难欢乐离别无尽变样语谢轻声树阳温单双东车长门问间]/;
   const TRADITIONAL = /[們這個來說時會過還沒愛夢風飛淚聽見誰給讓從對開關進遠邊難歡樂離別無盡變樣語謝輕聲樹陽溫單雙東車長門問間]/;
   function textLanguage(text) {
-    if (/[\u3040-\u30ff]/.test(text)) return 'ja';
-    if (/[\uac00-\ud7af]/.test(text)) return 'ko';
-    if (!/[\u3400-\u9fff]/.test(text)) return '';
     const count = (re) => [...text].filter((c) => re.test(c)).length;
+    // A stray の or a name in Hangul does not make Chinese lyrics Japanese or Korean.
+    const han = count(/[\u3400-\u9fff]/), kana = count(/[\u3040-\u30fa\u30fd-\u30ff]/), hangul = count(/[\uac00-\ud7af]/);
+    if (kana * 10 > han && kana >= hangul) return 'ja';
+    if (hangul * 10 > han) return 'ko';
+    if (!han) return '';
     return count(SIMPLIFIED) > count(TRADITIONAL) ? 'zh-CN' : 'zh-TW';
   }
 

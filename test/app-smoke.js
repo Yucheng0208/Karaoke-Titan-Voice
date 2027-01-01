@@ -34,7 +34,7 @@ app.commandLine.appendSwitch('use-file-for-fake-audio-capture', voice);
 require('../src/about.js');
 const KTV_TERMS = globalThis.about.version;
 fs.writeFileSync(path.join(tmp, 'ktv.json'), JSON.stringify({
-  queue: [{ id: 'aaaaaaaaaaa', title: 'Saved', channel: 'Someone' }], settings: { vocalRemoval: 0, language: 'zh-TW', lyricsLayout: 'center', terms: KTV_TERMS, ...(process.env.KTV_GAME && { termsQuiet: KTV_TERMS, autoUpdate: false }) }, // the layout as an old version left it
+  queue: [{ id: 'aaaaaaaaaaa', title: 'Saved', channel: 'Someone' }], settings: { vocalRemoval: 0, language: 'zh-TW', lyricsLayout: 'center', terms: KTV_TERMS, ...(process.env.KTV_GAME && { termsQuiet: KTV_TERMS, autoUpdate: false, opening: false }) }, // the layout as an old version left it
 }));
 
 const watch = (url) => `<title>Song ${url.searchParams.get('v')} - YouTube</title>
@@ -44,7 +44,7 @@ const watch = (url) => `<title>Song ${url.searchParams.get('v')} - YouTube</titl
   p.getPlayerResponse = () => ({ captions: { playerCaptionsTracklistRenderer: { captionTracks: [{ languageCode: 'ko', name: { simpleText: '한국어' } }, { languageCode: 'zh-TW', name: { simpleText: '中文' }, kind: 'asr' }] } } });
   p.setPlaybackQualityRange = (from) => { p.quality = from; };
   p.loadModule = () => {}; p.unloadModule = () => { p.asked.push(null); document.querySelector('.ytp-caption-window-container').replaceChildren(); };
-  p.setOption = (_m, _o, track) => { if (!track.languageCode) return; p.asked.push(track); const line = document.createElement('span'); line.className = 'caption-visual-line'; line.textContent = 'YouTube ' + track.languageCode; document.querySelector('.ytp-caption-window-container').replaceChildren(line); };
+  p.setOption = (_m, _o, track) => { if (!track.languageCode) return; p.asked.push(track); const line = document.createElement('span'); line.className = 'caption-visual-line'; line.textContent = track.languageCode === 'zh-TW' ? '我们听见简体' : 'YouTube ' + track.languageCode; document.querySelector('.ytp-caption-window-container').replaceChildren(line); };
   if (location.search.includes('eeeeeeeeeee')) document.querySelector('video').src = 'https://media.youtube.com/clip.webm'; // cannot go through the karaoke sound
   else fetch('/clip.webm').then(r=>r.blob()).then(b=>{document.querySelector('video').src=URL.createObjectURL(b)})</script>`;
 const video = (videoId, title, badge) => ({ videoRenderer: { videoId, title: { runs: [{ text: title }] }, ownerText: { runs: [{ text: '頻道' }] }, lengthText: { simpleText: '4:00' }, ...(badge ? { ownerBadges: [{ x: 'BADGE_STYLE_TYPE_VERIFIED_ARTIST' }] } : {}) } });
@@ -121,11 +121,13 @@ app.whenReady().then(async () => {
   assert.strictEqual(state().settings.lyricsLayout, 'sides');
   await until('QR code', () => state().qr);
   await until('splash gone', () => ui("document.getElementById('splash') === null"));
+  if (process.env.KTV_GAME) assert.ok(await ui("(welcome.state === 'over' && !cheer.sounds.welcome)"), 'no opening when switched off');
   if (process.env.KTV_GAME) assert.ok(await ui("document.getElementById('terms').hidden && !document.querySelector('main').inert"), 'no notice after the shortcut at the last start');
   else {
     // Before the terms are accepted nothing plays, not even from a phone.
     assert.ok(await ui("document.querySelector('main').inert && !document.getElementById('terms').hidden"), 'terms are shown');
     await shot('terms.png');
+    assert.ok(await ui("(welcome.state === 'playing' && !welcome.el.paused && welcome.el.currentTime > 1)"), 'music while the notice waits');
     await ui("ktv.command('toggle')");
     const refused = await fetch(`${state().qr.url}/api/add`, { method: 'POST', headers: { 'x-ktv': '1', 'x-pin': state().qr.pin }, body: JSON.stringify({ id: 'bbbbbbbbbbb', title: 'x' }) });
     assert.ok(!refused.ok, 'phones wait too');
@@ -140,7 +142,8 @@ app.whenReady().then(async () => {
     await until('may agree', () => ui("(document.getElementById('agree').disabled === false)"));
     await shot('terms-read.png');
     await click('#agree');
-    await until('terms accepted', () => ui("document.getElementById('terms').hidden && !document.querySelector('main').inert"));
+    await until('the music makes room', () => ui("(welcome.state === 'over' && welcome.el.paused)"), 4000);
+  await until('terms accepted', () => ui("document.getElementById('terms').hidden && !document.querySelector('main').inert"));
     // They can be read again at any time, without accepting them anew.
     const hit = (modifiers, keyCode) => { win.webContents.sendInputEvent({ type: 'keyDown', keyCode, modifiers }); win.webContents.sendInputEvent({ type: 'keyUp', keyCode, modifiers }); };
     await click('[data-do=terms]');
@@ -150,11 +153,11 @@ app.whenReady().then(async () => {
     await until('terms closed', () => state().terms === null);
     // Without the notice at the next starts, and with it again.
     await click('[data-do=terms]');
-    await until('reading', () => state().terms === 'read');
+    await until('reading', () => ui("(document.getElementById('terms').hidden === false)"));
     hit(['control'], 'Escape');
     await until('quiet', () => state().terms === null && state().settings.termsQuiet === state().settings.terms);
     await click('[data-do=terms]');
-    await until('reading', () => state().terms === 'read');
+    await until('reading', () => ui("(document.getElementById('terms').hidden === false)"));
     hit(['control', 'shift'], 'D');
     await until('asked again', () => state().terms === null && state().settings.termsQuiet === 0);
   }
@@ -379,6 +382,17 @@ app.whenReady().then(async () => {
   await click('[data-do=captions]');
   await choose('lyricsLanguage', 'auto');
   await until('lyrics again', async () => /第一句歌詞/.test(await text()), 2000);
+  // YouTube's captions come in the script that is read here too.
+  const changed = [], forward = stage.webContents.send;
+  stage.webContents.send = (...a) => { if (a[1] === 'caption') changed.push(a[2].shown); return forward.apply(stage.webContents, a); };
+  await ui("ktv.command('seek', 3)");
+  await choose('lyricsVersion', 'tzh-TW.guessed');
+  await until('captions in traditional characters', () => changed.includes('我們聽見簡體'), 4000);
+  await wait(5500);
+  await shot('caption-tw.png');
+  delete stage.webContents.send;
+  await choose('lyricsVersion', 'auto');
+  await until('lyrics once more', async () => /第一句歌詞/.test(await text()), 2000);
   await ui("ktv.command('panel','lyrics')");
   await click('#mic');
   await until('microphone', () => ui("mic.live?.ctx.state === 'running'"));
@@ -639,6 +653,61 @@ app.whenReady().then(async () => {
   await touch(300, 300);
   await wait(300);
   assert.strictEqual(await inPage('window.ads || 0'), 0, 'an ad of another site');
+  // Nobody asks for a song: the app plays something, with its vocals, until somebody does.
+  await ui("settings({ vocalRemoval: 1, autoApplause: false })");
+  process.env.KTV_TEST_QUIET = '1500';
+  await click('[data-do=next]');
+  await until('silence', () => !state().playlist.current);
+  await until('music of its own accord', () => state().playlist.current?.casual && state().playback.time > 0.5, 20000);
+  assert.strictEqual(state().playlist.queue.length, 0);
+  const casual = state().playlist.current.uid;
+  await ui("settings({ clock: true })");
+  await until('the time of day', () => ui("(!document.getElementById('clock').hidden && /\\d:\\d\\d/.test(document.getElementById('clock').textContent))"));
+  await wait(1500);
+  await shot('clock.png');
+  await until('the song shows it too', () => state().clockText);
+  const day = new Date().getFullYear();
+  await ui("settings({ clockHours: '12', clockDate: 'roc' })");
+  await until('another format at once', () => state().clockText.includes(`民國 ${day - 1911} 年`) && /[上下]午/.test(state().clockText), 2500);
+  await ui("settings({ clockHours: '24', clockDate: 'slash' })");
+  await until('and back', () => state().clockText.startsWith(`${day}/`), 2500);
+  await ui("settings({ clockPlace: 'left' })");
+  await until('on the left', () => ui("(document.getElementById('clock').getBoundingClientRect().left - document.getElementById('slot').getBoundingClientRect().left < 30)"));
+  await wait(1200);
+  await shot('clock2.png');
+  await ui("settings({ clockPlace: 'marquee' })");
+  await until('in the marquee', () => ui(`(document.getElementById('clock').hidden && document.getElementById('marquee').textContent.startsWith('${day}/'))`), 60000);
+  await wait(2500);
+  await shot('clock3.png');
+  await ui("settings({ clockDate: 'dash' })");
+  await until('it changes while it runs', () => ui(`document.getElementById('marquee').textContent.startsWith('${day}-')`), 2500);
+  await ui("settings({ clock: false })");
+  await until('gone', () => ui(`(!document.getElementById('marquee').textContent.startsWith('${day}-'))`), 2500);
+  await click('[data-do=next]');
+  await until('another one', () => state().playlist.current?.casual && state().playlist.current.uid !== casual);
+  await ui("ktv.command('add', { id: 'bbbbbbbbbbb', title: '點的歌', by: '小明' })");
+  await until('the request at once', () => state().playlist.current?.title.includes('bbbbbbbbbbb') || state().playlist.current?.title === '點的歌', 3000);
+  assert.ok(!state().playlist.current.casual && !state().playlist.queue.length);
+  await ui("settings({ casual: false })");
+  await click('[data-do=next]');
+  await wait(4500);
+  assert.strictEqual(state().playlist.current, null, 'silence when switched off');
+
+  // Closing asks first; then a goodbye, each time another.
+  win.close();
+  await until('asked whether to close', () => ui("(document.getElementById('closing').hidden === false && document.getElementById('closingText').textContent === '確定要關閉嗎？')"));
+  await wait(500);
+  await shot('closing.png');
+  await click('#closeNo');
+  await until('stays', () => state().closing === null && !win.isDestroyed());
+  win.close();
+  await until('asked again', () => state().closing);
+  const last = state().settings.bye;
+  await click('[data-do=closeYes]');
+  await until('a goodbye', () => ui("(document.getElementById('closing').classList.contains('bye') && document.getElementById('closingText').textContent !== '確定要關閉嗎？')"));
+  assert.notStrictEqual(state().settings.bye, last);
+  await wait(1500);
+  await shot('bye.png');
   console.log('app smoke test passed');
   app.exit(0);
 }).catch((e) => { console.error(e?.stack || e, JSON.stringify(ktv.state(), (k, v) => (k === 'qr' ? undefined : k === 'game' && v ? [v.phase, v.error, v.round] : v)).slice(0, 1500)); app.exit(1); });

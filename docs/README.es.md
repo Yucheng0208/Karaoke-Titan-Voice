@@ -5,8 +5,23 @@
 <p align="center"><b>Tu sofá acaba de convertirse en karaoke</b></p>
 
 <p align="center">
-  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/download.svg" height="34" alt="Download"></a>
-  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/platforms.svg" height="34" alt="macOS, Windows, Linux"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Mac-Apple.dmg"><img src="images/badges/get-mac-apple.svg" width="200" alt="Descargar para macOS (Apple)"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Mac-Intel.dmg"><img src="images/badges/get-mac-intel.svg" width="200" alt="Descargar para macOS (Intel)"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Windows.exe"><img src="images/badges/get-windows.svg" width="200" alt="Descargar para Windows"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Linux.AppImage"><img src="images/badges/get-linux.svg" width="200" alt="Descargar para Linux"></a>
+</p>
+
+<details align="center">
+<summary><b>¿No sabes cuál elegir?</b></summary>
+
+<p><b>Windows</b>: si hay un logotipo de Windows en la barra inferior, pulsa <b>Windows</b>.</p>
+<p><b>Mac</b>: menú Apple, arriba a la izquierda &gt; <b>Acerca de este Mac</b>. Si pone <b>Chip Apple M…</b>, pulsa <b>macOS Apple</b>; si pone <b>Procesador Intel</b>, pulsa <b>macOS Intel</b>.</p>
+<p><b>Linux</b>: pulsa <b>Linux</b>. El paquete deb está en <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest">todos los archivos</a>.</p>
+<p><b>Móvil o tableta</b>: no hay que instalar nada. Escanea el código QR del ordenador para pedir canciones.</p>
+
+</details>
+
+<p align="center">
   <a href="#en-el-navegador-con-docker"><img src="images/badges/docker.svg" height="34" alt="Docker"></a>
   <a href="../LICENSE"><img src="images/badges/license.svg" height="34" alt="GPL v3"></a>
 </p>
@@ -91,7 +106,7 @@ Elige cualquier canción de YouTube, o trae las tuyas, y deja que la IA baje al 
 5. **Letra.** En **Letra**, ajústala con **Sincronía de la letra**, pega la tuya o toca las líneas para repartir el dúo. **Subtítulos** la muestra u oculta; si no es la correcta, cambia **Idioma de la letra** o **Versión de la letra**. Si una línea entra a destiempo o tiene un error, abre **Corregir la letra** y pulsa mientras escuchas: solo se mueven esa línea y las siguientes, y la app lo recuerda.
 6. **Sonido.** En **Sonido**, elige micrófono y auriculares y ajusta volumen, eco y reverberación. **Metrónomo** se enciende y se apaga cuando quieras; en **Sonido** ajusta los BPM o pulsa **Marca el ritmo** al compás de la canción.
 7. **Juegos.** Pulsa **Juegos**, elige **Adivina la canción** o **Adivina la nota** y luego **Empezar**. Los móviles entran con el mismo código QR; **Salir del juego** vuelve a las canciones. **Adivina por la letra** muestra la frase anterior y la siguiente a la que suena. Escribe el número de preguntas que quieras, de 1 a 50.
-8. **Fiesta.** **Fiesta** y **Aplausos** para animar, **Pantalla completa** para verlo en grande. En **Fiesta** está también **El elegido**, una ruleta: escribe cuántos sois o los nombres y decide quién canta o el orden de todos.
+8. **Fiesta.** **Fiesta** y **Aplausos** para animar, **Pantalla completa** para verlo en grande. En **Fiesta** está también **El elegido**, una ruleta: escribe cuántos sois o los nombres y decide quién canta o el orden de todos. Tras tres minutos sin peticiones, la app pone música por su cuenta y cede el paso en cuanto alguien pide una canción. Esto, la apertura y la despedida con fuegos artificiales se pueden desactivar en los ajustes, donde también se pueden mostrar la fecha y la hora: en 24 o 12 horas, con varios formatos, arriba a la izquierda, a la derecha o en el mensaje en movimiento.
 9. **Ajustes.** En **Ajustes** están el idioma, la calidad del vídeo, los mensajes y los colores. **Abrir carpeta** abre la carpeta para tus canciones e imágenes. Al abrirse, la app descarga sola la versión nueva y arriba aparece un botón para instalarla; o usa **Buscar actualizaciones** en **Ajustes**. En macOS, al final arrastra KTV a Aplicaciones.
 
 ## Tu carpeta

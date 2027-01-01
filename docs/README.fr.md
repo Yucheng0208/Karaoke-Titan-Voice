@@ -5,8 +5,23 @@
 <p align="center"><b>Votre canapé vient de devenir un karaoké</b></p>
 
 <p align="center">
-  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/download.svg" height="34" alt="Download"></a>
-  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/platforms.svg" height="34" alt="macOS, Windows, Linux"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Mac-Apple.dmg"><img src="images/badges/get-mac-apple.svg" width="200" alt="Télécharger pour macOS (Apple)"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Mac-Intel.dmg"><img src="images/badges/get-mac-intel.svg" width="200" alt="Télécharger pour macOS (Intel)"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Windows.exe"><img src="images/badges/get-windows.svg" width="200" alt="Télécharger pour Windows"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Linux.AppImage"><img src="images/badges/get-linux.svg" width="200" alt="Télécharger pour Linux"></a>
+</p>
+
+<details align="center">
+<summary><b>Lequel choisir ?</b></summary>
+
+<p><b>Windows</b> : si le logo Windows figure dans la barre en bas de l’écran, cliquez sur <b>Windows</b>.</p>
+<p><b>Mac</b> : menu Pomme en haut à gauche &gt; <b>À propos de ce Mac</b>. <b>Puce Apple M…</b> : cliquez sur <b>macOS Apple</b> ; <b>Processeur Intel</b> : cliquez sur <b>macOS Intel</b>.</p>
+<p><b>Linux</b> : cliquez sur <b>Linux</b>. Le paquet deb se trouve dans <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest">tous les fichiers</a>.</p>
+<p><b>Téléphone ou tablette</b> : rien à installer. Scannez le QR code de l’ordinateur pour demander des chansons.</p>
+
+</details>
+
+<p align="center">
   <a href="#dans-le-navigateur-avec-docker"><img src="images/badges/docker.svg" height="34" alt="Docker"></a>
   <a href="../LICENSE"><img src="images/badges/license.svg" height="34" alt="GPL v3"></a>
 </p>
@@ -91,7 +106,7 @@ Choisissez n’importe quel titre sur YouTube, ou apportez les vôtres, et laiss
 5. **Paroles.** Dans **Paroles**, décalez-les avec **Calage des paroles**, collez les vôtres ou touchez les lignes pour répartir le duo. **Sous-titres** les affiche ou les masque ; si elles sont fausses, changez **Langue des paroles** ou **Version des paroles**. Si une ligne arrive au mauvais moment ou contient une faute, ouvrez **Corriger les paroles** et appuyez en écoutant : seules cette ligne et les suivantes bougent, et l’app s’en souvient.
 6. **Son.** Dans **Son**, choisissez le micro et le casque, puis réglez volume, écho et réverbération. **Métronome** s’allume et s’éteint à tout moment ; dans **Son**, réglez le BPM ou appuyez sur **Tapez le rythme** avec la chanson.
 7. **Jeux.** Cliquez sur **Jeux**, choisissez **Devine la chanson** ou **Devine la note**, puis **Commencer**. Les téléphones rejoignent avec le même QR code ; **Quitter le jeu** revient au chant. **Devine par les paroles** montre la phrase d’avant et celle d’après le passage entendu. Saisissez le nombre de questions de votre choix, de 1 à 50.
-8. **Fête.** **Fête** et **Applaudir** pour la fête, **Plein écran** pour voir en grand. **Fête** contient aussi **L’élu du micro**, une roue de la fortune : entrez le nombre de personnes ou les noms, elle tire au sort qui chante ou l’ordre de passage.
+8. **Fête.** **Fête** et **Applaudir** pour la fête, **Plein écran** pour voir en grand. **Fête** contient aussi **L’élu du micro**, une roue de la fortune : entrez le nombre de personnes ou les noms, elle tire au sort qui chante ou l’ordre de passage. Après trois minutes sans demande, l’application joue de la musique d’elle-même et laisse la place dès que quelqu’un demande une chanson. Cette fonction, l’ouverture et l’au revoir en feu d’artifice se désactivent dans les réglages, où l’on peut aussi afficher la date et l’heure : sur 24 ou 12 heures, en plusieurs formats, en haut à gauche, à droite ou dans le message défilant.
 9. **Réglages.** **Réglages** contient la langue, la qualité vidéo, les messages défilants et les couleurs. **Ouvrir le dossier** ouvre le dossier de vos chansons et images. Au démarrage, l’app télécharge d’elle-même la nouvelle version ; un bouton en haut l’installe. Sinon, **Rechercher une mise à jour** dans **Réglages**. Sur macOS, glissez enfin KTV dans Applications.
 
 ## Votre dossier

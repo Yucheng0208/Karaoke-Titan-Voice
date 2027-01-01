@@ -5,8 +5,23 @@
 <p align="center"><b>Your sofa just became the best karaoke room in town</b></p>
 
 <p align="center">
-  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="docs/images/badges/download.svg" height="34" alt="Download"></a>
-  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="docs/images/badges/platforms.svg" height="34" alt="macOS, Windows, Linux"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Mac-Apple.dmg"><img src="docs/images/badges/get-mac-apple.svg" width="200" alt="Download for macOS (Apple)"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Mac-Intel.dmg"><img src="docs/images/badges/get-mac-intel.svg" width="200" alt="Download for macOS (Intel)"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Windows.exe"><img src="docs/images/badges/get-windows.svg" width="200" alt="Download for Windows"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Linux.AppImage"><img src="docs/images/badges/get-linux.svg" width="200" alt="Download for Linux"></a>
+</p>
+
+<details align="center">
+<summary><b>Not sure which one?</b></summary>
+
+<p><b>Windows</b>: there is a Windows logo on the taskbar at the bottom of the screen. Press <b>Windows</b>.</p>
+<p><b>Mac</b>: open the Apple menu at the top left, then <b>About This Mac</b>. If it says <b>Chip: Apple M…</b>, press <b>macOS Apple</b>; if it says <b>Processor: Intel</b>, press <b>macOS Intel</b>.</p>
+<p><b>Linux</b>: press <b>Linux</b>. For the deb package, see <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest">all files</a>.</p>
+<p><b>Phone or tablet</b>: nothing to install. Scan the QR code on the computer to request songs.</p>
+
+</details>
+
+<p align="center">
   <a href="#in-a-browser-with-docker"><img src="docs/images/badges/docker.svg" height="34" alt="Docker"></a>
   <a href="LICENSE"><img src="docs/images/badges/license.svg" height="34" alt="GPL v3"></a>
 </p>
@@ -103,7 +118,7 @@ Pick any song on YouTube, or drop in your own, and let AI take the singer out. T
 5. **Lyrics.** Under **Lyrics**, shift them with **Lyrics timing**, paste your own, or tap lines to give them to the duet parts. The **Captions** button turns them on and off; **Lyrics language** and **Lyrics version** choose another script, language or source when the words are wrong. If a line comes at the wrong moment or has a wrong word, open **Fix the lyrics** and tap along: only that line and the ones after it move, and the app remembers it for next time.
 6. **Sound.** Under **Sound**, choose the microphone and the headphones, and set volume, echo and reverb. The **Metronome** button starts and stops the clicks; under **Sound**, set the BPM or press **Tap the beat** along with the song.
 7. **Games.** Press **Games**, choose **Guess the song** or **Guess the note**, then **Start**. Phones join with the same QR code; **Leave game** goes back to singing. **Guess from the lyrics** shows the line before and the line after the one you hear. Type any number of questions from 1 to 50.
-8. **Mood.** **Party** and **Applause** for the party, **Full screen** for the big picture. In **Party** there is also **The chosen one**, a wheel of fortune: enter the number of people or their names, and it draws who sings or the order of everyone.
+8. **Mood.** **Party** and **Applause** for the party, **Full screen** for the big picture. In **Party** there is also **The chosen one**, a wheel of fortune: enter the number of people or their names, and it draws who sings or the order of everyone. After three minutes without a request, the app plays some music by itself and gives way as soon as somebody requests a song. This, the opening and the goodbye with fireworks can be switched off in the settings, and the time and date switched on: in 24 or 12 hours, in several date formats, at the top left, top right or in the scrolling message.
 9. **Settings.** **Settings** holds the language, video quality, scrolling messages and colours. **Open folder** there opens the folder for your own songs and pictures. The app looks for new versions by itself: it downloads them when it starts, and **Install** at the top puts one in place. **Check for updates** is under **Settings**. On a Mac, drag the new KTV into Applications at the end.
 
 ## Your folder
@@ -254,7 +269,7 @@ This is a self-made app for private use, teaching, learning and as an open-sourc
 The sounds are CC0 recordings: cheering from Freesound (138114 by snakebarney, 149465
 by Clagnut, 221567 and 221568 by AlaskaRobotics), the rest from the npm packages
 `game-sound-effects` (OpenGameArt) and `@fastmotion/sfx` (Wyzowl). The booing, steam horn, train, wind, thunder, bubbles, till,
-kiss, like, gong, ghost, whoopee cushion, rocket and UFO are synthesized; the drum, cymbals, tambourine,
+kiss, like, gong, ghost, whoopee cushion, rocket, UFO and the opening music are made for the app; the drum, cymbals, tambourine,
 disco beat, piano, guitar, bells, fanfare, trombone, music box and part of the wooden fish are played with the FluidR3 GM soundfont (MIT, Frank Wen).
 
 Third-party components: Electron, ONNX Runtime and Spleeter (MIT), Font Awesome Free (icons

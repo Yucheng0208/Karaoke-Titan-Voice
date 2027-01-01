@@ -181,3 +181,10 @@ body.theater.finding header { display: block; padding-left: 16px; }
 .wheeling #find { visibility: hidden; } .wheeling .now, .wheeling #idle, .wheeling .buttons > :not([data-do=cheer], #theater) { display: none; } .wheeling .buttons { grid-row: 1 / 3; justify-content: flex-start; } .wheeling .buttons > button { flex: 0 1 150px; } .wheeling footer { align-items: center; }
 @media (prefers-reduced-motion: reduce) { #wheelGod { animation: none; } }
 #colorsReset { margin-bottom: 16px; }
+
+#closing { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; background: radial-gradient(circle, var(--raised), var(--bg) 70%); } #closing > div { position: relative; display: grid; justify-items: center; gap: 26px; padding: 24px; text-align: center; animation: arrive .45s cubic-bezier(.2, 1.3, .4, 1) both; }
+#closing canvas { position: absolute; inset: 0; width: 100%; height: 100%; } #closing img { width: 130px; border-radius: 32px; } #closing h1 { font-size: 34px; } #closing.bye h1 { font-size: clamp(44px, 6vw, 84px); line-height: 1.2; text-wrap: balance; animation: arrive .7s cubic-bezier(.2, 1.3, .4, 1) both; }
+#closing .row button { min-height: 54px; min-width: 150px; font-size: 18px; }
+@media (prefers-reduced-motion: reduce) { #closing > div, #closing h1 { animation: none !important; } }
+#clock { position: absolute; top: 14px; right: 16px; z-index: 1; padding: 4px 14px; border-radius: 20px; background: #0008; color: #fff; font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: pre; } .gaming #clock, .wheeling #clock { display: none; }
+#clock.left { right: auto; left: 16px; }

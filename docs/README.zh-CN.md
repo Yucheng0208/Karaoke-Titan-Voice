@@ -5,8 +5,23 @@
 <p align="center"><b>沙发一坐，你家就是包厢</b></p>
 
 <p align="center">
-  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/download.svg" height="34" alt="Download"></a>
-  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/platforms.svg" height="34" alt="macOS, Windows, Linux"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Mac-Apple.dmg"><img src="images/badges/get-mac-apple.svg" width="200" alt="下载 macOS (Apple)"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Mac-Intel.dmg"><img src="images/badges/get-mac-intel.svg" width="200" alt="下载 macOS (Intel)"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Windows.exe"><img src="images/badges/get-windows.svg" width="200" alt="下载 Windows"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Linux.AppImage"><img src="images/badges/get-linux.svg" width="200" alt="下载 Linux"></a>
+</p>
+
+<details align="center">
+<summary><b>不知道选哪个？</b></summary>
+
+<p><b>Windows</b>：屏幕下方任务栏有 Windows 标志，就按 <b>Windows</b>。</p>
+<p><b>Mac</b>：点左上角的苹果菜单 &gt;“关于本机”。写着<b>芯片 Apple M…</b> 就按 <b>macOS Apple</b>，写着<b>处理器 Intel</b> 就按 <b>macOS Intel</b>。</p>
+<p><b>Linux</b>：按 <b>Linux</b>。想用 deb 的话，到<a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest">所有文件</a>下载。</p>
+<p><b>手机、平板</b>：不用安装，扫描电脑上的二维码就能点歌。</p>
+
+</details>
+
+<p align="center">
   <a href="#用浏览器打开docker"><img src="images/badges/docker.svg" height="34" alt="Docker"></a>
   <a href="../LICENSE"><img src="images/badges/license.svg" height="34" alt="GPL v3"></a>
 </p>
@@ -91,7 +106,7 @@ YouTube 上想唱什么就点什么，自己的歌也能丢进来，AI 当场请
 5. **歌词**：在 **歌词** 用 **歌词时间** 微调快慢，也可以粘贴自己的歌词，或点歌词分配男、女、合唱。按 **字幕** 可以开关；歌词不对时，用 **字幕语言** 和 **字幕来源** 换语言或换版本。某一句时间不对或有错字，就打开 **校正歌词** 边听边按：只会移动那句和后面的歌词，改好会记住，下次直接用。
 6. **声音**：在 **音效** 选择麦克风和耳机，调整音量、echo 和 reverb。按 **节拍器** 可以随时开关，在 **音效** 里调 BPM，或按 **跟着点拍** 对上歌曲。
 7. **游戏**：按 **游戏**，选 **猜歌** 或 **猜音符**，再按 **开始**。手机扫同一个二维码就能加入，按 **离开游戏** 回到唱歌。**看歌词猜歌** 会给上一句和下一句，猜中间正在唱的是哪首歌。题数可以自己填，1 到 50 题都行。
-8. **派对**：**派对** 和 **掌声** 活跃气氛，**全屏** 放大画面。**派对** 里还有 **歌神降临** 命运转盘：输入人数或名字，抽出谁唱歌，或排好全部人的顺序。
+8. **派对**：**派对** 和 **掌声** 活跃气氛，**全屏** 放大画面。**派对** 里还有 **歌神降临** 命运转盘：输入人数或名字，抽出谁唱歌，或排好全部人的顺序。三分钟没人点歌时，app 会自己随兴播音乐，有人点歌就立刻换成点的歌。随兴播、开场和烟火道别画面都可以在设置里关闭，也可以开启日期时间：24 或 12 小时制、多种日期格式，放在左上角、右上角或跑马灯。
 9. **设置**：**设置** 里有语言、画质、滚动字幕和配色。按 **打开文件夹** 可以放自己的歌和图片。打开时会自动下载新版，好了上方会出现 **安装** 按钮，按一下就装好；也可以在 **设置** 按 **检查更新**。macOS 最后要自己把 KTV 拖进“应用程序”。
 
 ## 你的文件夹

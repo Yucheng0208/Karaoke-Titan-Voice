@@ -5,8 +5,23 @@
 <p align="center"><b>Seu sofá acaba de virar karaokê</b></p>
 
 <p align="center">
-  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/download.svg" height="34" alt="Download"></a>
-  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/platforms.svg" height="34" alt="macOS, Windows, Linux"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Mac-Apple.dmg"><img src="images/badges/get-mac-apple.svg" width="200" alt="Baixar para macOS (Apple)"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Mac-Intel.dmg"><img src="images/badges/get-mac-intel.svg" width="200" alt="Baixar para macOS (Intel)"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Windows.exe"><img src="images/badges/get-windows.svg" width="200" alt="Baixar para Windows"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Linux.AppImage"><img src="images/badges/get-linux.svg" width="200" alt="Baixar para Linux"></a>
+</p>
+
+<details align="center">
+<summary><b>Não sabe qual escolher?</b></summary>
+
+<p><b>Windows</b>: se há um logotipo do Windows na barra inferior, clique em <b>Windows</b>.</p>
+<p><b>Mac</b>: menu Apple no canto superior esquerdo &gt; <b>Sobre Este Mac</b>. Se aparecer <b>Chip Apple M…</b>, clique em <b>macOS Apple</b>; se aparecer <b>Processador Intel</b>, em <b>macOS Intel</b>.</p>
+<p><b>Linux</b>: clique em <b>Linux</b>. O pacote deb está em <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest">todos os arquivos</a>.</p>
+<p><b>Celular ou tablet</b>: nada a instalar. Leia o QR code no computador para pedir músicas.</p>
+
+</details>
+
+<p align="center">
   <a href="#no-navegador-com-docker"><img src="images/badges/docker.svg" height="34" alt="Docker"></a>
   <a href="../LICENSE"><img src="images/badges/license.svg" height="34" alt="GPL v3"></a>
 </p>
@@ -91,7 +106,7 @@ Escolha qualquer música do YouTube, ou traga as suas, e deixe a IA tirar o cant
 5. **Letra.** Em **Letra**, ajuste com **Tempo da letra**, cole a sua ou toque nas linhas para dividir o dueto. **Legendas** mostra ou esconde a letra; se estiver errada, mude **Idioma da letra** ou **Versão da letra**. Se um verso entra na hora errada ou tem erro, abra **Corrigir a letra** e toque enquanto ouve: só ele e os seguintes mudam, e o app se lembra.
 6. **Som.** Em **Som**, escolha o microfone e os fones e ajuste volume, eco e reverberação. **Metrônomo** liga e desliga quando quiser; em **Som**, ajuste o BPM ou use **Marque o ritmo** junto com a música.
 7. **Jogos.** Clique em **Jogos**, escolha **Adivinhe a música** ou **Adivinhe a nota** e depois **Começar**. Os celulares entram pelo mesmo QR code; **Sair do jogo** volta às músicas. **Adivinhe pela letra** mostra o verso anterior e o seguinte ao trecho que toca. Digite quantas perguntas quiser, de 1 a 50.
-8. **Festa.** **Festa** e **Aplausos** para animar, **Tela cheia** para ver em tamanho grande. Em **Festa** há também a roleta **Quem canta é você**: informe o número de pessoas ou os nomes e ela sorteia quem canta ou a ordem de todos.
+8. **Festa.** **Festa** e **Aplausos** para animar, **Tela cheia** para ver em tamanho grande. Em **Festa** há também a roleta **Quem canta é você**: informe o número de pessoas ou os nomes e ela sorteia quem canta ou a ordem de todos. Após três minutos sem pedidos, o app toca música por conta própria e dá lugar assim que alguém pede uma canção. Isso, a abertura e a despedida com fogos podem ser desativados nas configurações, onde também se podem mostrar a data e a hora: em 24 ou 12 horas, em vários formatos, no canto superior esquerdo, direito ou na mensagem em movimento.
 9. **Ajustes.** Em **Ajustes** ficam idioma, qualidade do vídeo, mensagens e cores. **Abrir pasta** abre a pasta das suas músicas e imagens. Ao abrir, o app baixa sozinho a versão nova, e um botão no topo a instala. Ou use **Procurar atualizações** em **Ajustes**. No macOS, no fim arraste o KTV para Aplicativos.
 
 ## A sua pasta

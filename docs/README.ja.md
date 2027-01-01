@@ -5,8 +5,23 @@
 <p align="center"><b>ソファに座れば、そこがもうカラオケルーム</b></p>
 
 <p align="center">
-  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/download.svg" height="34" alt="Download"></a>
-  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/platforms.svg" height="34" alt="macOS, Windows, Linux"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Mac-Apple.dmg"><img src="images/badges/get-mac-apple.svg" width="200" alt="ダウンロード: macOS (Apple)"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Mac-Intel.dmg"><img src="images/badges/get-mac-intel.svg" width="200" alt="ダウンロード: macOS (Intel)"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Windows.exe"><img src="images/badges/get-windows.svg" width="200" alt="ダウンロード: Windows"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Linux.AppImage"><img src="images/badges/get-linux.svg" width="200" alt="ダウンロード: Linux"></a>
+</p>
+
+<details align="center">
+<summary><b>どれを選べばいい？</b></summary>
+
+<p><b>Windows</b>：画面下のタスクバーに Windows のマークがあれば <b>Windows</b>。</p>
+<p><b>Mac</b>：左上のアップルメニュー &gt;「この Mac について」。<b>チップ Apple M…</b> なら <b>macOS Apple</b>、<b>プロセッサ Intel</b> なら <b>macOS Intel</b>。</p>
+<p><b>Linux</b>：<b>Linux</b>。deb は<a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest">すべてのファイル</a>から。</p>
+<p><b>スマホ・タブレット</b>：インストール不要。パソコンの QR コードを読み取れば予約できます。</p>
+
+</details>
+
+<p align="center">
   <a href="#ブラウザで使うdocker"><img src="images/badges/docker.svg" height="34" alt="Docker"></a>
   <a href="../LICENSE"><img src="images/badges/license.svg" height="34" alt="GPL v3"></a>
 </p>
@@ -91,7 +106,7 @@ YouTube の曲も手持ちの曲も、選んだらすぐ歌える。ボーカル
 5. **歌詞**：**歌詞** の **歌詞のタイミング** でずれを直せます。自分の歌詞の貼り付けや、行をタップしてデュエットのパート分けもできます。**字幕** で表示を切り替え、歌詞が違うときは **歌詞の言語** と **歌詞のバージョン** で選び直せます。タイミングのずれや誤字は **歌詞を直す** で聴きながら直せます。動くのはその行から後だけで、次回も覚えています。
 6. **音**：**音質** でマイクとヘッドホンを選び、音量、エコー、リバーブを調整します。**メトロノーム** はいつでも入り切りでき、**音質** で BPM を変えるか、**拍に合わせてタップ** で曲に合わせます。
 7. **ゲーム**：**ゲーム** を押し、**曲当て** か **音当て** を選んで **スタート**。スマホは同じ QR コードで参加できます。**ゲーム終了** で歌に戻ります。**歌詞で曲当て** では、流れている歌詞の前後の 1 行ずつをヒントに曲を当てます。問題数は 1〜50 で自由に入力できます。
-8. **パーティー**：**パーティー** と **拍手** で場を盛り上げ、**全画面** で大きく映します。**パーティー** には運命のルーレット **歌神降臨** もあります。人数か名前を入れると、歌う人や全員の順番を決めてくれます。
+8. **パーティー**：**パーティー** と **拍手** で場を盛り上げ、**全画面** で大きく映します。**パーティー** には運命のルーレット **歌神降臨** もあります。人数か名前を入れると、歌う人や全員の順番を決めてくれます。3分間リクエストがなければアプリが自動で音楽を流し、誰かが曲を入れるとすぐに切り替わります。この機能、オープニング、花火のお別れ画面は設定でオフにでき、日時の表示もオンにできます（24/12時間制、いろいろな日付の形式、左上・右上・流れる文字）。
 9. **設定**：**設定** に言語、画質、流れる文字、配色があります。**フォルダを開く** から自分の曲や画像を入れられます。新しいバージョンは起動時に自動でダウンロードされ、上に出るボタンを押すとインストールします。**設定** の **アップデートを確認** からも探せます。macOS では最後に KTV を「アプリケーション」へドラッグしてください。
 
 ## 自分のフォルダ

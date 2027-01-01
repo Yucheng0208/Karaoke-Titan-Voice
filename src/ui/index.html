@@ -12,6 +12,10 @@
 <body>
   <div id="splash"><i></i><i></i><img src="logo.png" alt=""><b data-t="appName"></b><p data-t="termsPrivate"></p><p data-t="soundNotice"></p></div>
 
+  <section id="closing" role="alertdialog" aria-modal="true" aria-labelledby="closingText" hidden>
+    <canvas id="closingParty"></canvas>
+    <div><img src="logo.png" alt=""><h1 id="closingText"></h1><div class="row" id="closingAsk"><button data-do="closeYes" data-t="closeYes"></button><button id="closeNo" class="primary" data-do="closeNo" data-t="closeNo"></button></div></div>
+  </section>
   <section id="terms" role="dialog" aria-modal="true" aria-labelledby="termsTitle" hidden>
     <div class="card">
       <h1 id="termsTitle" data-t="termsTitle"></h1>
@@ -48,6 +52,7 @@
       <h2 data-t="music"></h2>
       <label><span data-t="volume"></span><input type="range" data-set="volume" min="0" max="1.5" step="0.01"></label>
       <label><span data-t="vocals"></span><input type="range" data-set="vocals" min="0" max="1" step="0.01"></label>
+      <label class="check"><input type="checkbox" data-set="evenSound"><span data-t="evenSound"></span></label>
       <label><span data-t="bass"></span><input type="range" data-set="bass" min="-12" max="12" step="0.5"></label>
       <label><span data-t="mid"></span><input type="range" data-set="mid" min="-12" max="12" step="0.5"></label>
       <label><span data-t="treble"></span><input type="range" data-set="treble" min="-12" max="12" step="0.5"></label>
@@ -108,6 +113,13 @@
       <label class="wide"><span data-t="marquee"></span><textarea id="marqueeText" rows="4" data-hint="onePerLine"></textarea></label>
       <div class="wide"><span data-t="warmup"></span><div class="row"><button data-do="folder"><i class="fa-solid fa-folder-open"></i><span data-t="openFolder"></span></button><span id="warmupCount"></span></div><small data-t="folderHint"></small><small data-t="songsHint"></small><small data-t="adsHint"></small><small id="folderPath"></small></div>
       <label class="check"><input type="checkbox" data-set="autoApplause"><span data-t="autoApplause"></span></label>
+      <label class="check"><input type="checkbox" data-set="clock"><span data-t="clock"></span></label>
+      <label><span data-t="clockPlace"></span><select data-set="clockPlace"><option value="left" data-t="topLeft"></option><option value="right" data-t="topRight"></option><option value="marquee" data-t="inMarquee"></option></select></label>
+      <label><span data-t="clockHours"></span><select data-set="clockHours"><option value="24" data-t="hours24"></option><option value="12" data-t="hours12"></option></select></label>
+      <label><span data-t="clockDate"></span><select data-set="clockDate"><option value="none" data-t="noDate"></option><option value="short"></option><option value="long"></option><option value="slash"></option><option value="dash"></option><option value="dmy"></option><option value="mdy"></option><option value="roc"></option></select></label>
+      <label class="check"><input type="checkbox" data-set="casual"><span data-t="casual"></span></label>
+      <label class="check"><input type="checkbox" data-set="opening"><span data-t="opening"></span></label>
+      <label class="check"><input type="checkbox" data-set="farewell"><span data-t="farewell"></span></label>
       <h2 data-t="colors"></h2>
       <div id="presets" class="row"></div>
       <label><span data-t="accent"></span><input type="color" data-set="accent"></label>
@@ -153,6 +165,7 @@
       <div id="clap" hidden><h1 data-t="applauseBanner"></h1><p id="clapTitle"></p><p id="clapScore"></p></div>
       <div id="game" class="g-box" hidden><div id="gamePage" class="g-page"></div></div>
       <div id="wheel" hidden></div>
+      <time id="clock" hidden></time>
       <canvas id="party"></canvas>
       <button id="bigQr" hidden><span class="qr"><img alt=""></span><b data-t="scan"></b><b class="pin"></b></button>
     </section>
@@ -209,6 +222,7 @@
   <script src="../i18n.js"></script>
   <script src="../reorder.js"></script>
   <script src="../theme.js"></script>
+  <script src="../clockface.js"></script>
   <script src="../effects.js"></script>
   <script src="../party.js"></script>
   <script src="../about.js"></script>
@@ -222,5 +236,6 @@
   <script src="ui.js"></script>
   <script src="game.js"></script>
   <script src="wheel.js"></script>
+  <script src="welcome.js"></script>
 </body>
 </html>

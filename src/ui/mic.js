@@ -51,6 +51,9 @@ const mic = {
     const lowCut = new BiquadFilterNode(ctx, { type: 'highpass', frequency: 90 });
     const bass = new BiquadFilterNode(ctx, { type: 'lowshelf', frequency: 250 });
     const treble = new BiquadFilterNode(ctx, { type: 'highshelf', frequency: 4000 });
+    // Less boxy and closer, without any delay.
+    const body = new BiquadFilterNode(ctx, { type: 'peaking', frequency: 320, Q: 0.9 });
+    const presence = new BiquadFilterNode(ctx, { type: 'peaking', frequency: 3500, Q: 0.8 });
     const volume = new GainNode(ctx, { channelCount: 1, channelCountMode: 'explicit' });
     const delay = new DelayNode(ctx, { delayTime: this.levels.echoTime, maxDelayTime: 1 });
     const feedback = new GainNode(ctx, { gain: 0 });
@@ -59,12 +62,12 @@ const mic = {
     const reverb = new GainNode(ctx, { gain: 0 });
     const limiter = new DynamicsCompressorNode(ctx, { threshold: -8, ratio: 12, attack: 0.003, release: 0.15 });
     const analyser = new AnalyserNode(ctx, { fftSize: 4096 });
-    lowCut.connect(bass).connect(treble).connect(volume).connect(limiter).connect(ctx.destination);
+    lowCut.connect(body).connect(presence).connect(bass).connect(treble).connect(volume).connect(limiter).connect(ctx.destination);
     volume.connect(delay).connect(echo).connect(limiter);
     delay.connect(feedback).connect(delay);
     volume.connect(room).connect(reverb).connect(limiter);
     lowCut.connect(analyser);
-    this.live = { ctx, lowCut, voices: new Map(), analyser, bass, treble, volume, delay, echo, feedback, reverb };
+    this.live = { ctx, lowCut, voices: new Map(), analyser, body, presence, bass, treble, volume, delay, echo, feedback, reverb };
     this.set(this.levels);
     pitchLane.start(this.live);
     return this.live;
@@ -83,9 +86,11 @@ const mic = {
   set(levels) {
     this.levels = levels;
     if (!this.live) return;
-    const { ctx, bass, treble, volume, delay, echo, feedback, reverb } = this.live;
+    const { ctx, body, presence, bass, treble, volume, delay, echo, feedback, reverb } = this.live;
     const ramp = (param, v, time = 0.02) => param.setTargetAtTime(v, ctx.currentTime, time);
     ramp(volume.gain, levels.micVolume);
+    ramp(body.gain, levels.evenSound ? -2 : 0);
+    ramp(presence.gain, levels.evenSound ? 2.5 : 0);
     ramp(bass.gain, levels.micBass);
     ramp(treble.gain, levels.micTreble);
     ramp(delay.delayTime, levels.echoTime, 0.1);

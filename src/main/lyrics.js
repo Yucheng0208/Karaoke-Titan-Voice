@@ -221,7 +221,19 @@ function versionsFor(versions, wanted, title) {
 }
 
 // Chinese lyrics in the script that was asked for.
-const inScript = (text, wanted) => (isChinese(wanted) && isChinese(textLanguage(text)) ? convert(text, wanted) : text);
+// Line by line, since Japanese and Korean songs often come with a Chinese translation;
+// of those only lines with characters that Japanese does not have are Chinese for sure.
+const FOREIGN = /[\u3040-\u30fa\uac00-\ud7af]/;
+const ONLY_CHINESE = /[们这说时过还爱梦风飞泪听谁给让对开关进远边难欢乐离无尽变样语谢轻树阳单东车长门问间頁發會說對讓們這個還嗎你妳吗呢吧]/;
+function inScript(text, wanted) {
+  if (!isChinese(wanted)) return text;
+  const chinese = isChinese(textLanguage(text));
+  return text.split('\n').map((line) => {
+    if (FOREIGN.test(line) ? !(chinese && isChinese(textLanguage(line))) : !(chinese || ONLY_CHINESE.test(line))) return line;
+    const out = convert(line, wanted);
+    return line.includes('臺') ? out : out.replaceAll('臺', '台'); // as people write it
+  }).join('\n');
+}
 
 // Gives words without times (copied from another site, say) the times of the
 // versions found: the longest run of characters that both have in common.

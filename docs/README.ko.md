@@ -5,8 +5,23 @@
 <p align="center"><b>소파에 앉는 순간, 우리 집이 노래방</b></p>
 
 <p align="center">
-  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/download.svg" height="34" alt="Download"></a>
-  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/platforms.svg" height="34" alt="macOS, Windows, Linux"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Mac-Apple.dmg"><img src="images/badges/get-mac-apple.svg" width="200" alt="다운로드: macOS (Apple)"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Mac-Intel.dmg"><img src="images/badges/get-mac-intel.svg" width="200" alt="다운로드: macOS (Intel)"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Windows.exe"><img src="images/badges/get-windows.svg" width="200" alt="다운로드: Windows"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Linux.AppImage"><img src="images/badges/get-linux.svg" width="200" alt="다운로드: Linux"></a>
+</p>
+
+<details align="center">
+<summary><b>어떤 걸 골라야 하나요?</b></summary>
+
+<p><b>Windows</b>: 화면 아래 작업 표시줄에 Windows 로고가 있으면 <b>Windows</b>를 누르세요.</p>
+<p><b>Mac</b>: 왼쪽 위 Apple 메뉴 &gt; 이 Mac에 관하여. <b>칩 Apple M…</b>이면 <b>macOS Apple</b>, <b>프로세서 Intel</b>이면 <b>macOS Intel</b>을 누르세요.</p>
+<p><b>Linux</b>: <b>Linux</b>를 누르세요. deb는 <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest">모든 파일</a>에 있습니다.</p>
+<p><b>휴대폰·태블릿</b>: 설치할 필요 없이 컴퓨터의 QR 코드를 스캔하면 예약할 수 있습니다.</p>
+
+</details>
+
+<p align="center">
   <a href="#브라우저로-쓰기-docker"><img src="images/badges/docker.svg" height="34" alt="Docker"></a>
   <a href="../LICENSE"><img src="images/badges/license.svg" height="34" alt="GPL v3"></a>
 </p>
@@ -91,7 +106,7 @@ YouTube 노래든 내 파일이든 고르면 바로 시작. 원곡 가수의 목
 5. **가사**: **가사**의 **가사 타이밍**으로 빠르기를 맞추고, 직접 붙여넣거나 줄을 눌러 듀엣 파트를 나눌 수 있습니다. **자막**으로 켜고 끄며, 가사가 맞지 않으면 **가사 언어**와 **가사 버전**에서 바꾸세요. 타이밍이 어긋나거나 오타가 있으면 **가사 고치기**를 열고 들으면서 누르세요. 그 줄부터 뒤만 움직이고, 다음에도 기억합니다.
 6. **소리**: **사운드**에서 마이크와 헤드폰을 고르고 음량, 에코, 리버브를 조절하세요. **메트로놈**은 언제든 켜고 끌 수 있고, **사운드**에서 BPM을 바꾸거나 **박자에 맞춰 누르기**로 노래에 맞춥니다.
 7. **게임**: **게임**을 누르고 **노래 맞히기** 또는 **음 맞히기**를 고른 뒤 **시작**을 누르세요. 휴대폰은 같은 QR 코드로 참여합니다. **게임 나가기**를 누르면 노래로 돌아갑니다. **가사 보고 맞히기**에서는 들리는 가사의 앞줄과 뒷줄을 보고 노래를 맞힙니다. 문제 수는 1~50 사이에서 직접 입력할 수 있습니다.
-8. **파티**: **파티**와 **박수**로 흥을 돋우고 **전체 화면**으로 크게 볼 수 있습니다. **파티**에는 운명의 돌림판 **가신 강림**도 있습니다. 인원수나 이름을 넣으면 노래할 사람이나 전체 순서를 뽑아 줍니다.
+8. **파티**: **파티**와 **박수**로 흥을 돋우고 **전체 화면**으로 크게 볼 수 있습니다. **파티**에는 운명의 돌림판 **가신 강림**도 있습니다. 인원수나 이름을 넣으면 노래할 사람이나 전체 순서를 뽑아 줍니다. 3분간 예약이 없으면 앱이 알아서 음악을 틀고, 누군가 곡을 예약하면 바로 그 곡으로 바뀝니다. 이 기능과 오프닝, 불꽃놀이 작별 화면은 설정에서 끌 수 있고, 날짜와 시각도 켤 수 있습니다(24/12시간제, 여러 날짜 형식, 왼쪽 위·오른쪽 위·흐르는 글자).
 9. **설정**: **설정**에 언어, 화질, 흐르는 문구, 색상이 있습니다. **폴더 열기**로 내 노래와 사진을 넣을 수 있습니다. 새 버전은 시작할 때 자동으로 내려받고, 위쪽에 나타나는 버튼을 누르면 설치합니다. **설정**의 **업데이트 확인**으로도 찾을 수 있습니다. macOS에서는 마지막에 KTV를 응용 프로그램으로 끌어 놓으세요.
 
 ## 내 폴더

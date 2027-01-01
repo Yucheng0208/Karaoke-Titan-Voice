@@ -5,8 +5,23 @@
 <p align="center"><b>Ngồi xuống sofa, nhà bạn thành phòng karaoke</b></p>
 
 <p align="center">
-  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/download.svg" height="34" alt="Download"></a>
-  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/platforms.svg" height="34" alt="macOS, Windows, Linux"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Mac-Apple.dmg"><img src="images/badges/get-mac-apple.svg" width="200" alt="Tải cho macOS (Apple)"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Mac-Intel.dmg"><img src="images/badges/get-mac-intel.svg" width="200" alt="Tải cho macOS (Intel)"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Windows.exe"><img src="images/badges/get-windows.svg" width="200" alt="Tải cho Windows"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Linux.AppImage"><img src="images/badges/get-linux.svg" width="200" alt="Tải cho Linux"></a>
+</p>
+
+<details align="center">
+<summary><b>Không biết chọn bản nào?</b></summary>
+
+<p><b>Windows</b>: nếu thanh tác vụ phía dưới có biểu tượng Windows, hãy bấm <b>Windows</b>.</p>
+<p><b>Mac</b>: menu Apple ở góc trên trái &gt; <b>Giới thiệu về máy Mac này</b>. Nếu ghi <b>Chip Apple M…</b>, bấm <b>macOS Apple</b>; nếu ghi <b>Bộ xử lý Intel</b>, bấm <b>macOS Intel</b>.</p>
+<p><b>Linux</b>: bấm <b>Linux</b>. Gói deb có trong <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest">tất cả tệp</a>.</p>
+<p><b>Điện thoại, máy tính bảng</b>: không cần cài. Quét mã QR trên máy tính để chọn bài.</p>
+
+</details>
+
+<p align="center">
   <a href="#dùng-trên-trình-duyệt-với-docker"><img src="images/badges/docker.svg" height="34" alt="Docker"></a>
   <a href="../LICENSE"><img src="images/badges/license.svg" height="34" alt="GPL v3"></a>
 </p>
@@ -91,7 +106,7 @@ Chọn bất kỳ bài nào trên YouTube, hoặc mang nhạc của bạn vào, 
 5. **Lời.** Trong **Lời bài hát**, chỉnh bằng **Căn thời gian lời**, dán lời của bạn, hoặc chạm vào từng dòng để chia phần song ca. **Phụ đề** để bật tắt; nếu lời sai, đổi **Ngôn ngữ lời** hoặc **Phiên bản lời**. Nếu một câu sai nhịp hoặc sai chữ, mở **Sửa lời bài hát** rồi vừa nghe vừa bấm: chỉ câu đó và các câu sau dời đi, và ứng dụng sẽ nhớ cho lần sau.
 6. **Âm thanh.** Trong **Âm thanh**, chọn micro và tai nghe, chỉnh âm lượng, echo và reverb. **Máy đếm nhịp** bật tắt lúc nào cũng được; trong **Âm thanh**, chỉnh BPM hoặc bấm **Gõ theo nhịp** cùng bài hát.
 7. **Trò chơi.** Bấm **Trò chơi**, chọn **Đoán bài hát** hoặc **Đoán nốt nhạc**, rồi **Bắt đầu**. Điện thoại tham gia bằng cùng mã QR; **Thoát trò chơi** để quay lại hát. **Đoán qua lời hát** cho xem câu trước và câu sau đoạn đang phát. Bạn có thể tự nhập số câu hỏi, từ 1 đến 50.
-8. **Tiệc.** **Tiệc** và **Vỗ tay** để khuấy động, **Toàn màn hình** để xem lớn. Trong **Tiệc** còn có vòng quay **Ca thần giáng lâm**: nhập số người hoặc tên, vòng quay sẽ chọn ai hát hoặc xếp thứ tự cho mọi người.
+8. **Tiệc.** **Tiệc** và **Vỗ tay** để khuấy động, **Toàn màn hình** để xem lớn. Trong **Tiệc** còn có vòng quay **Ca thần giáng lâm**: nhập số người hoặc tên, vòng quay sẽ chọn ai hát hoặc xếp thứ tự cho mọi người. Nếu ba phút không ai chọn bài, ứng dụng tự phát nhạc và nhường chỗ ngay khi có người chọn bài. Tính năng này, màn mở đầu và lời tạm biệt pháo hoa đều có thể tắt trong phần cài đặt; ở đó cũng có thể bật ngày giờ: 24 hoặc 12 giờ, nhiều định dạng ngày, ở góc trên trái, trên phải hoặc trong dòng chữ chạy.
 9. **Cài đặt.** **Cài đặt** có ngôn ngữ, chất lượng video, chữ chạy và màu sắc. **Mở thư mục** mở thư mục cho bài hát và hình ảnh của bạn. Khi mở, ứng dụng tự tải bản mới, rồi nút ở phía trên sẽ cài đặt. Cũng có thể bấm **Kiểm tra cập nhật** trong **Cài đặt**. Trên macOS, cuối cùng hãy kéo KTV vào Ứng dụng.
 
 ## Thư mục của bạn

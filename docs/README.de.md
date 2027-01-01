@@ -5,8 +5,23 @@
 <p align="center"><b>Dein Sofa ist ab jetzt die beste Karaokebar</b></p>
 
 <p align="center">
-  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/download.svg" height="34" alt="Download"></a>
-  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest"><img src="images/badges/platforms.svg" height="34" alt="macOS, Windows, Linux"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Mac-Apple.dmg"><img src="images/badges/get-mac-apple.svg" width="200" alt="Herunterladen für macOS (Apple)"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Mac-Intel.dmg"><img src="images/badges/get-mac-intel.svg" width="200" alt="Herunterladen für macOS (Intel)"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Windows.exe"><img src="images/badges/get-windows.svg" width="200" alt="Herunterladen für Windows"></a>
+  <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest/download/KTV-Linux.AppImage"><img src="images/badges/get-linux.svg" width="200" alt="Herunterladen für Linux"></a>
+</p>
+
+<details align="center">
+<summary><b>Welche Version ist die richtige?</b></summary>
+
+<p><b>Windows</b>: Ist unten in der Taskleiste das Windows-Logo zu sehen, auf <b>Windows</b> klicken.</p>
+<p><b>Mac</b>: Apple-Menü oben links &gt; <b>Über diesen Mac</b>. Bei <b>Chip Apple M…</b> auf <b>macOS Apple</b> klicken, bei <b>Prozessor Intel</b> auf <b>macOS Intel</b>.</p>
+<p><b>Linux</b>: auf <b>Linux</b> klicken. Das deb-Paket steht unter <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest">alle Dateien</a>.</p>
+<p><b>Handy oder Tablet</b>: nichts zu installieren. QR-Code am Computer scannen und Lieder wünschen.</p>
+
+</details>
+
+<p align="center">
   <a href="#im-browser-mit-docker"><img src="images/badges/docker.svg" height="34" alt="Docker"></a>
   <a href="../LICENSE"><img src="images/badges/license.svg" height="34" alt="GPL v3"></a>
 </p>
@@ -91,7 +106,7 @@ Such dir einen Song auf YouTube aus oder bring deine eigenen mit, und die KI sch
 5. **Text.** Unter **Songtext** mit **Timing des Textes** verschieben, eigenen Text einfügen oder Zeilen antippen, um sie im Duett aufzuteilen. **Untertitel** blendet ihn ein und aus; passt er nicht, **Sprache des Songtexts** oder **Version des Songtexts** ändern. Kommt eine Zeile zur falschen Zeit oder steht ein Fehler darin, **Songtext korrigieren** öffnen und beim Hören mittippen: Nur diese und die folgenden Zeilen rücken, und die App merkt es sich.
 6. **Klang.** Unter **Klang** Mikrofon und Kopfhörer wählen sowie Lautstärke, Echo und Hall einstellen. **Metronom** lässt sich jederzeit ein- und ausschalten; unter **Klang** die BPM einstellen oder mit **Takt klopfen** an den Song anpassen.
 7. **Spiele.** **Spiele** drücken, **Song erraten** oder **Ton erraten** wählen, dann **Starten**. Handys machen über denselben QR-Code mit; **Spiel verlassen** führt zurück zum Singen. **Am Text erraten** zeigt die Zeile vor und nach der gehörten Stelle. Die Zahl der Fragen ist frei wählbar, von 1 bis 50.
-8. **Party.** **Party** und **Applaus** für die Party, **Vollbild** für das große Bild. Unter **Party** gibt es auch das Glücksrad **Die Auserwählten**: Anzahl oder Namen eingeben, und es lost aus, wer singt oder in welcher Reihenfolge.
+8. **Party.** **Party** und **Applaus** für die Party, **Vollbild** für das große Bild. Unter **Party** gibt es auch das Glücksrad **Die Auserwählten**: Anzahl oder Namen eingeben, und es lost aus, wer singt oder in welcher Reihenfolge. Wünscht drei Minuten lang niemand ein Lied, spielt die App von selbst Musik und macht sofort Platz, sobald jemand eins wünscht. Das, der Auftakt und der Abschied mit Feuerwerk lassen sich in den Einstellungen abschalten, Datum und Uhrzeit lassen sich dort einblenden: mit 24 oder 12 Stunden, in mehreren Formaten, oben links, oben rechts oder in der Laufschrift.
 9. **Einstellungen.** Unter **Einstellungen** stehen Sprache, Videoqualität, Laufschrift und Farben. **Ordner öffnen** öffnet den Ordner für eigene Songs und Bilder. Eine neue Version lädt die App beim Start von selbst; ein Knopf oben installiert sie; auch **Nach Updates suchen** unter **Einstellungen** hilft. Unter macOS KTV zum Schluss in den Ordner „Programme“ ziehen.
 
 ## Dein Ordner

@@ -46,6 +46,11 @@ test('lyrics can be read in another language or script', () => {
   assert.strictEqual(inScript('灯光慢慢亮起，我们唱歌', 'zh-TW'), '燈光慢慢亮起，我們唱歌');
   assert.strictEqual(inScript('燈光慢慢亮起，我們唱歌', 'zh-CN'), '灯光慢慢亮起，我们唱歌');
   assert.strictEqual(inScript('夜の歌を歌う', 'zh-CN'), '夜の歌を歌う');
+  // One foreign word among Chinese lyrics, and a translation under a Japanese song.
+  assert.strictEqual(inScript('灯光慢慢亮起，我们唱歌\n时间の歌，为谁停留在这里呢', 'zh-TW').split('\n')[0], '燈光慢慢亮起，我們唱歌');
+  assert.strictEqual(inScript('[00:01.00]灯光慢慢亮起，我们一起唱歌\n[00:02.00]さよなら', 'zh-TW').split('\n')[1], '[00:02.00]さよなら');
+  assert.strictEqual(inScript('会いたい夜に国の声\n想见你的夜晚，听见国家的声音\n永遠の学校\n学校', 'zh-TW'), '会いたい夜に国の声\n想見你的夜晚，聽見國家的聲音\n永遠の学校\n学校');
+  assert.strictEqual(inScript('燈光慢慢亮起，皇后在這裡', 'zh-TW'), '燈光慢慢亮起，皇后在這裡');
 });
 
 test('plain words get their times from a timed version', () => {

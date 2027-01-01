@@ -243,10 +243,19 @@ function render() {
   if (changed('marquee', [marqueeLook(), s.textSize, Boolean(state.game || state.wheel)])) marquee.dress();
   const language = changed('language', state.language);
   if (language) renderText();
+  if (changed('closing', [state.closing, state.language])) {
+    const c = state.closing, bye = c?.bye !== undefined;
+    $('closing').hidden = !c;
+    $('closingAsk').hidden = bye;
+    $('closing').classList.toggle('bye', bye);
+    if (c) $('closingText').textContent = bye ? t(`bye${c.bye}`) : t('closeAsk');
+    for (const el of all('header, main, footer, #terms')) el.inert = Boolean(c) || (el.id !== 'terms' && Boolean(state.terms));
+    if (bye) { welcome.stop(1); goodbye(); } else if (c) $('closeNo').focus();
+  }
   if (changed('terms', state.terms)) {
     const open = Boolean(state.terms), ask = state.terms === 'ask';
     $('terms').hidden = !open;
-    for (const el of all('header, main, footer')) el.inert = open;
+    for (const el of all('header, main, footer')) el.inert = open || Boolean(state.closing);
     for (const el of all('#agree, #terms [data-do=decline], #termsScroll')) el.hidden = !ask;
     $('termsClose').hidden = ask;
     if (open) document.querySelector('#terms .terms').scrollTop = 0;
@@ -419,12 +428,16 @@ const marquee = {
   running: false,
 
   pick() {
+    this.live = false;
     if (this.announcements.length) return this.announcements.shift();
+    const { settings } = state || {}, time = settings?.clock && settings.clockPlace === 'marquee' && clockFace.line(new Date(), settings, state.language);
     const next = state?.current && state.queue[0];
     // Full screen hides the bar with the QR code, so the address runs here instead.
     const address = state?.theater && state.qr && `${state.qr.url.replace('http://', '')} PIN ${state.qr.pin}`;
-    const lines = [address && t('visit', { address }), next && t('nextSong', { title: next.title }), ...(state?.folder.marquee || '').split('\n').map((line) => line.trim())].filter(Boolean);
-    return lines.length ? lines[this.turn++ % lines.length] : '';
+    const lines = [time, address && t('visit', { address }), next && t('nextSong', { title: next.title }), ...(state?.folder.marquee || '').split('\n').map((line) => line.trim())].filter(Boolean);
+    const line = lines.length ? lines[this.turn++ % lines.length] : '';
+    this.live = Boolean(time) && line === time; // it goes on ticking while it runs
+    return line;
   },
 
   run() {
@@ -434,6 +447,8 @@ const marquee = {
     if (!text) { if (this.sent) ktv.command('marqueeLine', null); this.sent = false; return; }
     this.start(text);
   },
+
+  skip() { clearTimeout(this.timer); this.running = false; this.run(); },
 
   start(text) {
     clearTimeout(this.timer);
@@ -447,11 +462,40 @@ const marquee = {
     // Not the animation's own promise: it was seen to go missing now and then.
     this.timer = setTimeout(() => { this.running = false; this.run(); }, duration);
     const float = $('marquee').classList.contains('float');
-    if (float || this.sent) ktv.command('marqueeLine', float ? { text, duration, color: this.color, ink: $('marquee').style.color, height: $('marquee').offsetHeight } : null);
+    if (float || this.sent) ktv.command('marqueeLine', float ? { text, live: this.live, duration, color: this.color, ink: $('marquee').style.color, height: $('marquee').offsetHeight } : null);
     this.sent = float;
   },
 };
 ktv.onAnnounce((text) => { marquee.announcements.push(text); marquee.run(); });
+
+// The time of day on the empty stage; a song shows its own.
+function tick() {
+  if (!state) return;
+  welcome.run(state.terms === 'ask');
+  const now = new Date(), text = clockFace.line(now, state.settings, state.language);
+  const { clockPlace } = state.settings, runs = state.settings.clock && clockPlace === 'marquee';
+  $('clock').hidden = !state.settings.clock || runs;
+  $('clock').classList.toggle('left', clockPlace === 'left');
+  if (marquee.running && marquee.live) { if (runs) $('marquee').firstElementChild.textContent = text; else marquee.skip(); }
+  if (state.settings.clock) {
+    if ($('clock').textContent !== text) $('clock').textContent = text;
+    if (state.clockText !== text && state.terms !== 'ask') ktv.command('clockLine', text);
+  }
+  // The choices show today's date as it would look.
+  for (const option of all('[data-set=clockDate] option')) {
+    const label = clockFace.date(now, option.value, state.language);
+    if (label && option.textContent !== label) option.textContent = label;
+  }
+}
+setInterval(tick, 1000);
+
+// Fireworks until the app closes.
+function goodbye() {
+  const sky = new Party($('closingParty'));
+  [0, 1300, 2500].forEach((ms) => setTimeout(() => sky.play('fireworks'), ms));
+  cheer.sound('fireworks', loudness());
+  cheer.sound('cheer', loudness());
+}
 
 // The terms can be accepted once they were scrolled to the end.
 function readAll() {
@@ -462,6 +506,7 @@ function readAll() {
 }
 document.querySelector('#terms .terms').addEventListener('scroll', readAll);
 document.addEventListener('keydown', (e) => {
+  if (state?.closing) { if (e.key === 'Escape') ktv.command('closeNo'); return; }
   if (!state?.terms) return;
   if (e.ctrlKey && (e.key === 'Escape' || (e.shiftKey && e.code === 'KeyD'))) { e.preventDefault(); ktv.command('termsQuiet'); } else if (e.key === 'Escape' && state.terms === 'read') ktv.command('terms');
 });
@@ -496,7 +541,8 @@ ktv.onEffect((name) => {
   if (sound) cheer.sound(sound, loudness());
   if (shout && !state.current) drift(t(shout));
 });
-ktv.onState((next) => { state = next; render(); marquee.run(); });
+// Once every script of the page is there.
+document.addEventListener('DOMContentLoaded', () => ktv.onState((next) => { state = next; render(); tick(); marquee.run(); }));
 ktv.onAhead((notes) => pitchLane.hearAhead(notes));
 
 $('find').addEventListener('submit', (e) => {

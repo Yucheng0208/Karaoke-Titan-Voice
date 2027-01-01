@@ -16,6 +16,7 @@ const { findSongs, isSong, songLyrics, songsFolder, pageUrl, songPage } = requir
 const { Game, songQuestions, noteQuestions, plain } = require('./game.js');
 const { gameSongs, prepareSong } = require('./gamesongs.js');
 const { catalog, choices } = require('./catalog.js');
+const clockFormats = require('../clockface.js');
 const { serveAd, serveFile, prepareFolder, readFolder, writeMarquee } = require('./folder.js');
 const { EFFECTS } = require('../effects.js');
 const { Aligner } = require('./align.js');
@@ -31,7 +32,7 @@ const DEFAULTS = {
   micVolume: 1, micBass: 0, micTreble: 0, echo: 0.25, echoTime: 0.24, reverb: 0.35,
   input: '', output: '', language: 'auto', autoApplause: true, showLyrics: true, lyricsLanguage: 'auto',
   nextLine: true, lyricsLayout: 'sides', textSize: 1, quality: 'auto', enhance: true, showPitch: false,
-  metronome: false, metronomeBpm: 100, metronomeBeats: 4, metronomeVolume: 0.6, autoUpdate: true, terms: 0, termsQuiet: 0,
+  metronome: false, metronomeBpm: 100, metronomeBeats: 4, metronomeVolume: 0.6, autoUpdate: true, terms: 0, termsQuiet: 0, bye: 0, farewell: true, opening: true, evenSound: true, casual: true, clock: false, clockHours: '24', clockDate: 'short', clockPlace: 'right',
   accent: PRESETS[0][0], background: PRESETS[0][1],
   marqueeColor: '', marqueeInk: '', marqueeClear: 0, // colours of its own, or those of the theme
 };
@@ -76,6 +77,10 @@ let ownLyrics = {};   // song id or url -> { text, offset } entered or adjusted 
 let game = null;          // the guessing game, a mode of its own
 let gameSong = null;      // what it plays: { uid, id or file, start }
 let gameBusy = false;
+let clockText = '';        // the time of day as the interface writes it, for the song's page
+let leaving = false;      // closing was confirmed, or needs no question
+let closing = null;       // on the screen: { asked } whether to close, then { bye }, which goodbye
+const BYES = 6;
 let terms = 'ask';        // the notice is on the screen: to be accepted, at every start, or only to be 'read'
 let wheel = null;         // the wheel of fortune is on the screen: { paused, next }, what to go on with
 const onStage = () => gameSong || playlist.current;
@@ -125,10 +130,14 @@ function applySettings(patch) {
   for (const [name, [min, max]] of Object.entries(RANGES)) {
     if (Number.isFinite(patch[name])) settings[name] = Math.min(max, Math.max(min, patch[name]));
   }
+  if (patch.bye >= 0 && patch.bye < BYES) settings.bye = Math.floor(patch.bye);
   for (const name of ['terms', 'termsQuiet']) if (Number.isInteger(patch[name])) settings[name] = patch[name];
   if (['stereo', 'left', 'right'].includes(patch.channel)) settings.channel = patch.channel;
-  for (const name of ['autoApplause', 'showLyrics', 'nextLine', 'enhance', 'showPitch', 'metronome', 'autoUpdate']) if (typeof patch[name] === 'boolean') settings[name] = patch[name];
+  for (const name of ['autoApplause', 'farewell', 'opening', 'evenSound', 'casual', 'clock', 'showLyrics', 'nextLine', 'enhance', 'showPitch', 'metronome', 'autoUpdate']) if (typeof patch[name] === 'boolean') settings[name] = patch[name];
   if (['1', '2', '3', '4', '6'].includes(String(patch.metronomeBeats))) settings.metronomeBeats = Number(patch.metronomeBeats);
+  if (clockFormats.HOURS.includes(patch.clockHours)) settings.clockHours = patch.clockHours;
+  if (clockFormats.PLACES.includes(patch.clockPlace)) settings.clockPlace = patch.clockPlace;
+  if (clockFormats.DATES.includes(patch.clockDate)) settings.clockDate = patch.clockDate;
   if (['center', 'sides'].includes(patch.lyricsLayout)) settings.lyricsLayout = patch.lyricsLayout;
   if (patch.lyricsLanguage === 'auto' || patch.lyricsLanguage === 'latin' || Object.hasOwn(LANGUAGES, patch.lyricsLanguage)) settings.lyricsLanguage = patch.lyricsLanguage;
   if (Object.hasOwn(QUALITIES, patch.quality)) settings.quality = String(patch.quality);
@@ -146,7 +155,7 @@ function publish() {
     language: language(),
     lockedPhones: remote?.locked() || [],
     game: game && { ...game.view('host'), choices, busy: gameBusy, names: game.ranking().filter((p) => !p.host).map((p) => p.name) },
-    wheel: Boolean(wheel), terms, update, settings, folder: { ...folder, path: folderPath() },
+    wheel: Boolean(wheel), terms, closing, clockText, update, settings, folder: { ...folder, path: folderPath() },
   });
   if (!saveTimer) saveTimer = setTimeout(save, 500);
 }
@@ -155,13 +164,13 @@ function publish() {
 function layout() {
   if (!win || win.isDestroyed()) return;
   stage.setBounds(slot);
-  stage.setVisible(Boolean(playlist.current) && !applause && !wheel && !terms);
+  stage.setVisible(Boolean(playlist.current) && !applause && !wheel && !terms && !closing);
 }
 
 function sendStageSettings() {
   stage.webContents.send('stage:command', 'settings', {
-    ...settings, ...(gameSong && { vocalRemoval: 0, key: 0, tempo: 1, channel: 'stereo' }), uid: onStage()?.uid, captions: !gameSong && settings.showLyrics && Boolean(lyrics?.track), lyrics: !gameSong && settings.showLyrics && lyrics ? { lines: lyrics.lines, offset: lyrics.offset, language: textLanguage(lyrics.text) || language() } : null,
-    titleLanguage: textLanguage(playlist.current?.title || ''),
+    ...settings, ...(playlist.current?.casual && !playlist.current.touched && { vocalRemoval: 0, channel: 'stereo' }), ...(gameSong && { vocalRemoval: 0, key: 0, tempo: 1, channel: 'stereo' }), uid: onStage()?.uid, captions: !gameSong && settings.showLyrics && Boolean(lyrics?.track), lyrics: !gameSong && settings.showLyrics && lyrics ? { lines: lyrics.lines, offset: lyrics.offset, language: textLanguage(lyrics.text) || language() } : null,
+    titleLanguage: textLanguage(playlist.current?.title || ''), clockText,
     text: { preparing: t('preparing'), comingUp: !gameSong && playlist.current?.title ? t('comingUp', { title: playlist.current.title }) : '', scan: t('scan'), scanHere: t('scanHere'), scanInvite: t('scanInvite') }, ads: folder.ads.map((f) => `ktv://app/ads/${encodeURIComponent(f)}`), adTurn, qr: qr?.image, pin: qr?.pin, hideCursor: !controls,
   });
 }
@@ -198,11 +207,11 @@ function chooseLyrics(song) {
     const chosen = versions.find((v) => v.text === own.text);
     if (chosen) return use(chosen);
     if (!parseLrc(own.text).length) own.text = timeText(own.text, versions) || own.text;
-    return setLyrics(song, own.text, { offset });
+    return setLyrics(song, readable(own.text), { offset });
   }
   const track = own?.track && tracks.find((c) => c.id === own.track);
   if (track) return setLyrics(song, '', { track: track.id });
-  if (beside) return setLyrics(song, beside, { offset });
+  if (beside) return setLyrics(song, readable(beside), { offset });
   const wanted = versionsFor(versions, lyricsLanguage(), song.title)[0] || versionsFor(versions, 'auto', song.title)[0];
   if (wanted) return use(wanted);
   // Captions that a person wrote; those that YouTube guesses are only used when chosen.
@@ -275,8 +284,38 @@ function showOnStage(song) {
   stage.webContents.loadURL(url).catch(() => { /* did-fail-load reports it */ });
 }
 
+// Music picked by the app itself when nobody asks for any: it gives way at once.
+const waiting = () => (!playlist.current || playlist.current.casual) && !applause && !game;
+const CASUAL_AFTER = 3 * 60000; // without a request
+let quietSince = Date.now();
+let casualTitles = []; // played lately
+
+function playCasual() {
+  const own = findSongs(folderPath(), '').map(({ file, title }) => ({ file, title }));
+  const spoken = language(), known = { 'zh-TW': ['zh', 'nan'], 'zh-CN': ['zh'], ja: ['ja'], ko: ['ko'] }[spoken] || ['en'];
+  const famous = known.flatMap((l) => catalog(l)).map(({ title, singer }) => ({ find: 0, title, channel: singer }));
+  const pool = (own.length && Math.random() < 0.5 ? own : famous);
+  const fresh = pool.filter((s) => !casualTitles.includes(s.title)), from = fresh.length ? fresh : pool;
+  const song = from[Math.floor(Math.random() * from.length)];
+  casualTitles = [...casualTitles, song.title].slice(-40);
+  playlist.add({ ...song, list: true }).casual = true;
+  playNext();
+}
+
+// Every few seconds: has nobody asked for a song for a while?
+function lookForQuiet() {
+  const busy = !settings.casual || terms || closing || game || wheel || applause || playlist.current || playlist.queue.length;
+  if (busy) quietSince = Date.now();
+  else if (Date.now() - quietSince >= (Number(process.env.KTV_TEST_QUIET) || CASUAL_AFTER)) playCasual();
+}
+
 function playNext() {
   clearTimeout(applauseTimer);
+  // One after another, until somebody asks for a song.
+  if (playlist.current?.casual && !playlist.queue.length && settings.casual && !wheel && !game && !closing) {
+    playlist.current = null;
+    return playCasual();
+  }
   applause = null;
   if (wheel) { wheel.next = true; playlist.current = null; layout(); return publish(); } // once it is closed
   const song = playlist.next();
@@ -304,7 +343,7 @@ async function playWhenFound(song) {
 }
 
 function finishSong() {
-  if (!settings.autoApplause) return playNext();
+  if (!settings.autoApplause || playlist.current.casual) return playNext();
   applause = { title: playlist.current.title };
   stage.webContents.loadURL('about:blank').catch(() => {});
   playlist.current = null;
@@ -318,7 +357,7 @@ function addSong(song, first = false) {
   if (first) playlist.bump(added.uid);
   if (added.id && !song.title) lookUpTitle(added);
   if (song.by) win?.webContents.send('announce', t('requested', { name: added.by, title: added.title }));
-  if (!playlist.current && !applause && !game) playNext();
+  if (waiting()) playNext();
   publish();
 }
 
@@ -390,7 +429,7 @@ async function installUpdate() {
     save();
     await updates.install(installer.file, computer, { app, shell });
     if (process.platform === 'darwin') setUpdate({ phase: 'drag' }); // the open window shows where to
-    setTimeout(() => app.quit(), process.platform === 'darwin' ? 6000 : 500);
+    setTimeout(() => { leaving = true; app.quit(); }, process.platform === 'darwin' ? 6000 : 500);
   } catch (e) {
     console.error('Could not start the installer:', e.message);
     setUpdate({ phase: 'failed' });
@@ -407,7 +446,7 @@ async function importPlaylist(from, by = '') {
   const room = Math.max(0, MAX_QUEUE - playlist.queue.length);
   const uids = songs.slice(0, room).map((s) => playlist.add({ ...(s.id ? { id: s.id } : { find: Math.round(s.seconds) || 0 }), title: s.title, channel: s.channel, by, list: true }).uid);
   if (uids.length && by) win?.webContents.send('announce', t('requested', { name: by, title: `${title} (${uids.length})` }));
-  if (!playlist.current && !applause && !game) playNext();
+  if (waiting()) playNext();
   prepareNext();
   publish();
   return { title, count: uids.length, uids };
@@ -555,7 +594,16 @@ const commands = {
     terms = null;
     layout();
   },
-  decline() { if (process.versions.electron) app.quit(); },
+  closeNo() { closing = null; layout(); },
+  closeYes() {
+    if (!settings.farewell) { leaving = true; app.quit(); return; }
+    settings.bye = (settings.bye + 1 + Math.floor(Math.random() * (BYES - 1))) % BYES; // never the same twice in a row
+    closing = { bye: settings.bye };
+    if (playback.paused === false) stageCommand('toggle');
+    layout();
+    setTimeout(() => { leaving = true; app.quit(); }, 4200);
+  },
+  decline() { if (process.versions.electron) { leaving = true; app.quit(); } },
   async submit(text) {
     text = String(text || '').trim();
     const list = parsePlaylist(text);
@@ -606,6 +654,8 @@ const commands = {
   queue() { showQueue = !showQueue; },
   settings(patch) {
     applySettings(patch || {});
+    // Somebody sings along after all: then the chosen vocals count.
+    if (playlist.current?.casual && ('vocalRemoval' in (patch || {}) || 'channel' in (patch || {}))) playlist.current.touched = true;
     if (patch?.quality) setQuality();
     const song = playlist.current;
     if (song && lyrics && 'lyricsLanguage' in (patch || {})) {
@@ -700,6 +750,7 @@ const commands = {
     }
   },
   // A see-through marquee runs over the song too, which lies on top of the interface.
+  clockLine(text) { clockText = String(text).slice(0, 80); sendStageSettings(); publish(); },
   marqueeLine(line) { stageCommand('marquee', line); },
   marquee(text) {
     if (typeof text !== 'string') return;
@@ -828,7 +879,7 @@ function createWindow() {
     title: t('appName'), backgroundColor: settings.background,
     autoHideMenuBar: true, icon: path.join(SRC, 'ui/logo.png'),
     titleBarStyle: process.platform === 'darwin' ? 'hiddenInset' : 'default',
-    webPreferences: { preload: path.join(SRC, 'preload/ui.js'), sandbox: true, contextIsolation: true, backgroundThrottling: false },
+    webPreferences: { preload: path.join(SRC, 'preload/ui.js'), sandbox: true, contextIsolation: true, backgroundThrottling: false, autoplayPolicy: 'no-user-gesture-required' },
   });
   stage = new WebContentsView({
     webPreferences: {
@@ -851,6 +902,19 @@ function createWindow() {
     publish();
   });
 
+  // Nobody should end the evening by a slip of the hand.
+  win.on('close', (e) => {
+    if (leaving) return;
+    e.preventDefault();
+    // Pressed again while the question stands, in case nobody can answer it.
+    if (closing?.asked && Date.now() - closing.asked > 1500) { leaving = true; app.quit(); return; }
+    if (closing) return;
+    closing = { asked: Date.now() };
+    win.show();
+    layout();
+    publish();
+  });
+  win.on('query-session-end', () => { leaving = true; }); // Windows is shutting down
   win.on('page-title-updated', (e) => e.preventDefault());
   win.webContents.on('will-navigate', (e) => e.preventDefault());
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
@@ -920,7 +984,7 @@ ipcMain.on('ui:slot', (e, r) => {
   layout();
 });
 ipcMain.on('ui:command', (e, name, value) => {
-  if (e.sender !== win?.webContents || !Object.hasOwn(commands, name) || (!agreed() && !['agree', 'decline', 'termsQuiet'].includes(name)) || held(name)) return;
+  if (e.sender !== win?.webContents || !Object.hasOwn(commands, name) || (!agreed() && !['agree', 'decline', 'termsQuiet', 'closeYes', 'closeNo'].includes(name)) || held(name)) return;
   commands[name](value);
   publish();
 });
@@ -930,6 +994,12 @@ ipcMain.on('stage:ready', (e) => {
   if (!fromStage(e)) return;
   sendStageSettings();
   connectAi();
+});
+// Captions written on the video's page, in the script that is read here.
+ipcMain.on('stage:caption', (e, text) => {
+  if (!fromStage(e) || typeof text !== 'string' || text.length > 1000) return;
+  const shown = readable(text);
+  if (shown !== text) stageCommand('caption', { text, shown });
 });
 ipcMain.on('stage:ahead', (e, data) => {
   if (!fromStage(e) || gameSong) return;
@@ -989,6 +1059,7 @@ else {
     createWindow();
     setInterval(refreshFolder, 2000);
     setInterval(prepareNext, 5000);
+    setInterval(lookForQuiet, 2000);
     const lookForUpdate = () => { if (settings.autoUpdate) checkUpdate(true); };
     setTimeout(lookForUpdate, 5000);
     setInterval(lookForUpdate, 6 * 3600 * 1000);
@@ -1005,5 +1076,5 @@ else {
 
 module.exports = {
   views: () => ({ win, stage }),
-  state: () => ({ playlist, settings, folder, playback, wheel, terms, panel, showQueue, theater, controls, results, applause, aiReady, qr, game, update }),
+  state: () => ({ playlist, settings, folder, playback, wheel, terms, closing, clockText, panel, showQueue, theater, controls, results, applause, aiReady, qr, game, update }),
 };

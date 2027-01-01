@@ -210,6 +210,8 @@ const overlay = {
     this.name = make('div', `position:absolute;left:8%;right:8%;top:22%;text-align:center;text-wrap:balance;font:800 8cqh/1.3 ${FONT};`, layer);
     this.party = new Party(make('canvas', 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;', layer));
     // The way in for everyone, large enough to scan from the sofa.
+    this.time = make('div', `position:absolute;right:2.5cqh;top:2.5cqh;display:none;padding:.6cqh 2cqh;border-radius:4cqh;background:#0008;font:700 4cqh/1.3 ${FONT};font-variant-numeric:tabular-nums;white-space:pre;`, layer);
+    setInterval(() => this.clock(), 1000);
     this.invite = make('div', `position:absolute;left:0;right:0;top:36%;display:none;justify-items:center;gap:2cqh;font:700 4.6cqh/1.3 ${FONT};text-align:center;white-space:pre-line;`, layer);
     this.inviteQr = make('canvas', 'height:38cqh;padding:1.6cqh;border-radius:2cqh;background:#fff;box-shadow:0 0 8cqh #0009;', this.invite);
     this.inviteText = make('div', 'padding:0 6cqw;text-wrap:balance;', this.invite);
@@ -289,7 +291,7 @@ const overlay = {
     this.layer.style.cursor = settings.hideCursor ? 'none' : 'default';
 
     while (this.captions.length > 1 && this.captions[1].at <= when) this.captions.shift();
-    this.caption.textContent = showing && settings.captions && this.captions[0]?.at <= when ? this.captions[0].text : '';
+    this.caption.textContent = showing && settings.captions && this.captions[0]?.at <= when ? this.captions[0].shown ?? this.captions[0].text : '';
 
     const words = showing && settings.lyrics?.lines.length ? settings.lyrics : null;
     this.lyrics.style.display = words ? 'grid' : 'none';
@@ -336,7 +338,7 @@ const overlay = {
     this.letters.replaceChildren();
     if (!on) return;
     this.preparing.style.cssText = ads.length
-      ? 'position:absolute;left:2.5cqh;top:2.5cqh;padding:1cqh 2.2cqh;border-radius:4cqh;background:#000b;font-size:3.4cqh;max-width:80cqw;'
+      ? `position:absolute;${settings.clock && settings.clockPlace === 'left' ? 'right' : 'left'}:2.5cqh;top:2.5cqh;padding:1cqh 2.2cqh;border-radius:4cqh;background:#000b;font-size:3.4cqh;max-width:${settings.clock ? 55 : 80}cqw;`
       : `position:absolute;left:5%;right:5%;top:${qr ? 4 : 30}%;height:28cqh;display:grid;align-content:center;text-align:center;line-height:1.25;`;
     this.coming.style.cssText += ads.length ? ';display:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;' : ';display:none;text-wrap:balance;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;';
     [...text.preparing].forEach((letter, i) => {
@@ -442,16 +444,30 @@ const overlay = {
     this.bigTimer = setTimeout(() => { this.big.style.display = 'none'; }, ms);
   },
 
+  // The time of day, in the corner, for whoever asked for it.
+  clock() {
+    const corner = settings?.clock && settings.clockText && settings.clockPlace !== 'marquee', left = settings?.clockPlace === 'left';
+    this.time.style.display = corner ? 'block' : 'none';
+    this.time.style.left = left ? '2.5cqh' : 'auto';
+    this.time.style.right = left ? 'auto' : '2.5cqh';
+    if (this.live && settings?.clockText) this.bar.firstElementChild.textContent = settings.clockText;
+    this.time.style.top = `calc(${this.low || 0}px + 2.5cqh)`;
+    if (settings?.clock) this.time.textContent = settings.clockText;
+  },
+
   marquee(line) {
     this.bar?.remove();
     this.bar = null;
+    this.live = false;
     this.low = line ? line.height : 0;
+    this.clock();
     if (!line) return;
     const { text, color, ink, height, duration } = line;
     this.bar = make('div', `position:absolute;left:0;right:0;top:0;height:${height}px;overflow:hidden;white-space:nowrap;font:600 ${height / 2}px/${height}px ${FONT};text-shadow:0 0 5px #0008;`, this.layer);
     Object.assign(this.bar.style, { background: color, color: ink });
     const words = make('span', 'position:absolute;left:0;', this.bar), from = this.bar.clientWidth;
     words.textContent = text;
+    this.live = Boolean(line.live);
     words.animate([{ transform: `translateX(${from}px)` }, { transform: `translateX(${-words.offsetWidth}px)` }], { duration, fill: 'forwards' });
   },
 
@@ -486,7 +502,9 @@ const audioReady = !isPlayer || isEmbed ? Promise.resolve() : (async () => {
   const treble = new BiquadFilterNode(ctx, { type: 'highshelf', frequency: 5000 });
   const gain = new GainNode(ctx);
   const limiter = new DynamicsCompressorNode(ctx, { threshold: -2, knee: 0, ratio: 20, attack: 0.002, release: 0.1 });
-  node.connect(bass).connect(mid).connect(treble).connect(gain).connect(limiter).connect(ctx.destination);
+  const level = new GainNode(ctx), meter = new AnalyserNode(ctx, { fftSize: 4096 });
+  node.connect(meter);
+  node.connect(level).connect(bass).connect(mid).connect(treble).connect(gain).connect(limiter).connect(ctx.destination);
   node.port.onmessage = ({ data }) => {
     if (data.type === 'block') aiPort?.postMessage({ at: data.at, l: data.l, r: data.r, reset: data.reset });
     else if (data.type === 'ai') usingAi = data.on;
@@ -499,7 +517,8 @@ const audioReady = !isPlayer || isEmbed ? Promise.resolve() : (async () => {
       overlay.entries.push(...data.entries.filter((s) => s > DOT).map((s) => ctx.currentTime + s));
     }
   };
-  audio = { ctx, node, gain, bass, mid, treble };
+  audio = { ctx, node, gain, bass, mid, treble, level, meter };
+  setInterval(evenOut, 100);
   apply();
 })().catch((e) => { effects = 'unavailable'; console.error('KTV audio:', e); });
 
@@ -518,6 +537,25 @@ async function chooseOutput() {
     const device = sink && (await navigator.mediaDevices.enumerateDevices()).find((d) => d.kind === 'audiooutput' && d.label === sink);
     await audio.ctx.setSinkId(device ? device.deviceId : '');
   } catch (e) { console.error('KTV output:', e); }
+}
+
+// Every song about as loud as the next: the song's own average so far, silence
+// left out, decides how much louder or softer it is played.
+const EVEN = { loud: 0.13, least: 0.5, most: 1.6, quiet: 0.004, from: 20, window: 600 }; // the last two in tenths of a second
+const heardSoFar = { power: 0, n: 0, samples: new Float32Array(4096) };
+function evenOut() {
+  const { samples } = heardSoFar, { level, meter, ctx } = audio;
+  let to = 1;
+  if (settings?.evenSound) {
+    meter.getFloatTimeDomainData(samples);
+    const power = samples.reduce((sum, x) => sum + x * x, 0) / samples.length;
+    if (power > EVEN.quiet ** 2) {
+      heardSoFar.n = Math.min(EVEN.window, heardSoFar.n + 1);
+      heardSoFar.power += (power - heardSoFar.power) / heardSoFar.n;
+    }
+    if (heardSoFar.n >= EVEN.from) to = Math.min(EVEN.most, Math.max(EVEN.least, EVEN.loud / Math.sqrt(heardSoFar.power)));
+  }
+  level.gain.setTargetAtTime(to, ctx.currentTime, 1);
 }
 
 function apply() {
@@ -605,7 +643,9 @@ if (isYouTube && isPlayer && !isEmbed) {
 function watchCaptions() {
   if (!isYouTube || !audio) return;
   const text = [...document.querySelectorAll('.ytp-caption-window-container .caption-visual-line')].map((l) => l.textContent).join('\n');
-  if (text !== (overlay.captions.at(-1)?.text ?? '')) overlay.captions.push({ at: audio.ctx.currentTime, text });
+  if (text === (overlay.captions.at(-1)?.text ?? '')) return;
+  overlay.captions.push({ at: audio.ctx.currentTime, text });
+  if (/[\u3400-\u9fff]/.test(text)) ipcRenderer.send('stage:caption', text);
 }
 
 function report(extra) {
@@ -677,6 +717,7 @@ ipcRenderer.on('stage:command', (_e, name, value) => {
     if (overlay.qr) overlay.drawQr(settings.qr);
     return;
   }
+  if (name === 'caption') { for (const c of overlay.captions) if (c.text === value.text) c.shown = value.shown; return; }
   if (name === 'effect') { if (settings && overlay.layer) overlay.party.play(value); return; }
   if (name === 'marquee') { if (settings && overlay.layer) overlay.marquee(value); return; }
   if (name === 'say') { if (settings && overlay.layer) overlay.say(value); return; }
