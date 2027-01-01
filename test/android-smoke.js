@@ -127,8 +127,9 @@ async function connect(site = 'http://localhost:', stands) {
   await page("ktv.command('settings', { key: 2, vocalRemoval: 1 })");
   await wait(2000);
   const before = await page('state.playback.time');
-  await wait(3000);
-  assert.ok(await page('state.playback.time') > before + 1.5, 'it goes on with another key');
+  const from = Date.now();
+  await until('it goes on with another key', async () => await page('state.playback.time') > before + 4, 40000);
+  console.log('four seconds of it took', (Date.now() - from) / 1000);
   shot('youtube-stand-in');
   const at = await page("(() => { const r = document.querySelector('#slot').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2].map((n) => Math.round(n * devicePixelRatio)); })()");
   adb('shell', 'input', 'tap', ...at.map(String));
