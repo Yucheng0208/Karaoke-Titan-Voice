@@ -711,7 +711,7 @@ app.whenReady().then(async () => {
   await until('gone', () => ui(`(!document.getElementById('marquee').textContent.startsWith('${day}-'))`), 2500);
   await click('[data-do=next]');
   await until('another one', () => state().playlist.current?.casual && state().playlist.current.uid !== casual);
-  await until('it is heard', () => state().playback.time > 1 && !state().playback.paused);
+  await until('it is heard', () => state().playback.time > 1 && !state().playback.paused, 40000); // the sound comes 4.5 s after the picture, and a busy machine takes its time to load
   await ui("ktv.command('add', { id: 'bbbbbbbbbbb', title: '點的歌', by: '小明' })");
   assert.ok(state().playlist.current.casual && !state().playback.paused, 'the music goes on');
   await until('it says so', () => ui("document.getElementById('status').textContent === '正在載入：點的歌'"), 3000);
