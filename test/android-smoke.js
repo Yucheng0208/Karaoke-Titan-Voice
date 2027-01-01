@@ -111,6 +111,7 @@ async function connect(site = 'http://localhost:', stands) {
   console.log('its sound:', await youtube("JSON.stringify([...document.querySelectorAll('video')].map((v) => [v.currentSrc.slice(0, 60), v.crossOrigin, v.readyState]))"), adb('logcat', '-d', '-s', 'KTV-stage'));
   const real = await page('state.playback');
   if (real?.time > 1 && !real.ad) assert.strictEqual(real.effects, 'on', 'the real page lets its sound be taken over');
+  if (real?.effects === 'on' && !real.paused) await until('the real song goes on', () => page('state.playback.time > 2'), 60000);
   shot('youtube');
   const html = '<!DOCTYPE html><title>Song - YouTube</title><div id="movie_player"><video autoplay></video></div><script nonce="t">fetch("/clip.webm").then((r) => r.blob()).then((b) => { document.querySelector("video").src = URL.createObjectURL(b); })</script>';
   stands = ({ requestId, request }) => {
