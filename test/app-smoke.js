@@ -60,6 +60,9 @@ app.whenReady().then(async () => {
   session.fromPartition('persist:youtube').protocol.handle('https', (req) => {
     const url = new URL(req.url);
     if (url.pathname === '/clip.webm') return new Response(fs.readFileSync(clip), { headers: { 'content-type': 'video/webm' } });
+    if (url.hostname === 'music.example') return new Response(`<body style="margin:0"><video src="/clip.webm" style="width:400px"></video>
+      <button id="begin" style="position:fixed;left:0;top:0;width:100px;height:60px" onclick="document.querySelector('video').play()">play</button>
+      <button id="ad" style="position:fixed;left:200px;top:250px;width:300px;height:100px" onclick="window.ads = (window.ads || 0) + 1">AD</button></body>`, { headers: { 'content-type': 'text/html' } });
     if (url.pathname === '/oembed') return Response.json({ title: 'Looked up' });
     // As over a slow network: the page's first part comes well before the rest.
     const page = url.pathname !== '/watch' ? results : new ReadableStream({ async start(c) {
@@ -281,6 +284,15 @@ app.whenReady().then(async () => {
   assert.strictEqual(await inPage('early'), 'DIV', 'covered while the page is still loading');
   const press = (px, py) => { for (const type of ['mouseMove', 'mouseDown', 'mouseUp']) stage.webContents.sendInputEvent({ type, x: px, y: py, button: 'left', clickCount: 1 }); };
   press(300, 200);
+  // The same with a finger.
+  const fingers = stage.webContents.debugger;
+  const touch = async (px, py) => {
+    if (!fingers.isAttached()) fingers.attach();
+    await fingers.sendCommand('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: px, y: py }] });
+    await fingers.sendCommand('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  };
+  await touch(300, 200);
+  await touch(20, height - 8);
   stage.webContents.sendInputEvent({ type: 'keyDown', keyCode: 'f' });
   await wait(300);
   assert.deepStrictEqual(await inPage('[reached.filter((r) => r !== "DIV"), keys]'), [[], 0], 'neither clicks nor keys reach YouTube');
@@ -537,7 +549,7 @@ app.whenReady().then(async () => {
   // An advertisement: only its skip button is pressed, and only by the app.
   await inPage(`{ const p = document.getElementById('movie_player'), b = document.createElement('button'); b.id = 'skip'; b.className = 'ytp-skip-ad-button'; b.style.cssText = 'position:fixed;right:20px;bottom:40px;width:90px;height:30px';
     b.addEventListener('click', () => { p.classList.remove('ad-showing'); b.remove(); }); p.append(b); p.classList.add('ad-showing'); } 0`);
-  for (let i = 0; i < 12; i++) { press(300, 200); await wait(60); }
+  for (let i = 0; i < 12; i++) { press(300, 200); await touch(200 + i * 20, 150); await wait(60); }
   await until('the ad skipped', () => inPage("!document.querySelector('.ad-showing')"), 4000);
   assert.deepStrictEqual(await inPage('[...new Set(reached)].filter((r) => r !== "DIV")'), ['skip'], 'clicks never reach the ad');
   assert.ok(stage.webContents.getURL().includes('ccccccccccc'));
@@ -615,6 +627,18 @@ app.whenReady().then(async () => {
   const at = (px, py) => [...picture.subarray((py * sw + px) * 4, (py * sw + px) * 4 + 3)].some((v) => v > 60);
   assert.ok([0.2, 0.35, 0.65, 0.8].filter((f) => at(Math.round(sw * f), Math.round(sh * 0.3))).length >= 3, 'the video fills the screen');
   await shot('no-effects.png');
+  // Another site may need one press to begin; while it plays, its ads cannot be pressed.
+  await submit('https://music.example/song');
+  await until('queued', () => state().playlist.queue.length);
+  await click('[data-do=next]');
+  await until('the other site', () => stage.webContents.getURL().includes('music.example') && !stage.webContents.isLoading());
+  await wait(800);
+  press(50, 30);
+  await until('it plays', () => state().playback.time > 0.5);
+  press(300, 300);
+  await touch(300, 300);
+  await wait(300);
+  assert.strictEqual(await inPage('window.ads || 0'), 0, 'an ad of another site');
   console.log('app smoke test passed');
   app.exit(0);
 }).catch((e) => { console.error(e?.stack || e, JSON.stringify(ktv.state(), (k, v) => (k === 'qr' ? undefined : k === 'game' && v ? [v.phase, v.error, v.round] : v)).slice(0, 1500)); app.exit(1); });

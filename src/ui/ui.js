@@ -277,7 +277,7 @@ function render() {
   $('toggle').disabled = !current && queue.length === 0;
   $('theater').firstChild.className = `fa-solid ${state.theater ? 'fa-compress' : 'fa-expand'}`;
   $('theater').lastChild.textContent = t(state.theater ? 'exitFullScreen' : 'fullScreen');
-  for (const el of all('[data-do=replay], [data-do=kkbox], #seek')) el.disabled = !current;
+  for (const el of all('[data-do=replay], #seek')) el.disabled = !current;
   document.querySelector('[data-do=captions]').setAttribute('aria-pressed', s.showLyrics);
   document.querySelector('[data-do=next]').disabled = !current && !state.applause;
   $('duration').textContent = clock(playback.duration);

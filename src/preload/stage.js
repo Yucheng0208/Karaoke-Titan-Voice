@@ -223,7 +223,6 @@ const overlay = {
     this.big = make('div', `position:absolute;inset:0;display:none;place-content:center;justify-items:center;gap:2.4cqh;background:#000a;font:700 5cqh/1.3 ${FONT};text-align:center;`, layer);
     this.bigQr = make('canvas', 'height:60cqh;padding:2cqh;border-radius:2.4cqh;background:#fff;', this.big);
     this.bigText = make('div', '', this.big);
-    this.big.addEventListener('click', () => ipcRenderer.send('stage:enlarge'));
     if (!isEmbed) {
       this.picture = new DelayedPicture(this.canvas);
       this.sharpener = new Sharpener(this.sharp);
@@ -242,7 +241,13 @@ const overlay = {
     if (!settings) return;
     const on = effects === 'on' && !inAd;
     // Other sites keep their own page visible, so only the video itself is covered.
-    if (isEmbed) { // clicks reach the player, for its ads
+    // A page that is not covered may need one press to begin; once it plays, touching it does nothing.
+    if (isEmbed || (!isYouTube && !isOwn)) {
+      if (media && (!media.paused || media.currentTime > 0)) this.shielded = true;
+      this.shield ||= make('div', 'all:initial;position:fixed;inset:0;z-index:2147483647;');
+      if (this.shielded && !this.shield.isConnected) document.documentElement.append(this.shield);
+    }
+    if (isEmbed) {
       this.host.style.pointerEvents = 'none';
       this.host.style.background = 'transparent';
     } else if (!isYouTube && !isOwn) {
@@ -588,12 +593,12 @@ let skipping = null; // where the ad's skip button is, while it is being pressed
 let skipped = -Infinity;
 if (isYouTube && isPlayer && !isEmbed) {
   // Whatever else gets past the cover goes nowhere.
-  for (const type of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click', 'auxclick', 'dblclick', 'contextmenu']) {
+  for (const type of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click', 'auxclick', 'dblclick', 'contextmenu', 'touchstart', 'touchmove', 'touchend', 'wheel']) {
     window.addEventListener(type, (e) => {
       if (e.target === overlay.host || (skipping && Math.hypot(e.clientX - skipping.x, e.clientY - skipping.y) < 3)) return;
       e.preventDefault();
       e.stopImmediatePropagation();
-    }, true);
+    }, { capture: true, passive: false });
   }
 }
 

@@ -56,6 +56,7 @@ let showQueue = false;
 let theater = false;
 let controls = true;     // false while full screen hides everything but the video
 let pointer = { x: 0, y: 0 };
+let pressing = null;     // the app itself is pressing here: an ad's skip button
 let touched = 0;         // when the mouse or keyboard was last used
 let queueWasOpen = false; // restored on leaving full screen
 let slot = { x: 0, y: 0, width: 0, height: 0 };
@@ -537,7 +538,7 @@ function gameStatus(s) {
 }
 
 // These belong to singing, or would give away or disturb a question.
-const NOT_IN_GAME = ['submit', 'panel', 'queue', 'jump', 'next', 'toggle', 'replay', 'seek', 'captions', 'lyrics', 'kkbox'];
+const NOT_IN_GAME = ['submit', 'panel', 'queue', 'jump', 'next', 'toggle', 'replay', 'seek', 'captions', 'lyrics'];
 
 const held = (name) => (game || wheel) && NOT_IN_GAME.includes(name);
 const stageCommand = (name, value) => stage.webContents.send('stage:command', name, value);
@@ -697,9 +698,6 @@ const commands = {
       if (track) ownLyrics[songKey(song)] = { track: track.id };
       chooseLyrics(song);
     }
-  },
-  kkbox() {
-    if (playlist.current) shell.openExternal(`https://www.kkbox.com/tw/tc/search?q=${encodeURIComponent(playlist.current.title)}`);
   },
   // A see-through marquee runs over the song too, which lies on top of the interface.
   marqueeLine(line) { stageCommand('marquee', line); },
@@ -865,6 +863,12 @@ function createWindow() {
   // YouTube has keyboard shortcuts of its own, which nobody should press by accident.
   const playingYouTube = () => /^https:\/\/www\.youtube\.com\/watch/.test(stage.webContents.getURL());
   stage.webContents.on('before-input-event', (e) => { if (playingYouTube()) e.preventDefault(); });
+  // The picture is for watching: no press on it does anything, so that no ad is opened by accident.
+  stage.webContents.on('before-mouse-event', (e, m) => {
+    if (!/^(mouseDown|mouseUp|mouseWheel|contextMenu)$/.test(m.type)) return;
+    if (pressing && Date.now() < pressing.until && m.x === pressing.x && m.y === pressing.y) return;
+    if (playingYouTube() || stage.webContents.getURL().startsWith('ktv:') || playback.time > 0) e.preventDefault();
+  });
   stage.webContents.on('focus', () => { if (playingYouTube()) win.webContents.focus(); });
   win.on('leave-full-screen', () => { if (theater) setTheater(false); });
   const watching = setInterval(updateControls, 150);
@@ -939,10 +943,10 @@ ipcMain.on('stage:ahead', (e, data) => {
   const offset = lyrics.aligner.offset(lyrics.offset);
   if (offset !== lyrics.offset) { lyrics.offset = offset; sendStageSettings(); publish(); }
 });
-ipcMain.on('stage:enlarge', (e) => { if (fromStage(e)) commands.enlarge(); });
 ipcMain.on('stage:skip-ad', (e, p) => {
   if (!fromStage(e) || !Number.isFinite(p.x) || !Number.isFinite(p.y)) return;
   const at = { x: Math.round(p.x), y: Math.round(p.y), button: 'left', clickCount: 1 };
+  pressing = { ...at, until: Date.now() + 250 };
   stage.webContents.sendInputEvent({ type: 'mouseMove', ...at });
   stage.webContents.sendInputEvent({ type: 'mouseDown', ...at });
   stage.webContents.sendInputEvent({ type: 'mouseUp', ...at });
