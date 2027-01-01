@@ -92,7 +92,7 @@ Choisissez n’importe quel titre sur YouTube, ou apportez les vôtres, et laiss
 6. **Son.** Dans **Son**, choisissez le micro et le casque, puis réglez volume, écho et réverbération. **Métronome** s’allume et s’éteint à tout moment ; dans **Son**, réglez le BPM ou appuyez sur **Tapez le rythme** avec la chanson.
 7. **Jeux.** Cliquez sur **Jeux**, choisissez **Devine la chanson** ou **Devine la note**, puis **Commencer**. Les téléphones rejoignent avec le même QR code ; **Quitter le jeu** revient au chant. **Devine par les paroles** montre la phrase d’avant et celle d’après le passage entendu. Saisissez le nombre de questions de votre choix, de 1 à 50.
 8. **Fête.** **Fête** et **Applaudir** pour la fête, **Plein écran** pour voir en grand. **Fête** contient aussi **L’élu du micro**, une roue de la fortune : entrez le nombre de personnes ou les noms, elle tire au sort qui chante ou l’ordre de passage.
-9. **Réglages.** **Réglages** contient la langue, la qualité vidéo, les messages défilants et les couleurs. **Ouvrir le dossier** ouvre le dossier de vos chansons et images. Quand une nouvelle version sort, **Passer à** apparaît en haut : un clic la télécharge et l’installe. Sinon, **Rechercher une mise à jour** dans **Réglages**. Sur macOS, glissez enfin KTV dans Applications.
+9. **Réglages.** **Réglages** contient la langue, la qualité vidéo, les messages défilants et les couleurs. **Ouvrir le dossier** ouvre le dossier de vos chansons et images. Au démarrage, l’app télécharge d’elle-même la nouvelle version ; un bouton en haut l’installe. Sinon, **Rechercher une mise à jour** dans **Réglages**. Sur macOS, glissez enfin KTV dans Applications.
 
 ## Votre dossier
 

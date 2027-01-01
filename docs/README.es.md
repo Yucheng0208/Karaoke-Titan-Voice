@@ -92,7 +92,7 @@ Elige cualquier canción de YouTube, o trae las tuyas, y deja que la IA baje al 
 6. **Sonido.** En **Sonido**, elige micrófono y auriculares y ajusta volumen, eco y reverberación. **Metrónomo** se enciende y se apaga cuando quieras; en **Sonido** ajusta los BPM o pulsa **Marca el ritmo** al compás de la canción.
 7. **Juegos.** Pulsa **Juegos**, elige **Adivina la canción** o **Adivina la nota** y luego **Empezar**. Los móviles entran con el mismo código QR; **Salir del juego** vuelve a las canciones. **Adivina por la letra** muestra la frase anterior y la siguiente a la que suena. Escribe el número de preguntas que quieras, de 1 a 50.
 8. **Fiesta.** **Fiesta** y **Aplausos** para animar, **Pantalla completa** para verlo en grande. En **Fiesta** está también **El elegido**, una ruleta: escribe cuántos sois o los nombres y decide quién canta o el orden de todos.
-9. **Ajustes.** En **Ajustes** están el idioma, la calidad del vídeo, los mensajes y los colores. **Abrir carpeta** abre la carpeta para tus canciones e imágenes. Cuando sale una versión nueva aparece arriba **Actualizar a**: púlsalo para descargarla e instalarla, o usa **Buscar actualizaciones** en **Ajustes**. En macOS, al final arrastra KTV a Aplicaciones.
+9. **Ajustes.** En **Ajustes** están el idioma, la calidad del vídeo, los mensajes y los colores. **Abrir carpeta** abre la carpeta para tus canciones e imágenes. Al abrirse, la app descarga sola la versión nueva y arriba aparece un botón para instalarla; o usa **Buscar actualizaciones** en **Ajustes**. En macOS, al final arrastra KTV a Aplicaciones.
 
 ## Tu carpeta
 

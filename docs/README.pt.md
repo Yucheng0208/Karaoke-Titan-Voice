@@ -92,7 +92,7 @@ Escolha qualquer música do YouTube, ou traga as suas, e deixe a IA tirar o cant
 6. **Som.** Em **Som**, escolha o microfone e os fones e ajuste volume, eco e reverberação. **Metrônomo** liga e desliga quando quiser; em **Som**, ajuste o BPM ou use **Marque o ritmo** junto com a música.
 7. **Jogos.** Clique em **Jogos**, escolha **Adivinhe a música** ou **Adivinhe a nota** e depois **Começar**. Os celulares entram pelo mesmo QR code; **Sair do jogo** volta às músicas. **Adivinhe pela letra** mostra o verso anterior e o seguinte ao trecho que toca. Digite quantas perguntas quiser, de 1 a 50.
 8. **Festa.** **Festa** e **Aplausos** para animar, **Tela cheia** para ver em tamanho grande. Em **Festa** há também a roleta **Quem canta é você**: informe o número de pessoas ou os nomes e ela sorteia quem canta ou a ordem de todos.
-9. **Ajustes.** Em **Ajustes** ficam idioma, qualidade do vídeo, mensagens e cores. **Abrir pasta** abre a pasta das suas músicas e imagens. Quando sai uma versão nova, **Atualizar para** aparece no topo: um clique baixa e instala. Ou use **Procurar atualizações** em **Ajustes**. No macOS, no fim arraste o KTV para Aplicativos.
+9. **Ajustes.** Em **Ajustes** ficam idioma, qualidade do vídeo, mensagens e cores. **Abrir pasta** abre a pasta das suas músicas e imagens. Ao abrir, o app baixa sozinho a versão nova, e um botão no topo a instala. Ou use **Procurar atualizações** em **Ajustes**. No macOS, no fim arraste o KTV para Aplicativos.
 
 ## A sua pasta
 

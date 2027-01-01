@@ -240,6 +240,7 @@ function render() {
       return b;
     }));
   }
+  if (changed('marquee', [marqueeLook(), s.textSize, Boolean(state.game || state.wheel)])) marquee.dress();
   const language = changed('language', state.language);
   if (language) renderText();
   if (changed('terms', state.terms)) {
@@ -297,6 +298,7 @@ function render() {
     if (el === document.activeElement && el.type !== 'checkbox' && el.tagName !== 'SELECT') continue; // being edited
     const name = el.dataset.set;
     if (el.type === 'checkbox') el.checked = s[name];
+    else if (name === 'marqueeColor' || name === 'marqueeInk') el.value = marqueeLook()[name];
     else el.value = name === 'vocals' ? 1 - s.vocalRemoval : s[name];
   }
   $('warmupCount').textContent = t('fileCount', { n: state.folder.warmup.length });
@@ -395,7 +397,23 @@ function renderWarmup(files, volume) {
 
 // --- Marquee: requests first, then the next song and the user's own text in turn ---
 
+// Its own colours, or those of the theme; white where hardly anything is behind the words.
+const marqueeLook = () => {
+  const { accent, background, marqueeColor, marqueeInk, marqueeClear } = state.settings, color = marqueeColor || accent;
+  return { marqueeColor: color, marqueeInk: marqueeInk || (marqueeClear > 0.5 ? '#ffffff' : theme.palette({ accent: color, background }).ink), clear: marqueeClear };
+};
 const marquee = {
+  // See-through, it runs over the picture instead of above it.
+  dress() {
+    const { marqueeColor, marqueeInk, clear } = marqueeLook(), el = $('marquee'), float = clear > 0 && !state.game && !state.wheel;
+    this.color = `${marqueeColor}${Math.round((1 - clear) * 255).toString(16).padStart(2, '0')}`;
+    Object.assign(el.style, { background: float ? this.color : marqueeColor, color: marqueeInk });
+    if (float !== el.classList.contains('float')) {
+      el.classList.toggle('float', float);
+      if (float) $('slot').append(el); else document.querySelector('main').before(el);
+    }
+    if (this.running) this.start(this.text); // it may be wider or narrower now
+  },
   announcements: [],
   turn: 0,
   running: false,
@@ -413,15 +431,24 @@ const marquee = {
     if (this.running) return;
     const text = this.pick();
     $('marquee').hidden = !text;
-    if (!text) return;
+    if (!text) { if (this.sent) ktv.command('marqueeLine', null); this.sent = false; return; }
+    this.start(text);
+  },
+
+  start(text) {
+    clearTimeout(this.timer);
     this.running = true;
+    this.text = text;
     const span = $('marquee').firstElementChild;
     span.textContent = text;
     const from = $('marquee').clientWidth, to = -span.offsetWidth;
     const duration = ((from - to) / 130) * 1000;
     span.animate([{ transform: `translateX(${from}px)` }, { transform: `translateX(${to}px)` }], { duration, fill: 'forwards' });
     // Not the animation's own promise: it was seen to go missing now and then.
-    setTimeout(() => { this.running = false; this.run(); }, duration);
+    this.timer = setTimeout(() => { this.running = false; this.run(); }, duration);
+    const float = $('marquee').classList.contains('float');
+    if (float || this.sent) ktv.command('marqueeLine', float ? { text, duration, color: this.color, ink: $('marquee').style.color, height: $('marquee').offsetHeight } : null);
+    this.sent = float;
   },
 };
 ktv.onAnnounce((text) => { marquee.announcements.push(text); marquee.run(); });
@@ -504,6 +531,7 @@ for (const el of all('[data-set]')) {
     else settings({ [name]: el.type === 'checkbox' ? el.checked : el.type === 'range' ? Number(el.value) : el.value });
   });
 }
+$('colorsReset').addEventListener('click', () => { const [accent, background] = theme.PRESETS[0]; settings({ accent, background, marqueeColor: '', marqueeInk: '', marqueeClear: 0 }); });
 $('seek').addEventListener('input', (e) => { seeking = true; $('time').textContent = clock(Number(e.target.value)); });
 $('seek').addEventListener('change', (e) => { seeking = false; ktv.command('seek', Number(e.target.value)); });
 $('lyricsEarlier').addEventListener('click', () => ktv.command('lyrics', { shift: -0.5 }));

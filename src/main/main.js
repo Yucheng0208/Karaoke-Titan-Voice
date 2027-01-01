@@ -33,13 +33,14 @@ const DEFAULTS = {
   nextLine: true, lyricsLayout: 'sides', textSize: 1, quality: 'auto', enhance: true, showPitch: false,
   metronome: false, metronomeBpm: 100, metronomeBeats: 4, metronomeVolume: 0.6, autoUpdate: true, terms: 0, termsQuiet: 0,
   accent: PRESETS[0][0], background: PRESETS[0][1],
+  marqueeColor: '', marqueeInk: '', marqueeClear: 0, // colours of its own, or those of the theme
 };
 const RANGES = {
   vocalRemoval: [0, 1], key: [-12, 12], tempo: [0.5, 1.5], volume: [0, 1.5], bass: [-12, 12], mid: [-12, 12], treble: [-12, 12],
   micVolume: [0, 2], micBass: [-12, 12], micTreble: [-12, 12], echo: [0, 0.6], echoTime: [0.08, 0.6], reverb: [0, 1],
-  textSize: [0.6, 1.6], metronomeBpm: [40, 240], metronomeVolume: [0, 1],
+  textSize: [0.6, 1.6], marqueeClear: [0, 1], metronomeBpm: [40, 240], metronomeVolume: [0, 1],
 };
-const QUALITIES = { auto: 'auto', 1080: 'hd1080', 720: 'hd720', 480: 'large', 360: 'medium' };
+const QUALITIES = { auto: 'auto', 4320: 'highres', 2160: 'hd2160', 1440: 'hd1440', 1080: 'hd1080', 720: 'hd720', 480: 'large', 360: 'medium' };
 
 // Serves the audio worklet to web pages, whose CSP would otherwise block it.
 protocol.registerSchemesAsPrivileged([{
@@ -131,7 +132,7 @@ function applySettings(patch) {
   if (patch.lyricsLanguage === 'auto' || patch.lyricsLanguage === 'latin' || Object.hasOwn(LANGUAGES, patch.lyricsLanguage)) settings.lyricsLanguage = patch.lyricsLanguage;
   if (Object.hasOwn(QUALITIES, patch.quality)) settings.quality = String(patch.quality);
   if (patch.language === 'auto' || Object.hasOwn(LANGUAGES, patch.language)) settings.language = patch.language;
-  for (const name of ['accent', 'background']) if (isColor(patch[name])) settings[name] = patch[name];
+  for (const name of ['accent', 'background', 'marqueeColor', 'marqueeInk']) if (isColor(patch[name]) || (patch[name] === '' && name.startsWith('marquee'))) settings[name] = patch[name];
   for (const name of ['input', 'output']) if (typeof patch[name] === 'string') settings[name] = patch[name].slice(0, 300);
 }
 
@@ -360,13 +361,14 @@ async function checkUpdate(quiet = false) {
     const found = await updates.findUpdate((...a) => session.defaultSession.fetch(...a), update.current, computer);
     installer = found;
     setUpdate(found ? { phase: 'available', version: found.version } : { phase: 'latest' });
+    if (found && quiet) await fetchUpdate(true); // ready when wanted; installing closes the app, so that is never done unasked
   } catch (e) {
     console.error('Could not look for a new version:', e.message);
     setUpdate({ phase: quiet ? before : 'failed' });
   }
 }
 
-async function fetchUpdate() {
+async function fetchUpdate(quiet = false) {
   if (update?.phase !== 'available') return;
   setUpdate({ phase: 'downloading', progress: 0 });
   try {
@@ -375,10 +377,10 @@ async function fetchUpdate() {
       if (progress - shown >= 0.01) setUpdate({ progress: shown = progress });
     });
     setUpdate({ phase: 'ready', progress: 1 });
-    if (!playlist.current && !applause && !game && !wheel) await installUpdate(); // never in the middle of a song
+    if (!quiet && !playlist.current && !applause && !game && !wheel) await installUpdate(); // never in the middle of a song
   } catch (e) {
     console.error('Could not download the new version:', e.message);
-    setUpdate({ phase: 'failed' });
+    setUpdate({ phase: quiet ? 'available' : 'failed' });
   }
 }
 
@@ -699,6 +701,8 @@ const commands = {
   kkbox() {
     if (playlist.current) shell.openExternal(`https://www.kkbox.com/tw/tc/search?q=${encodeURIComponent(playlist.current.title)}`);
   },
+  // A see-through marquee runs over the song too, which lies on top of the interface.
+  marqueeLine(line) { stageCommand('marquee', line); },
   marquee(text) {
     if (typeof text !== 'string') return;
     try { writeMarquee(folderPath(), text.slice(0, 20000)); } catch (e) { console.error('Could not save the messages:', e.message); }
@@ -997,5 +1001,5 @@ else {
 
 module.exports = {
   views: () => ({ win, stage }),
-  state: () => ({ playlist, settings, folder, playback, wheel, terms, panel, showQueue, theater, controls, results, applause, aiReady, qr, game }),
+  state: () => ({ playlist, settings, folder, playback, wheel, terms, panel, showQueue, theater, controls, results, applause, aiReady, qr, game, update }),
 };

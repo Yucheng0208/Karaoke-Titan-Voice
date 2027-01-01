@@ -100,8 +100,9 @@
     <section id="settings" class="panel" hidden>
       <h2 data-t="settings"></h2>
       <label class="wide"><span data-t="language"></span><select data-set="language"></select></label>
-      <label><span data-t="quality"></span><select data-set="quality"><option value="auto" data-t="automatic"></option><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option><option value="360">360p</option></select></label>
+      <label><span data-t="quality"></span><select data-set="quality"><option value="auto" data-t="automatic"></option><option value="4320">8K (4320p)</option><option value="2160">4K (2160p)</option><option value="1440">1440p</option><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option><option value="360">360p</option></select></label>
       <p id="playing"></p>
+      <small data-t="qualityHint"></small>
       <button data-panel="scan"><i class="fa-solid fa-mobile-screen"></i> <span data-t="phones"></span></button>
       <label class="check"><input type="checkbox" data-set="enhance"><span data-t="enhance"></span></label>
       <label class="wide"><span data-t="marquee"></span><textarea id="marqueeText" rows="4" data-hint="onePerLine"></textarea></label>
@@ -111,6 +112,10 @@
       <div id="presets" class="row"></div>
       <label><span data-t="accent"></span><input type="color" data-set="accent"></label>
       <label><span data-t="background"></span><input type="color" data-set="background"></label>
+      <label><span data-t="marqueeColor"></span><input type="color" data-set="marqueeColor"></label>
+      <label><span data-t="marqueeInk"></span><input type="color" data-set="marqueeInk"></label>
+      <label><span data-t="marqueeClear"></span><input type="range" data-set="marqueeClear" min="0" max="1" step="0.05"></label>
+      <button id="colorsReset"><i class="fa-solid fa-rotate-left"></i><span data-t="colorsReset"></span></button>
       <div id="version" hidden>
         <h2 data-t="updates"></h2>
         <p id="versionText" role="status"></p>

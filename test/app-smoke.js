@@ -34,7 +34,7 @@ app.commandLine.appendSwitch('use-file-for-fake-audio-capture', voice);
 require('../src/about.js');
 const KTV_TERMS = globalThis.about.version;
 fs.writeFileSync(path.join(tmp, 'ktv.json'), JSON.stringify({
-  queue: [{ id: 'aaaaaaaaaaa', title: 'Saved', channel: 'Someone' }], settings: { vocalRemoval: 0, language: 'zh-TW', lyricsLayout: 'center', terms: KTV_TERMS, ...(process.env.KTV_GAME && { termsQuiet: KTV_TERMS }) }, // the layout as an old version left it
+  queue: [{ id: 'aaaaaaaaaaa', title: 'Saved', channel: 'Someone' }], settings: { vocalRemoval: 0, language: 'zh-TW', lyricsLayout: 'center', terms: KTV_TERMS, ...(process.env.KTV_GAME && { termsQuiet: KTV_TERMS, autoUpdate: false }) }, // the layout as an old version left it
 }));
 
 const watch = (url) => `<title>Song ${url.searchParams.get('v')} - YouTube</title>
@@ -42,6 +42,7 @@ const watch = (url) => `<title>Song ${url.searchParams.get('v')} - YouTube</titl
   <div class="ytp-caption-window-container"></div>
   <script nonce="t">const p = document.getElementById('movie_player'); p.asked = [];
   p.getPlayerResponse = () => ({ captions: { playerCaptionsTracklistRenderer: { captionTracks: [{ languageCode: 'ko', name: { simpleText: '한국어' } }, { languageCode: 'zh-TW', name: { simpleText: '中文' }, kind: 'asr' }] } } });
+  p.setPlaybackQualityRange = (from) => { p.quality = from; };
   p.loadModule = () => {}; p.unloadModule = () => { p.asked.push(null); document.querySelector('.ytp-caption-window-container').replaceChildren(); };
   p.setOption = (_m, _o, track) => { if (!track.languageCode) return; p.asked.push(track); const line = document.createElement('span'); line.className = 'caption-visual-line'; line.textContent = 'YouTube ' + track.languageCode; document.querySelector('.ytp-caption-window-container').replaceChildren(line); };
   if (location.search.includes('eeeeeeeeeee')) document.querySelector('video').src = 'https://media.youtube.com/clip.webm'; // cannot go through the karaoke sound
@@ -172,6 +173,12 @@ app.whenReady().then(async () => {
     const songs = path.join(tmp, 'KTV', 'Songs');
     await click('#toggle');
     await until('a song playing', () => state().playback.time > 0.5);
+    // By hand: offered, then fetched, but not installed in the middle of a song.
+    assert.strictEqual(state().update.phase, 'idle', 'not looked for when switched off');
+    await ui("ktv.command('checkUpdate')");
+    await until('update offered', () => state().update.phase === 'available');
+    await click('#update');
+    await until('update downloaded', () => state().update.phase === 'ready');
     // The guessing games: a mode of its own, played here and on phones.
     for (const [i, name] of ['紅', '橙', '黃', '綠', '藍'].entries()) {
       execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', `sine=frequency=${300 + i * 90}:duration=60`, path.join(songs, `歌手${i} - ${name}.wav`)]);
@@ -281,6 +288,8 @@ app.whenReady().then(async () => {
 
   await until('fill', () => state().playback.time > 2.2);
   await shot('fill.png');
+  await ui("settings({ quality: '4320' })");
+  await until('8K asked for', () => stage.webContents.executeJavaScript("document.getElementById('movie_player').quality === 'highres'"));
   await ui("settings({ lyricsLayout: 'sides', textSize: 1.3, quality: '480' })");
   await click('[data-panel=effects]');
   assert.strictEqual((await fetch(`${state().qr.url}/api/say`, { method: 'POST', headers: { 'x-ktv': '1', 'x-pin': state().qr.pin }, body: JSON.stringify({ by: '小明', text: '生日快樂，天天開心' }) })).status, 200);
@@ -291,6 +300,18 @@ app.whenReady().then(async () => {
   await until('effect sound', () => ui('cheer.sounds.fireworks?.currentTime > 0.2'), 3000);
   await wait(700);
   await shot('effects.png');
+
+  // The marquee in colours of its own, and see-through over the song; then everything as it was.
+  const slotTop = () => ui("document.getElementById('slot').getBoundingClientRect().top");
+  const above = await slotTop();
+  await ui("ktv.command('settings', { accent: '#8ee35c', marqueeColor: '#102030', marqueeInk: '#ffee00', marqueeClear: 0.6 })");
+  await until('floating', () => ui("document.getElementById('marquee').classList.contains('float')"));
+  assert.ok(await slotTop() < above, 'the picture takes its place');
+  assert.match(await ui("getComputedStyle(document.getElementById('marquee')).backgroundColor"), /rgba\(16, 32, 48, 0\.4\)/);
+  await wait(3500);
+  await shot('marquee-clear.png');
+  await click('#colorsReset');
+  await until('colours reset', async () => (await ui("document.getElementById('marquee').classList.contains('float') === false || null")) && state().settings.accent === '#ff4fd0' && state().settings.marqueeColor === '');
 
   // The wheel of fortune: the song waits meanwhile, and goes on afterwards.
   const typed = (id, value) => ui(`Object.assign(document.getElementById('${id}'), { value: ${JSON.stringify(value)} }).dispatchEvent(new Event('input', { bubbles: true }))`);
@@ -375,14 +396,13 @@ app.whenReady().then(async () => {
   await click('#metronome');
   await until('metronome off', () => ui("(!metronome.ctx)"));
 
-  // A new version is offered and fetched, but not installed in the middle of a song.
-  await until('update offered', () => ui("(!document.getElementById('update').hidden)"));
+  // A new version was fetched by itself, but is not installed unasked.
+  await until('update downloaded', async () => /安裝 99.0.0/.test(await ui("document.getElementById('update').textContent")));
+  assert.ok(await ui("document.querySelector('[data-set=autoUpdate]').checked"), 'on without being chosen');
   await ui("ktv.command('panel','settings')");
   await wait(200);
   await ui("document.getElementById('version').scrollIntoView()");
   await shot('update.png');
-  await click('#update');
-  await until('update downloaded', async () => /安裝 99.0.0/.test(await ui("document.getElementById('update').textContent")));
   await ui("ktv.command('panel','lyrics')");
 
   // A phone as the microphone: same page over https, then a direct connection.
@@ -426,6 +446,10 @@ app.whenReady().then(async () => {
   await until('dragged to the end', () => titles() === 'T1,T2,T3');
   for (const song of [...state().playlist.queue]) await ui(`ktv.command('remove', '${song.uid}')`);
   await click('#queueToggle');
+
+  // The clip is short: back to its start, or it ends during the next checks.
+  await ui('ktv.command("seek", 5)');
+  await until('back at the start', () => state().playback.time > 5 && state().playback.time < 12);
 
   // Record the stage's sound (test only).
   session.defaultSession.setPermissionRequestHandler((_wc, _name, done) => done(true));

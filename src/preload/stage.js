@@ -37,7 +37,6 @@ class DelayedPicture {
     this.frames = [];
     this.source = '';
     this.last = -1;
-    this.codec = 'avc1.640028';
     this.key = true;
     this.encoder = new VideoEncoder({
       output: (chunk, meta) => {
@@ -52,18 +51,43 @@ class DelayedPicture {
     });
   }
 
+  // The largest size wanted that this computer can keep: what its hardware offers
+  // above 4K differs, and VP8 always works.
   async configure(video) {
-    const scale = Math.min(1, (Number(settings.quality) || 1080) / video.videoHeight, 1920 / video.videoWidth);
-    const even = (n) => Math.max(2, Math.round((n * scale) / 2) * 2);
-    const config = {
-      codec: this.codec, width: even(video.videoWidth), height: even(video.videoHeight),
-      bitrate: 8e6, framerate: 30, latencyMode: 'realtime',
+    const wanted = Math.min(Number(settings.quality) || 1080, this.limit || Infinity);
+    const sizes = [wanted, ...[2160, 1440, 1080].filter((h) => h < Math.min(wanted, video.videoHeight))];
+    const at = (height) => {
+      const scale = Math.min(1, height / video.videoHeight, (height * 16) / 9 / video.videoWidth), even = (n) => Math.max(2, Math.round((n * scale) / 2) * 2);
+      const width = even(video.videoWidth), tall = even(video.videoHeight), pixels = width * tall;
+      return { width, height: tall, bitrate: Math.round(8e6 * Math.max(1, pixels / (1920 * 1080)) ** 0.75), framerate: 30, latencyMode: 'realtime' };
     };
-    const { supported } = await VideoEncoder.isConfigSupported(config).catch(() => ({}));
-    if (!supported) config.codec = this.codec = 'vp8';
+    let config = null;
+    for (const height of sizes) {
+      const size = at(height), pixels = size.width * size.height;
+      const codecs = pixels <= 1920 * 1088 ? [['avc1.640028']] : pixels <= 4096 * 2304 ? [['avc1.640034']]
+        : [['avc1.64003E', 'prefer-hardware'], ['hvc1.1.6.L186.B0', 'prefer-hardware'], ['av01.0.16M.08', 'prefer-hardware']];
+      for (const [codec, hardwareAcceleration = 'no-preference'] of codecs) {
+        const attempt = { ...size, codec, hardwareAcceleration };
+        const [a, b] = await Promise.all([VideoEncoder.isConfigSupported(attempt), VideoDecoder.isConfigSupported({ codec, codedWidth: size.width, codedHeight: size.height })]).catch(() => []);
+        if (a?.supported && b?.supported) { config = attempt; break; }
+      }
+      if (config) break;
+    }
+    config ||= { ...at(Math.min(wanted, 1080)), codec: 'vp8' };
     this.encoder?.configure(config);
+    this.height = config.height;
+    this.tried = this.missed = 0;
     this.key = true;
     this.ready = true;
+  }
+
+  // Too much for this computer: the next smaller size.
+  keepUp(missed) {
+    this.tried++;
+    if (missed) this.missed++;
+    if (this.tried < 90) return;
+    if (this.missed > 30 && this.height > 1080) { this.limit = [2160, 1440, 1080].find((h) => h < this.height); this.source = ''; }
+    this.tried = this.missed = 0;
   }
 
   capture(video, now) {
@@ -74,8 +98,11 @@ class DelayedPicture {
       this.ready = false;
       this.configure(video);
     }
-    if (!this.ready || this.encoder.encodeQueueSize > 3) return;
+    if (!this.ready) return;
     this.last = now;
+    const busy = this.encoder.encodeQueueSize > 3;
+    this.keepUp(busy);
+    if (busy) return;
     const frame = new VideoFrame(video, { timestamp: Math.round(now * 1e6) });
     this.encoder.encode(frame, { keyFrame: this.key });
     this.key = false;
@@ -110,7 +137,7 @@ class DelayedPicture {
   }
 
   // Encode again at the size now wanted.
-  restart() { this.source = ''; }
+  restart() { this.source = ''; this.limit = 0; }
 
   flush() {
     for (const f of this.frames) f.close();
@@ -410,10 +437,23 @@ const overlay = {
     this.bigTimer = setTimeout(() => { this.big.style.display = 'none'; }, ms);
   },
 
+  marquee(line) {
+    this.bar?.remove();
+    this.bar = null;
+    this.low = line ? line.height : 0;
+    if (!line) return;
+    const { text, color, ink, height, duration } = line;
+    this.bar = make('div', `position:absolute;left:0;right:0;top:0;height:${height}px;overflow:hidden;white-space:nowrap;font:600 ${height / 2}px/${height}px ${FONT};text-shadow:0 0 5px #0008;`, this.layer);
+    Object.assign(this.bar.style, { background: color, color: ink });
+    const words = make('span', 'position:absolute;left:0;', this.bar), from = this.bar.clientWidth;
+    words.textContent = text;
+    words.animate([{ transform: `translateX(${from}px)` }, { transform: `translateX(${-words.offsetWidth}px)` }], { duration, fill: 'forwards' });
+  },
+
   // Greetings from the phones float over the upper half, clear of the lyrics.
   say(text) {
     this.lane = ((this.lane ?? -1) + 1) % 5;
-    const el = make('div', `position:absolute;left:100%;top:${6 + this.lane * 9}%;white-space:nowrap;font:600 4.6cqh ${FONT};text-shadow:0 0 6px #000,0 2px 4px #000;`, this.layer);
+    const el = make('div', `position:absolute;left:100%;top:calc(${this.low || 0}px + ${6 + this.lane * 9}%);white-space:nowrap;font:600 4.6cqh ${FONT};text-shadow:0 0 6px #000,0 2px 4px #000;`, this.layer);
     el.textContent = text;
     el.animate([{ transform: 'none' }, { transform: 'translateX(calc(-100cqw - 100%))' }], { duration: 9000 });
     setTimeout(() => el.remove(), 9000);
@@ -580,7 +620,7 @@ function report(extra) {
     ad: inAd,
     effects,
     ai: usingAi,
-    height: media?.videoHeight || 0,
+    height: Math.min(media?.videoHeight || 0, (effects === 'on' && overlay.picture?.height) || Infinity),
     failed,
     ...extra,
   });
@@ -633,6 +673,7 @@ ipcRenderer.on('stage:command', (_e, name, value) => {
     return;
   }
   if (name === 'effect') { if (settings && overlay.layer) overlay.party.play(value); return; }
+  if (name === 'marquee') { if (settings && overlay.layer) overlay.marquee(value); return; }
   if (name === 'say') { if (settings && overlay.layer) overlay.say(value); return; }
   if (name === 'cheer') { if (settings && overlay.layer) overlay.party.play('applause'); return; }
   if (name === 'enlarge') { if (settings && overlay.layer) overlay.enlarge(value); return; }

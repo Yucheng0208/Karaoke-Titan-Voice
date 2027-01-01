@@ -104,7 +104,7 @@ Pick any song on YouTube, or drop in your own, and let AI take the singer out. T
 6. **Sound.** Under **Sound**, choose the microphone and the headphones, and set volume, echo and reverb. The **Metronome** button starts and stops the clicks; under **Sound**, set the BPM or press **Tap the beat** along with the song.
 7. **Games.** Press **Games**, choose **Guess the song** or **Guess the note**, then **Start**. Phones join with the same QR code; **Leave game** goes back to singing. **Guess from the lyrics** shows the line before and the line after the one you hear. Type any number of questions from 1 to 50.
 8. **Mood.** **Party** and **Applause** for the party, **Full screen** for the big picture. In **Party** there is also **The chosen one**, a wheel of fortune: enter the number of people or their names, and it draws who sings or the order of everyone.
-9. **Settings.** **Settings** holds the language, video quality, scrolling messages and colours. **Open folder** there opens the folder for your own songs and pictures. The app looks for new versions by itself: press **Update to** at the top when one is out, or **Check for updates** under **Settings**. On a Mac, drag the new KTV into Applications at the end.
+9. **Settings.** **Settings** holds the language, video quality, scrolling messages and colours. **Open folder** there opens the folder for your own songs and pictures. The app looks for new versions by itself: it downloads them when it starts, and **Install** at the top puts one in place. **Check for updates** is under **Settings**. On a Mac, drag the new KTV into Applications at the end.
 
 ## Your folder
 

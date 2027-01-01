@@ -92,7 +92,7 @@ Such dir einen Song auf YouTube aus oder bring deine eigenen mit, und die KI sch
 6. **Klang.** Unter **Klang** Mikrofon und Kopfhörer wählen sowie Lautstärke, Echo und Hall einstellen. **Metronom** lässt sich jederzeit ein- und ausschalten; unter **Klang** die BPM einstellen oder mit **Takt klopfen** an den Song anpassen.
 7. **Spiele.** **Spiele** drücken, **Song erraten** oder **Ton erraten** wählen, dann **Starten**. Handys machen über denselben QR-Code mit; **Spiel verlassen** führt zurück zum Singen. **Am Text erraten** zeigt die Zeile vor und nach der gehörten Stelle. Die Zahl der Fragen ist frei wählbar, von 1 bis 50.
 8. **Party.** **Party** und **Applaus** für die Party, **Vollbild** für das große Bild. Unter **Party** gibt es auch das Glücksrad **Die Auserwählten**: Anzahl oder Namen eingeben, und es lost aus, wer singt oder in welcher Reihenfolge.
-9. **Einstellungen.** Unter **Einstellungen** stehen Sprache, Videoqualität, Laufschrift und Farben. **Ordner öffnen** öffnet den Ordner für eigene Songs und Bilder. Gibt es eine neue Version, erscheint oben ein Update-Knopf, der sie lädt und installiert; auch **Nach Updates suchen** unter **Einstellungen** hilft. Unter macOS KTV zum Schluss in den Ordner „Programme“ ziehen.
+9. **Einstellungen.** Unter **Einstellungen** stehen Sprache, Videoqualität, Laufschrift und Farben. **Ordner öffnen** öffnet den Ordner für eigene Songs und Bilder. Eine neue Version lädt die App beim Start von selbst; ein Knopf oben installiert sie; auch **Nach Updates suchen** unter **Einstellungen** hilft. Unter macOS KTV zum Schluss in den Ordner „Programme“ ziehen.
 
 ## Dein Ordner
 
