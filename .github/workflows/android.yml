@@ -14,7 +14,7 @@ jobs:
         env: { KEYSTORE: "${{ secrets.KTV_KEYSTORE_BASE64 }}", PASSWORD: "${{ secrets.KTV_KEYSTORE_PASSWORD }}" }
         run: |
           if [ -n "$KEYSTORE" ] && [ -n "$PASSWORD" ]; then
-            base64 -d <<< "$KEYSTORE" > "$RUNNER_TEMP/check.p12"
+            tr -d '[:space:]' <<< "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/check.p12" || echo "KTV_KEYSTORE_BASE64 is not base64"
             keytool -list -keystore "$RUNNER_TEMP/check.p12" -storepass:env PASSWORD | grep -q PrivateKeyEntry && echo "signing key: ready" || { echo "signing key: does not open"; [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || exit 1; }
             rm "$RUNNER_TEMP/check.p12"
           else echo "signing key: not set; KTV_KEYSTORE_BASE64 ${KEYSTORE:+is there}, KTV_KEYSTORE_PASSWORD ${PASSWORD:+is there}"; [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || exit 1; fi
@@ -33,7 +33,7 @@ jobs:
           KTV_KEYSTORE_PASSWORD: ${{ secrets.KTV_KEYSTORE_PASSWORD }}
         run: |
           # Always the same key, or phones refuse the next version as an update.
-          if [ -n "$KEYSTORE" ]; then base64 -d <<< "$KEYSTORE" > "$RUNNER_TEMP/ktv.p12"; export KTV_KEYSTORE="$RUNNER_TEMP/ktv.p12"
+          if [ -n "$KEYSTORE" ] && [ -n "$KTV_KEYSTORE_PASSWORD" ]; then tr -d '[:space:]' <<< "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/ktv.p12"; export KTV_KEYSTORE="$RUNNER_TEMP/ktv.p12"
             KTV_KEY_ALIAS=$(keytool -list -v -keystore "$KTV_KEYSTORE" -storepass:env KTV_KEYSTORE_PASSWORD | sed -n 's/^Alias name: //p' | head -1); export KTV_KEY_ALIAS; fi
           gradle --no-daemon --console=plain assembleDebug assembleRelease
           cp app/build/outputs/apk/release/*.apk "../KTV-$(jq -r .version ../package.json)-android.apk"
