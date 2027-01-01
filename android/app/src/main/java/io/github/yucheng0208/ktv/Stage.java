@@ -2,6 +2,7 @@ package io.github.yucheng0208.ktv;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.content.res.AssetManager;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.SystemClock;
@@ -12,6 +13,8 @@ import android.view.View;
 import android.webkit.JavascriptInterface;
 import android.webkit.PermissionRequest;
 import android.webkit.RenderProcessGoneDetail;
+import android.webkit.ServiceWorkerClient;
+import android.webkit.ServiceWorkerController;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -39,6 +42,7 @@ import org.json.JSONObject;
 final class Stage {
   private static final String SITE = "https://www.youtube.com";
   private final WebView view, interface_;
+  private final AssetManager assets;
   private String script;
   private final int number;
   private boolean early;
@@ -48,6 +52,7 @@ final class Stage {
   Stage(Activity activity, FrameLayout parent, WebView ui, int n) {
     interface_ = ui;
     number = n;
+    assets = activity.getAssets();
     view = new WebView(activity);
     view.setBackgroundColor(Color.BLACK);
     view.setFocusable(false);
@@ -67,10 +72,14 @@ final class Stage {
     view.addJavascriptInterface(new Object() {
       @JavascriptInterface public void send(String message) { toInterface(message); }
     }, "ktvPage");
-    try (InputStream in = activity.getAssets().open("page.js")) { script = new String(read(in), StandardCharsets.UTF_8); } catch (IOException e) { throw new IllegalStateException(e); }
+    try (InputStream in = assets.open("page.js")) { script = new String(read(in), StandardCharsets.UTF_8); } catch (IOException e) { throw new IllegalStateException(e); }
     early = WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT);
     if (early) WebViewCompat.addDocumentStartJavaScript(view, script, Collections.singleton(SITE));
     view.setWebViewClient(new Pages());
+    // YouTube's service worker may ask in place of the page.
+    ServiceWorkerController.getInstance().setServiceWorkerClient(new ServiceWorkerClient() {
+      @Override public WebResourceResponse shouldInterceptRequest(WebResourceRequest request) { return own(assets, request); }
+    });
     view.setWebChromeClient(new WebChromeClient() {
       @Override public void onPermissionRequest(PermissionRequest request) { request.deny(); }
       @Override public boolean onConsoleMessage(android.webkit.ConsoleMessage m) {
@@ -146,6 +155,21 @@ final class Stage {
     return out.toByteArray();
   }
 
+  /** The sound processor, and the user's own pictures between songs from this app's server. */
+  private static WebResourceResponse own(AssetManager assets, WebResourceRequest request) {
+    Uri uri = request.getUrl();
+    String path = uri.getPath();
+    if (!"www.youtube.com".equals(uri.getHost()) || path == null) return null;
+    try {
+      if (path.equals("/ktv-processor.js")) return new WebResourceResponse("text/javascript", "utf-8", assets.open("ktv-processor.js"));
+      if (!path.startsWith("/ads/")) return null;
+      HttpURLConnection from = (HttpURLConnection) new URL("http://localhost:" + Node.port + uri.getEncodedPath()).openConnection();
+      from.setRequestProperty("Authorization", "Basic " + Base64.encodeToString(("ktv:" + Node.PASSWORD).getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP));
+      String type = from.getContentType();
+      return new WebResourceResponse(type == null ? null : type.replaceFirst(";.*", ""), null, from.getInputStream());
+    } catch (IOException e) { return new WebResourceResponse("text/plain", null, null); }
+  }
+
   private final class Pages extends WebViewClient {
     @Override public void onPageStarted(WebView v, String url, android.graphics.Bitmap icon) {
       if (!early && url.startsWith(SITE + "/")) v.evaluateJavascript(script, null);
@@ -158,17 +182,7 @@ final class Stage {
       return !"https".equals(uri.getScheme()) || !(host.equals("consent.youtube.com") || host.equals("www.youtube.com") && "/watch".equals(uri.getPath()));
     }
 
-    /** The user's own pictures between songs come from this app's server. */
-    @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest request) {
-      Uri uri = request.getUrl();
-      if (!"www.youtube.com".equals(uri.getHost()) || uri.getPath() == null || !uri.getPath().startsWith("/ads/")) return null;
-      try {
-        HttpURLConnection from = (HttpURLConnection) new URL("http://localhost:" + Node.port + uri.getEncodedPath()).openConnection();
-        from.setRequestProperty("Authorization", "Basic " + Base64.encodeToString(("ktv:" + Node.PASSWORD).getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP));
-        String type = from.getContentType();
-        return new WebResourceResponse(type == null ? null : type.replaceFirst(";.*", ""), null, from.getInputStream());
-      } catch (IOException e) { return new WebResourceResponse("text/plain", null, null); }
-    }
+    @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest request) { return own(assets, request); }
 
     @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail detail) { ((Activity) v.getContext()).recreate(); return true; }
   }

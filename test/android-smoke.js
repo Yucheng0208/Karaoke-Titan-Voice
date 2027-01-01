@@ -109,13 +109,16 @@ async function connect(site = 'http://localhost:', stands) {
   await wait(12000);
   console.log('the real page:', await page('JSON.stringify([state.playback, state.notice])'), await youtube("document.title + ' | ' + window.ytInitialPlayerResponse?.playabilityStatus?.status").catch((e) => e.message));
   console.log('its sound:', await youtube("JSON.stringify([...document.querySelectorAll('video')].map((v) => [v.currentSrc.slice(0, 60), v.crossOrigin, v.readyState]))"), adb('logcat', '-d', '-s', 'KTV-stage'));
+  const real = await page('state.playback');
+  if (real?.time > 1 && !real.ad) assert.strictEqual(real.effects, 'on', 'the real page lets its sound be taken over');
   shot('youtube');
   const html = '<!DOCTYPE html><title>Song - YouTube</title><div id="movie_player"><video autoplay></video></div><script nonce="t">fetch("/clip.webm").then((r) => r.blob()).then((b) => { document.querySelector("video").src = URL.createObjectURL(b); })</script>';
   stands = ({ requestId, request }) => {
+    if (request.url.endsWith('/ktv-processor.js')) { youtube.call('Fetch.continueRequest', { requestId }); return; }
     const { pathname } = new URL(request.url), file = { '/watch': Buffer.from(html), '/clip.webm': fs.readFileSync(clip) }[pathname];
     youtube.call('Fetch.fulfillRequest', { requestId, responseCode: file ? 200 : 404, body: (file || Buffer.alloc(0)).toString('base64'), responseHeaders: [
       { name: 'content-type', value: pathname === '/watch' ? 'text/html; charset=utf-8' : 'video/webm' },
-      { name: 'content-security-policy', value: "require-trusted-types-for 'script'" }, { name: 'content-security-policy', value: "script-src 'nonce-t' 'strict-dynamic'" }] });
+      { name: 'content-security-policy', value: "require-trusted-types-for 'script'" }, { name: 'content-security-policy', value: "script-src 'nonce-t' 'strict-dynamic'" }, { name: 'content-security-policy', value: "script-src 'self' 'unsafe-inline' https://www.youtube.com" }] });
   };
   await youtube.call('Fetch.enable', { patterns: [{ urlPattern: 'https://www.youtube.com/*' }] });
   await youtube.call('Page.reload', {});

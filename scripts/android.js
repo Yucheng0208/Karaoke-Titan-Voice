@@ -89,6 +89,7 @@ function code() {
   for (const name of packages()) copy(name, (f) => !unused.test(f.replaceAll('\\', '/')));
   fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
   fs.writeFileSync(path.join(OUT, 'assets', 'page.js'), pageScript());
+  fs.copyFileSync(path.join(__dirname, '..', 'src/dsp/ktv-processor.js'), path.join(OUT, 'assets', 'ktv-processor.js'));
   const zip = path.join(OUT, 'assets', 'app.zip');
   fs.rmSync(zip, { force: true });
   execFileSync('zip', ['-qrX9', zip, '.'], { cwd: stage });
