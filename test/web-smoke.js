@@ -111,6 +111,27 @@ const PLAYER = `window.YT = { Player: class {
   await page.click('#gameToggle');
 
   // A second page takes over.
+  // A phone wears its own colours, keeps them, and can follow the computer again.
+  const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, ignoreHTTPSErrors: true, locale: 'zh-TW' }), hand = await mobile.newPage();
+  const worn = () => hand.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
+  await hand.goto(`${state().qr.url}/#${state().qr.pin}${encodeURIComponent('小美')}|${encodeURIComponent('#5b3fd6,#f6f3ff')}`);
+  await until('colours carried over', async () => (await worn()) === '#f6f3ff');
+  await hand.click('#colorsOpen');
+  if (process.env.SHOTS) await hand.screenshot({ path: path.join(process.env.SHOTS, 'phone-light.png') });
+  await hand.click('#colors .preset:nth-of-type(5)');
+  const chosen = await worn();
+  await hand.reload();
+  await until('colours kept', async () => (await worn()) === chosen && chosen !== '#f6f3ff');
+  await hand.click('#colorsOpen');
+  if (process.env.SHOTS) await hand.screenshot({ path: path.join(process.env.SHOTS, 'phone-colors.png') });
+  await hand.fill('#colors input >> nth=1', '#101820');
+  assert.strictEqual(await worn(), '#101820');
+  await hand.click('#colors .shared');
+  assert.strictEqual(await worn(), state().settings.background);
+  await hand.setViewportSize({ width: 320, height: 600 });
+  assert.ok(await hand.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'fits a small phone');
+  if (process.env.SHOTS) await hand.screenshot({ path: path.join(process.env.SHOTS, 'phone-small.png') });
+  await mobile.close();
   const second = await context.newPage();
   await second.goto(url);
   await until('taken over', () => page.isVisible('#webStart'));

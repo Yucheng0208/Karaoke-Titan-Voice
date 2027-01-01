@@ -9,6 +9,7 @@
     // The app's name: a pun about singing in each language.
     appName: ['歌神上聲', '麦霸天下', 'Singcerely', '歌らオケ', '노래방구석', 'Encantados', 'EnChanté', 'Singsationell', 'Cantástico', 'Hay Hát'],
     colors: ['配色', '配色', 'Colors', '配色', '색상', 'Colores', 'Couleurs', 'Farben', 'Cores', 'Màu sắc'],
+    colorsShared: ['跟電腦一樣', '跟电脑一样', 'Same as the computer', 'PCと同じ', '컴퓨터와 같게', 'Como en el ordenador', 'Comme sur l’ordinateur', 'Wie am Computer', 'Igual ao computador', 'Giống máy tính'],
     accent: ['主色', '主色', 'Accent', 'メインカラー', '강조색', 'Principal', 'Accent', 'Akzent', 'Destaque', 'Màu chính'],
     background: ['背景色', '背景色', 'Background', '背景色', '배경색', 'Fondo', 'Fond', 'Hintergrund', 'Fundo', 'Màu nền'],
     search: ['搜尋', '搜索', 'Search', '検索', '검색', 'Buscar', 'Rechercher', 'Suchen', 'Buscar', 'Tìm'],

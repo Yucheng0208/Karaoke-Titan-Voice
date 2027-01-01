@@ -28,6 +28,8 @@ li > div:not(.actions) { flex: 1 1 calc(100% - 100px); min-width: 0; }
 li p { overflow-wrap: anywhere; }
 li img { flex: none; width: 88px; height: 50px; object-fit: cover; border-radius: 6px; background: var(--raised); }
 #mic { width: 100%; } #mic[aria-pressed=true] { background: var(--gold); color: var(--ink); font-weight: 600; }
+#colors { padding: 14px 0 6px; } #colors > div { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; } #colors .preset { width: 46px; min-height: 46px; padding: 0; border: 2px solid var(--line); border-radius: 50%; } #colors .preset[aria-pressed=true] { border-color: var(--text); box-shadow: 0 0 0 2px var(--gold); }
+#colors .shared[aria-pressed=true] { background: var(--gold); color: var(--ink); font-weight: 600; } #colors label { display: flex; align-items: center; gap: 8px; } #colors input { width: 56px; padding: 4px; }
 #micHelp { display: grid; gap: 10px; padding: 14px 0; color: var(--dim); }
 #queue li { padding-left: 38px; position: relative; }
 .grip { position: absolute; left: -8px; top: 0; bottom: 0; width: 42px; margin: auto 0; padding: 0; display: grid; place-items: center; background: none; color: var(--dim); touch-action: none; cursor: grab; }
@@ -109,7 +111,8 @@ nav > * { width: 100%; }
 <div id="game" class="g-box" hidden><div id="gamePage" class="g-page"></div><button id="gameClose"></button></div>
 <div id="top"><input id="name" maxlength="30" autocomplete="nickname">
 <form id="find"><input id="query" type="search" enterkeyhint="search"><button class="gold" id="go"></button></form></div>
-<div id="extras"><button id="mic" hidden></button><button id="sayOpen" aria-expanded="false" aria-controls="sayForm"></button><button id="gameOpen" hidden></button></div>
+<div id="extras"><button id="mic" hidden></button><button id="sayOpen" aria-expanded="false" aria-controls="sayForm"></button><button id="colorsOpen" aria-expanded="false" aria-controls="colors"></button><button id="gameOpen" hidden></button></div>
+<div id="colors" hidden></div>
 <form id="sayForm" hidden><input id="say" maxlength="40" autocomplete="off" enterkeyhint="send"><button class="gold"></button></form>
 <div id="micHelp" hidden><p></p><button class="gold"></button></div>
 <p id="message" role="status"></p>
@@ -142,6 +145,38 @@ $('query').placeholder = t('searchHint'); $('query').setAttribute('aria-label', 
 $('go').textContent = t('search');
 $('name').value = localStorage.name || '';
 $('name').addEventListener('input', () => { localStorage.name = $('name').value.trim(); });
+
+// Every phone may wear its own colours; without a choice it follows the computer.
+let sharedColors = { accent: theme.PRESETS[0][0], background: theme.PRESETS[0][1] };
+const colorsOf = (text) => { const [accent, background] = String(text || '').split(','); return theme.isColor(accent) && theme.isColor(background) ? { accent, background } : null; };
+const paint = () => theme.apply(colorsOf(localStorage.colors) || sharedColors, document.documentElement);
+function wear(colors) {
+  if (colors) localStorage.colors = `${colors.accent},${colors.background}`; else delete localStorage.colors;
+  paint();
+  showColors();
+}
+function showColors() {
+  const own = colorsOf(localStorage.colors), now = own || sharedColors, presets = document.createElement('div'), free = document.createElement('div');
+  const shared = Object.assign(document.createElement('button'), { className: 'shared', textContent: t('colorsShared'), ariaPressed: String(!own) });
+  shared.addEventListener('click', () => wear(null));
+  presets.append(shared, ...theme.PRESETS.map(([accent, background]) => {
+    const b = Object.assign(document.createElement('button'), { className: 'preset', ariaPressed: String(Boolean(own) && own.accent === accent && own.background === background) });
+    b.style.background = `linear-gradient(135deg, ${accent} 50%, ${background} 50%)`;
+    b.setAttribute('aria-label', `${accent} ${background}`);
+    b.addEventListener('click', () => wear({ accent, background }));
+    return b;
+  }));
+  free.append(...['accent', 'background'].map((name) => {
+    const label = document.createElement('label'), input = Object.assign(document.createElement('input'), { type: 'color', value: now[name] });
+    // Painted while choosing; the panel is rebuilt afterwards, or the picker would close.
+    input.addEventListener('input', () => { localStorage.colors = Object.values({ ...(colorsOf(localStorage.colors) || sharedColors), [name]: input.value }).join(); paint(); });
+    input.addEventListener('change', showColors);
+    label.append(t(name), input);
+    return label;
+  }));
+  $('colors').replaceChildren(presets, free);
+}
+paint();
 
 // The PIN is kept until this page is closed.
 let pin = sessionStorage.pin || '';
@@ -300,7 +335,8 @@ async function refresh() {
   if (order.dragging || JSON.stringify(s) === shown) return;
   queued = s.queue;
   shown = JSON.stringify(s);
-  theme.apply(s.theme, document.documentElement);
+  sharedColors = s.theme;
+  paint();
   $('now').textContent = s.current ? `${t('nowSinging')}: ${s.current.title}` : t('idleTitle');
   $('queueTitle').textContent = `${t('queue')} ${s.queue.length || ''}`;
   $('queue').replaceChildren(...s.queue.map((q, i) => {
@@ -438,6 +474,12 @@ function showFx(open) {
 $('fxOpen').addEventListener('click', () => showFx($('fx').hidden));
 document.addEventListener('pointerdown', (e) => { if (!e.target.closest('#fx, #fxOpen')) showFx(false); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') showFx(false); });
+$('colorsOpen').append(symbol('fa-palette'), ` ${t('colors')}`);
+$('colorsOpen').addEventListener('click', () => {
+  $('colors').hidden = !$('colors').hidden;
+  $('colorsOpen').setAttribute('aria-expanded', !$('colors').hidden);
+  if (!$('colors').hidden) showColors();
+});
 $('sayOpen').append(symbol('fa-comment-dots'), ` ${t('say')}`);
 $('say').placeholder = t('sayHint'); $('say').setAttribute('aria-label', t('sayHint'));
 $('sayForm').lastElementChild.append(symbol('fa-paper-plane'));
@@ -460,12 +502,15 @@ $('sayForm').addEventListener('submit', async (e) => {
 $('micHelp').firstChild.textContent = t('phoneMicHelp');
 $('micHelp').lastChild.textContent = t('goOn');
 $('micHelp').lastChild.addEventListener('click', () => {
-  location.href = `https://${location.hostname}:${securePort}/#${pin}${encodeURIComponent($('name').value.trim())}`;
+  location.href = `https://${location.hostname}:${securePort}/#${pin}${encodeURIComponent($('name').value.trim())}|${encodeURIComponent(localStorage.colors || '')}`;
 });
-if (location.hash) { // the PIN and name typed on the first address
+if (location.hash) { // the PIN, name and colours chosen on the first address
   try {
     pin = sessionStorage.pin = location.hash.slice(1, 5);
-    $('name').value = localStorage.name = decodeURIComponent(location.hash.slice(5));
+    const [name, colors] = location.hash.slice(5).split('|').map(decodeURIComponent);
+    $('name').value = localStorage.name = name;
+    if (colorsOf(colors)) localStorage.colors = colors;
+    paint();
   } catch { /* not ours */ }
   history.replaceState(null, '', '/');
 }
