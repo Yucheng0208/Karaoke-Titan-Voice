@@ -31,8 +31,8 @@
       if (!r.width || r.right <= left || r.left >= right) continue;
       if (r.left <= left) left = r.right; else right = r.left;
     }
-    const room = right - left > 120 && slot.height > 40, k = devicePixelRatio;
-    const next = { shown: room && at.visible, ...(room && { x: left * k, y: slot.top * k, width: (right - left) * k, height: slot.height * k }) };
+    const room = right - left > 120 && slot.height > 40, seen = visualViewport;
+    const next = { shown: room && at.visible, ...(room && { x: left - seen.offsetLeft, y: slot.top - seen.offsetTop, width: right - left, height: slot.height, across: seen.width }) };
     if (JSON.stringify(next) !== at.place) { at.place = JSON.stringify(next); toView(at.n, { place: next }); }
   }
   if (android) setInterval(() => places.forEach(putView), 100);

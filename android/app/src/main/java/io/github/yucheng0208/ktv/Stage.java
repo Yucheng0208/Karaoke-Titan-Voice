@@ -69,6 +69,7 @@ final class Stage {
     String version = settings.getUserAgentString().replaceFirst("(?s).*Chrome/(\\d+).*", "$1");
     settings.setUserAgentString("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/" + version + ".0.0.0 Safari/537.36");
     settings.setUseWideViewPort(false);
+    settings.setSupportZoom(false);
     view.addJavascriptInterface(new Object() {
       @JavascriptInterface public void send(String message) { toInterface(message); }
     }, "ktvPage");
@@ -114,9 +115,11 @@ final class Stage {
         JSONObject p = m.getJSONObject("place");
         show(p.getBoolean("shown"));
         if (!p.has("x")) return;
-        FrameLayout.LayoutParams at = new FrameLayout.LayoutParams((int) Math.round(p.getDouble("width")), (int) Math.round(p.getDouble("height")));
-        at.leftMargin = (int) Math.round(p.getDouble("x"));
-        at.topMargin = (int) Math.round(p.getDouble("y"));
+        // Measured on the page itself: what it says of the screen's density can be wrong.
+        double k = interface_.getWidth() / p.getDouble("across");
+        FrameLayout.LayoutParams at = new FrameLayout.LayoutParams((int) Math.round(p.getDouble("width") * k), (int) Math.round(p.getDouble("height") * k));
+        at.leftMargin = (int) Math.round(p.getDouble("x") * k);
+        at.topMargin = (int) Math.round(p.getDouble("y") * k);
         view.setLayoutParams(at);
       } else if (m.has("tell")) {
         JSONArray tell = m.getJSONArray("tell");

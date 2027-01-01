@@ -97,6 +97,7 @@ public final class MainActivity extends Activity {
     settings.setAllowFileAccess(false);
     settings.setAllowContentAccess(false);
     settings.setTextZoom(100);
+    settings.setSupportZoom(false);
     web.setOverScrollMode(View.OVER_SCROLL_NEVER);
     // Only the app's own pages are ever shown here.
     web.addJavascriptInterface(new Object() {

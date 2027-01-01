@@ -265,6 +265,10 @@ const overlay = {
       // Nobody sees or reaches YouTube's page; only skipping an ad opens it for a moment.
       this.host.style.pointerEvents = skipping ? 'none' : 'auto';
       this.host.style.background = effects === 'unavailable' && isOwn ? 'transparent' : '#000';
+      // What is seen of a page that a phone shows smaller or larger.
+      const v = visualViewport, zoomed = Math.abs(v.scale - 1) > 0.001;
+      if (zoomed || this.zoomed) Object.assign(this.host.style, zoomed ? { inset: 'auto', left: `${v.offsetLeft}px`, top: `${v.offsetTop}px`, width: `${v.width}px`, height: `${v.height}px` } : { inset: '0', width: 'auto', height: 'auto' });
+      this.zoomed = zoomed;
       if (!this.host.isConnected) document.documentElement.append(this.host);
     }
     const when = audio ? audio.ctx.currentTime - DELAY : -1;
@@ -330,12 +334,15 @@ const overlay = {
     this.invite.style.display = on && !ads.length && qr ? 'grid' : 'none';
     this.inviteText.textContent = `${text.scanInvite}\nPIN ${settings.pin}`;
     // "Getting the song ready" and "Up next: ..." take turns.
-    const turnOf = text.comingUp ? Math.floor(performance.now() / 3500) % 2 : 0;
+    const now = performance.now(), turned = now > (this.turnEnd || 0);
+    if (turned) { this.nameTurn = !this.nameTurn; this.turnEnd = now + 3500; }
+    const turnOf = text.comingUp && this.nameTurn;
     this.letters.style.display = turnOf ? 'none' : 'block';
     this.coming.style.display = turnOf ? 'block' : 'none';
     // What it is stands above, the name below.
     if (this.comingWhat.textContent !== text.comingUp) this.comingWhat.textContent = text.comingUp;
-    ktvRoll(this.comingName, text.title || '');
+    const pass = ktvRoll(this.comingName, text.title || '');
+    if (turned && turnOf) this.turnEnd = now + Math.max(3500, pass); // a long name is seen to its end
     this.comingName.lang = settings.titleLanguage;
     const key = on ? JSON.stringify([text.preparing, ads, Boolean(qr)]) : '';
     if (key === this.prepared) return;
@@ -346,7 +353,7 @@ const overlay = {
     if (!on) return;
     this.preparing.style.cssText = ads.length
       ? `position:absolute;${settings.clock && settings.clockPlace === 'left' ? 'right' : 'left'}:2.5cqh;top:2.5cqh;padding:1cqh 2.2cqh;border-radius:4cqh;background:#000b;font-size:3.4cqh;max-width:${settings.clock ? 55 : 80}cqw;`
-      : `position:absolute;left:5%;right:5%;top:${qr ? 4 : 30}%;height:28cqh;display:grid;align-content:center;text-align:center;line-height:1.25;`;
+      : `position:absolute;left:5%;right:5%;top:${qr ? 4 : 30}%;height:28cqh;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;text-align:center;line-height:1.25;`;
     [...text.preparing].forEach((letter, i) => {
       const el = make('span', 'display:inline-block;white-space:pre;', this.letters);
       el.textContent = letter;
@@ -647,7 +654,8 @@ function watchAds() {
   const r = button?.getBoundingClientRect();
   if (!r?.width || skipping || performance.now() - skipped < 1000) return;
   skipped = performance.now();
-  skipping = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  const { scale, offsetLeft, offsetTop } = visualViewport;
+  skipping = { x: (r.left + r.width / 2 - offsetLeft) * scale, y: (r.top + r.height / 2 - offsetTop) * scale };
   overlay.host.style.pointerEvents = 'none';
   // Two frames later the page can be clicked; a busy or hidden page draws late or not at all.
   let pressed = false;

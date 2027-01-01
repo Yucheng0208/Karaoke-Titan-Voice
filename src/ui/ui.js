@@ -280,7 +280,7 @@ function statusText({ current, playback, notice, settings: s }) {
   if (playback.paused === undefined || playback.ad) return `${t('preparing')}…`;
   if (playback.effects === 'unavailable') return t('noEffects');
   const removing = s.vocalRemoval > 0 && s.channel === 'stereo';
-  if (removing || s.channel !== 'stereo' || s.key || s.tempo !== 1) return [removing && t(playback.ai ? 'aiOn' : 'basicOn'), t('rightsOnly')].filter(Boolean).join(' · ');
+  if (removing || s.channel !== 'stereo' || s.key || s.tempo !== 1) return [removing && t(playback.ai ? 'aiOn' : state.aiExpected ? 'basicOn' : 'basicOnly'), t('rightsOnly')].filter(Boolean).join(' · ');
   return '';
 }
 

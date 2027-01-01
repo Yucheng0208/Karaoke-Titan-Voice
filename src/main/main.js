@@ -1165,5 +1165,5 @@ else {
 
 module.exports = {
   views: () => ({ win, stage, spare }),
-  state: () => ({ playlist, settings, folder, playback, wheel, terms, closing, clockText, panel, showQueue, theater, controls, results, applause, aiReady, qr, game, update }),
+  state: () => ({ playlist, settings, folder, playback, wheel, terms, closing, clockText, panel, showQueue, theater, controls, results, applause, aiReady, aiExpected: Boolean(ai), qr, game, update }),
 };

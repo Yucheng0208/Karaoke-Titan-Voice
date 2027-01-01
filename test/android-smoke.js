@@ -80,9 +80,9 @@ async function connect(site = 'http://localhost:', stands) {
     await wait(700);
     shot(name);
     const fits = await page(`(() => { const d = document.documentElement, box = (s) => document.querySelector(s).getBoundingClientRect();
-      return { wide: d.scrollWidth <= innerWidth, slot: box('#slot').height > innerHeight * 0.3, footer: Math.round(box('footer').bottom) <= innerHeight + 1, size: [innerWidth, innerHeight] }; })()`);
+      return { wide: d.scrollWidth <= innerWidth, slot: box('#slot').height > innerHeight * 0.3, seek: box('#seek').width >= 90, footer: Math.round(box('footer').bottom) <= innerHeight + 1, size: [innerWidth, innerHeight] }; })()`);
     console.log(name, JSON.stringify(fits));
-    assert.ok(fits.wide && fits.slot && fits.footer, name);
+    assert.ok(fits.wide && fits.slot && fits.seek && fits.footer, name);
     // No status bar and no navigation bar: the app has the whole screen.
     const [short, long] = size.split('x').map(Number).sort((x, y) => x - y);
     assert.ok(Math.abs(Math.min(...fits.size) - short) < 3 && Math.abs(Math.max(...fits.size) - long) < 3, `${name} fills the screen: ${fits.size} of ${short} x ${long}`);
@@ -113,6 +113,7 @@ async function connect(site = 'http://localhost:', stands) {
   if (real?.time > 1 && !real.ad) assert.strictEqual(real.effects, 'on', 'the real page lets its sound be taken over');
   if (real?.effects === 'on' && !real.paused) await until('the real song goes on', () => page('state.playback.time > 2'), 60000);
   shot('youtube');
+  console.log('its size:', await youtube('JSON.stringify([visualViewport.width, visualViewport.scale, innerWidth, document.documentElement.scrollWidth, devicePixelRatio])'), await page('JSON.stringify([document.querySelector("#slot").clientWidth, devicePixelRatio])'));
   const html = '<!DOCTYPE html><title>Song - YouTube</title><div id="movie_player"><video autoplay></video></div><script nonce="t">fetch("/clip.webm").then((r) => r.blob()).then((b) => { document.querySelector("video").src = URL.createObjectURL(b); })</script>';
   stands = ({ requestId, request }) => {
     if (request.url.endsWith('/ktv-processor.js')) { youtube.call('Fetch.continueRequest', { requestId }); return; }
@@ -131,6 +132,18 @@ async function connect(site = 'http://localhost:', stands) {
   await until('it goes on with another key', async () => await page('state.playback.time') > before + 4, 40000);
   console.log('four seconds of it took', (Date.now() - from) / 1000);
   shot('youtube-stand-in');
+  // The song's view covers the place that the page keeps for it, whatever the density says.
+  const places = async () => [await page("(() => { const r = document.querySelector('#slot').getBoundingClientRect(); return { slot: [r.width, r.height], seen: [visualViewport.width, visualViewport.scale, innerWidth, devicePixelRatio] }; })()"),
+    await youtube('({ slot: [visualViewport.width, visualViewport.height], seen: [visualViewport.width, visualViewport.scale, innerWidth, devicePixelRatio, screen.width] })')];
+  for (const [density, turned] of [[160, 0], [170, 0], [170, 1], [160, 0]]) {
+    adb('shell', 'wm', 'density', String(density));
+    adb('shell', 'settings', 'put', 'system', 'user_rotation', String(turned));
+    await wait(3000);
+    const [own, song] = await places();
+    console.log(`density ${density}, turned ${turned}:`, JSON.stringify([own, song]));
+    shot(`place-${density}-${turned}`);
+    for (const i of [0, 1]) assert.ok(Math.abs(own.slot[i] - song.slot[i]) < 4, 'the song fills its place');
+  }
   const at = await page("(() => { const r = document.querySelector('#slot').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2].map((n) => Math.round(n * devicePixelRatio)); })()");
   adb('shell', 'input', 'tap', ...at.map(String));
   await wait(1500);

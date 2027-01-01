@@ -132,10 +132,10 @@ aside { flex: 0 0 280px; display: flex; flex-direction: column; min-height: 0; p
 #score { font-size: 38px; line-height: 1.1; color: var(--accent-text); font-variant-numeric: tabular-nums; }
 
 footer { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; row-gap: 10px; padding: 10px 16px 12px; background: var(--panel); border-top: 1px solid var(--line); }
-.now { display: grid; grid-template-columns: minmax(160px, 1fr) auto minmax(260px, 1fr); align-items: center; gap: 16px; }
+.now { display: grid; grid-template-columns: minmax(160px, 1fr) minmax(0, auto) minmax(260px, 1fr); align-items: center; gap: 16px; }
 #title { font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #status { color: var(--dim); font-size: 13px; }
-.seek { display: flex; align-items: center; gap: 10px; color: var(--dim); font-variant-numeric: tabular-nums; }
+.seek { min-width: 0; display: flex; align-items: center; gap: 10px; color: var(--dim); font-variant-numeric: tabular-nums; }
 .buttons { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .buttons > button, .buttons .seg button { display: grid; justify-items: center; align-content: center; gap: 5px; min-width: 0; padding: 7px 5px; font-size: clamp(10.5px, .92vw, 12px); line-height: 1.15; }
 .buttons > button, .buttons .seg button { flex: 1 1 auto; height: 58px; } /* as wide as the words need, all of one height */
@@ -217,6 +217,7 @@ body.theater.finding header { display: block; padding-left: 16px; }
   .panel, aside { position: absolute; inset: 0 auto 0 0; z-index: 4; width: min(400px, 100%); box-shadow: 0 0 30px #000a; }
   aside { inset: 0 0 0 auto; width: min(320px, 100%); }
   footer { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; padding: 8px 10px; }
+  #title, #status { text-align: center; }
   .now { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 2px 12px; } #status { grid-column: 1 / -1; grid-row: 2; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #status:has(span:empty) { display: none; }
   .buttons { gap: 4px; } .buttons > button, .buttons .seg button { padding-inline: 2px; }
   #scan img { width: 64px; } #scan .pin { font-size: 12px; } #scan { min-height: 0; }
@@ -250,7 +251,7 @@ body.theater.finding header { display: block; padding-left: 16px; }
   header { padding: 5px 8px; } header button, #query { min-height: 40px; }
   #marquee { height: 28px; font-size: 14px; }
   footer { padding: 5px 8px; row-gap: 4px; }
-  .now { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.4fr); } #status { grid-area: auto; }
+  .now { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 0 14px; } #title { font-size: 15px; } #status { grid-area: 2 / 1; } .seek { grid-area: 1 / 2 / 3; }
   .seek input { height: 24px; }
   .buttons > button, .buttons .seg button, .seg { height: 48px; } .buttons > button, .buttons .seg button { gap: 2px; padding: 4px; } .buttons i { font-size: 17px; }
   #pitch, body.theater #pitch { height: 64px; } #lane, body.theater #lane { height: 63px; } #note { font-size: 20px; } #score { font-size: 24px; }
@@ -276,6 +277,7 @@ body.theater.finding header { display: block; padding-left: 16px; }
 @media (max-height: 620px) and (min-width: 701px) { body:has(.panel:not([hidden])) :is(.now, .steps) { display: none; } }
 @media (max-height: 520px) and (min-width: 701px) { body:has(.panel:not([hidden])) #scan { display: none; } }
 @media (max-height: 520px) and (max-width: 999px) { #scan { display: none; } .now, .buttons { grid-column: 1 / -1; } }
+@media (max-height: 520px) and (max-width: 760px) { .now { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); padding-right: 330px; } .buttons > .steps { width: 318px; gap: 8px; } .buttons .step { grid-template-columns: minmax(0, 1fr) 42px 40px 42px; } }
 @media (max-height: 520px) and (max-width: 999px) { /* only pictures; the words stay for screen readers */
   .buttons { gap: 4px; } .buttons > button > span, .seg button > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .buttons > button, .buttons .seg button, .seg { height: 44px; } .buttons > button, .buttons .seg button { flex: 1 1 0; min-height: 0; padding: 2px; } .seg { gap: 4px; flex: 3 1 0; }
