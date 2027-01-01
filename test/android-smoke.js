@@ -1,0 +1,101 @@
+'use strict';
+// Installs the (debuggable) app on the connected device or emulator and uses it
+// in several screen sizes, through the WebView's own debugger. Needs adb and ffmpeg.
+const assert = require('node:assert');
+const { execFileSync } = require('node:child_process');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const WebSocket = require('ws');
+
+const APP = 'io.github.yucheng0208.ktv', shots = process.env.SHOTS || '';
+const adb = (...args) => execFileSync('adb', args, { encoding: 'utf8', maxBuffer: 1e8 }).trim();
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const shot = (name) => { if (shots) fs.writeFileSync(path.join(shots, `${name}.png`), execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 1e8 })); };
+async function until(what, fn, ms = 30000) {
+  for (const end = Date.now() + ms; Date.now() < end; await wait(250)) { const v = await Promise.resolve().then(fn).catch(() => null); if (v) return v; }
+  throw new Error(`timed out: ${what}`);
+}
+
+// What the page answers.
+async function connect() {
+  const pid = adb('shell', 'pidof', APP);
+  adb('forward', 'tcp:9333', `localabstract:webview_devtools_remote_${pid}`);
+  const pages = await (await fetch('http://127.0.0.1:9333/json')).json();
+  const page = pages.find((p) => p.type === 'page' && p.url.startsWith('http://localhost:'));
+  if (!page) return null;
+  const socket = new WebSocket(page.webSocketDebuggerUrl, { perMessageDeflate: false }), waiting = new Map();
+  await new Promise((done, fail) => { socket.on('open', done).on('error', fail); });
+  socket.on('message', (m) => { const { id, result } = JSON.parse(m); waiting.get(id)?.(result); });
+  let turn = 0;
+  const ask = (expression) => new Promise((done) => { waiting.set(++turn, done); socket.send(JSON.stringify({ id: turn, method: 'Runtime.evaluate', params: { expression, awaitPromise: true, returnByValue: true, userGesture: true } })); });
+  return async (expression) => {
+    const r = await Promise.race([ask(expression), wait(10000).then(() => ({ exceptionDetails: 'no answer' }))]);
+    if (r.exceptionDetails) throw new Error(`${expression}: ${JSON.stringify(r.exceptionDetails).slice(0, 300)}`);
+    return r.result.value;
+  };
+}
+
+(async () => {
+  if (shots) fs.mkdirSync(shots, { recursive: true });
+  adb('install', '-r', '-g', process.argv[2]);
+  adb('logcat', '-c');
+  const songs = `/sdcard/Android/data/${APP}/files/KTV/Songs`, clip = path.join(os.tmpdir(), 'clip.webm');
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'testsrc=s=640x360:r=24:d=60', '-f', 'lavfi', '-i', 'sine=440:d=60', '-c:v', 'libvpx', '-deadline', 'realtime', '-cpu-used', '8', '-c:a', 'libopus', clip]);
+  adb('shell', 'am', 'start', '-W', '-n', `${APP}/.MainActivity`);
+  const page = await until('the page', connect, 90000);
+  await until('the interface', () => page("typeof state !== 'undefined' && Boolean(state)"));
+  await wait(4500);
+  shot('notice');
+  assert.strictEqual(await page("document.getElementById('webStart') === null && welcome.state"), 'playing', 'music without a press');
+  await page("document.querySelector('#terms .terms').scrollTo(0, 1e6)");
+  await until('may agree', () => page("!document.getElementById('agree').disabled"));
+  await page("document.getElementById('agree').click()");
+  await until('agreed', () => page('state.terms === null'));
+
+  // A song of the user's own plays, with its sound through the app.
+  adb('push', clip, '/data/local/tmp/song.webm');
+  adb('shell', `mkdir -p ${songs} && cp /data/local/tmp/song.webm '${songs}/Tester - Song.webm'`);
+  await page("ktv.command('submit', 'Tester')");
+  await until('the song is found', () => page("(state.results?.songs || []).some((s) => s.file)"));
+  await page("ktv.command('add', state.results.songs.find((s) => s.file))");
+  await until('it plays', () => page('state.playback?.time > 2'), 30000);
+  await page("ktv.command('settings', { clock: true })");
+
+  const sizes = { phone: ['1080x2400', 420, 0], 'phone-wide': ['1080x2400', 420, 1], tablet: ['1600x2560', 320, 1], car: ['1024x600', 160, 0], 'car-wide': ['1280x480', 160, 0] };
+  adb('shell', 'settings', 'put', 'system', 'accelerometer_rotation', '0');
+  for (const [name, [size, density, turned]] of Object.entries(sizes)) {
+    adb('shell', 'wm', 'size', size);
+    adb('shell', 'wm', 'density', String(density));
+    adb('shell', 'settings', 'put', 'system', 'user_rotation', String(turned));
+    await wait(2500);
+    await page("ktv.command('panel', null)");
+    await wait(700);
+    shot(name);
+    const fits = await page(`(() => { const d = document.documentElement, box = (s) => document.querySelector(s).getBoundingClientRect();
+      return { wide: d.scrollWidth <= innerWidth, slot: box('#slot').height > innerHeight * 0.3, footer: Math.round(box('footer').bottom) <= innerHeight + 1, size: [innerWidth, innerHeight] }; })()`);
+    console.log(name, JSON.stringify(fits));
+    assert.ok(fits.wide && fits.slot && fits.footer, name);
+    await page("ktv.command('panel', 'settings')");
+    await until('settings', () => page("!document.getElementById('settings').hidden"));
+    await wait(400);
+    shot(`${name}-settings`);
+    adb('shell', 'input', 'keyevent', 'BACK');
+    await until('back closes them', () => page('state.panel === null'));
+  }
+  assert.ok(await page('state.playback.time > 4'), 'the song went on through it all');
+
+  // Phones reach their page; the screen itself is only for this app.
+  adb('forward', 'tcp:9334', 'tcp:8686');
+  assert.strictEqual((await fetch('http://127.0.0.1:9334/')).status, 200);
+  console.log('address for phones:', await page('state.qr && state.qr.url'));
+  const own = await page('location.port');
+  adb('forward', 'tcp:9335', `tcp:${own}`);
+  assert.strictEqual((await fetch('http://127.0.0.1:9335/')).status, 401);
+  console.log('android smoke test passed');
+  process.exit(0);
+})().catch((e) => {
+  console.error(e);
+  try { shot('failed'); console.log(adb('logcat', '-d', '-s', 'KTV', 'KTV-page', 'AndroidRuntime', 'DEBUG', 'libc').slice(-6000)); } catch { /* no device */ }
+  process.exit(1);
+});

@@ -7,3 +7,7 @@ build/localized/
 data/
 KTV/
 .env
+android/build/
+android/app/build/
+android/app/.cxx/
+android/.gradle/

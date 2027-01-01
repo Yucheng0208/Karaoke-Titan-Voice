@@ -21,7 +21,7 @@ const { app, ipcMain, page, handlers } = require('./electron.js');
 const ROOT = path.join(__dirname, '..', '..');
 const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', png: 'image/png', mp3: 'audio/mpeg', woff2: 'font/woff2' };
 const FILES = /^\/(src\/(ui\/[\w./-]+|dsp\/[\w-]+|web\/(bridge|frame|pack)|preload\/(stage|sharpen)|[\w-]+)\.(js|css|png|mp3)|node_modules\/@fortawesome\/fontawesome-free\/(css\/(fontawesome|solid)\.min\.css|webfonts\/fa-solid-900\.woff2))$/;
-const { KTV_PASSWORD: password = '', KTV_ADDRESS: address = '' } = process.env;
+const { KTV_PASSWORD: password = '', KTV_ADDRESS: address = '', KTV_HOST: only = '' } = process.env; // KTV_HOST: for the Android app, which serves only itself
 
 const warmupFolder = () => path.join(app.getPath('videos'), 'KTV');
 const digest = (s) => crypto.createHash('sha256').update(s).digest();
@@ -136,8 +136,8 @@ async function start({ port = Number(process.env.KTV_PORT || 8080) } = {}) {
     if (req.url !== '/socket' || !req.headers.origin || allowed(req) !== 200) { socket.end('HTTP/1.1 403 Forbidden\r\n\r\n'); return; }
     sockets.handleUpgrade(req, socket, head, (ws) => sockets.emit('connection', ws));
   };
-  const servers = [http.createServer(handle), https.createServer(await certificate(path.join(app.getPath('userData'), 'phone-certificate.json')), handle)];
-  await Promise.all(servers.map((s, i) => new Promise((ready, fail) => { s.on('upgrade', upgrade).on('error', fail).listen(port && port + i, ready); })));
+  const servers = [http.createServer(handle), ...(only ? [] : [https.createServer(await certificate(path.join(app.getPath('userData'), 'phone-certificate.json')), handle)])];
+  await Promise.all(servers.map((s, i) => new Promise((ready, fail) => { s.on('upgrade', upgrade).on('error', fail).listen({ port: port && port + i, ...(only && { host: only }) }, ready); })));
   console.log(`KTV is ready: http://localhost:${servers[0].address().port}`);
   return { main, port: servers[0].address().port, close: () => servers.forEach((s) => s.close()) };
 }

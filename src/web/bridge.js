@@ -25,8 +25,9 @@
     show();
     document.getElementById('game').before(frame);
   }
-  // The folder is on the server, so there is nothing here to open it with.
-  document.head.insertAdjacentHTML('beforeend', '<style>[data-do=folder], [data-do=decline] { display: none !important; }</style>');
+  const android = window.ktvAndroid; // the Android app, see ../../android
+  // The folder is on the server, so there is nothing here to open it with; the app adds files to it.
+  document.head.insertAdjacentHTML('beforeend', `<style>${android ? '' : '[data-do=folder], '}[data-do=decline] { display: none !important; }</style>`);
 
   // Used by frame.js, the page inside.
   window.stageBridge = { send, sound: (block) => { if (socket.readyState === 1) socket.send(packing.pack(block)); }, moved: () => moved() };
@@ -74,10 +75,10 @@
   function moved() { if (Date.now() - last > 300) { last = Date.now(); post({ pointer: true }); } }
   for (const type of ['pointermove', 'keydown', 'pointerdown']) window.addEventListener(type, moved);
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) post({ leftFullScreen: true }); });
-  window.addEventListener('load', () => { if (!over) cover(); });
+  window.addEventListener('load', () => { if (!over && !android) cover(); });
 
   window.ktv = {
-    command: (name, value) => send('ui:command', name, value),
+    command: (name, value) => { if (android && name === 'folder') android.addFiles(); else send('ui:command', name, value); },
     slot: (rect) => send('ui:slot', rect),
     askMic: async () => true, // the browser asks
     onState: (fn) => listen('state')((state) => { document.title = i18n.translate(state.language, 'appName'); fn(state); }),

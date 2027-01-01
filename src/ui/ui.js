@@ -468,13 +468,20 @@ const marquee = {
 };
 ktv.onAnnounce((text) => { marquee.announcements.push(text); marquee.run(); });
 
+// The back button of the Android app closes what is open.
+window.ktvBack = () => {
+  const open = state?.closing ? 'closeNo' : state?.terms === 'read' ? 'terms' : state?.wheel ? 'wheel' : state?.panel ? 'panel' : state?.showQueue ? 'queue' : '';
+  if (open) ktv.command(open, open === 'panel' ? null : undefined);
+  return Boolean(open);
+};
+
 // The time of day on the empty stage; a song shows its own.
 function tick() {
   if (!state) return;
   welcome.run(state.terms === 'ask');
   const now = new Date(), text = clockFace.line(now, state.settings, state.language);
   const { clockPlace } = state.settings, runs = state.settings.clock && clockPlace === 'marquee';
-  $('clock').hidden = !state.settings.clock || runs;
+  $('clock').hidden = !state.settings.clock || runs || Boolean(state.current && !state.applause); // the song's picture has its own
   $('clock').classList.toggle('left', clockPlace === 'left');
   if (marquee.running && marquee.live) { if (runs) $('marquee').firstElementChild.textContent = text; else marquee.skip(); }
   if (state.settings.clock) {

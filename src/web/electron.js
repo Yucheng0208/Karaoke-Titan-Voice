@@ -6,7 +6,7 @@ const { fork } = require('node:child_process');
 const path = require('node:path');
 
 const DATA = process.env.KTV_DATA || path.join(__dirname, '..', '..', 'data');
-const paths = { videos: DATA, userData: path.join(DATA, 'state') };
+const paths = { videos: DATA, userData: process.env.KTV_STATE || path.join(DATA, 'state') };
 const nothing = () => {};
 
 // Set by server.js: sends to the browser page, and what the page told about itself.

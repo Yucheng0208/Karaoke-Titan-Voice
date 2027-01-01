@@ -1,0 +1,38 @@
+// The Android app: the web version (../../src/web) on a Node.js of its own, in a WebView.
+// "npm run android" puts everything into build/ first; see scripts/android.js.
+plugins { id 'com.android.application' }
+
+def version = new groovy.json.JsonSlurper().parse(file('../../package.json')).version
+def (major, minor, patch) = version.tokenize('.').collect { it as int }
+def keys = System.getenv('KTV_KEYSTORE')
+
+android {
+  namespace 'io.github.yucheng0208.ktv'
+  compileSdk 35
+  defaultConfig {
+    applicationId 'io.github.yucheng0208.ktv'
+    minSdk 26
+    targetSdk 35
+    versionCode major * 10000 + minor * 100 + patch
+    versionName version
+    ndk { abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64' }
+    externalNativeBuild { cmake { arguments '-DANDROID_STL=c++_shared' } }
+  }
+  externalNativeBuild { cmake { path 'src/main/cpp/CMakeLists.txt' } }
+  sourceSets.main {
+    assets.srcDirs = ['../build/assets']
+    res.srcDirs = ['src/main/res', '../build/res']
+    jniLibs.srcDirs = ['../build/node/lib']
+  }
+  packagingOptions { jniLibs { useLegacyPackaging true } } // compressed: half the download
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+  signingConfigs {
+    if (keys) release {
+      storeFile file(keys)
+      storePassword System.getenv('KTV_KEYSTORE_PASSWORD')
+      keyAlias System.getenv('KTV_KEY_ALIAS') ?: 'ktv'
+      keyPassword System.getenv('KTV_KEYSTORE_PASSWORD')
+    }
+  }
+  buildTypes { release { signingConfig keys ? signingConfigs.release : signingConfigs.debug } }
+}

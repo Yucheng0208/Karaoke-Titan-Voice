@@ -662,7 +662,8 @@ app.whenReady().then(async () => {
   assert.strictEqual(state().playlist.queue.length, 0);
   const casual = state().playlist.current.uid;
   await ui("settings({ clock: true })");
-  await until('the time of day', () => ui("(!document.getElementById('clock').hidden && /\\d:\\d\\d/.test(document.getElementById('clock').textContent))"));
+  await until('the time of day', () => /\d:\d\d/.test(state().clockText || ''));
+  assert.ok(await ui("(document.getElementById('clock').hidden === true)"), 'only the one over the song');
   await wait(1500);
   await shot('clock.png');
   await until('the song shows it too', () => state().clockText);
@@ -672,7 +673,7 @@ app.whenReady().then(async () => {
   await ui("settings({ clockHours: '24', clockDate: 'slash' })");
   await until('and back', () => state().clockText.startsWith(`${day}/`), 2500);
   await ui("settings({ clockPlace: 'left' })");
-  await until('on the left', () => ui("(document.getElementById('clock').getBoundingClientRect().left - document.getElementById('slot').getBoundingClientRect().left < 30)"));
+  await until('on the left', () => ui("(document.getElementById('clock').classList.contains('left'))"));
   await wait(1200);
   await shot('clock2.png');
   await ui("settings({ clockPlace: 'marquee' })");

@@ -12,7 +12,8 @@
     "test:app": "electron test/app-smoke.js --no-sandbox --disable-audio-output",
     "dist": "node node_modules/electron/install.js && npm run models && node scripts/localize.js && electron-builder --publish never",
     "web": "npm run models && node src/web/server.js",
-    "test:web": "node test/web-smoke.js"
+    "test:web": "node test/web-smoke.js",
+    "android": "node scripts/android.js"
   },
   "build": {
     "appId": "com.ktv.desktop",
