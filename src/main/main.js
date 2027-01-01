@@ -74,6 +74,7 @@ let ownLyrics = {};   // song id or url -> { text, offset } entered or adjusted 
 let game = null;          // the guessing game, a mode of its own
 let gameSong = null;      // what it plays: { uid, id or file, start }
 let gameBusy = false;
+let wheel = null;         // the wheel of fortune is on the screen: { paused, next }, what to go on with
 const onStage = () => gameSong || playlist.current;
 
 let folder = { warmup: [], ads: [], marquee: '' };
@@ -141,7 +142,7 @@ function publish() {
     language: language(),
     lockedPhones: remote?.locked() || [],
     game: game && { ...game.view('host'), choices, busy: gameBusy, names: game.ranking().filter((p) => !p.host).map((p) => p.name) },
-    update, settings, folder: { ...folder, path: folderPath() },
+    wheel: Boolean(wheel), update, settings, folder: { ...folder, path: folderPath() },
   });
   if (!saveTimer) saveTimer = setTimeout(save, 500);
 }
@@ -150,7 +151,7 @@ function publish() {
 function layout() {
   if (!win || win.isDestroyed()) return;
   stage.setBounds(slot);
-  stage.setVisible(Boolean(playlist.current) && !applause);
+  stage.setVisible(Boolean(playlist.current) && !applause && !wheel);
 }
 
 function sendStageSettings() {
@@ -273,6 +274,7 @@ function showOnStage(song) {
 function playNext() {
   clearTimeout(applauseTimer);
   applause = null;
+  if (wheel) { wheel.next = true; playlist.current = null; layout(); return publish(); } // once it is closed
   const song = playlist.next();
   playback = {};
   adTurn++;
@@ -371,7 +373,7 @@ async function fetchUpdate() {
       if (progress - shown >= 0.01) setUpdate({ progress: shown = progress });
     });
     setUpdate({ phase: 'ready', progress: 1 });
-    if (!playlist.current && !applause && !game) await installUpdate(); // never in the middle of a song
+    if (!playlist.current && !applause && !game && !wheel) await installUpdate(); // never in the middle of a song
   } catch (e) {
     console.error('Could not download the new version:', e.message);
     setUpdate({ phase: 'failed' });
@@ -472,6 +474,22 @@ function enterGame() {
   layout();
 }
 
+function enterWheel() {
+  wheel = { paused: playback.paused === false, next: Boolean(applause) };
+  clearTimeout(applauseTimer);
+  applause = null;
+  panel = null;
+  if (wheel.paused) stageCommand('toggle');
+  layout();
+}
+
+function leaveWheel() {
+  const { paused, next } = wheel;
+  wheel = null;
+  layout();
+  if (playlist.current) { if (paused && playback.paused !== false) stageCommand('toggle'); } else if (next) playNext();
+}
+
 function leaveGame() {
   game?.stop();
   game = null;
@@ -517,6 +535,7 @@ function gameStatus(s) {
 // These belong to singing, or would give away or disturb a question.
 const NOT_IN_GAME = ['submit', 'panel', 'queue', 'jump', 'next', 'toggle', 'replay', 'seek', 'captions', 'lyrics', 'kkbox'];
 
+const held = (name) => (game || wheel) && NOT_IN_GAME.includes(name);
 const stageCommand = (name, value) => stage.webContents.send('stage:command', name, value);
 
 // Nothing else works until the terms are accepted, on phones either.
@@ -562,7 +581,8 @@ const commands = {
   },
   checkUpdate() { checkUpdate(); },
   update() { return update?.phase === 'ready' ? installUpdate() : fetchUpdate(); },
-  game() { if (game) leaveGame(); else enterGame(); },
+  game() { if (wheel) leaveWheel(); if (game) leaveGame(); else enterGame(); },
+  wheel() { if (wheel) leaveWheel(); else if (!game) enterWheel(); },
   gameStart(pick) { startGame(pick); },
   gameAgain() { startGame(gameChoice); },
   gameAct(act) { gameAct('host', act); },
@@ -755,7 +775,7 @@ const phoneApi = {
     });
   },
   command(name, value) {
-    if (!agreed() || !PHONE_COMMANDS.includes(name) || (game && NOT_IN_GAME.includes(name))) return false;
+    if (!agreed() || !PHONE_COMMANDS.includes(name) || held(name)) return false;
     commands[name](value);
     publish();
     return true;
@@ -882,7 +902,7 @@ ipcMain.on('ui:slot', (e, r) => {
   layout();
 });
 ipcMain.on('ui:command', (e, name, value) => {
-  if (e.sender !== win?.webContents || !Object.hasOwn(commands, name) || (!agreed() && !['agree', 'decline'].includes(name)) || (game && NOT_IN_GAME.includes(name))) return;
+  if (e.sender !== win?.webContents || !Object.hasOwn(commands, name) || (!agreed() && !['agree', 'decline'].includes(name)) || held(name)) return;
   commands[name](value);
   publish();
 });
@@ -920,6 +940,8 @@ ipcMain.on('stage:status', (e, s) => {
   const { id } = playlist.current;
   if (id && s.pageId !== id) return;
   if (s.ended || (id && s.id !== id)) return finishSong(); // or YouTube autoplay moved on by itself
+  // A song that was still loading when the wheel came waits too.
+  if (wheel && !s.paused && !s.ad && s.time > 0 && !wheel.paused) { wheel.paused = true; stageCommand('toggle'); }
   playback = { time: s.time, duration: s.duration, paused: s.paused, ad: s.ad, effects: s.effects, ai: s.ai, height: s.height };
   heardAt = Date.now();
   if (!s.ad && s.duration && qualityFor !== s.uid) { qualityFor = s.uid; setQuality(); }
@@ -965,5 +987,5 @@ else {
 
 module.exports = {
   views: () => ({ win, stage }),
-  state: () => ({ playlist, settings, folder, playback, panel, showQueue, theater, controls, results, applause, aiReady, qr, game }),
+  state: () => ({ playlist, settings, folder, playback, wheel, panel, showQueue, theater, controls, results, applause, aiReady, qr, game }),
 };

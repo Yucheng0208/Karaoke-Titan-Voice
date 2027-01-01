@@ -56,7 +56,7 @@ Choisissez n’importe quel titre sur YouTube, ou apportez les vôtres, et laiss
 <td width="50%" valign="top"><img src="images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>La vedette, c’est vous</b><br>L’IA retire la voix en temps réel : original, guide, karaoké, ou tout réglage entre les deux.<br><i>Attention : n’utilisez le retrait de la voix et les réglages de tonalité, de tempo et de son que sur des contenus dont vous avez les droits ou l’autorisation.</i></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>Des paroles qui suivent</b><br>Les paroles de YouTube Music et LRCLIB se calent seules sur la voix et se colorent au fil du chant. Changez de langue, d’alphabet ou de version, ou collez un simple texte : le minutage se fait tout seul. Vous les connaissez par cœur ? Coupez-les avec <b>Sous-titres</b>.</td>
+<td width="50%" valign="top"><img src="images/icons/captions.svg" width="24" height="24" alt=""> <b>Des paroles qui suivent</b><br>Les paroles de YouTube Music et LRCLIB se calent seules sur la voix et se colorent au fil du chant. Changez de langue, d’alphabet ou de version, ou collez un simple texte : le minutage se fait tout seul. Vous les connaissez par cœur ? Coupez-les avec <b>Sous-titres</b>.</td>
 <td width="50%" valign="top"><img src="images/icons/user-group.svg" width="24" height="24" alt=""> <b>Duos sans fausse entrée</b><br>Une couleur pour lui, une pour elle, une pour les deux : chacun sait quand chanter.</td>
 </tr>
 <tr>
@@ -68,7 +68,7 @@ Choisissez n’importe quel titre sur YouTube, ou apportez les vôtres, et laiss
 <td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>Une pause ? On joue</b><br>Devinez la chanson par langue, époque ou artiste : cinq choix, trois aides. Ou devinez la note. Téléphones et ordinateur s’affrontent en même temps.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Que la fête commence</b><br>22 effets, des feux d’artifice à la boule disco en passant par les bisous, applaudissements qui défilent, vidéos d’attente, messages, plein écran et vos couleurs.</td>
+<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Que la fête commence</b><br>33 effets, des feux d’artifice à la boule disco en passant par les bisous, applaudissements qui défilent, vidéos d’attente, messages, plein écran et vos couleurs.</td>
 <td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>Vieux clips, nouvel éclat</b><br>Choisissez la qualité ; les vidéos floues sont rattrapées autant que possible.</td>
 </tr>
 </table>
@@ -91,7 +91,7 @@ Choisissez n’importe quel titre sur YouTube, ou apportez les vôtres, et laiss
 5. **Paroles.** Dans **Paroles**, décalez-les avec **Calage des paroles**, collez les vôtres ou touchez les lignes pour répartir le duo. **Sous-titres** les affiche ou les masque ; si elles sont fausses, changez **Langue des paroles** ou **Version des paroles**. Si une ligne arrive au mauvais moment ou contient une faute, ouvrez **Corriger les paroles** et appuyez en écoutant : seules cette ligne et les suivantes bougent, et l’app s’en souvient.
 6. **Son.** Dans **Son**, choisissez le micro et le casque, puis réglez volume, écho et réverbération. **Métronome** s’allume et s’éteint à tout moment ; dans **Son**, réglez le BPM ou appuyez sur **Tapez le rythme** avec la chanson.
 7. **Jeux.** Cliquez sur **Jeux**, choisissez **Devine la chanson** ou **Devine la note**, puis **Commencer**. Les téléphones rejoignent avec le même QR code ; **Quitter le jeu** revient au chant. **Devine par les paroles** montre la phrase d’avant et celle d’après le passage entendu. Saisissez le nombre de questions de votre choix, de 1 à 50.
-8. **Ambiance.** **Ambiance** et **Applaudir** pour la fête, **Plein écran** pour voir en grand.
+8. **Fête.** **Fête** et **Applaudir** pour la fête, **Plein écran** pour voir en grand. **Fête** contient aussi **L’élu du micro**, une roue de la fortune : entrez le nombre de personnes ou les noms, elle tire au sort qui chante ou l’ordre de passage.
 9. **Réglages.** **Réglages** contient la langue, la qualité vidéo, les messages défilants et les couleurs. **Ouvrir le dossier** ouvre le dossier de vos chansons et images. Quand une nouvelle version sort, **Passer à** apparaît en haut : un clic la télécharge et l’installe. Sinon, **Rechercher une mise à jour** dans **Réglages**. Sur macOS, glissez enfin KTV dans Applications.
 
 ## Votre dossier
@@ -176,7 +176,7 @@ Fonctionnement et développement : [version anglaise](../README.md#how-it-works)
 ## Avertissement
 
 > [!IMPORTANT]
-> Réservé à l’usage privé, à l’enseignement, à l’apprentissage et à la recherche : ni commerce, ni représentation publique, ni but commercial. L’application n’est liée ni à YouTube, Google, Spotify, Apple Music, KKBOX, LRCLIB, ni à une maison de disques. Vous êtes responsable des droits d’auteur, des conditions des sites utilisés et de toutes les conséquences d’un mauvais usage. Fournie en l’état, sans garantie. L’utiliser, c’est accepter le texte complet ci-dessous, repris dans sa page d’informations.
+> Réservé à l’usage privé, à l’enseignement, à l’apprentissage et à la recherche : ni commerce, ni représentation publique, ni but commercial. L’application n’est liée ni à YouTube, YouTube Music, Google, Spotify, Apple Music, KKBOX, LRCLIB, ni à une maison de disques. Vous êtes responsable des droits d’auteur, des conditions des sites utilisés et de toutes les conséquences d’un mauvais usage. Fournie en l’état, sans garantie. L’utiliser, c’est accepter le texte complet ci-dessous, repris dans sa page d’informations.
 >
 > Attention : n’utilisez le retrait de la voix et les réglages de tonalité, de tempo et de son que sur des contenus dont vous avez les droits ou l’autorisation.
 
@@ -188,7 +188,7 @@ Cette application faite maison est destinée à un usage privé, à l’enseigne
 1. **Usage personnel** : L’application est conçue pour des particuliers dans un cadre privé, par exemple s’exercer seul ou chanter chez soi en famille et entre amis, ainsi que pour l’enseignement, l’apprentissage et la recherche technique.
 2. **Où ne pas l’utiliser** : Ne l’utilisez pas dans un karaoké, un restaurant, un bar ou un autre commerce, lors de spectacles ou d’événements publics, pour des directs ou des enregistrements mis en ligne, dans un service payant ni à toute autre fin commerciale.
 3. **Enseignement et open source** : Le projet illustre des principes avec des techniques existantes. Il n’encourage ni la contrefaçon ni le non-respect des conditions d’une plateforme. Les auteurs ne tirent aucun revenu de ce que lisent les utilisateurs.
-4. **Aucune affiliation** : L’application n’est ni affiliée à YouTube, Google, Spotify, Apple Music, KKBOX, LRCLIB, à une maison de disques ou à une société de gestion de droits, ni approuvée, parrainée ou autorisée par eux. Les noms et marques appartiennent à leurs propriétaires et ne servent qu’à décrire.
+4. **Aucune affiliation** : L’application n’est ni affiliée à YouTube, YouTube Music, Google, Spotify, Apple Music, KKBOX, LRCLIB, à une maison de disques ou à une société de gestion de droits, ni approuvée, parrainée ou autorisée par eux. Les noms et marques appartiennent à leurs propriétaires et ne servent qu’à décrire.
 5. **Droit d’auteur** : L’application ne fournit, ne télécharge ni ne distribue de chansons, vidéos ou paroles. Elles viennent des plateformes ou de vous, et les droits appartiennent à leurs titulaires. Vérifiez que vous avez le droit de les utiliser ; une exécution, diffusion ou transmission publique exige en général une autre autorisation.
 6. **Fonctions qui modifient le son** : Le retrait de la voix, la voix guide, le choix du canal, la tonalité, le tempo et l’égaliseur sont conservés pour l’apprentissage, la recherche et l’expérimentation licites, et ne peuvent servir que sur des contenus dont vous avez les droits ou l’autorisation. Ne modifiez, n’enregistrez et ne diffusez pas les œuvres d’autrui sans accord, et n’utilisez ces fonctions pour rien d’illégal ou de contrefaisant. Les proposer ne signifie pas que les titulaires de droits ou les plateformes ont donné leur accord.
 7. **Conditions des plateformes** : Vous devez connaître et respecter les conditions des sites que vous utilisez. Couper le son des publicités, les masquer ou les passer, cacher l’interface d’un site et modifier le son peut être interdit par certaines plateformes et entraîner la restriction du compte ou de la connexion. L’usage de ces fonctions relève de votre décision et de votre responsabilité.

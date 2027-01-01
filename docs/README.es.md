@@ -56,7 +56,7 @@ Elige cualquier canción de YouTube, o trae las tuyas, y deja que la IA baje al 
 <td width="50%" valign="top"><img src="images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>El cantante eres tú</b><br>La IA quita la voz en tiempo real: original, guía, karaoke o cualquier punto intermedio.<br><i>Atención: usa la eliminación de voz y los cambios de tono, velocidad y sonido solo con audio y vídeo propios o para los que tengas permiso.</i></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>Letra que te sigue</b><br>La letra de YouTube Music y LRCLIB se ajusta sola a la voz y se colorea mientras cantas. Cambia de idioma, alfabeto o versión, o pega solo el texto: los tiempos se ponen solos. ¿De memoria? Apágala con <b>Subtítulos</b>.</td>
+<td width="50%" valign="top"><img src="images/icons/captions.svg" width="24" height="24" alt=""> <b>Letra que te sigue</b><br>La letra de YouTube Music y LRCLIB se ajusta sola a la voz y se colorea mientras cantas. Cambia de idioma, alfabeto o versión, o pega solo el texto: los tiempos se ponen solos. ¿De memoria? Apágala con <b>Subtítulos</b>.</td>
 <td width="50%" valign="top"><img src="images/icons/user-group.svg" width="24" height="24" alt=""> <b>Duetos sin líos</b><br>Un color para él, otro para ella y otro para los dos: siempre sabes a quién le toca.</td>
 </tr>
 <tr>
@@ -68,7 +68,7 @@ Elige cualquier canción de YouTube, o trae las tuyas, y deja que la IA baje al 
 <td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>¿Sin voz? A jugar</b><br>Adivina la canción por idioma, época o cantante: cinco opciones y tres ayudas. O adivina la nota. Móviles y ordenador compiten a la vez.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Que empiece la fiesta</b><br>22 efectos, de los fuegos artificiales a la bola disco y los besos, aplausos que cruzan la pantalla, vídeos de espera, mensajes, pantalla completa y tus colores.</td>
+<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Que empiece la fiesta</b><br>33 efectos, de los fuegos artificiales a la bola disco y los besos, aplausos que cruzan la pantalla, vídeos de espera, mensajes, pantalla completa y tus colores.</td>
 <td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>Vídeos viejos, cara nueva</b><br>Elige la calidad y recupera en lo posible los vídeos borrosos.</td>
 </tr>
 </table>
@@ -91,7 +91,7 @@ Elige cualquier canción de YouTube, o trae las tuyas, y deja que la IA baje al 
 5. **Letra.** En **Letra**, ajústala con **Sincronía de la letra**, pega la tuya o toca las líneas para repartir el dúo. **Subtítulos** la muestra u oculta; si no es la correcta, cambia **Idioma de la letra** o **Versión de la letra**. Si una línea entra a destiempo o tiene un error, abre **Corregir la letra** y pulsa mientras escuchas: solo se mueven esa línea y las siguientes, y la app lo recuerda.
 6. **Sonido.** En **Sonido**, elige micrófono y auriculares y ajusta volumen, eco y reverberación. **Metrónomo** se enciende y se apaga cuando quieras; en **Sonido** ajusta los BPM o pulsa **Marca el ritmo** al compás de la canción.
 7. **Juegos.** Pulsa **Juegos**, elige **Adivina la canción** o **Adivina la nota** y luego **Empezar**. Los móviles entran con el mismo código QR; **Salir del juego** vuelve a las canciones. **Adivina por la letra** muestra la frase anterior y la siguiente a la que suena. Escribe el número de preguntas que quieras, de 1 a 50.
-8. **Ambiente.** **Ambiente** y **Aplausos** para animar, **Pantalla completa** para verlo en grande.
+8. **Fiesta.** **Fiesta** y **Aplausos** para animar, **Pantalla completa** para verlo en grande. En **Fiesta** está también **El elegido**, una ruleta: escribe cuántos sois o los nombres y decide quién canta o el orden de todos.
 9. **Ajustes.** En **Ajustes** están el idioma, la calidad del vídeo, los mensajes y los colores. **Abrir carpeta** abre la carpeta para tus canciones e imágenes. Cuando sale una versión nueva aparece arriba **Actualizar a**: púlsalo para descargarla e instalarla, o usa **Buscar actualizaciones** en **Ajustes**. En macOS, al final arrastra KTV a Aplicaciones.
 
 ## Tu carpeta
@@ -176,7 +176,7 @@ Funcionamiento y desarrollo: [versión en inglés](../README.md#how-it-works).
 ## Aviso legal
 
 > [!IMPORTANT]
-> Solo para uso privado, enseñanza, aprendizaje e investigación: no para negocios, actuaciones públicas ni fines comerciales. La app no está vinculada a YouTube, Google, Spotify, Apple Music, KKBOX, LRCLIB ni a ninguna discográfica. Eres responsable de los derechos de autor, de las condiciones de los sitios que uses y de todas las consecuencias de un mal uso. Se ofrece tal cual, sin garantía. Usarla implica aceptar el texto completo de abajo, que también está en su página de información.
+> Solo para uso privado, enseñanza, aprendizaje e investigación: no para negocios, actuaciones públicas ni fines comerciales. La app no está vinculada a YouTube, YouTube Music, Google, Spotify, Apple Music, KKBOX, LRCLIB ni a ninguna discográfica. Eres responsable de los derechos de autor, de las condiciones de los sitios que uses y de todas las consecuencias de un mal uso. Se ofrece tal cual, sin garantía. Usarla implica aceptar el texto completo de abajo, que también está en su página de información.
 >
 > Atención: usa la eliminación de voz y los cambios de tono, velocidad y sonido solo con audio y vídeo propios o para los que tengas permiso.
 
@@ -188,7 +188,7 @@ Es una app hecha por afición para uso privado, enseñanza, aprendizaje y como e
 1. **Uso personal**: La app está pensada para particulares en ámbitos privados, como practicar a solas o cantar en casa con familia y amigos, y para enseñar, aprender e investigar.
 2. **Dónde no usarla**: No la uses en karaokes, restaurantes, bares u otros negocios, en actuaciones o actos públicos, en directos o grabaciones que se suban, en servicios de pago ni con ningún otro fin comercial.
 3. **Enseñanza y código abierto**: El proyecto explica principios con tecnología existente. No anima a infringir derechos ni a incumplir las condiciones de ninguna plataforma. Los autores no ganan nada con lo que reproducen los usuarios.
-4. **Sin afiliación**: La app no está afiliada, avalada, patrocinada ni autorizada por YouTube, Google, Spotify, Apple Music, KKBOX, LRCLIB, discográficas ni entidades de gestión de derechos. Los nombres y marcas son de sus dueños y solo se usan para describir.
+4. **Sin afiliación**: La app no está afiliada, avalada, patrocinada ni autorizada por YouTube, YouTube Music, Google, Spotify, Apple Music, KKBOX, LRCLIB, discográficas ni entidades de gestión de derechos. Los nombres y marcas son de sus dueños y solo se usan para describir.
 5. **Derechos de autor**: La app no ofrece, descarga ni distribuye canciones, vídeos o letras. Proceden de las plataformas o de ti, y los derechos son de sus titulares. Comprueba que tienes derecho a usarlos; la ejecución, emisión o transmisión pública suele requerir otra licencia.
 6. **Funciones que cambian el sonido**: Quitar la voz, la guía, la elección de canal, el tono, la velocidad y el ecualizador se mantienen para aprender, investigar y experimentar de forma legal, y solo pueden usarse con audio y vídeo propios o para los que tengas permiso. No alteres, grabes ni distribuyas obras ajenas sin consentimiento ni uses estas funciones para nada ilegal o que infrinja derechos. Ofrecerlas no significa que los titulares o las plataformas hayan dado su permiso.
 7. **Condiciones de las plataformas**: Debes conocer y cumplir las condiciones de los sitios que uses. Silenciar, tapar u omitir anuncios, ocultar la interfaz de un sitio y modificar el sonido puede no estar permitido en algunas plataformas y acarrear restricciones de cuenta o conexión. Usar estas funciones es decisión y responsabilidad tuya.

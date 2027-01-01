@@ -246,7 +246,7 @@ function render() {
   if (changed('ask', ask)) {
     $('terms').hidden = !ask;
     for (const el of all('header, main, footer')) el.inert = ask;
-    if (ask) $('agree').focus();
+    if (ask) { document.querySelector('#terms .terms').focus(); readAll(); }
   }
   document.body.classList.toggle('theater', state.theater);
   document.body.style.setProperty('--size', s.textSize);
@@ -257,7 +257,7 @@ function render() {
   for (const id of ['songs', 'sound', 'lyrics', 'settings', 'about', 'effects']) $(id).hidden = panel !== id;
   $('scanPanel').hidden = panel !== 'scan';
   for (const b of all('[data-panel]')) b.setAttribute('aria-pressed', b.dataset.panel === panel);
-  $('queuePanel').hidden = !state.showQueue || Boolean(state.game);
+  $('queuePanel').hidden = !state.showQueue || Boolean(state.game || state.wheel);
   $('queueToggle').setAttribute('aria-pressed', state.showQueue);
   if (changed('panel', panel)) {
     if (panel === 'songs') $('query').focus();
@@ -342,6 +342,7 @@ function render() {
   $('gameToggle').firstChild.className = `fa-solid ${state.game ? 'fa-right-from-bracket' : 'fa-gamepad'}`;
   $('gameToggle').lastChild.textContent = t(state.game ? 'gameLeave' : 'game');
   showGame();
+  wheel.show();
   $('clap').hidden = !state.applause;
   $('clapTitle').textContent = state.applause?.title || '';
   metronome.set({ on: s.metronome && !state.game, bpm: s.metronomeBpm, beats: s.metronomeBeats, volume: s.metronomeVolume, tempo: s.tempo, output: s.output });
@@ -421,6 +422,15 @@ const marquee = {
   },
 };
 ktv.onAnnounce((text) => { marquee.announcements.push(text); marquee.run(); });
+
+// The terms can be accepted once they were scrolled to the end.
+function readAll() {
+  const box = document.querySelector('#terms .terms');
+  if (!$('agree').disabled || !box.clientHeight || box.scrollTop + box.clientHeight < box.scrollHeight - 8) return;
+  $('agree').disabled = false;
+  $('termsScroll').style.visibility = 'hidden';
+}
+document.querySelector('#terms .terms').addEventListener('scroll', readAll);
 
 // --- Input -----------------------------------------------------------------------
 

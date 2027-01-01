@@ -56,7 +56,7 @@ Such dir einen Song auf YouTube aus oder bring deine eigenen mit, und die KI sch
 <td width="50%" valign="top"><img src="images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>Jetzt singst du</b><br>Die KI nimmt die Stimme in Echtzeit heraus: Original, Führung, Karaoke oder alles dazwischen.<br><i>Bitte beachten: Gesangsentfernung, Tonart, Tempo und andere Klangänderungen nur bei Audio und Video verwenden, an denen du die Rechte oder eine Erlaubnis hast.</i></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>Text, der mitkommt</b><br>Songtexte von YouTube Music und LRCLIB passen sich dem Gesang an und füllen sich beim Singen mit Farbe. Sprache, Schrift oder Version wechseln, oder einfach Text einfügen: Die Zeiten kommen von allein. Auswendig gelernt? Mit <b>Untertitel</b> ausschalten.</td>
+<td width="50%" valign="top"><img src="images/icons/captions.svg" width="24" height="24" alt=""> <b>Text, der mitkommt</b><br>Songtexte von YouTube Music und LRCLIB passen sich dem Gesang an und füllen sich beim Singen mit Farbe. Sprache, Schrift oder Version wechseln, oder einfach Text einfügen: Die Zeiten kommen von allein. Auswendig gelernt? Mit <b>Untertitel</b> ausschalten.</td>
 <td width="50%" valign="top"><img src="images/icons/user-group.svg" width="24" height="24" alt=""> <b>Duette ohne Chaos</b><br>Eine Farbe für ihn, eine für sie, eine für beide: Jeder weiß, wann er dran ist.</td>
 </tr>
 <tr>
@@ -68,7 +68,7 @@ Such dir einen Song auf YouTube aus oder bring deine eigenen mit, und die KI sch
 <td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>Heiser? Dann spielen</b><br>Song erraten nach Sprache, Jahrzehnt oder Interpret: fünf Antworten, drei Hilfen. Oder den Ton erraten. Handys und Computer treten gleichzeitig an.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Partymodus an</b><br>22 Effekte vom Feuerwerk über die Discokugel bis zum Luftkuss, vorbeiziehender Applaus, Pausenvideos, Laufschrift, Vollbild und deine Farben.</td>
+<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Partymodus an</b><br>33 Effekte vom Feuerwerk über die Discokugel bis zum Luftkuss, vorbeiziehender Applaus, Pausenvideos, Laufschrift, Vollbild und deine Farben.</td>
 <td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>Alte Clips, frischer Look</b><br>Qualität wählen, und unscharfe Videos werden so gut es geht aufgefrischt.</td>
 </tr>
 </table>
@@ -91,7 +91,7 @@ Such dir einen Song auf YouTube aus oder bring deine eigenen mit, und die KI sch
 5. **Text.** Unter **Songtext** mit **Timing des Textes** verschieben, eigenen Text einfügen oder Zeilen antippen, um sie im Duett aufzuteilen. **Untertitel** blendet ihn ein und aus; passt er nicht, **Sprache des Songtexts** oder **Version des Songtexts** ändern. Kommt eine Zeile zur falschen Zeit oder steht ein Fehler darin, **Songtext korrigieren** öffnen und beim Hören mittippen: Nur diese und die folgenden Zeilen rücken, und die App merkt es sich.
 6. **Klang.** Unter **Klang** Mikrofon und Kopfhörer wählen sowie Lautstärke, Echo und Hall einstellen. **Metronom** lässt sich jederzeit ein- und ausschalten; unter **Klang** die BPM einstellen oder mit **Takt klopfen** an den Song anpassen.
 7. **Spiele.** **Spiele** drücken, **Song erraten** oder **Ton erraten** wählen, dann **Starten**. Handys machen über denselben QR-Code mit; **Spiel verlassen** führt zurück zum Singen. **Am Text erraten** zeigt die Zeile vor und nach der gehörten Stelle. Die Zahl der Fragen ist frei wählbar, von 1 bis 50.
-8. **Stimmung.** **Stimmung** und **Applaus** für die Party, **Vollbild** für das große Bild.
+8. **Party.** **Party** und **Applaus** für die Party, **Vollbild** für das große Bild. Unter **Party** gibt es auch das Glücksrad **Die Auserwählten**: Anzahl oder Namen eingeben, und es lost aus, wer singt oder in welcher Reihenfolge.
 9. **Einstellungen.** Unter **Einstellungen** stehen Sprache, Videoqualität, Laufschrift und Farben. **Ordner öffnen** öffnet den Ordner für eigene Songs und Bilder. Gibt es eine neue Version, erscheint oben ein Update-Knopf, der sie lädt und installiert; auch **Nach Updates suchen** unter **Einstellungen** hilft. Unter macOS KTV zum Schluss in den Ordner „Programme“ ziehen.
 
 ## Dein Ordner
@@ -176,7 +176,7 @@ Funktionsweise und Entwicklung: [englische Fassung](../README.md#how-it-works).
 ## Haftungsausschluss
 
 > [!IMPORTANT]
-> Nur für private Nutzung, Unterricht, Lernen und Forschung, nicht für Betriebe, öffentliche Aufführungen oder gewerbliche Zwecke. Die App steht in keiner Verbindung zu YouTube, Google, Spotify, Apple Music, KKBOX, LRCLIB oder einer Plattenfirma. Für Urheberrecht, Nutzungsbedingungen der verwendeten Seiten und alle Folgen von Missbrauch bist du selbst verantwortlich. Bereitgestellt wie besehen, ohne Gewähr. Mit der Nutzung stimmst du dem vollständigen Text unten zu, der auch auf der Info-Seite der App steht.
+> Nur für private Nutzung, Unterricht, Lernen und Forschung, nicht für Betriebe, öffentliche Aufführungen oder gewerbliche Zwecke. Die App steht in keiner Verbindung zu YouTube, YouTube Music, Google, Spotify, Apple Music, KKBOX, LRCLIB oder einer Plattenfirma. Für Urheberrecht, Nutzungsbedingungen der verwendeten Seiten und alle Folgen von Missbrauch bist du selbst verantwortlich. Bereitgestellt wie besehen, ohne Gewähr. Mit der Nutzung stimmst du dem vollständigen Text unten zu, der auch auf der Info-Seite der App steht.
 >
 > Bitte beachten: Gesangsentfernung, Tonart, Tempo und andere Klangänderungen nur bei Audio und Video verwenden, an denen du die Rechte oder eine Erlaubnis hast.
 
@@ -188,7 +188,7 @@ Diese selbst gemachte App ist für den privaten Gebrauch, für Unterricht und Le
 1. **Private Nutzung**: Die App ist für Privatpersonen im privaten Rahmen gemacht, etwa zum Üben allein oder zum Singen zu Hause mit Familie und Freunden, sowie für Unterricht, Lernen und technische Forschung.
 2. **Wofür sie nicht gedacht ist**: Bitte nicht in Karaokebars, Restaurants, Kneipen oder anderen Betrieben, bei öffentlichen Auftritten oder Veranstaltungen, für Livestreams oder hochgeladene Mitschnitte, in bezahlten Diensten oder für andere gewerbliche Zwecke verwenden.
 3. **Unterricht und Open Source**: Das Projekt zeigt Prinzipien mit vorhandener Technik. Es ermutigt nicht zu Rechtsverletzungen oder Verstößen gegen Nutzungsbedingungen. Die Autoren verdienen nichts an dem, was Nutzer abspielen.
-4. **Keine Verbindung**: Die App steht in keiner Verbindung zu YouTube, Google, Spotify, Apple Music, KKBOX, LRCLIB, Plattenfirmen oder Verwertungsgesellschaften und wird von ihnen weder unterstützt noch gesponsert oder lizenziert. Namen und Marken gehören ihren Inhabern und dienen nur der Beschreibung.
+4. **Keine Verbindung**: Die App steht in keiner Verbindung zu YouTube, YouTube Music, Google, Spotify, Apple Music, KKBOX, LRCLIB, Plattenfirmen oder Verwertungsgesellschaften und wird von ihnen weder unterstützt noch gesponsert oder lizenziert. Namen und Marken gehören ihren Inhabern und dienen nur der Beschreibung.
 5. **Urheberrecht**: Die App stellt keine Songs, Videos oder Texte bereit, lädt sie nicht herunter und verbreitet sie nicht. Sie stammen von den Plattformen oder von dir, die Rechte liegen bei den Inhabern. Prüfe, ob du sie nutzen darfst; öffentliche Aufführung, Sendung oder Übertragung braucht meist eine eigene Lizenz.
 6. **Funktionen, die den Ton verändern**: Gesangsentfernung, Begleitstimme, Kanalwahl, Tonart, Tempo und Equalizer bleiben für rechtmäßiges Lernen, Forschen und Experimentieren erhalten und dürfen nur bei Audio und Video genutzt werden, an denen du die Rechte oder eine Erlaubnis hast. Verändere fremde Werke nicht ohne Zustimmung, nimm sie nicht auf, verbreite sie nicht und nutze diese Funktionen nicht für Rechtswidriges oder Rechtsverletzungen. Dass es sie gibt, heißt nicht, dass Rechteinhaber oder Plattformen zugestimmt haben.
 7. **Bedingungen der Plattformen**: Du musst die Bedingungen der genutzten Seiten kennen und einhalten. Werbung stummzuschalten, zu verdecken oder zu überspringen, die Oberfläche einer Seite auszublenden und den Ton zu verändern, kann bei manchen Plattformen unzulässig sein und zu Einschränkungen von Konto oder Verbindung führen. Die Nutzung dieser Funktionen ist deine Entscheidung und Verantwortung.

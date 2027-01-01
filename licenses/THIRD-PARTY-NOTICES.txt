@@ -12,7 +12,8 @@ Freesound (138114 by snakebarney, 149465 by Clagnut, 221567 and 221568 by
 AlaskaRobotics), and from the npm packages game-sound-effects (OpenGameArt) and
 @fastmotion/sfx (Wyzowl).
 Rendered with the Fluid (R3) General MIDI SoundFont by Frank Wen (MIT, text
-below): drum, cymbals, tambourine, disco beat and part of the wooden fish.
+below): drum, cymbals, tambourine, disco beat, piano, guitar, bells, fanfare,
+trombone, music box and part of the wooden fish.
 The other sounds are synthesized for this project.
 
 ICONS

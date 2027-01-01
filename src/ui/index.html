@@ -21,7 +21,7 @@
         <li><i class="fa-solid fa-scale-balanced"></i><span data-t="termsOwn"></span></li>
       </ul>
       <div class="terms" tabindex="0"></div>
-      <div class="row"><button data-do="decline" data-t="decline"></button><button id="agree" class="primary" data-do="agree" data-t="agree"></button></div>
+      <div class="row"><p id="termsScroll"><i class="fa-solid fa-angles-down"></i><span data-t="termsScroll"></span></p><button data-do="decline" data-t="decline"></button><button id="agree" class="primary" data-do="agree" data-t="agree" disabled></button></div>
     </div>
   </section>
 
@@ -122,6 +122,7 @@
 
     <section id="effects" class="panel" hidden>
       <h2 data-t="effects"></h2>
+      <button id="wheelOpen" class="primary" data-do="wheel"><i class="fa-solid fa-crown"></i><span data-t="wheelTitle"></span></button>
       <div id="fx"></div>
     </section>
 
@@ -145,6 +146,7 @@
       </div>
       <div id="clap" hidden><h1 data-t="applauseBanner"></h1><p id="clapTitle"></p><p id="clapScore"></p></div>
       <div id="game" class="g-box" hidden><div id="gamePage" class="g-page"></div></div>
+      <div id="wheel" hidden></div>
       <canvas id="party"></canvas>
       <button id="bigQr" hidden><span class="qr"><img alt=""></span><b data-t="scan"></b><b class="pin"></b></button>
     </section>
@@ -185,8 +187,8 @@
       <button id="pitchToggle" hidden><i class="fa-solid fa-wave-square"></i><span data-t="intonation"></span></button>
       <button id="metronome"><i class="fa-solid fa-drum"></i><span data-t="metronome"></span></button>
       <button data-do="cheer"><i class="fa-solid fa-hands-clapping"></i><span data-t="applause"></span></button>
-      <button data-panel="effects"><i class="fa-solid fa-wand-magic-sparkles"></i><span data-t="effects"></span></button>
-      <button data-do="captions"><i class="fa-solid fa-closed-captioning"></i><span data-t="captions"></span></button>
+      <button data-panel="effects"><i class="fa-solid fa-champagne-glasses"></i><span data-t="effects"></span></button>
+      <button data-do="captions"><i class="letters" data-t="captionsIcon" aria-hidden="true"></i><span data-t="captions"></span></button>
       <button data-panel="songs"><i class="fa-solid fa-magnifying-glass"></i><span data-t="songs"></span></button>
       <button data-panel="sound"><i class="fa-solid fa-sliders"></i><span data-t="sound"></span></button>
       <button data-panel="lyrics"><i class="fa-solid fa-align-center"></i><span data-t="lyrics"></span></button>
@@ -213,5 +215,6 @@
   <script src="../gameview.js"></script>
   <script src="ui.js"></script>
   <script src="game.js"></script>
+  <script src="wheel.js"></script>
 </body>
 </html>

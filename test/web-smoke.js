@@ -58,6 +58,7 @@ const PLAYER = `window.YT = { Player: class {
   page.on('console', (m) => { if (m.type() === 'error' && !/404|ERR_/.test(m.text())) problems.push(m.text()); });
   await page.goto(url);
   await page.click('#webStart button');
+  await page.evaluate(() => document.querySelector('#terms .terms').scrollTo(0, 1e6));
   await page.click('#agree');
   await until('title', async () => (await page.title()) === '歌神上聲');
   await until('warm-up picture', () => page.evaluate(() => document.querySelector('#warm img')?.naturalWidth === 320));

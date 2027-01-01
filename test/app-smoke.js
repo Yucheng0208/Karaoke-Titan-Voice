@@ -123,6 +123,14 @@ app.whenReady().then(async () => {
   assert.ok(!refused.ok, 'phones wait too');
   await wait(300);
   assert.deepStrictEqual([state().playlist.current, state().playlist.queue.length], [null, 1]);
+  // The button works once the notice was read to its end.
+  assert.ok(await ui("document.getElementById('agree').disabled"), 'not before reading');
+  await click('#agree');
+  await wait(200);
+  assert.ok(await ui("(document.getElementById('terms').hidden === false)"), 'still asked');
+  await ui("document.querySelector('#terms .terms').scrollTo(0, 1e6)");
+  await until('may agree', () => ui("(document.getElementById('agree').disabled === false)"));
+  await shot('terms-read.png');
   await click('#agree');
   await until('terms accepted', () => ui("document.getElementById('terms').hidden && !document.querySelector('main').inert"));
   await shot('idle.png');
@@ -256,12 +264,39 @@ app.whenReady().then(async () => {
   await click('[data-panel=effects]');
   assert.strictEqual((await fetch(`${state().qr.url}/api/say`, { method: 'POST', headers: { 'x-ktv': '1', 'x-pin': state().qr.pin }, body: JSON.stringify({ by: '小明', text: '生日快樂，天天開心' }) })).status, 200);
   await wait(2500);
-  assert.strictEqual(await ui("document.querySelectorAll('#fx [data-of]:not([hidden])').length"), 5); // one kind at a time
+  assert.strictEqual(await ui("document.querySelectorAll('#fx [data-of]:not([hidden])').length"), 6); // one kind at a time
   await click('#fx [data-tab=show]');
   await click('#fx [data-fx=fireworks]');
   await until('effect sound', () => ui('cheer.sounds.fireworks?.currentTime > 0.2'), 3000);
   await wait(700);
   await shot('effects.png');
+
+  // The wheel of fortune: the song waits meanwhile, and goes on afterwards.
+  const typed = (id, value) => ui(`Object.assign(document.getElementById('${id}'), { value: ${JSON.stringify(value)} }).dispatchEvent(new Event('input', { bubbles: true }))`);
+  const wheelButton = (text) => ui(`[...document.querySelectorAll('#wheel button')].find((b) => b.textContent.trim() === ${JSON.stringify(text)}).click()`);
+  await click('#wheelOpen');
+  await until('the wheel', () => ui("document.querySelector('#wheelGo') !== null"));
+  await until('song paused', () => state().playback.paused && !stage.getVisible());
+  await wait(300);
+  await shot('wheel.png');
+  await wheelButton('名字');
+  await typed('wheelNames', '小明\n小華, 小美\n阿德');
+  assert.match(await ui("document.getElementById('wheelNote').textContent"), /4/);
+  await click('#wheelGo');
+  await until('someone chosen', () => ui("document.querySelector('#wheelGod b')?.textContent"), 8000);
+  const god = await ui("document.querySelector('#wheelGod b').textContent");
+  assert.ok(['小明', '小華', '小美', '阿德'].includes(god), god);
+  await wait(1500);
+  await shot('wheel-god.png');
+  assert.match(await ui("document.getElementById('wheelNote').textContent"), /3/, 'who was drawn rests');
+  await wheelButton('決定順序');
+  await click('#wheelGo');
+  await until('an order', () => ui("(document.querySelectorAll('#wheelDrawn li').length === 4 && document.getElementById('wheelGo').disabled === false)"), 14000);
+  assert.deepStrictEqual((await ui("[...document.querySelectorAll('#wheelDrawn li')].map((l) => l.textContent)")).sort(), ['小明', '小華', '小美', '阿德'].sort());
+  await wait(500);
+  await shot('wheel-order.png');
+  await click('#wheelClose');
+  await until('song goes on', () => !state().wheel && !state().playback.paused && stage.getVisible());
   await ui("ktv.command('panel','lyrics')");
   await click('#parts button');
   await until('singer changed', async () => /^\[00:01\.00\]女：/.test(await ui("(document.getElementById('lyricsText').value)")), 3000);

@@ -56,7 +56,7 @@ Chọn bất kỳ bài nào trên YouTube, hoặc mang nhạc của bạn vào, 
 <td width="50%" valign="top"><img src="images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>Giờ bạn là ca sĩ</b><br>AI tách giọng hát ngay lúc phát: bản gốc, hát dẫn, karaoke, hay bất cứ mức nào ở giữa.<br><i>Lưu ý: chỉ dùng tính năng tách giọng, đổi tông, tốc độ và chỉnh âm thanh với âm thanh, video mà bạn có quyền hoặc đã được cấp phép.</i></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>Lời chạy theo bạn</b><br>Lời từ YouTube Music và LRCLIB tự khớp với giọng hát và lên màu theo từng câu. Đổi ngôn ngữ, kiểu chữ hay phiên bản tùy ý; chỉ dán chữ thôi thì thời gian cũng tự khớp. Thuộc lòng rồi? Tắt bằng <b>Phụ đề</b>.</td>
+<td width="50%" valign="top"><img src="images/icons/captions.svg" width="24" height="24" alt=""> <b>Lời chạy theo bạn</b><br>Lời từ YouTube Music và LRCLIB tự khớp với giọng hát và lên màu theo từng câu. Đổi ngôn ngữ, kiểu chữ hay phiên bản tùy ý; chỉ dán chữ thôi thì thời gian cũng tự khớp. Thuộc lòng rồi? Tắt bằng <b>Phụ đề</b>.</td>
 <td width="50%" valign="top"><img src="images/icons/user-group.svg" width="24" height="24" alt=""> <b>Song ca không lạc nhịp</b><br>Nam một màu, nữ một màu, hát chung một màu: nhìn là biết đến lượt ai.</td>
 </tr>
 <tr>
@@ -68,7 +68,7 @@ Chọn bất kỳ bài nào trên YouTube, hoặc mang nhạc của bạn vào, 
 <td width="50%" valign="top"><img src="images/icons/gamepad.svg" width="24" height="24" alt=""> <b>Mỏi giọng thì chơi game</b><br>Đoán bài hát theo ngôn ngữ, thập niên hay ca sĩ: năm đáp án, ba kiểu trợ giúp. Hoặc đoán nốt nhạc. Điện thoại và máy tính cùng thi đấu.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Bật chế độ tiệc</b><br>22 hiệu ứng, từ pháo hoa, quả cầu disco đến nụ hôn gió, những bàn tay vỗ bay ngang màn hình, video chờ, chữ chạy, toàn màn hình và màu sắc của riêng bạn.</td>
+<td width="50%" valign="top"><img src="images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Bật chế độ tiệc</b><br>33 hiệu ứng, từ pháo hoa, quả cầu disco đến nụ hôn gió, những bàn tay vỗ bay ngang màn hình, video chờ, chữ chạy, toàn màn hình và màu sắc của riêng bạn.</td>
 <td width="50%" valign="top"><img src="images/icons/film.svg" width="24" height="24" alt=""> <b>MV cũ, diện mạo mới</b><br>Tự chọn chất lượng, video mờ được cứu lại hết mức có thể.</td>
 </tr>
 </table>
@@ -91,7 +91,7 @@ Chọn bất kỳ bài nào trên YouTube, hoặc mang nhạc của bạn vào, 
 5. **Lời.** Trong **Lời bài hát**, chỉnh bằng **Căn thời gian lời**, dán lời của bạn, hoặc chạm vào từng dòng để chia phần song ca. **Phụ đề** để bật tắt; nếu lời sai, đổi **Ngôn ngữ lời** hoặc **Phiên bản lời**. Nếu một câu sai nhịp hoặc sai chữ, mở **Sửa lời bài hát** rồi vừa nghe vừa bấm: chỉ câu đó và các câu sau dời đi, và ứng dụng sẽ nhớ cho lần sau.
 6. **Âm thanh.** Trong **Âm thanh**, chọn micro và tai nghe, chỉnh âm lượng, echo và reverb. **Máy đếm nhịp** bật tắt lúc nào cũng được; trong **Âm thanh**, chỉnh BPM hoặc bấm **Gõ theo nhịp** cùng bài hát.
 7. **Trò chơi.** Bấm **Trò chơi**, chọn **Đoán bài hát** hoặc **Đoán nốt nhạc**, rồi **Bắt đầu**. Điện thoại tham gia bằng cùng mã QR; **Thoát trò chơi** để quay lại hát. **Đoán qua lời hát** cho xem câu trước và câu sau đoạn đang phát. Bạn có thể tự nhập số câu hỏi, từ 1 đến 50.
-8. **Không khí.** **Hiệu ứng** và **Vỗ tay** để khuấy động, **Toàn màn hình** để xem lớn.
+8. **Tiệc.** **Tiệc** và **Vỗ tay** để khuấy động, **Toàn màn hình** để xem lớn. Trong **Tiệc** còn có vòng quay **Ca thần giáng lâm**: nhập số người hoặc tên, vòng quay sẽ chọn ai hát hoặc xếp thứ tự cho mọi người.
 9. **Cài đặt.** **Cài đặt** có ngôn ngữ, chất lượng video, chữ chạy và màu sắc. **Mở thư mục** mở thư mục cho bài hát và hình ảnh của bạn. Khi có bản mới, nút **Cập nhật lên** hiện ở phía trên, bấm để tải và cài. Cũng có thể bấm **Kiểm tra cập nhật** trong **Cài đặt**. Trên macOS, cuối cùng hãy kéo KTV vào Ứng dụng.
 
 ## Thư mục của bạn
@@ -176,7 +176,7 @@ Cách hoạt động và phát triển: xem [bản tiếng Anh](../README.md#how
 ## Tuyên bố miễn trừ
 
 > [!IMPORTANT]
-> Chỉ dùng riêng tư, giảng dạy, học tập và nghiên cứu; không dùng cho kinh doanh, biểu diễn công cộng hay mục đích thương mại. Ứng dụng không liên quan đến YouTube, Google, Spotify, Apple Music, KKBOX, LRCLIB hay hãng đĩa nào. Bạn tự chịu trách nhiệm về bản quyền, điều khoản của các trang được dùng và mọi hậu quả của việc sử dụng sai. Cung cấp nguyên trạng, không bảo hành. Dùng ứng dụng nghĩa là chấp nhận toàn văn dưới đây, cũng có ở trang giới thiệu trong ứng dụng.
+> Chỉ dùng riêng tư, giảng dạy, học tập và nghiên cứu; không dùng cho kinh doanh, biểu diễn công cộng hay mục đích thương mại. Ứng dụng không liên quan đến YouTube, YouTube Music, Google, Spotify, Apple Music, KKBOX, LRCLIB hay hãng đĩa nào. Bạn tự chịu trách nhiệm về bản quyền, điều khoản của các trang được dùng và mọi hậu quả của việc sử dụng sai. Cung cấp nguyên trạng, không bảo hành. Dùng ứng dụng nghĩa là chấp nhận toàn văn dưới đây, cũng có ở trang giới thiệu trong ứng dụng.
 >
 > Lưu ý: chỉ dùng tính năng tách giọng, đổi tông, tốc độ và chỉnh âm thanh với âm thanh, video mà bạn có quyền hoặc đã được cấp phép.
 
@@ -188,7 +188,7 @@ Cách hoạt động và phát triển: xem [bản tiếng Anh](../README.md#how
 1. **Dùng cho cá nhân**: Ứng dụng được làm cho cá nhân dùng ở nơi riêng tư, như tự tập hát hoặc hát ở nhà cùng gia đình, bạn bè, và cho giảng dạy, học tập, nghiên cứu kỹ thuật.
 2. **Nơi không nên dùng**: Không dùng ở quán karaoke, nhà hàng, quán bar hay cơ sở kinh doanh khác, biểu diễn hoặc sự kiện công cộng, phát trực tiếp hay đăng bản ghi, dịch vụ thu phí hoặc bất kỳ mục đích thương mại nào khác.
 3. **Giảng dạy và mã nguồn mở**: Dự án minh họa nguyên lý bằng công nghệ sẵn có, không khuyến khích xâm phạm bản quyền hay vi phạm điều khoản của nền tảng. Tác giả không kiếm tiền từ nội dung người dùng phát.
-4. **Không liên kết**: Ứng dụng không liên kết, không được bảo trợ, tài trợ hay cấp phép bởi YouTube, Google, Spotify, Apple Music, KKBOX, LRCLIB, hãng đĩa hay tổ chức quản lý bản quyền nào. Tên và nhãn hiệu thuộc về chủ sở hữu, chỉ dùng để mô tả.
+4. **Không liên kết**: Ứng dụng không liên kết, không được bảo trợ, tài trợ hay cấp phép bởi YouTube, YouTube Music, Google, Spotify, Apple Music, KKBOX, LRCLIB, hãng đĩa hay tổ chức quản lý bản quyền nào. Tên và nhãn hiệu thuộc về chủ sở hữu, chỉ dùng để mô tả.
 5. **Bản quyền**: Ứng dụng không cung cấp, tải xuống hay phân phối bài hát, video hoặc lời bài hát. Nội dung đến từ các nền tảng hoặc từ bạn, và quyền thuộc về chủ sở hữu. Hãy chắc chắn bạn được phép dùng; biểu diễn, phát sóng hay truyền đạt công khai thường cần giấy phép riêng.
 6. **Tính năng thay đổi âm thanh**: Tách giọng, hát mẫu, chọn kênh, đổi tông, tốc độ và bộ cân bằng được giữ lại để học tập, nghiên cứu và thử nghiệm hợp pháp, chỉ được dùng với âm thanh, video mà bạn có quyền hoặc đã được cấp phép. Không thay đổi, ghi lại hay phân phối tác phẩm của người khác khi chưa được đồng ý, và không dùng các tính năng này cho việc trái pháp luật hay xâm phạm quyền. Việc cung cấp chúng không có nghĩa là chủ sở hữu quyền hay nền tảng đã đồng ý.
 7. **Điều khoản nền tảng**: Bạn phải tự tìm hiểu và tuân thủ điều khoản của các trang bạn dùng. Tắt tiếng, che hay bỏ qua quảng cáo, ẩn giao diện trang và chỉnh âm thanh có thể không được một số nền tảng cho phép và có thể khiến tài khoản hoặc kết nối bị hạn chế. Dùng các tính năng này là quyết định và trách nhiệm của bạn.

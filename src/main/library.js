@@ -21,11 +21,13 @@ const titleOf = (file) => file.split('/').pop().replace(SONG, '').replace(/_/g, 
 const toSong = (file) => ({ file, title: titleOf(file), channel: file.split('/').slice(0, -1).join(' / '), duration: '', official: false });
 const isSong = (dir, file) => typeof file === 'string' && listSongs(dir).includes(file);
 
-// Songs whose path holds every word of the query; all of them without a query.
+// Songs whose path holds every word of the query, then those that are sung with them; all of them without a query.
 function findSongs(dir, query = '') {
   const plain = (s) => s.normalize('NFKC').toLowerCase();
   const words = plain(query).split(/\s+/).filter(Boolean);
-  return listSongs(dir).filter((f) => words.every((w) => plain(f).includes(w))).slice(0, 200).map(toSong);
+  const has = (text) => words.every((w) => plain(text).includes(w)), songs = listSongs(dir), named = songs.filter(has);
+  const sung = words.join('').length < 4 ? [] : songs.filter((f) => !named.includes(f) && has(songLyrics(dir, f)));
+  return [...named, ...sung].slice(0, 200).map(toSong);
 }
 
 function songLyrics(dir, file) {

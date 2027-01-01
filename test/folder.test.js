@@ -45,7 +45,9 @@ test('own songs are found by any words of their path and served', async () => {
   assert.deepStrictEqual(findSongs(dir).map((s) => s.title).sort(), ['Hello', '晴天 & <b>']);
   assert.deepStrictEqual(findSongs(dir, '晴天 周杰倫').map((s) => s.file), ['周杰倫/晴天 & <b>.mp3']);
   assert.deepStrictEqual(findSongs(dir, 'hELLO nothing'), []);
+  fs.writeFileSync(path.join(dir, 'Songs', 'Hello.lrc'), '\uFEFF[00:01.00]hi\n[00:02.00]sing along with me');
+  assert.deepStrictEqual(findSongs(dir, 'along with').map((s) => s.title), ['Hello'], 'found by its words');
   assert.ok(isSong(dir, 'Hello.MP4') && !isSong(dir, '../marquee.txt') && !isSong(dir, 'cover.jpg'));
-  assert.strictEqual(songLyrics(dir, 'Hello.MP4'), '[00:01.00]hi');
+  assert.strictEqual(songLyrics(dir, 'Hello.MP4'), '[00:01.00]hi\n[00:02.00]sing along with me');
   assert.ok(!songPage('周杰倫/晴天 & <b>.mp3').includes('<b>'));
 });

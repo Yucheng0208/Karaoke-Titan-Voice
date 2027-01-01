@@ -57,7 +57,7 @@ Pick any song on YouTube, or drop in your own, and let AI take the singer out. T
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/images/icons/wand-magic-sparkles.svg" width="24" height="24" alt=""> <b>Singer, step aside</b><br>AI pulls the vocal out in real time. Go original, guided or full karaoke, or stop anywhere in between.<br><i>Please note: use vocal removal, key, speed and other sound changes only on audio and video that you own or are licensed to use this way.</i></td>
-<td width="50%" valign="top"><img src="docs/images/icons/closed-captioning.svg" width="24" height="24" alt=""> <b>Lyrics that keep up</b><br>Words from YouTube Music and <a href="https://lrclib.net">LRCLIB</a> line themselves up with the singing. Switch between Traditional and Simplified Chinese, original and romanized, pick another version, or paste your own: plain text gets its timing by itself. Hit <b>Captions</b> to go without.</td>
+<td width="50%" valign="top"><img src="docs/images/icons/captions.svg" width="24" height="24" alt=""> <b>Lyrics that keep up</b><br>Words from YouTube Music and <a href="https://lrclib.net">LRCLIB</a> line themselves up with the singing. Switch between Traditional and Simplified Chinese, original and romanized, pick another version, or paste your own: plain text gets its timing by itself. Hit <b>Captions</b> to go without.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/images/icons/music.svg" width="24" height="24" alt=""> <b>Nail every note</b><br>Your pitch against the original melody, with a "now" line and about three seconds of warning.</td>
@@ -73,7 +73,7 @@ Pick any song on YouTube, or drop in your own, and let AI take the singer out. T
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/images/icons/gamepad.svg" width="24" height="24" alt=""> <b>Game on</b><br>Name that tune by language, decade, singer or from your own files: five choices, three kinds of help. Or guess the note. Phones and computer play together, and the fastest fingers score more.</td>
-<td width="50%" valign="top"><img src="docs/images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Bring the party</b><br>22 effects, from fireworks and a disco ball to a wooden fish and a passing train, drifting applause, warm-up clips, scrolling messages, full screen, and colours to match your mood.</td>
+<td width="50%" valign="top"><img src="docs/images/icons/champagne-glasses.svg" width="24" height="24" alt=""> <b>Bring the party</b><br>33 effects, from fireworks and a disco ball to a wooden fish and a passing train, drifting applause, warm-up clips, scrolling messages, full screen, and colours to match your mood.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/images/icons/film.svg" width="24" height="24" alt=""> <b>Old video, fresh look</b><br>Choose the quality, and let the app sharpen and clean up low-quality clips.</td>
@@ -103,7 +103,7 @@ Pick any song on YouTube, or drop in your own, and let AI take the singer out. T
 5. **Lyrics.** Under **Lyrics**, shift them with **Lyrics timing**, paste your own, or tap lines to give them to the duet parts. The **Captions** button turns them on and off; **Lyrics language** and **Lyrics version** choose another script, language or source when the words are wrong. If a line comes at the wrong moment or has a wrong word, open **Fix the lyrics** and tap along: only that line and the ones after it move, and the app remembers it for next time.
 6. **Sound.** Under **Sound**, choose the microphone and the headphones, and set volume, echo and reverb. The **Metronome** button starts and stops the clicks; under **Sound**, set the BPM or press **Tap the beat** along with the song.
 7. **Games.** Press **Games**, choose **Guess the song** or **Guess the note**, then **Start**. Phones join with the same QR code; **Leave game** goes back to singing. **Guess from the lyrics** shows the line before and the line after the one you hear. Type any number of questions from 1 to 50.
-8. **Mood.** **Effects** and **Applause** for the party, **Full screen** for the big picture.
+8. **Mood.** **Party** and **Applause** for the party, **Full screen** for the big picture. In **Party** there is also **The chosen one**, a wheel of fortune: enter the number of people or their names, and it draws who sings or the order of everyone.
 9. **Settings.** **Settings** holds the language, video quality, scrolling messages and colours. **Open folder** there opens the folder for your own songs and pictures. The app looks for new versions by itself: press **Update to** at the top when one is out, or **Check for updates** under **Settings**. On a Mac, drag the new KTV into Applications at the end.
 
 ## Your folder
@@ -217,7 +217,7 @@ npm run dist                   # builds the installers for the system it runs on
 ## Disclaimer
 
 > [!IMPORTANT]
-> For private use, teaching, learning and research only: not for businesses, public performance or any commercial purpose. The app is not affiliated with YouTube, Google, Spotify, Apple Music, KKBOX, LRCLIB or any record company. You are responsible for copyright, for the terms of the sites you use, and for all consequences of misuse. Provided as is, without warranty. Using the app means accepting the full text below, which is also on its About page.
+> For private use, teaching, learning and research only: not for businesses, public performance or any commercial purpose. The app is not affiliated with YouTube, YouTube Music, Google, Spotify, Apple Music, KKBOX, LRCLIB or any record company. You are responsible for copyright, for the terms of the sites you use, and for all consequences of misuse. Provided as is, without warranty. Using the app means accepting the full text below, which is also on its About page.
 >
 > Please note: use vocal removal, key, speed and other sound changes only on audio and video that you own or are licensed to use this way.
 
@@ -229,7 +229,7 @@ This is a self-made app for private use, teaching, learning and as an open-sourc
 1. **Personal use**: The app is made for individuals in private settings, such as practising alone or singing at home with family and friends, and for teaching, learning and technical research.
 2. **Where not to use it**: Do not use it in karaoke bars, restaurants, pubs or other businesses, for public performances or events, for live streams or uploaded recordings, in paid services or for any other commercial purpose.
 3. **Teaching and open source**: The project demonstrates principles with existing technology. It does not encourage infringement or breaking a platform’s terms. The authors earn nothing from what users play.
-4. **No affiliation**: The app is not affiliated with, endorsed, sponsored or licensed by YouTube, Google, Spotify, Apple Music, KKBOX, LRCLIB, any record company or any collecting society. Names and trademarks belong to their owners and are used only to describe.
+4. **No affiliation**: The app is not affiliated with, endorsed, sponsored or licensed by YouTube, YouTube Music, Google, Spotify, Apple Music, KKBOX, LRCLIB, any record company or any collecting society. Names and trademarks belong to their owners and are used only to describe.
 5. **Copyright**: The app does not supply, download or distribute songs, videos or lyrics. They come from the platforms or from you, and the rights belong to their holders. Make sure you are entitled to use them; public performance, broadcast or transmission usually needs a separate licence.
 6. **Features that change sound**: Vocal removal, guide vocals, channel choice, key, speed and equalizer are kept for lawful learning, research and experiments, and may be used only on audio and video that you own or are licensed to use this way. Do not alter, record or distribute the work of others without their consent, and do not use these features for anything unlawful or infringing. Offering them does not mean that rights holders or platforms have agreed.
 7. **Platform terms**: You must know and follow the terms of the sites you use. Muting, covering or skipping ads, hiding a site’s interface and altering sound may not be allowed by some platforms and may lead to a restricted account or connection. Using these features is your decision and your responsibility.
@@ -254,8 +254,8 @@ This is a self-made app for private use, teaching, learning and as an open-sourc
 The sounds are CC0 recordings: cheering from Freesound (138114 by snakebarney, 149465
 by Clagnut, 221567 and 221568 by AlaskaRobotics), the rest from the npm packages
 `game-sound-effects` (OpenGameArt) and `@fastmotion/sfx` (Wyzowl). The booing, steam horn, train, wind, thunder, bubbles, till,
-kiss and like are synthesized; the drum, cymbals, tambourine, disco beat and part of the wooden
-fish are played with the FluidR3 GM soundfont (MIT, Frank Wen).
+kiss, like, gong, ghost, whoopee cushion, rocket and UFO are synthesized; the drum, cymbals, tambourine,
+disco beat, piano, guitar, bells, fanfare, trombone, music box and part of the wooden fish are played with the FluidR3 GM soundfont (MIT, Frank Wen).
 
 Third-party components: Electron, ONNX Runtime and Spleeter (MIT), Font Awesome Free (icons
 CC BY 4.0, fonts SIL OFL 1.1, code MIT), qrcode, pngjs, selfsigned and ws
