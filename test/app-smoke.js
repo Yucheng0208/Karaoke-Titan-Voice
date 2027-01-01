@@ -543,6 +543,8 @@ app.whenReady().then(async () => {
   await wait(300);
   await click('#scan');
   await wait(500);
+  const code = await ui("const r = document.querySelector('#bigQr img').getBoundingClientRect(); return [r.width, r.height];");
+  assert.ok(code[0] > 150 && Math.abs(code[0] - code[1]) < 1, `a square code: ${code}`);
   await shot('enlarged.png');
   await click('#scan');
   await ui("ktv.command('panel','scan')");
