@@ -38,7 +38,7 @@ function allowed({ headers }) {
 }
 
 // The scripts come first, to hear the song start.
-const songFrame = (kind, body) => `<!DOCTYPE html><meta charset="utf-8"><script>globalThis.ktvWeb = ${JSON.stringify(kind)}</script>
+const songFrame = (kind, body) => `<!DOCTYPE html><meta charset="utf-8"><script>globalThis.ktvWeb = ${JSON.stringify(kind)};globalThis.ktvAtOnce = ${Boolean(process.env.KTV_NO_AI)}</script>
 ${['src/web/frame', 'src/party', 'src/styles', 'src/roll', 'src/preload/sharpen', 'src/preload/stage'].map((f) => `<script src="/${f}.js"></script>`).join('\n')}
 ${body}`;
 

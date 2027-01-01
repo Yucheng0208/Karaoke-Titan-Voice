@@ -134,3 +134,23 @@ test('fast enough for real time', () => {
   render({ vocalRemoval: 1, key: 3 }, sine(440), sine(660), 5);
   assert.ok(Number(process.hrtime.bigint() - t) / 1e9 < 2.5);
 });
+
+test('without the AI the sound comes at once, with the centre removed', () => {
+  const engine = new KtvEngine(44100, 0.06), n = 128, out = [[], []];
+  engine.set({ vocalRemoval: 1 });
+  for (let block = 0; block < 700; block++) {
+    const l = new Float32Array(n), r = new Float32Array(n), a = new Float32Array(n), b = new Float32Array(n);
+    for (let i = 0; i < n; i++) { const t = (block * n + i) / 44100; l[i] = r[i] = 0.4 * Math.sin(2 * Math.PI * 600 * t); }
+    engine.process(l, r, a, b);
+    out[0].push(...a);
+  }
+  const power = (x) => Math.sqrt(x.reduce((sum, v) => sum + v * v, 0) / x.length);
+  const plain = new KtvEngine(44100, 0.06), heard = [];
+  for (let block = 0; block < 100; block++) {
+    const l = new Float32Array(n).fill(0).map((_, i) => 0.4 * Math.sin(2 * Math.PI * 600 * (block * n + i) / 44100)), a = new Float32Array(n), b = new Float32Array(n);
+    plain.process(l, l, a, b);
+    heard.push(...a);
+  }
+  assert.ok(power(heard.slice(6000)) > 0.2, 'heard within a seventh of a second');
+  assert.ok(power(out[0].slice(-20000)) < 0.1, 'the voice in the middle is gone');
+});

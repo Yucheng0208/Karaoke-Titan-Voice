@@ -20,7 +20,7 @@
 <p><b>Windows</b>: nếu thanh tác vụ phía dưới có biểu tượng Windows, hãy bấm <b>Windows</b>.</p>
 <p><b>Mac</b>: menu Apple ở góc trên trái &gt; <b>Giới thiệu về máy Mac này</b>. Nếu ghi <b>Chip Apple M…</b>, bấm <b>macOS Apple</b>; nếu ghi <b>Bộ xử lý Intel</b>, bấm <b>macOS Intel</b>.</p>
 <p><b>Linux</b>: bấm <b>Linux</b>. Gói deb có trong <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest">tất cả tệp</a>.</p>
-<p><b>Điện thoại, máy tính bảng, màn hình xe Android</b>: nhấn <b>Android</b> để hát ngay trên đó. Chỉ chọn bài thì không cần cài, quét mã QR trên máy tính.</p>
+<p><b>Điện thoại, máy tính bảng, màn hình xe, TV Android</b>: nhấn <b>Android</b> để hát ngay trên đó. Chỉ chọn bài thì không cần cài, quét mã QR trên máy tính.</p>
 
 </details>
 
@@ -101,7 +101,7 @@ Chọn bất kỳ bài nào trên YouTube, hoặc mang nhạc của bạn vào, 
 > Hãy dùng tai nghe, nếu không micro sẽ thu cả nhạc.
 
 > [!NOTE]
-> Bản Android không có AI, chỉ tách giọng cơ bản. Nên dùng máy đời mới. Nếu hiển thị lỗi, hãy cập nhật Android System WebView. Đừng thao tác khi đang lái xe.
+> Bản Android không có AI, chỉ tách giọng cơ bản. Nên dùng máy đời mới. Trên TV, chọn bằng phím mũi tên của điều khiển; các nút còn lại nằm trong **Thêm**. Nếu hiển thị lỗi, hãy cập nhật Android System WebView. Đừng thao tác khi đang lái xe.
 
 ## Cách sử dụng
 

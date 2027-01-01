@@ -5,7 +5,8 @@
 // overlay that also hides the page's own controls.
 const { ipcRenderer, webFrame } = require('electron');
 
-const DELAY = 4.5;        // must match KtvEngine
+const AT_ONCE = Boolean(globalThis.ktvAtOnce); // no AI here (Android), so nothing to wait for: far less work for a television
+const DELAY = AT_ONCE ? 0.06 : 4.5; // seconds; the least is what centre removal needs
 const RATE = 44100;       // the separation model's sample rate
 const DOT = 0.8;          // seconds per countdown dot
 const isYouTube = /(^|\.)youtube\.com$/.test(location.hostname);
@@ -38,6 +39,7 @@ class DelayedPicture {
     this.source = '';
     this.last = -1;
     this.key = true;
+    if (AT_ONCE) return;
     this.encoder = new VideoEncoder({
       output: (chunk, meta) => {
         if (meta?.decoderConfig) this.config = { ...meta.decoderConfig, optimizeForLatency: true };
@@ -130,10 +132,19 @@ class DelayedPicture {
   }
 
   // The video as it is now.
-  copy(video) {
-    if (this.canvas.width !== video.videoWidth) this.canvas.width = video.videoWidth;
-    if (this.canvas.height !== video.videoHeight) this.canvas.height = video.videoHeight;
-    this.g.drawImage(video, 0, 0);
+  copy(video, most = Infinity) {
+    const scale = Math.min(1, most / video.videoHeight), width = Math.round(video.videoWidth * scale), height = Math.round(video.videoHeight * scale);
+    if (this.canvas.width !== width) this.canvas.width = width;
+    if (this.canvas.height !== height) this.canvas.height = height;
+    this.g.drawImage(video, 0, 0, width, height);
+    this.height = height;
+  }
+
+  // A new picture without any delay.
+  show(video) {
+    if (!video.videoWidth || !settings) return;
+    this.copy(video, Number(settings.quality) || 1080);
+    this.shown = this.fresh = true;
   }
 
   // Encode again at the size now wanted.
@@ -265,8 +276,8 @@ const overlay = {
       // Nobody sees or reaches YouTube's page; only skipping an ad opens it for a moment.
       this.host.style.pointerEvents = skipping ? 'none' : 'auto';
       this.host.style.background = effects === 'unavailable' && isOwn ? 'transparent' : '#000';
-      // What is seen of a page that a phone shows smaller or larger.
-      const v = visualViewport, zoomed = Math.abs(v.scale - 1) > 0.001;
+      // YouTube's page is wider than a phone, and what is fixed to it grows along: only what is seen counts.
+      const v = visualViewport, zoomed = Math.abs(v.scale - 1) > 0.001 || Math.abs(innerWidth - v.width) > 1;
       if (zoomed || this.zoomed) Object.assign(this.host.style, zoomed ? { inset: 'auto', left: `${v.offsetLeft}px`, top: `${v.offsetTop}px`, width: `${v.width}px`, height: `${v.height}px` } : { inset: '0', width: 'auto', height: 'auto' });
       this.zoomed = zoomed;
       if (!this.host.isConnected) document.documentElement.append(this.host);
@@ -278,7 +289,7 @@ const overlay = {
     // Without the karaoke sound the picture is not held back either.
     const live = isYouTube && !isEmbed && effects === 'unavailable' && !inAd && media instanceof HTMLVideoElement && media.readyState > 1 && media.videoWidth > 0;
     if (live) this.picture.copy(media);
-    const showing = isEmbed ? Boolean(media) : live || on && (soundOnly ? when >= this.begun : this.picture.draw(when));
+    const showing = isEmbed ? Boolean(media) : live || on && (soundOnly ? when >= this.begun : AT_ONCE ? this.picture.shown : this.picture.draw(when));
     const late = isEmbed || live ? 0 : DELAY * settings.tempo;
     this.canvas.style.display = showing && !soundOnly && !isEmbed ? 'block' : 'none';
     this.name.style.display = showing && soundOnly ? 'block' : 'none';
@@ -287,11 +298,12 @@ const overlay = {
     const now = performance.now();
     if (this.sharp.style.display === 'block') this.pace = (this.pace || 16) * 0.95 + Math.min(300, now - this.lastFrame) * 0.05;
     this.lastFrame = now;
-    if (this.pace > 60) this.tooSlow = true;
+    if (this.pace > (AT_ONCE ? 40 : 60)) this.tooSlow = true;
     if (!showing || soundOnly || isEmbed || live || !settings.enhance || this.tooSlow) this.sharp.style.display = 'none';
     else if (this.picture.fresh || this.sharp.style.display === 'none') {
       this.sharp.style.display = 'block'; // first, so that its size is known
       if (!this.sharpener.draw(this.canvas)) this.sharp.style.display = 'none';
+      if (AT_ONCE) this.picture.fresh = false;
     }
     const preparing = !showing && (isEmbed ? !youtubeMedia.failed : isYouTube || effects !== 'unavailable');
     this.prepare(preparing, showing && soundOnly);
@@ -508,7 +520,7 @@ const audioReady = !isPlayer || isEmbed ? Promise.resolve() : (async () => {
   const ctx = new AudioContext({ latencyHint: 'playback', sampleRate: RATE });
   await ctx.audioWorklet.addModule(typeof ktvWorklet === 'string' ? ktvWorklet : web ? '/ktv-processor.js' : 'ktv://app/ktv-processor.js');
   const node = new AudioWorkletNode(ctx, 'ktv-processor', {
-    outputChannelCount: [2], channelCount: 2, channelCountMode: 'explicit',
+    outputChannelCount: [2], channelCount: 2, channelCountMode: 'explicit', processorOptions: { delay: DELAY, ai: !AT_ONCE },
   });
   const bass = new BiquadFilterNode(ctx, { type: 'lowshelf', frequency: 160 });
   const mid = new BiquadFilterNode(ctx, { type: 'peaking', frequency: 1200, Q: 0.7 });
@@ -630,7 +642,7 @@ async function wire(el) {
     const grab = () => {
       el.requestVideoFrameCallback(grab);
       if (el !== media || inAd) return;
-      try { overlay.picture.capture(el, audio.ctx.currentTime); } catch (e) { console.error('KTV picture:', e); }
+      try { if (AT_ONCE) overlay.picture.show(el); else overlay.picture.capture(el, audio.ctx.currentTime); } catch (e) { console.error('KTV picture:', e); }
     };
     el.requestVideoFrameCallback(grab);
   }
@@ -712,6 +724,26 @@ function report(extra) {
     ...extra,
   });
 }
+
+// Slow televisions sometimes stop in the middle of a song that is already loaded.
+const still = { at: 0, since: 0, tries: 0 };
+setInterval(() => {
+  const now = performance.now(), el = media;
+  if (!el || el.paused || el.ended || el.seeking || inAd || Math.abs(el.currentTime - still.at) > 0.05) {
+    if (still.tries && el?.currentTime > still.from + 10) still.tries = 0;
+    Object.assign(still, { at: el?.currentTime || 0, since: now });
+    return;
+  }
+  if (now - still.since < 6000) return;
+  still.since = now;
+  const { buffered, currentTime } = el;
+  const loaded = [...Array(buffered.length).keys()].some((i) => buffered.start(i) <= currentTime + 0.5 && buffered.end(i) > currentTime + 2);
+  if (!loaded || ++still.tries > 5) return; // it waits for the network
+  still.from = currentTime;
+  console.error('KTV: the song stood still at', currentTime.toFixed(1));
+  if (audio?.ctx.state !== 'running') audio?.ctx.resume();
+  else el.currentTime = currentTime + 0.3 * still.tries;
+}, 1000);
 
 // Media events do not bubble, but they can be captured on the document.
 const isMain = (el) => el instanceof HTMLMediaElement

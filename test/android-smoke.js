@@ -98,6 +98,21 @@ async function connect(site = 'http://localhost:', stands) {
   }
   assert.ok(await page('state.playback.time > 4'), 'the song went on through it all');
 
+  // A television's remote control: the arrows choose, the middle presses.
+  adb('shell', 'wm', 'size', '960x540');
+  await wait(2500);
+  const chosen = () => page("(document.activeElement.id || document.activeElement.dataset.panel || '')");
+  await page('document.activeElement.blur()');
+  adb('shell', 'input', 'keyevent', 'DPAD_DOWN');
+  await until('something is chosen', async () => await chosen() === 'songs');
+  for (let i = 0; i < 8 && await chosen() !== 'more'; i++) { adb('shell', 'input', 'keyevent', 'DPAD_RIGHT'); await wait(300); }
+  assert.strictEqual(await chosen(), 'more');
+  adb('shell', 'input', 'keyevent', 'DPAD_CENTER');
+  await until('the rest opens', () => page("document.body.classList.contains('more') && document.querySelector('[data-panel=settings]').offsetHeight > 0"));
+  shot('television');
+  adb('shell', 'input', 'keyevent', 'DPAD_CENTER');
+  await until('and closes', () => page("!document.body.classList.contains('more')"));
+
   // YouTube's page in the view over the picture. What the real one does here is only
   // told, since YouTube refuses many data centres; the rest is tried with a stand-in.
   adb('shell', 'wm', 'size', '412x915');
@@ -113,8 +128,11 @@ async function connect(site = 'http://localhost:', stands) {
   if (real?.time > 1 && !real.ad) assert.strictEqual(real.effects, 'on', 'the real page lets its sound be taken over');
   if (real?.effects === 'on' && !real.paused) await until('the real song goes on', () => page('state.playback.time > 2'), 60000);
   shot('youtube');
+  const real0 = await youtube('(() => { const r = [...document.documentElement.children].at(-1).getBoundingClientRect(); return [r.width, visualViewport.width, innerWidth]; })()');
+  console.log('the cover, what is seen, the page:', real0);
+  assert.ok(Math.abs(real0[0] - real0[1]) <= 1, "the picture is as large as what is seen of YouTube's page");
   console.log('its size:', await youtube('JSON.stringify([visualViewport.width, visualViewport.scale, innerWidth, document.documentElement.scrollWidth, devicePixelRatio])'), await page('JSON.stringify([document.querySelector("#slot").clientWidth, devicePixelRatio])'));
-  const html = '<!DOCTYPE html><title>Song - YouTube</title><div id="movie_player"><video autoplay></video></div><script nonce="t">fetch("/clip.webm").then((r) => r.blob()).then((b) => { document.querySelector("video").src = URL.createObjectURL(b); })</script>';
+  const html = '<!DOCTYPE html><title>Song - YouTube</title><div id="movie_player"><video autoplay></video></div><div style="width:106vw;height:1px"></div><script nonce="t">fetch("/clip.webm").then((r) => r.blob()).then((b) => { document.querySelector("video").src = URL.createObjectURL(b); })</script>';
   stands = ({ requestId, request }) => {
     if (request.url.endsWith('/ktv-processor.js')) { youtube.call('Fetch.continueRequest', { requestId }); return; }
     const { pathname } = new URL(request.url), file = { '/watch': Buffer.from(html), '/clip.webm': fs.readFileSync(clip) }[pathname];
@@ -133,6 +151,7 @@ async function connect(site = 'http://localhost:', stands) {
   console.log('four seconds of it took', (Date.now() - from) / 1000);
   shot('youtube-stand-in');
   // The song's view covers the place that the page keeps for it, whatever the density says.
+  const covers = () => youtube('(() => { const r = [...document.documentElement.children].at(-1).getBoundingClientRect(); return [r.left, r.top, r.width - visualViewport.width, r.height - visualViewport.height, innerWidth - visualViewport.width].map(Math.round); })()');
   const places = async () => [await page("(() => { const r = document.querySelector('#slot').getBoundingClientRect(); return { slot: [r.width, r.height], seen: [visualViewport.width, visualViewport.scale, innerWidth, devicePixelRatio] }; })()"),
     await youtube('({ slot: [visualViewport.width, visualViewport.height], seen: [visualViewport.width, visualViewport.scale, innerWidth, devicePixelRatio, screen.width] })')];
   for (const [density, turned] of [[160, 0], [170, 0], [170, 1], [160, 0]]) {
@@ -142,7 +161,12 @@ async function connect(site = 'http://localhost:', stands) {
     const [own, song] = await places();
     console.log(`density ${density}, turned ${turned}:`, JSON.stringify([own, song]));
     shot(`place-${density}-${turned}`);
-    for (const i of [0, 1]) assert.ok(Math.abs(own.slot[i] - song.slot[i]) < 4, 'the song fills its place');
+    // Each of the two pages has its own idea of a pixel: compared on the screen.
+    const pixels = (turned ? 915 : 412) / own.seen[0];
+    for (const i of [0, 1]) assert.ok(Math.abs(own.slot[i] * pixels - song.slot[i] * song.seen[3]) < 5, 'the song fills its place');
+    const cover = await covers();
+    console.log('over the page, and how much wider the page is:', cover);
+    assert.ok(cover.slice(0, 4).every((n) => Math.abs(n) <= 1), 'the picture is as large as what is seen');
   }
   const at = await page("(() => { const r = document.querySelector('#slot').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2].map((n) => Math.round(n * devicePixelRatio)); })()");
   adb('shell', 'input', 'tap', ...at.map(String));

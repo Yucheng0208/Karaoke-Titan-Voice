@@ -233,11 +233,14 @@ body.theater.finding header { display: block; padding-left: 16px; }
   .steps { grid-template: 1fr / 1fr 1fr; gap: 10px; height: 58px; } .buttons .step { height: 100%; grid-template-columns: minmax(0, 1fr) 48px 40px 48px; gap: 2px; } .buttons .step button { height: 100%; max-height: 50px; font-size: 20px; } .step span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 @media (max-width: 700px) and (orientation: portrait) {
-  .buttons { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
-  .buttons > button, .buttons .seg button, .seg, .steps { height: 46px; } .buttons > button, .buttons .seg button { min-height: 0; gap: 3px; padding: 3px 2px; font-size: 11px; } .buttons i { font-size: 16px; }
-  .seg { gap: 5px; } .seg, .buttons > .steps { grid-column: 1 / -1; } .buttons:has(#pitchToggle:not([hidden])) { & > .seg { grid-column: span 4; } & > .steps { grid-column: 1 / -1; } }
+  /* Playing above, finding songs below within reach of the thumb; "More" opens the rest. */
+  .buttons { grid-template-columns: repeat(30, minmax(0, 1fr)); gap: 5px; }
+  .buttons > button { grid-column: span 6; } .buttons > button, .buttons .seg button, .seg, .steps { height: 50px; } .buttons > button, .buttons .seg button { min-height: 0; gap: 4px; padding: 3px 2px; font-size: 11.5px; } .buttons i { font-size: 18px; }
+  .seg { gap: 5px; order: 1; } .seg, .buttons > .steps { grid-column: 1 / -1; } .buttons:has(#pitchToggle:not([hidden])) { & > .seg { grid-column: span 24; } & > .steps { grid-column: 1 / -1; } } #pitchToggle { order: 1; }
+  .buttons > .steps { order: 2; } .rest { order: 3; } .buttons > button.rest { grid-column: span 10; } .nav { order: 4; }
+  #toggle:not(:disabled) { background: var(--accent); color: var(--ink); }
   /* With a panel open only what belongs to it stays, and the panel gets the room. */
-  body:has(.panel:not([hidden])) :is(.now, .seg, .steps, #pitchToggle, #metronome, #gameToggle, #theater, [data-do=replay], [data-do=captions]) { display: none; }
+  body:has(.panel:not([hidden])) :is(.now, .seg, .steps, .buttons > :not(.nav)) { display: none; }
   .panel, aside { inset: 0; width: 100%; box-shadow: none; }
   .now { grid-template-columns: minmax(0, 1fr); } #title { text-align: center; } #status { grid-row: auto; text-align: center; }
   .now, .buttons { grid-column: 1 / -1; }
@@ -253,7 +256,6 @@ body.theater.finding header { display: block; padding-left: 16px; }
   footer { padding: 5px 8px; row-gap: 4px; }
   .now { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 0 14px; } #title { font-size: 15px; } #status { grid-area: 2 / 1; } .seek { grid-area: 1 / 2 / 3; }
   .seek input { height: 24px; }
-  .buttons > button, .buttons .seg button, .seg { height: 48px; } .buttons > button, .buttons .seg button { gap: 2px; padding: 4px; } .buttons i { font-size: 17px; }
   #pitch, body.theater #pitch { height: 64px; } #lane, body.theater #lane { height: 63px; } #note { font-size: 20px; } #score { font-size: 24px; }
   #terms ul { font-size: 13px; gap: 4px; }
   #clock { top: 8px; font-size: 17px; }
@@ -269,16 +271,27 @@ body.theater.finding header { display: block; padding-left: 16px; }
   [data-page]:not(#duet, [data-page=timing], [data-page=paste]) { columns: 2; column-gap: 24px; } [data-page] > * { break-inside: avoid; }
 }
 /* One row of buttons: Key and tempo go above it, large enough for a finger. */
-@media (max-height: 520px), (min-width: 1000px) {
+@media (min-height: 601px) and (min-width: 1000px) {
   .buttons { position: relative; } .now { min-height: 42px; padding-right: 372px; }
   .buttons > .steps { position: absolute; right: 0; bottom: calc(100% + 5px); display: grid; grid-template: 42px / 1fr 1fr; gap: 12px; width: 360px; }
   .buttons .step { grid-template-columns: minmax(0, 1fr) 46px 42px 46px; gap: 2px; } .buttons .step button { height: 42px; font-size: 20px; } .step span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
-@media (max-height: 620px) and (min-width: 701px) { body:has(.panel:not([hidden])) :is(.now, .steps) { display: none; } }
-@media (max-height: 520px) and (min-width: 701px) { body:has(.panel:not([hidden])) #scan { display: none; } }
-@media (max-height: 520px) and (max-width: 999px) { #scan { display: none; } .now, .buttons { grid-column: 1 / -1; } }
-@media (max-height: 520px) and (max-width: 760px) { .now { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); padding-right: 330px; } .buttons > .steps { width: 318px; gap: 8px; } .buttons .step { grid-template-columns: minmax(0, 1fr) 42px 40px 42px; } }
-@media (max-height: 520px) and (max-width: 999px) { /* only pictures; the words stay for screen readers */
-  .buttons { gap: 4px; } .buttons > button > span, .seg button > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .buttons > button, .buttons .seg button, .seg { height: 44px; } .buttons > button, .buttons .seg button { flex: 1 1 0; min-height: 0; padding: 2px; } .seg { gap: 4px; flex: 3 1 0; }
+/* Low screens (a phone on its side, cars, televisions): one row with words, and "More" for the rest above it. */
+@media (max-height: 600px) and (min-width: 561px) {
+  .now { min-height: 36px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 0 14px; } #title { font-size: 15px; } #status { grid-area: 2 / 1; } .seek { grid-area: 1 / 2 / 3; }
+  .buttons { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); grid-auto-flow: dense; gap: 4px; }
+  .buttons > button, .buttons .seg button, .seg, .buttons > .steps { height: 50px; } .buttons > button, .buttons .seg button { min-height: 0; gap: 3px; padding: 3px 2px; font-size: 11px; } .buttons > button > span, .seg button > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; } .buttons i { font-size: 18px; }
+  .seg { grid-column: span 3; gap: 4px; } .buttons > * { order: 2; } .buttons > :is(.rest, .steps, #pitchToggle) { order: 1; }
+  .buttons > .steps { grid-column: span 7; display: grid; grid-template: 1fr / 1fr 1fr; gap: 12px; } .buttons:has(#pitchToggle:not([hidden])) > .steps { grid-column: span 6; }
+  .buttons .step { grid-template-columns: minmax(0, 1fr) 46px 42px 46px; gap: 2px; } .buttons .step button { height: 46px; font-size: 20px; } .step span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #toggle:not(:disabled) { background: var(--accent); color: var(--ink); }
+  body:not(.more) #pitchToggle { display: none; }
+  body:has(.panel:not([hidden])) :is(.now, .steps, .rest, #pitchToggle) { display: none; } body:has(.panel:not([hidden])) #scan { display: none; }
+}
+@media (max-height: 600px) and (max-width: 999px) { #scan { display: none; } .now, .buttons { grid-column: 1 / -1; } }
+@media (max-height: 600px) and (min-width: 1000px) { .buttons > button, .buttons .seg button, .seg, .buttons > .steps { height: 56px; } .buttons > button, .buttons .seg button { font-size: 13px; } .buttons i { font-size: 20px; } }
+#more { display: none; }
+@media (max-width: 700px) and (orientation: portrait), (max-height: 600px) and (min-width: 561px) {
+  #more { display: grid; } body:not(.more) .buttons > :is(.rest, .steps) { display: none; }
+  :focus-visible { outline-width: 4px; } /* seen from the sofa, with a remote control */
 }

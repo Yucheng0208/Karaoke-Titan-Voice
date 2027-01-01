@@ -593,6 +593,40 @@ document.addEventListener('keydown', (e) => {
   if (e.ctrlKey && (e.key === 'Escape' || (e.shiftKey && e.code === 'KeyD'))) { e.preventDefault(); ktv.command('termsQuiet'); } else if (e.key === 'Escape' && state.terms === 'read') ktv.command('terms');
 });
 
+// --- Small screens and remote controls ----------------------------------------------
+
+$('more').addEventListener('click', () => { $('more').setAttribute('aria-expanded', document.body.classList.toggle('more')); });
+// The arrows of a television's remote control (or a keyboard) go to the nearest thing that way.
+document.addEventListener('keydown', (e) => {
+  const way = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (!way || e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey) return;
+  const at = document.activeElement || document.body, [dx, dy] = way;
+  if (at.matches('textarea, .grip') || (dx && at.matches('input:not([type=checkbox], [type=radio])') && !(at.type === 'search' || at.type === 'text' ? !at.value : false))) return;
+  // Nothing chosen yet: into the open panel, or to finding songs.
+  const first = at === document.body && !state?.terms && !state?.closing && (document.querySelector('.panel:not([hidden]) :is(button, input, select):not(.leave, [hidden])') || document.querySelector('.buttons [data-panel=songs]'));
+  if (first?.offsetParent) { e.preventDefault(); first.focus(); return; }
+  const middle = (r) => [(r.left + r.right) / 2, (r.top + r.bottom) / 2];
+  const from = at === document.body ? null : at.getBoundingClientRect(), [fx, fy] = from ? middle(from) : [innerWidth / 2, 0];
+  let best = null, least = Infinity;
+  for (const el of all('button, input, select, textarea, a[href], [tabindex="0"]')) {
+    const r = el.getBoundingClientRect();
+    if (el === at || el.disabled || !r.width || !r.height) continue;
+    const [x, y] = middle(r), along = (x - fx) * dx + (y - fy) * dy;
+    // How far off the line: nothing while the two stand side by side.
+    const off = !from ? Math.abs(x - fx) : dx ? Math.max(0, r.top - from.bottom + 8, from.top - r.bottom + 8) : Math.max(0, r.left - from.right, from.left - r.right) + Math.abs(x - fx) / 20;
+    const score = along + off * 4;
+    if (along < 6 || score >= least) continue;
+    if (x >= 0 && y >= 0 && x < innerWidth && y < innerHeight) { const top = document.elementFromPoint(x, y); if (top && !el.contains(top) && !top.closest('label')?.contains(el) && !(top.contains(el))) continue; } else if (!el.closest('.panel, aside')) continue;
+    best = el; least = score;
+  }
+  const scroller = document.querySelector('#terms:not([hidden]) .terms');
+  if (scroller && dy && (dy < 0 ? scroller.scrollTop > 0 : scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 2)) { scroller.scrollBy(0, dy * scroller.clientHeight * 0.8); e.preventDefault(); return; }
+  if (!best) return;
+  e.preventDefault();
+  best.focus();
+  best.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+});
+
 // --- Input -----------------------------------------------------------------------
 
 const loudness = () => ({ output: state.settings.output, volume: Math.max(0.3, state.settings.volume) });

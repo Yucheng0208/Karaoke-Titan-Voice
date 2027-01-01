@@ -20,7 +20,7 @@
 <p><b>Windows</b>: si hay un logotipo de Windows en la barra inferior, pulsa <b>Windows</b>.</p>
 <p><b>Mac</b>: menú Apple, arriba a la izquierda &gt; <b>Acerca de este Mac</b>. Si pone <b>Chip Apple M…</b>, pulsa <b>macOS Apple</b>; si pone <b>Procesador Intel</b>, pulsa <b>macOS Intel</b>.</p>
 <p><b>Linux</b>: pulsa <b>Linux</b>. El paquete deb está en <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest">todos los archivos</a>.</p>
-<p><b>Móvil, tableta o pantalla de coche Android</b>: pulsa <b>Android</b> para cantar en él. ¿Solo pedir canciones? No hay que instalar nada: escanea el código QR del ordenador.</p>
+<p><b>Móvil, tableta, pantalla de coche o televisor Android</b>: pulsa <b>Android</b> para cantar en él. ¿Solo pedir canciones? No hay que instalar nada: escanea el código QR del ordenador.</p>
 
 </details>
 
@@ -101,7 +101,7 @@ Elige cualquier canción de YouTube, o trae las tuyas, y deja que la IA baje al 
 > Usa auriculares para que el micrófono no recoja la música.
 
 > [!NOTE]
-> La versión de Android no tiene IA: solo quita la voz de forma básica. Conviene un dispositivo reciente. Si la pantalla se ve mal, actualiza Android System WebView. No la manejes mientras conduces.
+> La versión de Android no tiene IA: solo quita la voz de forma básica. Conviene un dispositivo reciente. En el televisor, elige con las flechas del mando; lo menos usado está en **Más**. Si la pantalla se ve mal, actualiza Android System WebView. No la manejes mientras conduces.
 
 ## Cómo se usa
 

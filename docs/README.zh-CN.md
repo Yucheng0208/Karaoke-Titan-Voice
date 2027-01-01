@@ -20,7 +20,7 @@
 <p><b>Windows</b>：屏幕下方任务栏有 Windows 标志，就按 <b>Windows</b>。</p>
 <p><b>Mac</b>：点左上角的苹果菜单 &gt;“关于本机”。写着<b>芯片 Apple M…</b> 就按 <b>macOS Apple</b>，写着<b>处理器 Intel</b> 就按 <b>macOS Intel</b>。</p>
 <p><b>Linux</b>：按 <b>Linux</b>。想用 deb 的话，到<a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest">所有文件</a>下载。</p>
-<p><b>Android 手机、平板、车机</b>：想直接在上面唱，按 <b>Android</b>。只是要点歌就不用安装，扫描电脑上的 QR Code 即可。</p>
+<p><b>Android 手机、平板、车机、电视</b>：想直接在上面唱，按 <b>Android</b>。只是要点歌就不用安装，扫描电脑上的 QR Code 即可。</p>
 
 </details>
 
@@ -101,7 +101,7 @@ YouTube 上想唱什么就点什么，自己的歌也能丢进来，AI 当场请
 > 请戴耳机唱，否则麦克风会收到音乐。
 
 > [!NOTE]
-> Android 版没有 AI，只有基本去人声，比较适合近年的手机与平板。画面不正常时，请更新“Android System WebView”。行车时请勿操作。
+> Android 版没有 AI，只有基本去人声，比较适合近年的设备。电视可以用遥控器的方向键操作，较少用的按钮收在 **更多** 里。画面不正常时，请更新“Android System WebView”。行车时请勿操作。
 
 ## 操作步骤
 

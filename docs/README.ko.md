@@ -20,7 +20,7 @@
 <p><b>Windows</b>: 화면 아래 작업 표시줄에 Windows 로고가 있으면 <b>Windows</b>를 누르세요.</p>
 <p><b>Mac</b>: 왼쪽 위 Apple 메뉴 &gt; 이 Mac에 관하여. <b>칩 Apple M…</b>이면 <b>macOS Apple</b>, <b>프로세서 Intel</b>이면 <b>macOS Intel</b>을 누르세요.</p>
 <p><b>Linux</b>: <b>Linux</b>를 누르세요. deb는 <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest">모든 파일</a>에 있습니다.</p>
-<p><b>Android 휴대폰·태블릿·차량 화면</b>: 그 기기에서 바로 부르려면 <b>Android</b>를 누르세요. 예약만 할 때는 설치 없이 컴퓨터의 QR 코드를 스캔하면 됩니다.</p>
+<p><b>Android 휴대폰·태블릿·차량 화면·TV</b>: 그 기기에서 바로 부르려면 <b>Android</b>를 누르세요. 예약만 할 때는 설치 없이 컴퓨터의 QR 코드를 스캔하면 됩니다.</p>
 
 </details>
 
@@ -101,7 +101,7 @@ YouTube 노래든 내 파일이든 고르면 바로 시작. 원곡 가수의 목
 > 음악이 마이크로 들어가지 않도록 헤드폰을 쓰세요.
 
 > [!NOTE]
-> Android 버전에는 AI가 없어 기본 보컬 제거만 됩니다. 최근 기기를 권합니다. 화면이 이상하면 Android System WebView를 업데이트하세요. 운전 중에는 조작하지 마세요.
+> Android 버전에는 AI가 없어 기본 보컬 제거만 됩니다. 최근 기기를 권합니다. TV에서는 리모컨 방향키로 고르고, 나머지 버튼은 **더보기**에 있습니다. 화면이 이상하면 Android System WebView를 업데이트하세요. 운전 중에는 조작하지 마세요.
 
 ## 사용 방법
 

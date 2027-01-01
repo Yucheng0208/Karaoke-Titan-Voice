@@ -318,9 +318,10 @@ class KtvEngine {
 if (typeof registerProcessor === 'function') {
   const BLOCK = 32768; // samples per trip to the model
   registerProcessor('ktv-processor', class extends AudioWorkletProcessor {
-    constructor() {
+    constructor({ processorOptions: { delay, ai = true } = {} }) {
       super();
-      this.engine = new KtvEngine(sampleRate);
+      this.engine = new KtvEngine(sampleRate, delay);
+      this.ai = ai;
       this.restart();
       this.usingAi = null;
       this.port.onmessage = ({ data }) => {
@@ -362,7 +363,7 @@ if (typeof registerProcessor === 'function') {
     }
 
     process([input], [output]) {
-      this.collect(input);
+      if (this.ai) this.collect(input);
       this.engine.process(input[0], input[1], output[0], output[1]);
       const usingAi = this.engine.blend > 0.5;
       if (usingAi !== this.usingAi) this.port.postMessage({ type: 'ai', on: this.usingAi = usingAi });

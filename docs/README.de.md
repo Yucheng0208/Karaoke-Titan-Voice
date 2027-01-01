@@ -20,7 +20,7 @@
 <p><b>Windows</b>: Ist unten in der Taskleiste das Windows-Logo zu sehen, auf <b>Windows</b> klicken.</p>
 <p><b>Mac</b>: Apple-Menü oben links &gt; <b>Über diesen Mac</b>. Bei <b>Chip Apple M…</b> auf <b>macOS Apple</b> klicken, bei <b>Prozessor Intel</b> auf <b>macOS Intel</b>.</p>
 <p><b>Linux</b>: auf <b>Linux</b> klicken. Das deb-Paket steht unter <a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest">alle Dateien</a>.</p>
-<p><b>Android-Handy, -Tablet oder Autodisplay</b>: Zum Singen darauf <b>Android</b> drücken. Nur Lieder wünschen? Nichts zu installieren, einfach den QR-Code am Computer scannen.</p>
+<p><b>Android-Handy, -Tablet, Autodisplay oder Fernseher</b>: Zum Singen darauf <b>Android</b> drücken. Nur Lieder wünschen? Nichts zu installieren, einfach den QR-Code am Computer scannen.</p>
 
 </details>
 
@@ -101,7 +101,7 @@ Such dir einen Song auf YouTube aus oder bring deine eigenen mit, und die KI sch
 > Kopfhörer benutzen, sonst nimmt das Mikrofon die Musik auf.
 
 > [!NOTE]
-> Die Android-Version hat keine KI, nur die einfache Stimmentfernung. Ein neueres Gerät ist ratsam. Bei Anzeigefehlern Android System WebView aktualisieren. Nicht während der Fahrt bedienen.
+> Die Android-Version hat keine KI, nur die einfache Stimmentfernung. Ein neueres Gerät ist ratsam. Am Fernseher mit den Pfeiltasten der Fernbedienung auswählen; seltener Gebrauchtes steht unter **Mehr**. Bei Anzeigefehlern Android System WebView aktualisieren. Nicht während der Fahrt bedienen.
 
 ## Bedienung
 

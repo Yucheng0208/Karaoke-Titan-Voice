@@ -20,7 +20,7 @@
 <p><b>Windows</b>：画面下のタスクバーに Windows のマークがあれば <b>Windows</b>。</p>
 <p><b>Mac</b>：左上のアップルメニュー &gt;「この Mac について」。<b>チップ Apple M…</b> なら <b>macOS Apple</b>、<b>プロセッサ Intel</b> なら <b>macOS Intel</b>。</p>
 <p><b>Linux</b>：<b>Linux</b>。deb は<a href="https://github.com/Yucheng0208/Karaoke-Titan-Voice/releases/latest">すべてのファイル</a>から。</p>
-<p><b>Android のスマホ・タブレット・カーナビ</b>：その画面で歌うなら <b>Android</b> を押します。予約だけならインストール不要。パソコンの QR コードを読み取ってください。</p>
+<p><b>Android のスマホ・タブレット・カーナビ・テレビ</b>：その画面で歌うなら <b>Android</b> を押します。予約だけならインストール不要。パソコンの QR コードを読み取ってください。</p>
 
 </details>
 
@@ -101,7 +101,7 @@ YouTube の曲も手持ちの曲も、選んだらすぐ歌える。ボーカル
 > マイクに音楽が入らないよう、ヘッドホンを使ってください。
 
 > [!NOTE]
-> Android 版に AI はなく、ボーカル除去は基本のものだけです。近年の機種をおすすめします。表示がおかしいときは Android System WebView を更新してください。運転中は操作しないでください。
+> Android 版に AI はなく、ボーカル除去は基本のものだけです。近年の機種をおすすめします。テレビではリモコンの矢印キーで選べ、ほかのボタンは **その他** の中にあります。表示がおかしいときは Android System WebView を更新してください。運転中は操作しないでください。
 
 ## 使い方
 

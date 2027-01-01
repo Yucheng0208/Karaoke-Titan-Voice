@@ -101,7 +101,7 @@ Choisissez n’importe quel titre sur YouTube, ou apportez les vôtres, et laiss
 > Utilisez un casque, sinon le micro capte la musique.
 
 > [!NOTE]
-> La version Android n’a pas d’IA : seule la suppression simple de la voix y est disponible. Préférez un appareil récent. Si l’affichage est incorrect, mettez à jour Android System WebView. Ne l’utilisez pas en conduisant.
+> La version Android n’a pas d’IA : seule la suppression simple de la voix y est disponible. Préférez un appareil récent. Sur un téléviseur, choisissez avec les flèches de la télécommande ; le reste se trouve sous **Plus**. Si l’affichage est incorrect, mettez à jour Android System WebView. Ne l’utilisez pas en conduisant.
 
 ## Mode d’emploi
 

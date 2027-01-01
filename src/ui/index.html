@@ -237,17 +237,18 @@
       </div>
       <button id="mic" aria-pressed="false"><i class="fa-solid fa-microphone"></i><span></span></button>
       <button id="pitchToggle" hidden><i class="fa-solid fa-wave-square"></i><span data-t="intonation"></span></button>
-      <button id="metronome"><i class="metro"></i><span data-t="metronome"></span></button>
-      <button data-do="cheer"><i class="fa-solid fa-hands-clapping"></i><span data-t="applause"></span></button>
-      <button data-panel="effects"><i class="fa-solid fa-champagne-glasses"></i><span data-t="effects"></span></button>
-      <button data-do="captions"><i class="fa-solid fa-language"></i><span data-t="captions"></span></button>
-      <button data-panel="songs"><i class="fa-solid fa-magnifying-glass"></i><span data-t="songs"></span></button>
-      <button data-panel="sound"><i class="fa-solid fa-sliders"></i><span data-t="sound"></span></button>
-      <button data-panel="lyrics"><i class="fa-solid fa-align-center"></i><span data-t="lyrics"></span></button>
-      <button data-panel="settings"><i class="fa-solid fa-gear"></i><span data-t="settings"></span></button>
-      <button data-do="queue" id="queueToggle"><i class="fa-solid fa-list-ol"></i><span data-t="queue"></span></button>
-      <button data-do="game" id="gameToggle"><i class="fa-solid fa-gamepad"></i><span></span></button>
+      <button class="rest" id="metronome"><i class="metro"></i><span data-t="metronome"></span></button>
+      <button class="rest" data-do="cheer"><i class="fa-solid fa-hands-clapping"></i><span data-t="applause"></span></button>
+      <button class="nav" data-panel="effects"><i class="fa-solid fa-champagne-glasses"></i><span data-t="effects"></span></button>
+      <button class="nav" data-do="captions"><i class="fa-solid fa-language"></i><span data-t="captions"></span></button>
+      <button class="nav" data-panel="songs"><i class="fa-solid fa-magnifying-glass"></i><span data-t="songs"></span></button>
+      <button class="rest" data-panel="sound"><i class="fa-solid fa-sliders"></i><span data-t="sound"></span></button>
+      <button class="rest" data-panel="lyrics"><i class="fa-solid fa-align-center"></i><span data-t="lyrics"></span></button>
+      <button class="rest" data-panel="settings"><i class="fa-solid fa-gear"></i><span data-t="settings"></span></button>
+      <button class="nav" data-do="queue" id="queueToggle"><i class="fa-solid fa-list-ol"></i><span data-t="queue"></span></button>
+      <button class="rest" data-do="game" id="gameToggle"><i class="fa-solid fa-gamepad"></i><span></span></button>
       <button data-do="theater" id="theater"><i class="fa-solid fa-expand"></i><span></span></button>
+      <button class="nav" id="more" aria-expanded="false"><i class="fa-solid fa-ellipsis"></i><span data-t="more"></span></button>
     </div>
     <button id="scan" class="qr"><img alt=""><span class="pin"></span></button>
   </footer>

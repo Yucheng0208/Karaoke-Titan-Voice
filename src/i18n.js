@@ -20,6 +20,7 @@
     search: ['搜尋', '搜索', 'Search', '検索', '검색', 'Buscar', 'Rechercher', 'Suchen', 'Buscar', 'Tìm'],
     searchHint: ['歌名、歌手、歌詞、貼上連結、播放清單', '歌名、歌手、歌词、粘贴链接、播放列表', 'Song, artist, lyrics, link or playlist', '曲名、歌手、歌詞、リンク、再生リスト', '곡명, 가수, 가사, 링크, 재생목록', 'Canción, artista, letra, enlace o lista', 'Titre, artiste, paroles, lien ou playlist', 'Titel, Interpret, Text, Link oder Playlist', 'Música, artista, letra, link ou playlist', 'Tên bài, ca sĩ, lời, liên kết, danh sách phát'],
     songs: ['點歌', '点歌', 'Songs', '選曲', '선곡', 'Canciones', 'Chansons', 'Songs', 'Músicas', 'Chọn bài'],
+    more: ['更多', '更多', 'More', 'その他', '더보기', 'Más', 'Plus', 'Mehr', 'Mais', 'Thêm'],
     queue: ['待唱', '待唱', 'Up next', '予約', '예약곡', 'En cola', 'À suivre', 'Warteliste', 'Na fila', 'Chờ hát'],
     queueEmpty: ['歌單是空的', '歌单是空的', 'The queue is empty', '予約はありません', '예약곡이 없습니다', 'La cola está vacía', 'La file est vide', 'Die Warteliste ist leer', 'A fila está vazia', 'Danh sách đang trống'],
     idleTitle: ['今晚唱什麼？', '今晚唱什么？', 'What will you sing?', '今夜は何を歌う？', '오늘 밤 뭐 부를까요?', '¿Qué vas a cantar?', 'On chante quoi ?', 'Was singst du heute?', 'O que vamos cantar?', 'Tối nay hát gì?'],

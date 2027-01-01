@@ -12,6 +12,7 @@ Object.defineProperty(window, 'ktvHear', { value: (channel, args) => heard[chann
 const insertCSS = (text) => { const sheet = new CSSStyleSheet(); sheet.replaceSync(text); document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet]; };
 const require = () => ({ ipcRenderer: { on: (channel, fn) => { heard[channel] = fn; }, send: (channel, ...args) => app.send(JSON.stringify({ channel, args })) }, webFrame: { insertCSS } });
 const ktvWorklet = '/ktv-processor.js';
+globalThis.ktvAtOnce = true;
 ${['party.js', 'styles.js', 'roll.js', 'preload/sharpen.js', 'preload/stage.js'].map(read).join('\n;\n')}
 })();`;
 module.exports = { pageScript };
