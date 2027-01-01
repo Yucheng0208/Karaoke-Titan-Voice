@@ -611,6 +611,7 @@ async function wire(el) {
   // A cross-origin file would come out silent, so leave it untouched.
   const src = el.currentSrc;
   if (!src.startsWith('blob:') && new URL(src, location.href).origin !== location.origin && !el.crossOrigin) {
+    console.error('KTV audio: from', new URL(src, location.href).host);
     effects = 'unavailable';
     return;
   }

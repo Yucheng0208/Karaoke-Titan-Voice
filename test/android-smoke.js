@@ -108,6 +108,7 @@ async function connect(site = 'http://localhost:', stands) {
   const youtube = await until("YouTube's page", () => connect('https://www.youtube.com/watch', (p) => stands(p)), 30000);
   await wait(12000);
   console.log('the real page:', await page('JSON.stringify([state.playback, state.notice])'), await youtube("document.title + ' | ' + window.ytInitialPlayerResponse?.playabilityStatus?.status").catch((e) => e.message));
+  console.log('its sound:', await youtube("JSON.stringify([...document.querySelectorAll('video')].map((v) => [v.currentSrc.slice(0, 60), v.crossOrigin, v.readyState]))"), adb('logcat', '-d', '-s', 'KTV-stage'));
   shot('youtube');
   const html = '<!DOCTYPE html><title>Song - YouTube</title><div id="movie_player"><video autoplay></video></div><script nonce="t">fetch("/clip.webm").then((r) => r.blob()).then((b) => { document.querySelector("video").src = URL.createObjectURL(b); })</script>';
   stands = ({ requestId, request }) => {
@@ -143,6 +144,6 @@ async function connect(site = 'http://localhost:', stands) {
   process.exit(0);
 })().catch((e) => {
   console.error(e);
-  try { shot('failed'); console.log(adb('logcat', '-d', '-s', 'KTV', 'KTV-page', 'AndroidRuntime', 'DEBUG', 'libc').slice(-6000)); } catch { /* no device */ }
+  try { shot('failed'); console.log(adb('logcat', '-d', '-s', 'KTV', 'KTV-page', 'KTV-stage', 'AndroidRuntime', 'DEBUG', 'libc').slice(-6000)); } catch { /* no device */ }
   process.exit(1);
 });
