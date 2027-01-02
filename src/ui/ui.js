@@ -596,7 +596,12 @@ document.addEventListener('keydown', (e) => {
 
 // --- Small screens and remote controls ----------------------------------------------
 
-$('more').addEventListener('click', () => { $('more').setAttribute('aria-expanded', document.body.classList.toggle('more')); });
+$('more').addEventListener('click', () => {
+  const open = Boolean(state?.panel) || !document.body.classList.contains('more');
+  if (state?.panel) ktv.command('panel', null); // it stands in place of the other buttons
+  document.body.classList.toggle('more', open);
+  $('more').setAttribute('aria-expanded', open);
+});
 // The arrows of a television's remote control (or a keyboard) go to the nearest thing that way.
 document.addEventListener('keydown', (e) => {
   const way = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];

@@ -60,6 +60,16 @@ YouTube の曲も手持ちの曲も、選んだらすぐ歌える。ボーカル
 <td align="center"><sub>曲当てゲーム</sub></td>
 <td align="center"><sub>スマホから効果音</sub></td>
 </tr>
+<tr>
+<td><img src="images/android-tv.png" alt="Android テレビとリモコン"></td>
+<td><img src="images/android-wide.png" alt="横向きのスマホやカーナビ（「その他」を開いた状態）"></td>
+<td><img src="images/android-phone.png" alt="Android スマホ"></td>
+</tr>
+<tr>
+<td align="center"><sub>Android テレビとリモコン</sub></td>
+<td align="center"><sub>横向きのスマホやカーナビ（「その他」を開いた状態）</sub></td>
+<td align="center"><sub>Android スマホ</sub></td>
+</tr>
 </table>
 
 ## 機能
@@ -185,7 +195,7 @@ docker compose logs
 
 ## 制限
 
-- 再生開始や移動のあと、約 4.5 秒待ちます。
+- 再生開始や移動のあと、約 4.5 秒待ちます（Android 版は待ちません）。
 - コーラスや強いリバーブは残ることがあります。
 - YouTube のページ構造に依存するため、変更されると動かなくなることがあります。
 - 伴奏だけの曲には歌声がないため、メロディーの先読み、カウントダウン、歌詞の自動調整はありません。

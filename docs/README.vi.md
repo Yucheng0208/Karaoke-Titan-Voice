@@ -60,6 +60,16 @@ Chọn bất kỳ bài nào trên YouTube, hoặc mang nhạc của bạn vào, 
 <td align="center"><sub>Đoán bài hát</sub></td>
 <td align="center"><sub>Hiệu ứng từ điện thoại</sub></td>
 </tr>
+<tr>
+<td><img src="images/android-tv.png" alt="TV Android với điều khiển từ xa"></td>
+<td><img src="images/android-wide.png" alt="Điện thoại nằm ngang hoặc màn hình xe, mở “Thêm”"></td>
+<td><img src="images/android-phone.png" alt="Điện thoại Android"></td>
+</tr>
+<tr>
+<td align="center"><sub>TV Android với điều khiển từ xa</sub></td>
+<td align="center"><sub>Điện thoại nằm ngang hoặc màn hình xe, mở “Thêm”</sub></td>
+<td align="center"><sub>Điện thoại Android</sub></td>
+</tr>
 </table>
 
 ## Tính năng
@@ -185,7 +195,7 @@ docker compose logs
 
 ## Giới hạn
 
-- Sau khi bắt đầu hoặc tua phải chờ khoảng 4,5 giây.
+- Sau khi bắt đầu hoặc tua phải chờ khoảng 4,5 giây, trừ trên Android.
 - Giọng bè và tiếng vang mạnh có thể còn lại.
 - Ứng dụng phụ thuộc vào cấu trúc trang YouTube, có thể thay đổi.
 - Bản chỉ có nhạc không có giọng nên không có xem trước giai điệu, đếm ngược và tự khớp lời.

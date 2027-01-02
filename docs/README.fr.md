@@ -60,6 +60,16 @@ Choisissez n’importe quel titre sur YouTube, ou apportez les vôtres, et laiss
 <td align="center"><sub>Devine la chanson</sub></td>
 <td align="center"><sub>Effets depuis le téléphone</sub></td>
 </tr>
+<tr>
+<td><img src="images/android-tv.png" alt="Téléviseur Android avec télécommande"></td>
+<td><img src="images/android-wide.png" alt="Téléphone à l’horizontale ou voiture, « Plus » ouvert"></td>
+<td><img src="images/android-phone.png" alt="Téléphone Android"></td>
+</tr>
+<tr>
+<td align="center"><sub>Téléviseur Android avec télécommande</sub></td>
+<td align="center"><sub>Téléphone à l’horizontale ou voiture, « Plus » ouvert</sub></td>
+<td align="center"><sub>Téléphone Android</sub></td>
+</tr>
 </table>
 
 ## Fonctions
@@ -185,7 +195,7 @@ docker compose logs
 
 ## Limites
 
-- Après un départ ou un saut, il faut attendre 4,5 secondes.
+- Après un départ ou un saut, il faut attendre 4,5 secondes, sauf sur Android.
 - Des chœurs et une forte réverbération peuvent rester.
 - L’application dépend de la mise en page de YouTube, qui peut changer.
 - Les versions instrumentales n’ont pas de voix : pas d’aperçu de la mélodie, de décompte ni de calage automatique.

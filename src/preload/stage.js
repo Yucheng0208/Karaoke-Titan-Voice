@@ -324,7 +324,7 @@ const overlay = {
     const resting = showing && (words ? this.interlude(words, media.currentTime - late - words.offset) : this.unsung());
     if (resting) this.lyrics.style.display = 'none';
     // The bar below shows the code too, except while full screen hides it.
-    const alone = settings.hideCursor;
+    const alone = settings.hideCursor || (AT_ONCE && innerWidth < 1000); // nor has a phone's bar room for it
     this.card.style.display = settings.qr && (resting || ads) ? 'flex' : 'none';
     this.qr.style.display = this.pin.style.display = alone || ads ? 'block' : 'none';
     this.pin.textContent = `PIN ${settings.pin}`;

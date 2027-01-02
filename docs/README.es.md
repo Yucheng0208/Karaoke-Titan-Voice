@@ -60,6 +60,16 @@ Elige cualquier canción de YouTube, o trae las tuyas, y deja que la IA baje al 
 <td align="center"><sub>Adivina la canción</sub></td>
 <td align="center"><sub>Efectos desde el móvil</sub></td>
 </tr>
+<tr>
+<td><img src="images/android-tv.png" alt="Televisor Android con mando"></td>
+<td><img src="images/android-wide.png" alt="Móvil en horizontal o coche, con «Más» abierto"></td>
+<td><img src="images/android-phone.png" alt="Móvil Android"></td>
+</tr>
+<tr>
+<td align="center"><sub>Televisor Android con mando</sub></td>
+<td align="center"><sub>Móvil en horizontal o coche, con «Más» abierto</sub></td>
+<td align="center"><sub>Móvil Android</sub></td>
+</tr>
 </table>
 
 ## Funciones
@@ -185,7 +195,7 @@ docker compose logs
 
 ## Límites
 
-- Tras empezar o saltar hay una espera de 4,5 segundos.
+- Tras empezar o saltar hay una espera de 4,5 segundos, excepto en Android.
 - Pueden quedar coros y mucha reverberación.
 - Depende del diseño de las páginas de YouTube, que puede cambiar.
 - Las versiones instrumentales no tienen voz, así que no hay melodía previa, cuenta atrás ni ajuste automático de la letra.

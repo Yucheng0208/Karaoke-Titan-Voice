@@ -60,6 +60,16 @@ Such dir einen Song auf YouTube aus oder bring deine eigenen mit, und die KI sch
 <td align="center"><sub>Song erraten</sub></td>
 <td align="center"><sub>Effekte vom Handy</sub></td>
 </tr>
+<tr>
+<td><img src="images/android-tv.png" alt="Android-Fernseher mit Fernbedienung"></td>
+<td><img src="images/android-wide.png" alt="Handy quer oder Auto, „Mehr“ geöffnet"></td>
+<td><img src="images/android-phone.png" alt="Android-Handy"></td>
+</tr>
+<tr>
+<td align="center"><sub>Android-Fernseher mit Fernbedienung</sub></td>
+<td align="center"><sub>Handy quer oder Auto, „Mehr“ geöffnet</sub></td>
+<td align="center"><sub>Android-Handy</sub></td>
+</tr>
 </table>
 
 ## Funktionen
@@ -185,7 +195,7 @@ docker compose logs
 
 ## Grenzen
 
-- Nach Start oder Sprung dauert es 4,5 Sekunden.
+- Nach Start oder Sprung dauert es 4,5 Sekunden, außer auf Android.
 - Chor und starker Hall können bleiben.
 - Die App hängt vom Aufbau der YouTube-Seiten ab, der sich ändern kann.
 - Instrumentalversionen haben keine Stimme, daher keine Melodievorschau, kein Einzählen und keine automatische Textanpassung.

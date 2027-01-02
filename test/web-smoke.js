@@ -83,6 +83,29 @@ const PLAYER = `window.YT = { Player: class {
   await page.click('#toggle');
   await until('going on', () => state().playback.time > at + 0.5);
 
+  // On small screens every button can be read, with the rest under "More" and without.
+  const wide = page.viewportSize();
+  assert.strictEqual(state().panel, 'songs', 'a panel to leave');
+  for (const size of [{ width: 412, height: 915 }, { width: 853, height: 394 }, { width: 960, height: 540 }]) {
+    await page.setViewportSize(size);
+    for (const open of [true, false]) {
+      await page.click('#more');
+      await until('no panel in the way', () => state().panel === null);
+      await page.waitForTimeout(150);
+      const pale = await page.evaluate(() => {
+        const light = (c) => { const [r, g, b] = c.match(/[\d.]+/g).map((v) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+        const behind = (el) => { for (let at = el; at; at = at.parentElement) { const c = getComputedStyle(at).backgroundColor; if (!/, 0\)|transparent/.test(c)) return c; } return 'rgb(0, 0, 0)'; };
+        return [...document.querySelectorAll('footer button')].filter((b) => b.offsetParent && !b.disabled && b.id !== 'scan').filter((b) => {
+          const [a, c] = [light(getComputedStyle(b).color), light(behind(b))].sort((x, y) => y - x);
+          return (a + 0.05) / (c + 0.05) < 4.5;
+        }).map((b) => b.textContent);
+      });
+      assert.deepStrictEqual(pale, [], `${size.width} x ${size.height}, more ${open}`);
+      assert.strictEqual(await page.evaluate(() => document.querySelector('[data-panel=settings]').offsetHeight > 0), open);
+    }
+  }
+  await page.setViewportSize(wide);
+
   // A YouTube video: played by YouTube's own player, with the lyrics on top.
   await page.fill('#query', 'https://youtu.be/dQw4w9WgXcQ');
   await page.click('#find button');

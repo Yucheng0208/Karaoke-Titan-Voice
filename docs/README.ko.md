@@ -60,6 +60,16 @@ YouTube 노래든 내 파일이든 고르면 바로 시작. 원곡 가수의 목
 <td align="center"><sub>노래 맞히기</sub></td>
 <td align="center"><sub>휴대폰으로 효과음</sub></td>
 </tr>
+<tr>
+<td><img src="images/android-tv.png" alt="Android TV와 리모컨"></td>
+<td><img src="images/android-wide.png" alt="가로 화면 휴대폰·차량, ‘더보기’를 연 모습"></td>
+<td><img src="images/android-phone.png" alt="Android 휴대폰"></td>
+</tr>
+<tr>
+<td align="center"><sub>Android TV와 리모컨</sub></td>
+<td align="center"><sub>가로 화면 휴대폰·차량, ‘더보기’를 연 모습</sub></td>
+<td align="center"><sub>Android 휴대폰</sub></td>
+</tr>
 </table>
 
 ## 기능
@@ -185,7 +195,7 @@ docker compose logs
 
 ## 제한
 
-- 재생을 시작하거나 이동하면 약 4.5초 기다립니다.
+- 재생을 시작하거나 이동하면 약 4.5초 기다립니다(Android 제외).
 - 코러스와 강한 울림은 남을 수 있습니다.
 - YouTube 페이지 구조에 의존하므로 바뀌면 작동하지 않을 수 있습니다.
 - 반주 전용 곡에는 보컬이 없어 멜로디 미리보기, 카운트다운, 가사 자동 맞춤이 없습니다.

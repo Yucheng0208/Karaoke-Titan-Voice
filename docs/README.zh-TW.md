@@ -60,6 +60,16 @@ YouTube 上想唱什麼就點什麼，自己的歌也能丟進來，AI 當場請
 <td align="center"><sub>猜歌遊戲</sub></td>
 <td align="center"><sub>手機放音效</sub></td>
 </tr>
+<tr>
+<td><img src="images/android-tv.png" alt="Android 電視，用遙控器操作"></td>
+<td><img src="images/android-wide.png" alt="橫式手機和車機，打開「更多」"></td>
+<td><img src="images/android-phone.png" alt="Android 手機"></td>
+</tr>
+<tr>
+<td align="center"><sub>Android 電視，用遙控器操作</sub></td>
+<td align="center"><sub>橫式手機和車機，打開「更多」</sub></td>
+<td align="center"><sub>Android 手機</sub></td>
+</tr>
 </table>
 
 ## 功能
@@ -185,7 +195,7 @@ docker compose logs
 
 ## 限制
 
-- 開始播放或跳轉後要等約 4.5 秒。
+- 開始播放或跳轉後要等約 4.5 秒，Android 版不用等。
 - 和聲與很重的人聲殘響可能去不乾淨。
 - 依賴 YouTube 網頁的結構，對方改版時可能失效。
 - 純伴奏版沒有人聲，因此沒有旋律預覽、倒數和自動對齊歌詞。

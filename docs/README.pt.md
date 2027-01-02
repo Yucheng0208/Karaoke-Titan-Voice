@@ -60,6 +60,16 @@ Escolha qualquer música do YouTube, ou traga as suas, e deixe a IA tirar o cant
 <td align="center"><sub>Adivinhe a música</sub></td>
 <td align="center"><sub>Efeitos pelo celular</sub></td>
 </tr>
+<tr>
+<td><img src="images/android-tv.png" alt="TV Android com controle remoto"></td>
+<td><img src="images/android-wide.png" alt="Celular na horizontal ou carro, com “Mais” aberto"></td>
+<td><img src="images/android-phone.png" alt="Celular Android"></td>
+</tr>
+<tr>
+<td align="center"><sub>TV Android com controle remoto</sub></td>
+<td align="center"><sub>Celular na horizontal ou carro, com “Mais” aberto</sub></td>
+<td align="center"><sub>Celular Android</sub></td>
+</tr>
 </table>
 
 ## Recursos
@@ -185,7 +195,7 @@ docker compose logs
 
 ## Limites
 
-- Depois de começar ou saltar há uma espera de 4,5 segundos.
+- Depois de começar ou saltar há uma espera de 4,5 segundos, exceto no Android.
 - Coros e muita reverberação podem permanecer.
 - Depende do layout das páginas do YouTube, que pode mudar.
 - Versões instrumentais não têm voz, então não há prévia da melodia, contagem nem alinhamento automático da letra.

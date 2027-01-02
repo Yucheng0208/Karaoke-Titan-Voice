@@ -60,6 +60,16 @@ Pick any song on YouTube, or drop in your own, and let AI take the singer out. T
 <td align="center"><sub>Guess the song</sub></td>
 <td align="center"><sub>Effects from a phone</sub></td>
 </tr>
+<tr>
+<td><img src="docs/images/android-tv.png" alt="Android TV, with a remote control"></td>
+<td><img src="docs/images/android-wide.png" alt="A phone on its side or a car, with More open"></td>
+<td><img src="docs/images/android-phone.png" alt="Android phone"></td>
+</tr>
+<tr>
+<td align="center"><sub>Android TV, with a remote control</sub></td>
+<td align="center"><sub>A phone on its side or a car, with More open</sub></td>
+<td align="center"><sub>Android phone</sub></td>
+</tr>
 </table>
 
 ## Features
@@ -215,7 +225,7 @@ lyrics alignment. If the model cannot keep up, centre cancellation takes over.
 ## Limits
 
 - The Android app has no AI, only the basic vocal removal, and wants a fairly recent device. On a TV, choose with the arrows of the remote control; less used buttons are under **More**. If its screen looks wrong, update Android System WebView. Do not use it while driving.
-- After starting or jumping in a song there is a 4.5 second wait.
+- After starting or jumping in a song there is a 4.5 second wait, except on Android.
 - Backing vocals and strong vocal reverb may remain.
 - The app depends on the layout of YouTube's pages, which may change.
 - Instrumental versions have no vocal, so there is no melody preview, countdown or automatic lyrics alignment.

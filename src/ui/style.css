@@ -238,7 +238,7 @@ body.theater.finding header { display: block; padding-left: 16px; }
   .buttons > button { grid-column: span 6; } .buttons > button, .buttons .seg button, .seg, .steps { height: 50px; } .buttons > button, .buttons .seg button { min-height: 0; gap: 4px; padding: 3px 2px; font-size: 11.5px; } .buttons i { font-size: 18px; }
   .seg { gap: 5px; order: 1; } .seg, .buttons > .steps { grid-column: 1 / -1; } .buttons:has(#pitchToggle:not([hidden])) { & > .seg { grid-column: span 24; } & > .steps { grid-column: 1 / -1; } } #pitchToggle { order: 1; }
   .buttons > .steps { order: 2; } .rest { order: 3; } .buttons > button.rest { grid-column: span 10; } .nav { order: 4; }
-  #toggle:not(:disabled) { background: var(--accent); color: var(--ink); }
+  #toggle:not(:disabled) { background: var(--gold); color: var(--ink); }
   /* With a panel open only what belongs to it stays, and the panel gets the room. */
   body:has(.panel:not([hidden])) :is(.now, .seg, .steps, .buttons > :not(.nav)) { display: none; }
   .panel, aside { inset: 0; width: 100%; box-shadow: none; }
@@ -284,7 +284,7 @@ body.theater.finding header { display: block; padding-left: 16px; }
   .seg { grid-column: span 3; gap: 4px; } .buttons > * { order: 2; } .buttons > :is(.rest, .steps, #pitchToggle) { order: 1; }
   .buttons > .steps { grid-column: span 7; display: grid; grid-template: 1fr / 1fr 1fr; gap: 12px; } .buttons:has(#pitchToggle:not([hidden])) > .steps { grid-column: span 6; }
   .buttons .step { grid-template-columns: minmax(0, 1fr) 46px 42px 46px; gap: 2px; } .buttons .step button { height: 46px; font-size: 20px; } .step span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  #toggle:not(:disabled) { background: var(--accent); color: var(--ink); }
+  #toggle:not(:disabled) { background: var(--gold); color: var(--ink); }
   body:not(.more) #pitchToggle { display: none; }
   body:has(.panel:not([hidden])) :is(.now, .steps, .rest, #pitchToggle) { display: none; } body:has(.panel:not([hidden])) #scan { display: none; }
 }
